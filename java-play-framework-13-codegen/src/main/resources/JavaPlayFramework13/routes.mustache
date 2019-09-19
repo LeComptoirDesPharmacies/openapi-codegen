@@ -1,0 +1,27 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+# ~~~~
+
+{{#useSwaggerUI}}
+GET     /api                        {{apiPackage}}.ApiDocController.api
+{{/useSwaggerUI}}
+
+{{#apiInfo}}
+{{#apis}}
+
+#Functions for {{{baseName}}} API
+{{#operations}}
+{{#operation}}
+{{httpMethod}}     {{{contextPath}}}{{{path}}}                     {{apiPackage}}.{{classname}}Controller.{{operationId}}({{#pathParams}}{{paramName}}: {{#isUuid}}java.util.UUID{{/isUuid}}{{^isUuid}}{{{dataType}}}{{/isUuid}}{{#hasMore}}, {{/hasMore}}{{/pathParams}})
+{{/operation}}
+{{/operations}}
+{{/apis}}
+{{/apiInfo}}
+
+# Map static resources from the /public folder to the /assets URL path
+GET           /assets/{{moduleName}}/public/*file                           {{apiPackage}}.Assets.public(path="", file: Asset)
+GET           /assets/{{moduleName}}/css/*file                              {{apiPackage}}.Assets.css(path="/public/lcdp-css", file: Asset)
+GET           /assets/{{moduleName}}/js/*file                               {{apiPackage}}.Assets.js(path="/public/lcdp-js", file: Asset)
+GET           /assets/{{moduleName}}/img/*file                              {{apiPackage}}.Assets.img(path="/public/img", file: Asset)
+GET           /assets/{{moduleName}}/doc/*file                              {{apiPackage}}.Assets.doc(path="/public/doc", file: Asset)
+GET           /assets/{{moduleName}}/*file                                  controllers.Assets.versioned(path="/public", file: Asset)

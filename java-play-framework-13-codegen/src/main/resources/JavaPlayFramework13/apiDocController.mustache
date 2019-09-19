@@ -1,0 +1,10 @@
+package {{apiPackage}};
+
+import play.mvc.*;
+
+public class ApiDocController extends Controller {
+
+    static public Result api() {
+        return redirect("/common/common-lib/swagger-ui/index.html?url=/assets/{{moduleName}}/openapi.json");
+    }
+}
