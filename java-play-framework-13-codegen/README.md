@@ -22,7 +22,7 @@ At this point, you've likely generated a client setup.  It will include somethin
 |-- src
 |--- main
 |---- java
-|----- fr.lcdp.codegen.JavaPlayFramework13Codegen.java // generator file
+|----- fr.lecomptoirdespharmacies.codegen.JavaPlayFramework13Codegen.java // generator file
 |---- resources
 |----- java-play-framework-13-codegen // template files
 |----- META-INF

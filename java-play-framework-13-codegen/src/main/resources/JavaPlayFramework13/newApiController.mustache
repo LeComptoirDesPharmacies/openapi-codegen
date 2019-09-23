@@ -39,19 +39,14 @@ import openapitools.OpenAPIUtils.ApiAction;
 public class {{classname}}Controller extends Controller {
 
     {{^controllerOnly}}
-    //private final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp;
+    private static final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp = new  {{classname}}ControllerImp();
     {{/controllerOnly}}
-    //private final ObjectMapper mapper;
+    private static final ObjectMapper mapper = new ObjectMapper();
     {{#useBeanValidation}}
     private final Configuration configuration;
     {{/useBeanValidation}}
 
     private {{classname}}Controller() {
-        //this.imp = new  {{classname}}ControllerImp();
-
-
-        //mapper = new ObjectMapper();
-	
         {{#useBeanValidation}}
         this.configuration = configuration;
         {{/useBeanValidation}}
@@ -66,8 +61,6 @@ public class {{classname}}Controller extends Controller {
     <%={{ }}=%>
     {{/vendorExtensions.x-restrict}}
     static public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}{{#bodyParams}}throws IOException{{/bodyParams}}{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
-        ObjectMapper mapper = new ObjectMapper();
-        {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp = new  {{classname}}ControllerImp();
         {{#bodyParams}}
         {{^collectionFormat}}
         JsonNode node{{paramName}} = request().body().asJson();

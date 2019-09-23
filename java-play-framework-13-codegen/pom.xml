@@ -1,11 +1,11 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>org.openapitools</groupId>
-    <artifactId>java-play-framework-13-codegen-openapi-generator</artifactId>
+    <groupId>fr.lecomptoirdespharmacies</groupId>
+    <artifactId>java-play-framework-13-codegen</artifactId>
     <packaging>jar</packaging>
-    <name>java-play-framework-13-codegen-openapi-generator</name>
-    <version>1.0.0</version>
+    <name>java-play-framework-13-codegen</name>
+    <version>1.0.1-SNAPSHOT</version>
     <build>
         <plugins>
             <plugin>
@@ -105,6 +105,14 @@
                 </configuration>
             </plugin>
         </plugins>
+
+        <extensions>
+            <extension>
+                <groupId>ar.com.synergian</groupId>
+                <artifactId>wagon-git</artifactId>
+                <version>0.2.5</version>
+            </extension>
+        </extensions>
     </build>
     <dependencies>
         <dependency>
@@ -116,8 +124,29 @@
     </dependencies>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <openapi-generator-version>3.3.4</openapi-generator-version>
+        <openapi-generator-version>4.1.2</openapi-generator-version>
         <maven-plugin-version>1.0.0</maven-plugin-version>
         <junit-version>4.8.1</junit-version>
     </properties>
+
+    <!-- Delivery -->
+    <pluginRepositories>
+        <pluginRepository>
+            <id>synergian-repo</id>
+            <url>https://raw.github.com/synergian/wagon-git/releases</url>
+        </pluginRepository>
+    </pluginRepositories>
+
+    <distributionManagement>
+        <repository>
+            <id>lecomptoirdespharmacies.repo</id>
+            <name>Le Comptoir Des Pharmacies Repository</name>
+            <url>git:releases://git@bitbucket.org:lecomptoirdespharmacies/maven_repository.git</url>
+        </repository>
+        <snapshotRepository>
+            <id>lecomptoirdespharmacies.repo</id>
+            <name>Le Comptoir Des Pharmacies Repository</name>
+            <url>git:snapshots://git@bitbucket.org:lecomptoirdespharmacies/maven_repository.git</url>
+        </snapshotRepository>
+    </distributionManagement>
 </project>
