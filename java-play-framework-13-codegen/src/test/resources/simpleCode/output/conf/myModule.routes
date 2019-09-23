@@ -1,0 +1,17 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+# ~~~~
+
+GET     /api                        controllers.myModule.ApiDocController.api
+
+
+#Functions for Auth API
+POST     /v1/session                     controllers.myModule.AuthApiController.login()
+DELETE     /v1/session/:sessionId                     controllers.myModule.AuthApiController.logout(sessionId: Long)
+
+# Map static resources from the /public folder to the /assets URL path
+GET           /assets/*file                                  controllers.myModule.Assets.public(path="", file: Asset)
+GET           /assets/css/*file                              controllers.myModule.Assets.css(path="/lcdp-css", file: Asset)
+GET           /assets/js/*file                               controllers.myModule.Assets.js(path="/lcdp-js", file: Asset)
+GET           /assets/img/*file                              controllers.myModule.Assets.img(path="/img", file: Asset)
+GET           /assets/doc/*file                              controllers.myModule.Assets.doc(path="/doc", file: Asset)

@@ -305,6 +305,15 @@ public class JavaPlayFramework13Codegen extends AbstractJavaCodegen implements B
     model.imports.remove("ApiModel");
   }
 
+  @Override
+  public CodegenModel fromModel(String name, Schema model) {
+    CodegenModel codegenModel = super.fromModel(name, model);
+    if (codegenModel.description != null) {
+      codegenModel.imports.remove("ApiModel");
+    }
+    return codegenModel;
+  }
+
   public void setControllerOnly(boolean controllerOnly) {
     this.controllerOnly = controllerOnly;
   }

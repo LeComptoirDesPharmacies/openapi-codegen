@@ -1,0 +1,73 @@
+package apimodels;
+
+import com.fasterxml.jackson.annotation.*;
+import java.util.Set;
+import javax.validation.*;
+import java.util.Objects;
+/**
+ * Ad
+ */
+
+@SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
+public class Ad   {
+  @JsonProperty("reference")
+  private String reference;
+
+  public Ad reference(String reference) {
+    this.reference = reference;
+    return this;
+  }
+
+   /**
+   * Get reference
+   * @return reference
+  **/
+    public String getReference() {
+    return reference;
+  }
+
+  public void setReference(String reference) {
+    this.reference = reference;
+  }
+
+
+  @Override
+  public boolean equals(java.lang.Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Ad ad = (Ad) o;
+    return Objects.equals(reference, ad.reference);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(reference);
+  }
+
+  @SuppressWarnings("StringBufferReplaceableByString")
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class Ad {\n");
+    
+    sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(java.lang.Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
+}
+

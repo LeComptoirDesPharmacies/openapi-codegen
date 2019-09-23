@@ -19,8 +19,8 @@ GET     /api                        {{apiPackage}}.ApiDocController.api
 {{/apiInfo}}
 
 # Map static resources from the /public folder to the /assets URL path
-GET           /assets/*file                                  {{apiPackage}}.Assets.public(path="/public", file: Asset)
-GET           /assets/css/*file                              {{apiPackage}}.Assets.css(path="/public/lcdp-css", file: Asset)
-GET           /assets/js/*file                               {{apiPackage}}.Assets.js(path="/public/lcdp-js", file: Asset)
-GET           /assets/img/*file                              {{apiPackage}}.Assets.img(path="/public/img", file: Asset)
-GET           /assets/doc/*file                              {{apiPackage}}.Assets.doc(path="/public/doc", file: Asset)
+GET           /assets/*file                                  {{apiPackage}}.Assets.public(path="", file: Asset)
+GET           /assets/css/*file                              {{apiPackage}}.Assets.css(path="/lcdp-css", file: Asset)
+GET           /assets/js/*file                               {{apiPackage}}.Assets.js(path="/lcdp-js", file: Asset)
+GET           /assets/img/*file                              {{apiPackage}}.Assets.img(path="/img", file: Asset)
+GET           /assets/doc/*file                              {{apiPackage}}.Assets.doc(path="/doc", file: Asset)
