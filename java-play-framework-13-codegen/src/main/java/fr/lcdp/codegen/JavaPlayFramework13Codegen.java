@@ -1,4 +1,4 @@
-package fr.lecomptoirdespharmacies.codegen;
+package fr.lcdp.codegen;
 
 import io.swagger.v3.oas.models.media.Schema;
 import org.openapitools.codegen.*;
