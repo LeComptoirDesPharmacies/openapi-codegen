@@ -192,9 +192,6 @@ public class JavaPlayFramework13Codegen extends AbstractJavaCodegen implements B
             "", "README"));
     supportingFiles.add(new SupportingFile("LICENSE.mustache",
             "", "LICENSE"));
-    supportingFiles.add(new SupportingFile("build.mustache",
-            "",
-            "build.sbt"));
 
     //Conf folder
     supportingFiles.add(new SupportingFile("logback.mustache",
