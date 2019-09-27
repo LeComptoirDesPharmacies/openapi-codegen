@@ -1,6 +1,7 @@
 package fr.lcdp.codegen;
 
 import io.swagger.v3.oas.models.media.Schema;
+import org.apache.commons.io.FilenameUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.features.BeanValidationFeatures;
@@ -15,12 +16,8 @@ import java.util.regex.Pattern;
 public class JavaPlayFramework13Codegen extends AbstractJavaCodegen implements BeanValidationFeatures {
 
   protected String apiVersion = "1.0.0";
-  protected String moduleName = "openapi-module";
-  protected String appFolder = "app";
   protected String confFolder = "conf";
   protected String publicFolder = "public";
-  protected String apiFolder = "controllers";
-  protected String modelFolder = "apimodels";
 
   // Flags from standard Java Play Framework
   public static final String CONTROLLER_ONLY = "controllerOnly";
@@ -68,12 +65,14 @@ public class JavaPlayFramework13Codegen extends AbstractJavaCodegen implements B
   public JavaPlayFramework13Codegen() {
     super();
 
+    apiDocPath = "controllers";
+    sourceFolder = "/";
+
     /**
      * Template Location.  This is the location which templates will be read from.  The generator
      * will use the resource stream to attempt to read the templates.
      */
     templateDir = "JavaPlayFramework13";
-    modelPackage = "apimodels";
 
     additionalProperties.put("java8", true);
     additionalProperties.put("jackson", "true");
@@ -134,28 +133,14 @@ public class JavaPlayFramework13Codegen extends AbstractJavaCodegen implements B
     }
     writePropertyBack(USE_SWAGGER_UI, useSwaggerUI);
 
-    // Deduce moduleName from parent directory or set forced
-    if (this.additionalProperties.containsKey("moduleName")) {
-      this.moduleName = ((String)this.additionalProperties.get("moduleName"));
-    }
-    else
-    {
-      this.moduleName = Paths.get(this.outputFolder).getFileName().toString();
-    }
-
-    this.setApiPackage(apiFolder + "." + moduleName);
-    this.additionalProperties.put("apiPackage", this.apiPackage);
-
     // Add properties to templtizable values
     /**
      * Additional Properties.  These values can be passed to the templates and
      * are available in models, apis, and supporting files
      */
     additionalProperties.put("apiVersion", apiVersion);
-    /**
-     * Additional Properties.  These values can be passed to the templates and
-     * are available in models, apis, and supporting files
-     */
+
+    String moduleName = FilenameUtils.getBaseName(this.getInputSpec());
     additionalProperties.put("moduleName", moduleName);
 
     /**
@@ -175,11 +160,6 @@ public class JavaPlayFramework13Codegen extends AbstractJavaCodegen implements B
     apiTemplateFiles.put(
             "newApiController.mustache",   // the template to use
             "Controller.java");       // the extension for each file to write
-
-    // Do not generate implementations
-    //apiTemplateFiles.put(
-    //        "newApi.mustache",   // the template to use
-    //        "ControllerImp.java");       // the extension for each file to write
 
     apiTemplateFiles.put(
             "newApiInterface.mustache",   // the template to use
@@ -209,17 +189,19 @@ public class JavaPlayFramework13Codegen extends AbstractJavaCodegen implements B
 
     // App/Utils folder
     supportingFiles.add(new SupportingFile("openapiUtils.mustache",
-            appFolder + "/openapitools",
+            "openapitools",
             "OpenAPIUtils.java"));
     //App/Controllers
     supportingFiles.add(new SupportingFile("openapi.mustache",
             publicFolder,
             "openapi.json"));
+
+    String apiFolder = Locale.ROOT + this.sourceFolder + File.separator + this.apiPackage().replace('.', File.separatorChar);
     supportingFiles.add(new SupportingFile("apiDocController.mustache",
-            String.format(Locale.ROOT, appFolder + "/%s", apiFolder.replace(".", File.separator)),
+            apiFolder,
             "ApiDocController.java"));
     supportingFiles.add(new SupportingFile("assetsController.mustache",
-            String.format(Locale.ROOT, appFolder + "/%s", apiFolder.replace(".", File.separator)),
+            apiFolder,
             "Assets.scala"));
 
     additionalProperties.put("javaVersion", "1.8");
@@ -242,32 +224,6 @@ public class JavaPlayFramework13Codegen extends AbstractJavaCodegen implements B
   @Override
   public String escapeReservedWord(String name) {
     return "_" + name;  // add an underscore to the name
-  }
-
-  /**
-   * Location to write model files.  You can use the modelPackage() as defined when the class is
-   * instantiated
-   */
-  public String modelFileFolder() {
-    return outputFolder + "/" + appFolder + "/" + modelFolder.replace('.', File.separatorChar);
-  }
-
-  /**
-   * Location to write api files.  You can use the apiPackage() as defined when the class is
-   * instantiated
-   */
-  @Override
-  public String apiFileFolder() {
-    return outputFolder + "/" + appFolder + "/" + apiFolder.replace('.', File.separatorChar);
-  }
-
-  /**
-   * Location to write api doc files.  You can use the apiPackage() as defined when the class is
-   * instantiated
-   */
-  @Override
-  public String apiDocFileFolder() {
-    return this.outputFolder + "/" + appFolder + "/" + apiFolder.replace('.', File.separatorChar);
   }
 
   /**

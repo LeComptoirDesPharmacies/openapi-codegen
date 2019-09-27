@@ -15,6 +15,7 @@ import java.io.File;
 import be.objectify.deadbolt.java.actions.Restrict;
 import be.objectify.deadbolt.java.actions.Group;
 import helpers.ClientRole;
+import {{package}}.impl.{{classname}}ControllerImp;
 {{^handleExceptions}}
 import java.io.IOException;
 {{/handleExceptions}}
@@ -39,7 +40,7 @@ import openapitools.OpenAPIUtils.ApiAction;
 public class {{classname}}Controller extends Controller {
 
     {{^controllerOnly}}
-    private static final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp = new  {{classname}}ControllerImp();
+    private static final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp = new {{classname}}ControllerImp();
     {{/controllerOnly}}
     private static final ObjectMapper mapper = new ObjectMapper();
     {{#useBeanValidation}}
