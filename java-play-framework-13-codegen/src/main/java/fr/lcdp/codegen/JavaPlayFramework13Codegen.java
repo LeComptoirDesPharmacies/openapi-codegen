@@ -175,9 +175,12 @@ public class JavaPlayFramework13Codegen extends AbstractJavaCodegen implements B
     apiTemplateFiles.put(
             "newApiController.mustache",   // the template to use
             "Controller.java");       // the extension for each file to write
-    apiTemplateFiles.put(
-            "newApi.mustache",   // the template to use
-            "ControllerImp.java");       // the extension for each file to write
+
+    // Do not generate implementations
+    //apiTemplateFiles.put(
+    //        "newApi.mustache",   // the template to use
+    //        "ControllerImp.java");       // the extension for each file to write
+
     apiTemplateFiles.put(
             "newApiInterface.mustache",   // the template to use
             "ControllerImpInterface.java");       // the extension for each file to write
