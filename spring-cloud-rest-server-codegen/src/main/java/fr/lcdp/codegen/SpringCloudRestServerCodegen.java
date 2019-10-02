@@ -58,6 +58,10 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
     supportingFiles.removeIf(supportingFile -> {
       return supportingFile.templateFile.equals("README.mustache");
     });
+
+    // Replace default api.mustache with custom one
+    this.apiTemplateFiles.remove("api.mustache");
+    this.apiTemplateFiles.put("customApi.mustache", ".java");
   }
 
 }
