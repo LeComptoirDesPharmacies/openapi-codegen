@@ -58,7 +58,7 @@ public class {{classname}}Controller extends Controller {
     {{#wrapCalls}}@ApiAction{{/wrapCalls}}
     {{#vendorExtensions.x-restrict}}
     {{=<% %>=}}
-    @Restrict({<%#vendorExtensions.x-restrict%>@Group(ClientRole.<%.%>),<%/vendorExtensions.x-restrict%>})
+    @Restrict({<%#vendorExtensions.x-restrict.roles%>@Group(ClientRole.<%.%>),<%/vendorExtensions.x-restrict.roles%>})
     <%={{ }}=%>
     {{/vendorExtensions.x-restrict}}
     static public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}{{#bodyParams}}throws IOException{{/bodyParams}}{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
@@ -207,7 +207,7 @@ public class {{classname}}Controller extends Controller {
         return CompletableFuture.supplyAsync(() -> {
         {{/supportAsync}}
         {{/returnType}}
-        {{#returnType}}{{#supportAsync}}CompletionStage<{{>returnTypesNoVoid}}> stage = {{/supportAsync}}{{^supportAsync}}{{>returnTypesNoVoid}} obj = {{/supportAsync}}{{/returnType}}{{^returnType}}{{#supportAsync}}    {{/supportAsync}}{{/returnType}}imp.{{operationId}}({{#allParams}}{{paramName}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}
+        {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}Result obj = {{/supportAsync}}imp.{{operationId}}({{#allParams}}{{paramName}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}
         {{#returnType}}
         {{^isResponseFile}}
         {{^returnTypeIsPrimitive}}
@@ -259,15 +259,14 @@ public class {{classname}}Controller extends Controller {
         stage.thenApply(obj -> {
         {{/supportAsync}}
         {{^isResponseFile}}
-        {{#supportAsync}}    {{/supportAsync}}JsonNode result = mapper.valueToTree(obj);
-        {{#supportAsync}}    {{/supportAsync}}return ok(result);
+        {{#supportAsync}}    {{/supportAsync}}return obj;
         {{/isResponseFile}}
         {{#isResponseFile}}
-        {{#supportAsync}}    {{/supportAsync}}return ok(obj);
+        {{#supportAsync}}    {{/supportAsync}}return obj;
         {{/isResponseFile}}
         {{/returnType}}
         {{^returnType}}
-        {{#supportAsync}}    {{/supportAsync}}return ok();
+        {{#supportAsync}}    {{/supportAsync}}return obj;
         {{/returnType}}
         {{#supportAsync}}
         });

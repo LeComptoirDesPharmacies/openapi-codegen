@@ -63,7 +63,9 @@
         },
         "summary" : "Create a new session",
         "tags" : [ "auth" ],
-        "x-restrict" : [ "ADMINISTRATOR" ],
+        "x-restrict" : {
+          "roles" : [ "ADMINISTRATOR", "SELLER_BUYER" ]
+        },
         "x-contentType" : "application/json",
         "x-accepts" : "application/json"
       }

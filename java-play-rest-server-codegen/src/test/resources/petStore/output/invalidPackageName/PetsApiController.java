@@ -33,8 +33,8 @@ public class PetsApiController extends Controller {
 
     
     static public Result createPets()  {
-        imp.createPets();
-        return ok();
+        Result obj = imp.createPets();
+        return obj;
     }
 
     
@@ -46,15 +46,13 @@ public class PetsApiController extends Controller {
         } else {
             limit = null;
         }
-        List<Pet> obj = imp.listPets(limit);
-        JsonNode result = mapper.valueToTree(obj);
-        return ok(result);
+        Result obj = imp.listPets(limit);
+        return obj;
     }
 
     
     static public Result showPetById(String petId)  {
-        Pet obj = imp.showPetById(petId);
-        JsonNode result = mapper.valueToTree(obj);
-        return ok(result);
+        Result obj = imp.showPetById(petId);
+        return obj;
     }
 }

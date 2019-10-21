@@ -31,7 +31,7 @@ public class AuthApiController extends Controller {
 
 
     
-    @Restrict({@Group(ClientRole.ADMINISTRATOR),})
+    @Restrict({@Group(ClientRole.ADMINISTRATOR),@Group(ClientRole.SELLER_BUYER),})
     static public Result login() throws IOException {
         JsonNode nodecredential = request().body().asJson();
         Credential credential;
@@ -40,9 +40,8 @@ public class AuthApiController extends Controller {
         } else {
             throw new IllegalArgumentException("'Credential' parameter is required");
         }
-        String obj = imp.login(credential);
-        JsonNode result = mapper.valueToTree(obj);
-        return ok(result);
+        Result obj = imp.login(credential);
+        return obj;
     }
 
     
@@ -54,7 +53,7 @@ public class AuthApiController extends Controller {
         } else {
             authorization = null;
         }
-        imp.logout(sessionId, authorization);
-        return ok();
+        Result obj = imp.logout(sessionId, authorization);
+        return obj;
     }
 }
