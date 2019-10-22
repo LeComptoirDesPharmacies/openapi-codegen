@@ -23,7 +23,8 @@ paths:
       description: ""
       operationId: "login"
       x-restrict:
-      - ADMINISTRATOR
+        roles:
+          - ADMINISTRATOR
       requestBody:
         description: "Credentials to use in order to create the session"
         required: true

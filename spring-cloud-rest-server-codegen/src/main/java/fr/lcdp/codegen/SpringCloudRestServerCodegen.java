@@ -3,7 +3,7 @@ package fr.lcdp.codegen;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.SpringCodegen;
 
-import static org.openapitools.codegen.utils.StringUtils.camelize;
+import java.io.File;
 
 public class SpringCloudRestServerCodegen extends SpringCodegen {
 
@@ -62,6 +62,22 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
     // Replace default api.mustache with custom one
     this.apiTemplateFiles.remove("api.mustache");
     this.apiTemplateFiles.put("customApi.mustache", ".java");
+
+    // Remove apiUtil
+    SupportingFile file = new SupportingFile("apiUtil.mustache", (this.sourceFolder + File.separator + this.apiPackage).replace(".", File.separator), "ApiUtil.java");
+    this.supportingFiles.remove(file);
+
+    // JWT Config
+    this.supportingFiles.add(new SupportingFile("securityConfig.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "config").replace(".", File.separator), "SecurityConfig.java"));
+
+    // JWT Security
+    this.supportingFiles.add(new SupportingFile("invalidJwtAuthenticationException.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "InvalidJwtAuthenticationException.java"));
+    this.supportingFiles.add(new SupportingFile("jwtAuthenticationEntryPoint.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "JwtAuthenticationEntryPoint.java"));
+    this.supportingFiles.add(new SupportingFile("jwtSecurityConfigurer.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "JwtSecurityConfigurer.java"));
+    this.supportingFiles.add(new SupportingFile("jwtTokenAuthenticationFilter.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "JwtTokenAuthenticationFilter.java"));
+    this.supportingFiles.add(new SupportingFile("jwtTokenProvider.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "JwtTokenProvider.java"));
+    this.supportingFiles.add(new SupportingFile("restRequest.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "RestRequest.java"));
+    this.supportingFiles.add(new SupportingFile("securityConstants.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "SecurityConstants.java"));
   }
 
 }
