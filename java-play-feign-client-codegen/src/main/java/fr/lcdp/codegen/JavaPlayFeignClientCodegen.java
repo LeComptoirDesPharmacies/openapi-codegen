@@ -50,6 +50,8 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
 
     library = FEIGN;
     feignVersion = FEIGN_10;
+    testFolder = "";
+    sourceFolder = "";
   }
 
   @Override
@@ -71,6 +73,11 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
     removeSuportingFile("gradle-wrapper.jar");
     removeSuportingFile("git_push.sh.mustache");
     removeSuportingFile("gitignore.mustache");
+
+    // Replace default ApiClient.mustache with ours
+    String invokerFolder = (this.sourceFolder + '/' + this.invokerPackage).replace(".", "/");
+    removeSuportingFile("ApiClient.mustache");
+    this.supportingFiles.add(new SupportingFile("CustomApiClient.mustache", invokerFolder, "ApiClient.java"));
   }
 
   private void removeSuportingFile(String templateName)

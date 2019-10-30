@@ -53,8 +53,7 @@ public class NotificationApiController extends Controller {
         } else {
             authorization = null;
         }
-        List<NotificationSending> obj = imp.getNotifications(authorization, number, page);
-        JsonNode result = mapper.valueToTree(obj);
-        return ok(result);
+        Result obj = imp.getNotifications(authorization, number, page);
+        return obj;
     }
 }
