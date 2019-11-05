@@ -78,6 +78,7 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
     this.supportingFiles.add(new SupportingFile("jwtTokenProvider.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "JwtTokenProvider.java"));
     this.supportingFiles.add(new SupportingFile("restRequest.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "RestRequest.java"));
     this.supportingFiles.add(new SupportingFile("securityConstants.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "SecurityConstants.java"));
+    this.supportingFiles.add(new SupportingFile("credential.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "Credential.java"));
   }
 
 }

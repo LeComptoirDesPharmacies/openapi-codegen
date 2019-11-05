@@ -6,14 +6,14 @@ import play.mvc.Http;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
-import play.mvc.Result;
+import controllers.JavaResponse;
 
 
 
 @SuppressWarnings("RedundantThrows")
 public interface AuthApiControllerImpInterface {
-    Result login(Credential credential);
+    JavaResponse login(Credential credential);
 
-    Result logout(Long sessionId, String authorization);
+    JavaResponse logout(Long sessionId, String authorization);
 
 }

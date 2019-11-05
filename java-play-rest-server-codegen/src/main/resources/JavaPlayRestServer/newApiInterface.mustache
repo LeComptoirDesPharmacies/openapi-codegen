@@ -7,7 +7,7 @@ import play.mvc.Http;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
-import play.mvc.Result;
+import controllers.JavaResponse;
 
 {{#supportAsync}}
 import java.util.concurrent.CompletionStage;
@@ -22,7 +22,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings("RedundantThrows")
 public interface {{classname}}ControllerImpInterface {
 {{#operation}}
-    {{^returnType}}Result{{/returnType}}{{#returnType}}{{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}}{{/returnType}} {{operationId}}({{#allParams}}{{>pathParams}}{{>queryParams}}{{>bodyParams}}{{>formParams}}{{>headerParams}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#handleExceptions}} throws Exception{{/handleExceptions}};
+    {{^returnType}}JavaResponse{{/returnType}}{{#returnType}}{{#supportAsync}}CompletionStage<{{/supportAsync}}JavaResponse{{#supportAsync}}>{{/supportAsync}}{{/returnType}} {{operationId}}({{#allParams}}{{>pathParams}}{{>queryParams}}{{>bodyParams}}{{>formParams}}{{>headerParams}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#handleExceptions}} throws Exception{{/handleExceptions}};
 
 {{/operation}}
 }

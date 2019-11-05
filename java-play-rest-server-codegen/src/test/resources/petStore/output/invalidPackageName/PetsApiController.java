@@ -3,12 +3,10 @@ package invalidPackageName;
 import invalidPackageName.Error;
 import invalidPackageName.Pet;
 
+import controllers.JavaResponse;
+import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
-import play.mvc.Http;
-import java.util.List;
-import java.util.Map;
-import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.File;
@@ -33,8 +31,9 @@ public class PetsApiController extends Controller {
 
     
     static public Result createPets()  {
-        Result obj = imp.createPets();
-        return obj;
+        JavaResponse obj = imp.createPets();
+        JsonNode result = mapper.valueToTree(obj.getContent());
+        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
     }
 
     
@@ -46,13 +45,15 @@ public class PetsApiController extends Controller {
         } else {
             limit = null;
         }
-        Result obj = imp.listPets(limit);
-        return obj;
+        JavaResponse obj = imp.listPets(limit);
+        JsonNode result = mapper.valueToTree(obj.getContent());
+        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
     }
 
     
     static public Result showPetById(String petId)  {
-        Result obj = imp.showPetById(petId);
-        return obj;
+        JavaResponse obj = imp.showPetById(petId);
+        JsonNode result = mapper.valueToTree(obj.getContent());
+        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
     }
 }

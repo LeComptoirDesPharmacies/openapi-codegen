@@ -4,6 +4,8 @@ import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.SignatureException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -13,6 +15,7 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Component;
 
 import javax.servlet.http.HttpServletRequest;
+import java.net.URISyntaxException;
 import java.security.KeyFactory;
 import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
@@ -99,5 +102,19 @@ public class JwtTokenProvider {
                 .setSigningKey(publicKeyRSA)
                 .parseClaimsJws(token);
         return jws.getBody();
+    }
+
+    /**
+     * Permet d'obtenir un nouveau token depuis le serveur
+     *
+     * @param serviceUrl URL vers le serveur générateur de token, exemple: http://localhost:9000/auth/api/v1/session
+     * @param credential Credential pour s'authentifier auprès du serveur
+     * @return Token JWT
+     * @throws URISyntaxException Erreur dans l'Url du serveur
+     */
+    public String getTokenFromServer(String serviceUrl, Credential credential) throws URISyntaxException {
+        RestRequest request = new RestRequest();
+        ResponseEntity<String> result = request.sendRequest(serviceUrl, credential, HttpMethod.POST, String.class, null);
+        return result.getBody();
     }
 }

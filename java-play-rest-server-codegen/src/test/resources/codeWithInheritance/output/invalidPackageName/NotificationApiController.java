@@ -2,12 +2,10 @@ package invalidPackageName;
 
 import invalidPackageName.NotificationSending;
 
+import controllers.JavaResponse;
+import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
-import play.mvc.Http;
-import java.util.List;
-import java.util.Map;
-import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.File;
@@ -53,7 +51,8 @@ public class NotificationApiController extends Controller {
         } else {
             authorization = null;
         }
-        Result obj = imp.getNotifications(authorization, number, page);
-        return obj;
+        JavaResponse obj = imp.getNotifications(authorization, number, page);
+        JsonNode result = mapper.valueToTree(obj.getContent());
+        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
     }
 }

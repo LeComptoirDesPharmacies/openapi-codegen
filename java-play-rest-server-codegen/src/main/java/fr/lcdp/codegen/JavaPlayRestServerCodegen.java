@@ -165,6 +165,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             "newApiInterface.mustache",   // the template to use
             "ControllerImpInterface.java");       // the extension for each file to write
 
+    this.supportingFiles.add(new SupportingFile("javaResponse.mustache", (this.sourceFolder + File.separator + this.apiPackage).replace(".", File.separator), "JavaResponse.java"));
+
     /**
      * Supporting Files.  You can write single files for the generator with the
      * entire object tree available.  If the input file has a suffix of `.mustache

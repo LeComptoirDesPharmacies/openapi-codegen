@@ -7,16 +7,16 @@ import play.mvc.Http;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
-import play.mvc.Result;
+import controllers.JavaResponse;
 
 
 
 @SuppressWarnings("RedundantThrows")
 public interface PetsApiControllerImpInterface {
-    Result createPets();
+    JavaResponse createPets();
 
-    Result listPets(Integer limit);
+    JavaResponse listPets(Integer limit);
 
-    Result showPetById(String petId);
+    JavaResponse showPetById(String petId);
 
 }
