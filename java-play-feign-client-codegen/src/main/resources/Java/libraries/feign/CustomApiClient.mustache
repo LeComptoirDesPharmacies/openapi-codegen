@@ -33,9 +33,12 @@ import feign.slf4j.Slf4jLogger;
 import {{invokerPackage}}.auth.HttpBasicAuth;
 import {{invokerPackage}}.auth.HttpBearerAuth;
 import {{invokerPackage}}.auth.ApiKeyAuth;
+import {{invokerPackage}}.custom.VersionRequestInterceptor;
 import {{invokerPackage}}.CustomInstantDeserializer;
 import {{invokerPackage}}.RFC3339DateFormat;
 import {{invokerPackage}}.StringUtil;
+
+import play.mvc.Http;
 
 {{#hasOAuthMethods}}
 import {{invokerPackage}}.auth.OAuth.AccessTokenListener;
@@ -207,6 +210,22 @@ public class ApiClient {
    * @return The Client
    */
   public <T extends Api> T buildClient(Class<T> clientClass) {
+    return feignBuilder.target(clientClass, basePath);
+  }
+
+  /**
+   * Create a feign client with LcdpBearerAuth authorization.
+   */
+  public <T extends Api> T buildLcdpClient(Class<T> clientClass) {
+    HttpBearerAuth authInterceptor = new HttpBearerAuth(null);
+    String userToken = Http.Context.current().session().getOrDefault("authorization", "");
+    authInterceptor.setBearerToken(userToken);
+    VersionRequestInterceptor versionInterceptor = new VersionRequestInterceptor();
+    String userVersion = Http.Context.current().session().getOrDefault("x-version", "");
+    versionInterceptor.setVersion(userVersion);
+    ApiClient apiClient = new controllers.ApiClient();
+    apiClient.addAuthorization("bearerAuth", authInterceptor);
+    apiClient.addAuthorization("version", versionInterceptor);
     return feignBuilder.target(clientClass, basePath);
   }
 
