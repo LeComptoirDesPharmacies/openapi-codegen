@@ -4,6 +4,8 @@ import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.SignatureException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -29,7 +31,7 @@ public class JwtTokenProvider {
 
     private static final Logger log = LoggerFactory.getLogger(JwtTokenProvider.class);
 
-    private PublicKey publicKeyRSA;
+    private PublicKey rsaPublicKey;
 
     /**
      * Constructeur permettant d'initialiser la valeur de la clé RSA publique
@@ -37,11 +39,11 @@ public class JwtTokenProvider {
      * @throws NoSuchAlgorithmException Algorithme non disponible
      * @throws InvalidKeySpecException Impossible de générer la clé publique
      */
-    public JwtTokenProvider() throws NoSuchAlgorithmException, InvalidKeySpecException {
-        String secretKey = System.getenv(SecurityConstants.RSA_ENV_NAME);
+    @Autowired
+    public JwtTokenProvider(@Value("${jwt.rsaPublicKey}") String rsaPublicKeyString) throws NoSuchAlgorithmException, InvalidKeySpecException {
         KeyFactory kf = KeyFactory.getInstance("RSA");
-        X509EncodedKeySpec keySpecX509 = new X509EncodedKeySpec(Base64.getDecoder().decode(secretKey));
-        publicKeyRSA = kf.generatePublic(keySpecX509);
+        X509EncodedKeySpec keySpecX509 = new X509EncodedKeySpec(Base64.getDecoder().decode(rsaPublicKeyString));
+        rsaPublicKey = kf.generatePublic(keySpecX509);
     }
 
     /**
@@ -96,7 +98,7 @@ public class JwtTokenProvider {
      */
     public Claims getClaimsFromtoken(String token) throws ExpiredJwtException, UnsupportedJwtException, MalformedJwtException, SignatureException, IllegalArgumentException {
         Jws<Claims> jws = Jwts.parser()
-                .setSigningKey(publicKeyRSA)
+                .setSigningKey(rsaPublicKey)
                 .parseClaimsJws(token);
         return jws.getBody();
     }
