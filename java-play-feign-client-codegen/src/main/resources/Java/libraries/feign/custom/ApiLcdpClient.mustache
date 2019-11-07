@@ -1,0 +1,24 @@
+package {{invokerPackage}};
+
+import java.util.Map;
+import controllers.auth.HttpBearerAuth;
+import controllers.custom.VersionRequestInterceptor;
+import play.mvc.Http;
+
+public class ApiLcdpClient {
+  /**
+   * Create a feign client with LcdpBearerAuth authorization.
+   */
+  public static <T extends ApiClient.Api> T buildLcdpClient(Class<T> clientClass) {
+    HttpBearerAuth authInterceptor = new HttpBearerAuth(null);
+    String userToken = Http.Context.current().session().getOrDefault("authorization", "");
+    authInterceptor.setBearerToken(userToken);
+    VersionRequestInterceptor versionInterceptor = new VersionRequestInterceptor();
+    String userVersion = Http.Context.current().session().getOrDefault("x-version", "");
+    versionInterceptor.setVersion(userVersion);
+    ApiClient apiClient = new ApiClient();
+    apiClient.addAuthorization("bearerAuth", authInterceptor);
+    apiClient.addAuthorization("version", versionInterceptor);
+    return apiClient.buildClient(clientClass);
+  }
+}
