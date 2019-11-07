@@ -11,7 +11,7 @@ import java.util.Objects;
 
 public class ForwardHeadersAction extends Action<ForwardHeadersAction> {
     public F.Promise<Result> call(Http.Context ctx) throws Throwable {
-        List<String> headersToSaveInSession = Arrays.asList("authorization", "x-version");
+        List<String> headersToSaveInSession = Arrays.asList("authorization");
 
         for (String headerToSave : headersToSaveInSession) {
             String value = ctx.request().getHeader(headerToSave);

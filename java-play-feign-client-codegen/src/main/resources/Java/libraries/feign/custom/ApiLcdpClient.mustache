@@ -3,6 +3,7 @@ package {{invokerPackage}};
 import java.util.Map;
 import controllers.auth.HttpBearerAuth;
 import controllers.custom.VersionRequestInterceptor;
+import play.Play;
 import play.mvc.Http;
 
 public class ApiLcdpClient {
@@ -14,7 +15,7 @@ public class ApiLcdpClient {
     String userToken = Http.Context.current().session().getOrDefault("authorization", "");
     authInterceptor.setBearerToken(userToken);
     VersionRequestInterceptor versionInterceptor = new VersionRequestInterceptor();
-    String userVersion = Http.Context.current().session().getOrDefault("x-version", "");
+    String userVersion = Play.application().configuration().getString("x-version");
     versionInterceptor.setVersion(userVersion);
     ApiClient apiClient = new ApiClient();
     apiClient.addAuthorization("bearerAuth", authInterceptor);
