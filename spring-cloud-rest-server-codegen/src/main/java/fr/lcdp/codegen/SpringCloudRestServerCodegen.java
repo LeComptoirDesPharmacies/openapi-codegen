@@ -72,6 +72,7 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
 
     // JWT Security
     this.supportingFiles.add(new SupportingFile("invalidJwtAuthenticationException.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "InvalidJwtAuthenticationException.java"));
+    this.supportingFiles.add(new SupportingFile("jsonWebTokenAuthentication.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "JsonWebTokenAuthentication.java"));
     this.supportingFiles.add(new SupportingFile("jwtAuthenticationEntryPoint.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "JwtAuthenticationEntryPoint.java"));
     this.supportingFiles.add(new SupportingFile("jwtSecurityConfigurer.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "JwtSecurityConfigurer.java"));
     this.supportingFiles.add(new SupportingFile("jwtTokenAuthenticationFilter.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "JwtTokenAuthenticationFilter.java"));
