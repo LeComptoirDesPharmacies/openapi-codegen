@@ -1,5 +1,6 @@
 package {{configPackage}};
 
+import feign.RequestInterceptor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -14,12 +15,16 @@ import {{invokerPackage}}.security.jwt.JsonWebTokenAuthentication;
 @EnableConfigurationProperties
 public class ClientConfiguration {
 
-  @Value("${{openbrace}}{{#lambda.lowercase}}{{{title}}}{{/lambda.lowercase}}.security.{{{name}}}.key:{{closebrace}}")
-  private String {{{name}}}Key;
+  @Value("${spring.application.version}")
+  private String appVersion;
 
   @Bean
-  @ConditionalOnProperty(name = "{{#lambda.lowercase}}{{{title}}}{{/lambda.lowercase}}.security.{{{name}}}.key")
-  public ApiKeyRequestInterceptor {{{name}}}RequestInterceptor() {
+  public RequestInterceptor VersionRequestInterceptor() {
+    return new ApiKeyRequestInterceptor("header", "x-version", appVersion);
+  }
+
+  @Bean
+  public RequestInterceptor TokenRequestInterceptor() {
     return new ApiKeyRequestInterceptor("header", "authorization", this.getAuthorizationToken());
   }
 
