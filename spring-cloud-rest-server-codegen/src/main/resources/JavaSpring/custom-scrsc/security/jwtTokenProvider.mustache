@@ -61,7 +61,7 @@ public class JwtTokenProvider {
                     .map(authority -> new SimpleGrantedAuthority("ROLE_"+authority))
                     .collect(Collectors.toList());
         UserDetails userDetails = new User(clientId, "", grantedAuthorities);
-        return new UsernamePasswordAuthenticationToken(userDetails, "", userDetails.getAuthorities());
+        return new JsonWebTokenAuthentication(userDetails, token);
     }
 
     /**

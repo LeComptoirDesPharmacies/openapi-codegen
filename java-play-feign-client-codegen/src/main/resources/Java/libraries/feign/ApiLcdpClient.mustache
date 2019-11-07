@@ -1,0 +1,55 @@
+package {{apiPackage}};
+
+import java.util.Map;
+import controllers.auth.HttpBearerAuth;
+import controllers.custom.VersionRequestInterceptor;
+import play.Play;
+import play.mvc.Http;
+import {{invokerPackage}}.ApiClient;
+
+public class ApiLcdpClient {
+  private static String prefix   = "{{{contextPath}}}";
+  private static String appName = "{{{appName}}}";
+
+  /**
+   * Create a feign client with LcdpBearerAuth authorization.
+   */
+  private static ApiClient buildBaseApiClient() {
+    HttpBearerAuth authInterceptor = new HttpBearerAuth(null);
+    String userToken = Http.Context.current().session().getOrDefault("authorization", "");
+    authInterceptor.setBearerToken(userToken);
+    VersionRequestInterceptor versionInterceptor = new VersionRequestInterceptor();
+    String userVersion = Play.application().configuration().getString("x-version");
+    versionInterceptor.setVersion(userVersion);
+    ApiClient apiClient = new ApiClient();
+    apiClient.addAuthorization("bearerAuth", authInterceptor);
+    apiClient.addAuthorization("version", versionInterceptor);
+
+    return apiClient;
+  }
+
+  /**
+   * Create a feign client with LcdpBearerAuth authorization.
+   */
+  public static <T extends ApiClient.Api> T buildLcdpClient(Class<T> clientClass) {
+    ApiClient apiClient = ApiLcdpClient.buildBaseApiClient();
+
+    // Compute basepath
+    String baseUrl = Play.application().configuration().getString("upstream."+ApiLcdpClient.appName);
+    apiClient.setBasePath(baseUrl+ApiLcdpClient.prefix);
+
+    return apiClient.buildClient(clientClass);
+  }
+
+    /**
+   * Create a feign client with LcdpBearerAuth authorization.
+   */
+  public static <T extends ApiClient.Api> T buildLcdpClientWithUri(Class<T> clientClass) {
+    ApiClient apiClient = ApiLcdpClient.buildBaseApiClient();
+
+    // Compute basepath
+    apiClient.setBasePath("");
+
+    return apiClient.buildClient(clientClass);
+  }
+}

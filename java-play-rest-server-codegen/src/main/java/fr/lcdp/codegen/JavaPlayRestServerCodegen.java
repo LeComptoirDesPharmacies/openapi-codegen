@@ -204,6 +204,16 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             apiFolder,
             "Assets.scala"));
 
+    // Add Forward Headers
+    String actionsFolder = Locale.ROOT + this.sourceFolder + File.separator + "actions";
+    supportingFiles.add(new SupportingFile("actions/ForwardHeaders.mustache",
+        actionsFolder,
+        "ForwardHeaders.java"));
+
+    supportingFiles.add(new SupportingFile("actions/ForwardHeadersAction.mustache",
+        actionsFolder,
+        "ForwardHeadersAction.java"));
+
     additionalProperties.put("javaVersion", "1.8");
     additionalProperties.put("jdk8", "true");
     typeMapping.put("date", "LocalDate");
