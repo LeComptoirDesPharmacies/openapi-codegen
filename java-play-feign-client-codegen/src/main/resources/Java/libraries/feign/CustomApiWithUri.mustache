@@ -1,0 +1,50 @@
+package {{package}};
+
+import {{package}}.ApiClient;
+import {{invokerPackage}}.EncodingUtils;
+{{#legacyDates}}
+import {{invokerPackage}}.ParamExpander;
+{{/legacyDates}}
+
+{{#imports}}import {{import}};
+{{/imports}}
+
+{{^fullJavaUtil}}
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.net.URI;
+{{/fullJavaUtil}}
+import feign.*;
+
+{{>generatedAnnotation}}
+public interface {{classname}}WithUri extends ApiClient.Api {
+
+{{#operations}}{{#operation}}
+  /**
+   * {{summary}}
+   * {{notes}}
+{{#allParams}}
+   * @param {{paramName}} {{description}}{{#required}} (required){{/required}}{{^required}} (optional{{^isContainer}}{{#defaultValue}}, default to {{.}}{{/defaultValue}}{{/isContainer}}){{/required}}
+{{/allParams}}
+{{#returnType}}
+   * @return {{returnType}}
+{{/returnType}}
+{{#externalDocs}}
+  * {{description}}
+  * @see <a href="{{url}}">{{summary}} Documentation</a>
+{{/externalDocs}}
+   */
+  @RequestLine("{{httpMethod}}")
+  @Headers({
+{{#vendorExtensions.x-contentType}}    "Content-Type: {{vendorExtensions.x-contentType}}",
+{{/vendorExtensions.x-contentType}}    "Accept: {{vendorExtensions.x-accepts}}",{{#headerParams}}
+    "{{baseName}}: {{=<% %>=}}{<%paramName%>}<%={{ }}=%>"{{#hasMore}},
+    {{/hasMore}}{{/headerParams}}
+  })
+  {{#returnType}}{{{returnType}}} {{/returnType}}{{^returnType}}void {{/returnType}}{{nickname}}(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}});
+
+  {{/operation}}
+{{/operations}}
+}

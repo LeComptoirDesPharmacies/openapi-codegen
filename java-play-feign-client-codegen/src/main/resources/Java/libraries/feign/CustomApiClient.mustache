@@ -1,4 +1,4 @@
-package {{invokerPackage}};
+package {{package}};
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -46,9 +46,11 @@ public class ApiClient {
   public interface Api {}
 
   protected ObjectMapper objectMapper;
-  private String basePath = "{{{basePath}}}";
+  private String prefix   = "{{{contextPath}}}";
+  private String appName = "{{{appName}}}";
   private Map<String, RequestInterceptor> apiAuthorizations;
   private Feign.Builder feignBuilder;
+  private String basePath;
 
   public ApiClient() {
     objectMapper = createObjectMapper();
@@ -145,6 +147,10 @@ public class ApiClient {
   public ApiClient setBasePath(String basePath) {
     this.basePath = basePath;
     return this;
+  }
+
+  public String getAppName() {
+    return appName;
   }
 
   public Map<String, RequestInterceptor> getApiAuthorizations() {
