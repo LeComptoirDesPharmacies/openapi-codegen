@@ -1,20 +1,19 @@
-package {{apiPackage}};
+package {{invokerPackage}};
 
 import java.util.Map;
 import controllers.auth.HttpBearerAuth;
 import controllers.custom.VersionRequestInterceptor;
 import play.Play;
 import play.mvc.Http;
+import utils.RestContext;
 import {{invokerPackage}}.ApiClient;
 
-public class ApiLcdpClient {
-  private static String prefix   = "{{{contextPath}}}";
-  private static String appName = "{{{appName}}}";
+public class ApiClientFactory {
 
   /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  private static ApiClient buildBaseApiClient() {
+  private static ApiClient buildBaseClient() {
     HttpBearerAuth authInterceptor = new HttpBearerAuth(null);
     String userToken = Http.Context.current().session().getOrDefault("authorization", "");
     authInterceptor.setBearerToken(userToken);
@@ -31,12 +30,17 @@ public class ApiLcdpClient {
   /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  public static <T extends ApiClient.Api> T buildLcdpClient(Class<T> clientClass) {
-    ApiClient apiClient = ApiLcdpClient.buildBaseApiClient();
+  public static <T extends ApiClient.Api> T buildClient(Class<T> clientClass) {
+    ApiClient apiClient = ApiClientFactory.buildBaseClient();
+
+    RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
 
     // Compute basepath
-    String baseUrl = Play.application().configuration().getString("upstream."+ApiLcdpClient.appName);
-    apiClient.setBasePath(baseUrl+ApiLcdpClient.prefix);
+    String baseUrl = Play.application().configuration().getString("upstream."+restContext.serviceName());
+
+    String urlPrefix = restContext.prefix();
+
+    apiClient.setBasePath(baseUrl+urlPrefix);
 
     return apiClient.buildClient(clientClass);
   }
@@ -44,8 +48,8 @@ public class ApiLcdpClient {
     /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  public static <T extends ApiClient.Api> T buildLcdpClientWithUri(Class<T> clientClass) {
-    ApiClient apiClient = ApiLcdpClient.buildBaseApiClient();
+  public static <T extends ApiClient.Api> T buildClientWithUri(Class<T> clientClass) {
+    ApiClient apiClient = ApiClientFactory.buildBaseClient();
 
     // Compute basepath
     apiClient.setBasePath("");

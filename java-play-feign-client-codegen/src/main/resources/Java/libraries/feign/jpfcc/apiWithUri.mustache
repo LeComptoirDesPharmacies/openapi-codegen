@@ -15,10 +15,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.net.URI;
+import utils.RestContext;
 {{/fullJavaUtil}}
 import feign.*;
 
 {{>generatedAnnotation}}
+@RestContext(serviceName = "{{{appName}}}", prefix = "{{{contextPath}}}")
 public interface {{classname}}WithUri extends ApiClient.Api {
 
 {{#operations}}{{#operation}}
