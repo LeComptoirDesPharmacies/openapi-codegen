@@ -62,7 +62,7 @@ import java.util.concurrent.{{^jdk8}}Callable{{/jdk8}}{{#jdk8}}CompletableFuture
 {{/useBeanValidation}}
 @Api(value = "{{{baseName}}}", description = "the {{{baseName}}} API")
 {{=<% %>=}}
-@RequestMapping("${openapi.<%title%>.base-path:<%>defaultBasePath%>}")
+@RequestMapping("${openapi.<%title%>.base-path:<%contextPath%>}")
 <%={{ }}=%>
 {{#operations}}
 {{#virtualService}}

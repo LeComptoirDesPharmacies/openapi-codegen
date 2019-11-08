@@ -32,8 +32,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             .and()
                 .authorizeRequests()
-                .antMatchers(HttpMethod.GET, "/api/v1/**").hasAnyRole("BUYER", "SELLER_BUYER", "ADMINISTRATOR")
-                .anyRequest().authenticated()
+                //.antMatchers(HttpMethod.GET, "/api/v1/stock/**").hasAnyRole("BUYER", "SELLER_BUYER", "ADMINISTRATOR")
+                .anyRequest().permitAll()
             .and()
             .apply(new JwtSecurityConfigurer(jwtTokenProvider));
     }

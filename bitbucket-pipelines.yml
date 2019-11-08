@@ -1,0 +1,29 @@
+image: atlassian/default-image:2
+
+pipelines:
+  tags:
+    '*':
+      - step:
+          caches:
+            - maven
+          name: Build & Deploy the LCDP CODEGEN
+          script:
+            # build and deploy jar
+            - mvn deploy -f java-play-feign-client-codegen/pom.xml
+            - mvn deploy -f java-play-rest-server-codegen/pom.xml
+            - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
+  branches:
+    evolution/*:
+      - step:
+          caches:
+            - maven
+          name: Build & Deploy the LCDP CODEGEN
+          script:
+            # build and deploy jar
+            - mvn deploy -f java-play-feign-client-codegen/pom.xml
+            - mvn deploy -f java-play-rest-server-codegen/pom.xml
+            - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
+definitions:
+  services:
+    docker:
+      memory: 1024

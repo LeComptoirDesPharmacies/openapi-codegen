@@ -75,9 +75,16 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
     removeSuportingFile("gitignore.mustache");
 
     // Replace default ApiClient.mustache with ours
-    String invokerFolder = (this.sourceFolder + '/' + this.invokerPackage).replace(".", "/");
-    removeSuportingFile("ApiClient.mustache");
-    this.supportingFiles.add(new SupportingFile("CustomApiClient.mustache", invokerFolder, "ApiClient.java"));
+	String invokerFolder = (this.sourceFolder + '/' + this.invokerPackage).replace(".", "/");
+    String apiFolder = (this.sourceFolder + '/' + this.apiPackage).replace(".", "/");
+
+    this.supportingFiles.add(new SupportingFile("jpfcc/VersionRequestInterceptor.mustache", invokerFolder, "VersionRequestInterceptor.java"));
+    this.supportingFiles.add(new SupportingFile("jpfcc/ApiClientFactory.mustache", invokerFolder, "ApiClientFactory.java"));
+
+    // Change api.mustache file
+    this.apiTemplateFiles.remove("api.mustache");
+    this.apiTemplateFiles.put("jpfcc/api.mustache", ".java");
+    this.apiTemplateFiles.put("jpfcc/apiWithUri.mustache", "WithUri.java");
   }
 
   private void removeSuportingFile(String templateName)
