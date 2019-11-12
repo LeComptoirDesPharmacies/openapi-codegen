@@ -10,13 +10,12 @@ import java.util.HashMap;
 import controllers.JavaResponse;
 
 
-
 @SuppressWarnings("RedundantThrows")
 public interface PetsApiControllerImpInterface {
-    JavaResponse createPets();
+    void createPets();
 
-    JavaResponse listPets(Integer limit);
+    JavaResponse<List<Pet>> listPets(Integer limit);
 
-    JavaResponse showPetById(String petId);
+    JavaResponse<Pet> showPetById(String petId);
 
 }

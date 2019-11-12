@@ -9,11 +9,10 @@ import java.util.HashMap;
 import controllers.JavaResponse;
 
 
-
 @SuppressWarnings("RedundantThrows")
 public interface AuthApiControllerImpInterface {
-    JavaResponse login(Credential credential);
+    JavaResponse<String> login(Credential credential);
 
-    JavaResponse logout(Long sessionId, String authorization);
+    void logout(Long sessionId, String authorization);
 
 }

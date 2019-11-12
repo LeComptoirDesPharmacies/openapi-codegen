@@ -9,9 +9,8 @@ import java.util.HashMap;
 import controllers.JavaResponse;
 
 
-
 @SuppressWarnings("RedundantThrows")
 public interface NotificationApiControllerImpInterface {
-    JavaResponse getNotifications(String authorization, Long number, Long page);
+    JavaResponse<List<NotificationSending>> getNotifications(String authorization, Long number, Long page);
 
 }

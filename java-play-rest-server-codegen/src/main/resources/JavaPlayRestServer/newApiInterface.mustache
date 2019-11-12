@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
 import controllers.JavaResponse;
-
 {{#supportAsync}}
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.CompletableFuture;
@@ -22,7 +21,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings("RedundantThrows")
 public interface {{classname}}ControllerImpInterface {
 {{#operation}}
-    {{^returnType}}JavaResponse{{/returnType}}{{#returnType}}{{#supportAsync}}CompletionStage<{{/supportAsync}}JavaResponse{{#supportAsync}}>{{/supportAsync}}{{/returnType}} {{operationId}}({{#allParams}}{{>pathParams}}{{>queryParams}}{{>bodyParams}}{{>formParams}}{{>headerParams}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#handleExceptions}} throws Exception{{/handleExceptions}};
+    {{^returnType}}void{{/returnType}}{{#returnType}}{{#supportAsync}}CompletionStage<{{/supportAsync}}JavaResponse<{{>returnTypesNoVoid}}>{{#supportAsync}}>{{/supportAsync}}{{/returnType}} {{operationId}}({{#allParams}}{{>pathParams}}{{>queryParams}}{{>bodyParams}}{{>formParams}}{{>headerParams}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#handleExceptions}} throws Exception{{/handleExceptions}};
 
 {{/operation}}
 }
