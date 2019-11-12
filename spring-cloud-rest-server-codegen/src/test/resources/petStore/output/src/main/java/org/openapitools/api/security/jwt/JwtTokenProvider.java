@@ -60,7 +60,7 @@ public class JwtTokenProvider {
                     .map(authority -> new SimpleGrantedAuthority("ROLE_"+authority))
                     .collect(Collectors.toList());
         UserDetails userDetails = new User(clientId, "", grantedAuthorities);
-        return new UsernamePasswordAuthenticationToken(userDetails, "", userDetails.getAuthorities());
+        return new JsonWebTokenAuthentication(userDetails, token);
     }
 
     /**
@@ -100,19 +100,5 @@ public class JwtTokenProvider {
                 .setSigningKey(rsaPublicKey)
                 .parseClaimsJws(token);
         return jws.getBody();
-    }
-
-    /**
-     * Permet d'obtenir un nouveau token depuis le serveur
-     *
-     * @param serviceUrl URL vers le serveur générateur de token, exemple: http://localhost:9000/auth/api/v1/session
-     * @param credential Credential pour s'authentifier auprès du serveur
-     * @return Token JWT
-     * @throws URISyntaxException Erreur dans l'Url du serveur
-     */
-    public String getTokenFromServer(String serviceUrl, Credential credential) throws URISyntaxException {
-        RestRequest request = new RestRequest();
-        ResponseEntity<String> result = request.sendRequest(serviceUrl, credential, HttpMethod.POST, String.class, null);
-        return result.getBody();
     }
 }

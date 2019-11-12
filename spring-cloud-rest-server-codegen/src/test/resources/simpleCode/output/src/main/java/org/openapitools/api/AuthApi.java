@@ -28,9 +28,9 @@ import java.util.Map;
 import java.util.Optional;
 
 @Validated
-@Api(value = "session", description = "the session API")
+@Api(value = "Auth", description = "the Auth API")
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
-public interface SessionApi {
+public interface AuthApi {
 
     @ApiOperation(value = "Create a new session", nickname = "login", notes = "", response = String.class, tags={ "auth", })
     @ApiResponses(value = { 

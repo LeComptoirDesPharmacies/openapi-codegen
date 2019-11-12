@@ -24,7 +24,7 @@ public class SpringCloudRestServerCodegenTest {
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("spring-cloud")
+                .setGeneratorName("spring-cloud-rest-server")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/simpleCode/input/openapi.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
@@ -47,7 +47,7 @@ public class SpringCloudRestServerCodegenTest {
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("spring-cloud")
+                .setGeneratorName("spring-cloud-rest-server")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/codeWithInheritance/input/openapi.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
@@ -69,7 +69,7 @@ public class SpringCloudRestServerCodegenTest {
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("spring-cloud")
+                .setGeneratorName("spring-cloud-rest-server")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/petStore/input/petstore.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));

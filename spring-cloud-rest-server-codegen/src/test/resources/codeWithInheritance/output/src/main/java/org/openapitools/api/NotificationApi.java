@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Validated
-@Api(value = "notification", description = "the notification API")
+@Api(value = "Notification", description = "the Notification API")
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
 public interface NotificationApi {
 

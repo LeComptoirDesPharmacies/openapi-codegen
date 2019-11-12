@@ -29,7 +29,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Validated
-@Api(value = "pets", description = "the pets API")
+@Api(value = "Pets", description = "the Pets API")
 @RequestMapping("${openapi.swaggerPetstore.base-path:/v1}")
 public interface PetsApi {
 
