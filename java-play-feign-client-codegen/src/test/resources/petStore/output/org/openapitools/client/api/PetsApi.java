@@ -10,9 +10,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utils.RestContext;
 import feign.*;
 
 
+@RestContext(serviceName = "Swagger Petstore", prefix = "/v1")
 public interface PetsApi extends ApiClient.Api {
 
 
