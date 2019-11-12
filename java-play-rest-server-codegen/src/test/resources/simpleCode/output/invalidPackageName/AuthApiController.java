@@ -2,6 +2,7 @@ package invalidPackageName;
 
 import invalidPackageName.Credential;
 
+import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;

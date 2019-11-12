@@ -3,6 +3,7 @@ package invalidPackageName;
 import invalidPackageName.Error;
 import invalidPackageName.Pet;
 
+import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
