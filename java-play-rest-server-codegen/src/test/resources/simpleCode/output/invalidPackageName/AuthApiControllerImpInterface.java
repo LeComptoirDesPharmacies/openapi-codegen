@@ -13,6 +13,6 @@ import controllers.JavaResponse;
 public interface AuthApiControllerImpInterface {
     JavaResponse<String> login(Credential credential);
 
-    void logout(Long sessionId, String authorization);
+    JavaResponse<Void> logout(Long sessionId, String authorization);
 
 }

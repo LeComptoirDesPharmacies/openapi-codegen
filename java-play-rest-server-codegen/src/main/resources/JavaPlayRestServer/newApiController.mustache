@@ -3,10 +3,15 @@ package {{package}};
 {{#imports}}import {{import}};
 {{/imports}}
 
+import controllers.JavaResponse;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
+import play.mvc.Http;
+import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.File;
@@ -210,7 +215,7 @@ public class {{classname}}Controller extends Controller {
         return CompletableFuture.supplyAsync(() -> {
         {{/supportAsync}}
         {{/returnType}}
-        {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}JavaResponse obj = {{/supportAsync}}imp.{{operationId}}({{#allParams}}{{paramName}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}
+        {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}imp.{{operationId}}({{#allParams}}{{paramName}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}
         {{#returnType}}
         {{^isResponseFile}}
         {{^returnTypeIsPrimitive}}

@@ -2,10 +2,15 @@ package invalidPackageName;
 
 import invalidPackageName.Credential;
 
+import controllers.JavaResponse;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
+import play.mvc.Http;
+import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.File;
@@ -43,7 +48,7 @@ public class AuthApiController extends Controller {
         } else {
             throw new IllegalArgumentException("'Credential' parameter is required");
         }
-        JavaResponse obj = imp.login(credential);
+        JavaResponse<String> obj = imp.login(credential);
         JsonNode result = mapper.valueToTree(obj.getContent());
         return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
     }
@@ -58,7 +63,7 @@ public class AuthApiController extends Controller {
         } else {
             authorization = null;
         }
-        JavaResponse obj = imp.logout(sessionId, authorization);
+        JavaResponse<Void> obj = imp.logout(sessionId, authorization);
         JsonNode result = mapper.valueToTree(obj.getContent());
         return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
     }

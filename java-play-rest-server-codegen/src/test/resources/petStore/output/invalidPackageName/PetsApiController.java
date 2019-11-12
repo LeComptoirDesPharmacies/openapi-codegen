@@ -3,10 +3,15 @@ package invalidPackageName;
 import invalidPackageName.Error;
 import invalidPackageName.Pet;
 
+import controllers.JavaResponse;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
+import play.mvc.Http;
+import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.File;
@@ -36,7 +41,7 @@ public class PetsApiController extends Controller {
     
     @RequestLine("POST /pets")
     static public Result createPets()  {
-        JavaResponse obj = imp.createPets();
+        JavaResponse<Void> obj = imp.createPets();
         JsonNode result = mapper.valueToTree(obj.getContent());
         return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
     }
@@ -51,7 +56,7 @@ public class PetsApiController extends Controller {
         } else {
             limit = null;
         }
-        JavaResponse obj = imp.listPets(limit);
+        JavaResponse<List<Pet>> obj = imp.listPets(limit);
         JsonNode result = mapper.valueToTree(obj.getContent());
         return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
     }
@@ -59,7 +64,7 @@ public class PetsApiController extends Controller {
     
     @RequestLine("GET /pets/:petId")
     static public Result showPetById(String petId)  {
-        JavaResponse obj = imp.showPetById(petId);
+        JavaResponse<Pet> obj = imp.showPetById(petId);
         JsonNode result = mapper.valueToTree(obj.getContent());
         return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
     }

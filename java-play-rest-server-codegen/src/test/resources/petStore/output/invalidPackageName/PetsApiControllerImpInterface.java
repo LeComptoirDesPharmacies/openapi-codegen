@@ -12,7 +12,7 @@ import controllers.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface PetsApiControllerImpInterface {
-    void createPets();
+    JavaResponse<Void> createPets();
 
     JavaResponse<List<Pet>> listPets(Integer limit);
 
