@@ -2,7 +2,6 @@ package invalidPackageName;
 
 import invalidPackageName.NotificationSending;
 
-import controllers.JavaResponse;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -12,6 +11,8 @@ import java.io.File;
 import be.objectify.deadbolt.java.actions.Restrict;
 import be.objectify.deadbolt.java.actions.Group;
 import helpers.ClientRole;
+import actions.ForwardHeaders;
+import utils.RestContext;
 import invalidPackageName.impl.NotificationApiControllerImp;
 import java.io.IOException;
 import openapitools.OpenAPIUtils;
@@ -19,6 +20,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 
 
+@ForwardHeaders
+@RestContext(serviceName="LCDP REST API", prefix="/v1")
 public class NotificationApiController extends Controller {
 
     private static final NotificationApiControllerImpInterface imp = new NotificationApiControllerImp();
@@ -29,6 +32,7 @@ public class NotificationApiController extends Controller {
 
 
     
+    @RequestLine("GET /notification?number={number}&page={page}")
     static public Result getNotifications()  {
         String valuenumber = request().getQueryString("number");
         Long number;

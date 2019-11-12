@@ -3,7 +3,6 @@ package invalidPackageName;
 import invalidPackageName.Error;
 import invalidPackageName.Pet;
 
-import controllers.JavaResponse;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -13,6 +12,8 @@ import java.io.File;
 import be.objectify.deadbolt.java.actions.Restrict;
 import be.objectify.deadbolt.java.actions.Group;
 import helpers.ClientRole;
+import actions.ForwardHeaders;
+import utils.RestContext;
 import invalidPackageName.impl.PetsApiControllerImp;
 import java.io.IOException;
 import openapitools.OpenAPIUtils;
@@ -20,6 +21,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 
 
+@ForwardHeaders
+@RestContext(serviceName="Swagger Petstore", prefix="/v1")
 public class PetsApiController extends Controller {
 
     private static final PetsApiControllerImpInterface imp = new PetsApiControllerImp();
@@ -30,6 +33,7 @@ public class PetsApiController extends Controller {
 
 
     
+    @RequestLine("POST /pets")
     static public Result createPets()  {
         JavaResponse obj = imp.createPets();
         JsonNode result = mapper.valueToTree(obj.getContent());
@@ -37,6 +41,7 @@ public class PetsApiController extends Controller {
     }
 
     
+    @RequestLine("GET /pets?limit={limit}")
     static public Result listPets()  {
         String valuelimit = request().getQueryString("limit");
         Integer limit;
@@ -51,6 +56,7 @@ public class PetsApiController extends Controller {
     }
 
     
+    @RequestLine("GET /pets/:petId")
     static public Result showPetById(String petId)  {
         JavaResponse obj = imp.showPetById(petId);
         JsonNode result = mapper.valueToTree(obj.getContent());

@@ -2,7 +2,6 @@ package invalidPackageName;
 
 import invalidPackageName.Credential;
 
-import controllers.JavaResponse;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -12,6 +11,8 @@ import java.io.File;
 import be.objectify.deadbolt.java.actions.Restrict;
 import be.objectify.deadbolt.java.actions.Group;
 import helpers.ClientRole;
+import actions.ForwardHeaders;
+import utils.RestContext;
 import invalidPackageName.impl.AuthApiControllerImp;
 import java.io.IOException;
 import openapitools.OpenAPIUtils;
@@ -19,6 +20,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 
 
+@ForwardHeaders
+@RestContext(serviceName="LCDP REST API", prefix="/v1")
 public class AuthApiController extends Controller {
 
     private static final AuthApiControllerImpInterface imp = new AuthApiControllerImp();
@@ -29,6 +32,7 @@ public class AuthApiController extends Controller {
 
 
     
+    @RequestLine("POST /session")
     @Restrict({@Group(ClientRole.ADMINISTRATOR),@Group(ClientRole.SELLER_BUYER),})
     static public Result login() throws IOException {
         JsonNode nodecredential = request().body().asJson();
@@ -44,6 +48,7 @@ public class AuthApiController extends Controller {
     }
 
     
+    @RequestLine("DELETE /session/:sessionId")
     static public Result logout(Long sessionId)  {
         String valueauthorization = request().getHeader("authorization");
         String authorization;
