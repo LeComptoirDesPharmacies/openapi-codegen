@@ -1,0 +1,86 @@
+import org.junit.Assert;
+import org.openapitools.codegen.ClientOptInput;
+import org.openapitools.codegen.MockDefaultGenerator;
+import org.junit.Test;
+import org.openapitools.codegen.config.CodegenConfigurator;
+import org.apache.commons.io.DirectoryWalker;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.Map;
+
+public class SpringCloudFeignClientCodegenTest {
+    @Test
+    public void generateSimpleCode() throws IOException
+    {
+        File tempDirectory = Files.createTempDirectory("test").toFile();
+        Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hideGenerationTimestamp", true);
+        final CodegenConfigurator configurator = new CodegenConfigurator()
+                .setGeneratorName("spring-cloud-feign-client")
+                .setAdditionalProperties(properties)
+                .setInputSpec("src/test/resources/simpleCode/input/openapi.yaml")
+                .setOutputDir(outputPath.toString().replace("\\", "/"));
+        MockDefaultGenerator generator = new MockDefaultGenerator();
+        final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.opts(clientOptInput).generate();
+
+        GeneratorUtils.writeGeneratedFiles(generator);
+
+        Path expectedContent = Paths.get("src/test/resources/simpleCode/output");
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+    }
+
+    @Test
+    public void generateCodeWithInheritance() throws IOException
+    {
+        File tempDirectory = Files.createTempDirectory("test").toFile();
+        Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hideGenerationTimestamp", true);
+        final CodegenConfigurator configurator = new CodegenConfigurator()
+                .setGeneratorName("spring-cloud-feign-client")
+                .setAdditionalProperties(properties)
+                .setInputSpec("src/test/resources/codeWithInheritance/input/openapi.yaml")
+                .setOutputDir(outputPath.toString().replace("\\", "/"));
+        MockDefaultGenerator generator = new MockDefaultGenerator();
+        final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.opts(clientOptInput).generate();
+
+        GeneratorUtils.writeGeneratedFiles(generator);
+
+        Path expectedContent = Paths.get("src/test/resources/codeWithInheritance/output");
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+    }
+
+    @Test
+    public void generatePetStore() throws IOException {
+        File tempDirectory = Files.createTempDirectory("test").toFile();
+        Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hideGenerationTimestamp", true);
+        final CodegenConfigurator configurator = new CodegenConfigurator()
+                .setGeneratorName("spring-cloud-feign-client")
+                .setAdditionalProperties(properties)
+                .setInputSpec("src/test/resources/petStore/input/petstore.yaml")
+                .setOutputDir(outputPath.toString().replace("\\", "/"));
+        MockDefaultGenerator generator = new MockDefaultGenerator();
+        final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.opts(clientOptInput).generate();
+
+        GeneratorUtils.writeGeneratedFiles(generator);
+
+        Path expectedContent = Paths.get("src/test/resources/petStore/output");
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+
+    }
+}
