@@ -166,6 +166,12 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             "ControllerImpInterface.java");       // the extension for each file to write
 
     this.supportingFiles.add(new SupportingFile("javaResponse.mustache", (this.sourceFolder + File.separator + this.apiPackage).replace(".", File.separator), "JavaResponse.java"));
+    this.supportingFiles.add(new SupportingFile("jwt/bearerTokenExtractor.mustache", (this.sourceFolder + File.separator + "apimodels/jwt").replace(".", File.separator), "BearerTokenExtractor.java"));
+    this.supportingFiles.add(new SupportingFile("jwt/jwtTokenProvider.mustache", (this.sourceFolder + File.separator + "apimodels/jwt").replace(".", File.separator), "JwtTokenProvider.java"));
+    this.supportingFiles.add(new SupportingFile("jwt/jwtTokenVerifier.mustache", (this.sourceFolder + File.separator + "apimodels/jwt").replace(".", File.separator), "JwtTokenVerifier.java"));
+    this.supportingFiles.add(new SupportingFile("jwt/LCDPApiDeadboltHandler.mustache", (this.sourceFolder + File.separator + "apimodels/security").replace(".", File.separator), "LCDPApiDeadboltHandler.java"));
+    this.supportingFiles.add(new SupportingFile("conf/deadbolt.conf", (this.sourceFolder + File.separator + this.confFolder).replace(".", File.separator), "deadbolt.conf"));
+
 
     /**
      * Supporting Files.  You can write single files for the generator with the
