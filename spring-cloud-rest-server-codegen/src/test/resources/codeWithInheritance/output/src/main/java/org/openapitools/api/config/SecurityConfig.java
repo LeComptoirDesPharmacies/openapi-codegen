@@ -32,9 +32,9 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             .and()
                 .authorizeRequests()
-                    .antMatchers(HttpMethod.GET, "/v1/notification/**").hasAnyRole(
-                    )
-                .anyRequest().permitAll()
+                    .antMatchers(HttpMethod.GET, "/v1/notification")
+                        .permitAll()
+                .anyRequest().denyAll()
             .and()
             .apply(new JwtSecurityConfigurer(jwtTokenProvider));
     }

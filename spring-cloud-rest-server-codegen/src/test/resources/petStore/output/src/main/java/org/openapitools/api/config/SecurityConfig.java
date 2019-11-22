@@ -32,13 +32,13 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             .and()
                 .authorizeRequests()
-                    .antMatchers(HttpMethod.POST, "/v1/pets/**").hasAnyRole(
-                    )
-                    .antMatchers(HttpMethod.GET, "/v1/pets/**").hasAnyRole(
-                    )
-                    .antMatchers(HttpMethod.GET, "/v1/pets/{petId}/**").hasAnyRole(
-                    )
-                .anyRequest().permitAll()
+                    .antMatchers(HttpMethod.POST, "/v1/pets")
+                        .permitAll()
+                    .antMatchers(HttpMethod.GET, "/v1/pets")
+                        .permitAll()
+                    .antMatchers(HttpMethod.GET, "/v1/pets/{petId}")
+                        .permitAll()
+                .anyRequest().denyAll()
             .and()
             .apply(new JwtSecurityConfigurer(jwtTokenProvider));
     }

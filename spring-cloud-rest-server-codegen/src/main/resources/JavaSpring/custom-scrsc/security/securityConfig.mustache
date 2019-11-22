@@ -36,16 +36,22 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 {{#apis}}
                 {{#operations}}
                 {{#operation}}
-                    .antMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}/**").hasAnyRole(
+                    .antMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}")
+                        {{#vendorExtensions.x-restrict}}
+                        .hasAnyRole(
                         {{#vendorExtensions.x-restrict.roles}}
                             "{{.}}"{{^-last}}, {{/-last}}
                         {{/vendorExtensions.x-restrict.roles}}
-                    )
+                        )
+                        {{/vendorExtensions.x-restrict}}
+                        {{^vendorExtensions.x-restrict}}
+                        .permitAll()
+                        {{/vendorExtensions.x-restrict}}
                 {{/operation}}
                 {{/operations}}
                 {{/apis}}
                 {{/apiInfo}}
-                .anyRequest().permitAll()
+                .anyRequest().denyAll()
             .and()
             .apply(new JwtSecurityConfigurer(jwtTokenProvider));
     }
