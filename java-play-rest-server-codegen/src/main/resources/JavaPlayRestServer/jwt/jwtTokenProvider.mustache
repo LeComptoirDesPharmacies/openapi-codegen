@@ -1,10 +1,9 @@
-package  jwt;
+package jwt;
 
 import exceptions.LCDPException;
 import io.jsonwebtoken.*;
 import models.Client;
 import org.slf4j.LoggerFactory;
-import play.api.libs.Crypto;
 import plugins.JWTPlugin;
 
 import java.security.PrivateKey;
@@ -36,8 +35,7 @@ public class JwtTokenProvider {
      * @return
      * @throws LCDPException
      */
-    public String createToken(String login, String password) throws LCDPException {
-        final Client client = Client.authenticate(login, Crypto.sign(password));
+    public String createToken(Client client) throws LCDPException {
         if(client == null)
             throw new LCDPException("Client not found, unable to generate token");
 
