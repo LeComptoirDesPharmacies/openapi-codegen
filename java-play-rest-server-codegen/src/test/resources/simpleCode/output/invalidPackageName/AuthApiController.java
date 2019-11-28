@@ -2,7 +2,7 @@ package invalidPackageName;
 
 import invalidPackageName.Credential;
 
-import controllers.JavaResponse;
+import openapitools.JavaResponse;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;

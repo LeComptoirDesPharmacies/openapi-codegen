@@ -186,7 +186,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     supportingFiles.add(new SupportingFile("conf/routes.mustache",   // the input template or file
             confFolder,                                                       // the destination folder, relative `outputFolder`
             moduleName + ".routes"));                                  // the output file
-    
+
     // App/Utils folder
     supportingFiles.add(new SupportingFile("openapiUtils.mustache",
             "openapitools",

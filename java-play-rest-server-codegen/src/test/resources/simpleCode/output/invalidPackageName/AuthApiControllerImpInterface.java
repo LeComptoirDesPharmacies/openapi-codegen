@@ -6,7 +6,7 @@ import play.mvc.Http;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
-import controllers.JavaResponse;
+import openapitools.JavaResponse;
 
 
 @SuppressWarnings("RedundantThrows")

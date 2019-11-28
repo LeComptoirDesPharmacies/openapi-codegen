@@ -3,7 +3,7 @@ package invalidPackageName;
 import invalidPackageName.Error;
 import invalidPackageName.Pet;
 
-import controllers.JavaResponse;
+import openapitools.JavaResponse;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
