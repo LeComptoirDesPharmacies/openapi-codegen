@@ -186,10 +186,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     supportingFiles.add(new SupportingFile("conf/routes.mustache",   // the input template or file
             confFolder,                                                       // the destination folder, relative `outputFolder`
             moduleName + ".routes"));                                  // the output file
-    supportingFiles.add(new SupportingFile("conf/service/deadbolt.mustache",   // the input template or file
-            confFolder + File.separator + "service",                                           // the destination folder, relative `outputFolder`
-            "deadbolt.conf"));                                  // the output file
-
+    
     // App/Utils folder
     supportingFiles.add(new SupportingFile("openapiUtils.mustache",
             "openapitools",
@@ -222,24 +219,6 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     supportingFiles.add(new SupportingFile("javaResponse.mustache",
         utilsFolder,
         "JavaResponse.java"));
-
-    // Add Security Utils
-    String securityFolder = Locale.ROOT + this.sourceFolder + File.separator + "security";
-    supportingFiles.add(new SupportingFile("security/bearerTokenExtractor.mustache",
-        securityFolder,
-        "BearerTokenExtractor.java"));
-
-    supportingFiles.add(new SupportingFile("security/jwtTokenProvider.mustache",
-        securityFolder,
-        "JwtTokenProvider.java"));
-
-    supportingFiles.add(new SupportingFile("security/jwtTokenVerifier.mustache",
-        securityFolder,
-        "JwtTokenVerifier.java"));
-
-    supportingFiles.add(new SupportingFile("security/LCDPApiDeadboltHandler.mustache",
-        securityFolder,
-        "LCDPApiDeadboltHandler.java"));
 
     additionalProperties.put("javaVersion", "1.8");
     additionalProperties.put("jdk8", "true");
