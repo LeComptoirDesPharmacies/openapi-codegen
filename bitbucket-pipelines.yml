@@ -20,6 +20,7 @@ pipelines:
             - maven
           name: Build & Deploy the LCDP CODEGEN
           script:
+            - mvn --version
             # build and deploy jar
             - mvn deploy -f java-play-feign-client-codegen/pom.xml
             - mvn deploy -f java-play-rest-server-codegen/pom.xml
