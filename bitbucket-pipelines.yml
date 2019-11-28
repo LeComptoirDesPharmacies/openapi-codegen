@@ -1,4 +1,8 @@
-image: atlassian/default-image:2
+image:
+  name: 209949595441.dkr.ecr.eu-west-3.amazonaws.com/atlassian-default-image-jdk11-awscli:latest
+  aws:
+    access-key: $AWS_ACCESS_KEY_ID
+    secret-key: $AWS_SECRET_ACCESS_KEY
 
 pipelines:
   tags:

@@ -6,6 +6,13 @@
     <packaging>jar</packaging>
     <name>java-play-rest-server-codegen</name>
     <version>0</version>
+    
+    <properties>
+      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <maven.compiler.release>11</maven.compiler.release>
+      <maven.compiler.version>3.8.1</maven.compiler.version>
+    </properties>
+    
     <build>
         <plugins>
             <plugin>
@@ -98,11 +105,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                    <encoding>UTF-8</encoding>
-                </configuration>
+                <version>${maven.compiler.version}</version>
             </plugin>
         </plugins>
 
