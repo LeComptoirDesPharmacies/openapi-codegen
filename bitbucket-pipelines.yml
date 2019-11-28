@@ -11,6 +11,7 @@ pipelines:
             # build and deploy jar
             - mvn deploy -f java-play-feign-client-codegen/pom.xml
             - mvn deploy -f java-play-rest-server-codegen/pom.xml
+            - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
             - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
   branches:
     evolution/*:
@@ -22,6 +23,7 @@ pipelines:
             # build and deploy jar
             - mvn deploy -f java-play-feign-client-codegen/pom.xml
             - mvn deploy -f java-play-rest-server-codegen/pom.xml
+            - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
             - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
 definitions:
   services:

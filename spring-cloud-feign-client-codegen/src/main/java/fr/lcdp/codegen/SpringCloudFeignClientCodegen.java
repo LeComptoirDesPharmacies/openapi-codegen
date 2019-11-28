@@ -65,6 +65,7 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
       return supportingFile.templateFile.equals("clientConfiguration.mustache");
     });
     this.supportingFiles.add(new SupportingFile("custom-scfcc/clientConfiguration.mustache", (this.sourceFolder + File.separator + this.configPackage).replace(".", File.separator), "ClientConfiguration.java"));
+    this.supportingFiles.add(new SupportingFile("custom-scfcc/authorizationTokenSetCondition.mustache", (this.sourceFolder + File.separator + this.configPackage).replace(".", File.separator), "AuthorizationTokenSetCondition.java"));
 
     // Modify ApiClient
     this.apiTemplateFiles.remove("apiClient.mustache");

@@ -1,4 +1,4 @@
-package controllers;
+package openapitools;
 
 import play.api.mvc.Results.Status;
 

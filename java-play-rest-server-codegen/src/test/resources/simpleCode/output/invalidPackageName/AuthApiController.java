@@ -2,7 +2,7 @@ package invalidPackageName;
 
 import invalidPackageName.Credential;
 
-import controllers.JavaResponse;
+import openapitools.JavaResponse;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
@@ -39,7 +39,7 @@ public class AuthApiController extends Controller {
 
     
     @RequestLine("POST /session")
-    @Restrict({@Group(ClientRole.ADMINISTRATOR),@Group(ClientRole.SELLER_BUYER),})
+    @Restrict({ @Group(ClientRole.ADMINISTRATOR), @Group(ClientRole.SELLER_BUYER) })
     static public Result login() throws IOException {
         JsonNode nodecredential = request().body().asJson();
         Credential credential;

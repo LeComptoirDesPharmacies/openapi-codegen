@@ -165,8 +165,6 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             "newApiInterface.mustache",   // the template to use
             "ControllerImpInterface.java");       // the extension for each file to write
 
-    this.supportingFiles.add(new SupportingFile("javaResponse.mustache", (this.sourceFolder + File.separator + this.apiPackage).replace(".", File.separator), "JavaResponse.java"));
-
     /**
      * Supporting Files.  You can write single files for the generator with the
      * entire object tree available.  If the input file has a suffix of `.mustache
@@ -179,13 +177,13 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             "", "LICENSE"));
 
     //Conf folder
-    supportingFiles.add(new SupportingFile("logback.mustache",
+    supportingFiles.add(new SupportingFile("conf/logback.mustache",
             confFolder,
             "logback.xml"));
-    supportingFiles.add(new SupportingFile("application.mustache",
+    supportingFiles.add(new SupportingFile("conf/application.mustache",
             confFolder,
             moduleName + ".conf"));
-    supportingFiles.add(new SupportingFile("routes.mustache",   // the input template or file
+    supportingFiles.add(new SupportingFile("conf/routes.mustache",   // the input template or file
             confFolder,                                                       // the destination folder, relative `outputFolder`
             moduleName + ".routes"));                                  // the output file
 
@@ -215,6 +213,12 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     supportingFiles.add(new SupportingFile("actions/ForwardHeadersAction.mustache",
         actionsFolder,
         "ForwardHeadersAction.java"));
+
+    // Add OpenApiTools Utility class
+    String utilsFolder = Locale.ROOT + this.sourceFolder + File.separator + "openapitools";
+    supportingFiles.add(new SupportingFile("javaResponse.mustache",
+        utilsFolder,
+        "JavaResponse.java"));
 
     additionalProperties.put("javaVersion", "1.8");
     additionalProperties.put("jdk8", "true");

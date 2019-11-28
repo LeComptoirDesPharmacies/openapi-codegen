@@ -1,10 +1,11 @@
-package {{invokerPackage}}.config;
+package org.openapitools.api.config;
 
-import {{invokerPackage}}.security.jwt.JwtSecurityConfigurer;
-import {{invokerPackage}}.security.jwt.JwtTokenProvider;
+import org.openapitools.api.security.jwt.JwtSecurityConfigurer;
+import org.openapitools.api.security.jwt.JwtTokenProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -12,16 +13,11 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.config.http.SessionCreationPolicy;
 
 @Configuration
-public class SecurityConfig extends WebSecurityConfigurerAdapter {
+@Order(10)
+public class DefaultSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Autowired
     JwtTokenProvider jwtTokenProvider;
-
-    @Bean
-    @Override
-    public AuthenticationManager authenticationManagerBean() throws Exception {
-        return super.authenticationManagerBean();
-    }
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
@@ -32,8 +28,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             .and()
                 .authorizeRequests()
-                //.antMatchers(HttpMethod.GET, "/api/v1/stock/**").hasAnyRole("BUYER", "SELLER_BUYER", "ADMINISTRATOR")
-                .anyRequest().permitAll()
+                .anyRequest().denyAll()
             .and()
             .apply(new JwtSecurityConfigurer(jwtTokenProvider));
     }
