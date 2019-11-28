@@ -1,4 +1,4 @@
-package  security;
+package security;
 
 import be.objectify.deadbolt.core.models.Subject;
 import be.objectify.deadbolt.java.DeadboltHandler;
@@ -9,8 +9,6 @@ import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.security.SignatureException;
-import jwt.BearerTokenExtractor;
-import jwt.JwtTokenVerifier;
 import models.Client;
 import play.libs.F;
 import play.mvc.Http;
@@ -20,7 +18,7 @@ import play.mvc.Results;
 /**
  *
  */
-public class LCDPApiDeadboltHandler extends Results implements DeadboltHandler {
+public class LCDP{{moduleName}}DeadboltHandler extends Results implements DeadboltHandler {
 
     @Override
     public F.Promise<Result> beforeAuthCheck(Http.Context context) {
