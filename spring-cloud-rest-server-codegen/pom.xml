@@ -5,7 +5,15 @@
     <artifactId>spring-cloud-rest-server-codegen</artifactId>
     <packaging>jar</packaging>
     <name>spring-cloud-rest-server-codegen</name>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>0</version>
+    
+    <properties>
+      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <maven.compiler.release>11</maven.compiler.release>
+      <maven.compiler.version>3.8.1</maven.compiler.version>
+      <openapi-generator-version>4.1.2</openapi-generator-version>
+    </properties>
+    
     <build>
         <plugins>
             <plugin>
@@ -98,12 +106,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.6.1</version>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                    <encoding>UTF-8</encoding>
-                </configuration>
+                <version>${maven.compiler.version}</version>
             </plugin>
         </plugins>
 
@@ -136,11 +139,6 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-    <properties>
-        <openapi-generator-version>4.1.2</openapi-generator-version>
-        <maven-plugin-version>1.0.0</maven-plugin-version>
-        <junit-version>4.8.1</junit-version>
-    </properties>
 
     <!-- Delivery -->
     <pluginRepositories>
