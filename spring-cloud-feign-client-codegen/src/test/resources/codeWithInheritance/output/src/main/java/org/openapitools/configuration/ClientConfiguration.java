@@ -25,9 +25,7 @@ public class ClientConfiguration {
   }
 
   @Bean
-  @Conditional(AuthorizationTokenSetCondition.class)
   public RequestInterceptor TokenRequestInterceptor() {
-    return new ApiKeyRequestInterceptor("header", "authorization", AuthorizationTokenSetCondition.getAuthorizationToken());
+    return new DynamicApiKeyRequestInterceptor("header", "authorization", AuthorizationToken::getAuthorizationToken);
   }
-
 }
