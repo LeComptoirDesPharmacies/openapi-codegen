@@ -21,6 +21,11 @@ public class ClientConfiguration {
 
   @Bean
   public RequestInterceptor VersionRequestInterceptor() {
-    return new OverrideApiKeyRequestInterceptor("header", "x-version", appVersion);
+    return new ApiKeyRequestInterceptor("header", "x-version", appVersion);
+  }
+
+  @Bean
+  public RequestInterceptor TokenRequestInterceptor() {
+    return new DynamicApiKeyRequestInterceptor("header", "authorization", () -> "Bearer " + AuthorizationToken.getAuthorizationToken());
   }
 }
