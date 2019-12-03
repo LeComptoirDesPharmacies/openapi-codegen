@@ -26,6 +26,6 @@ public class ClientConfiguration {
 
   @Bean
   public RequestInterceptor TokenRequestInterceptor() {
-    return new DynamicApiKeyRequestInterceptor("header", "authorization", () -> "Bearer " + AuthorizationToken.getAuthorizationToken());
+    return new DynamicApiKeyRequestInterceptor("header", "authorization", AuthorizationToken::getAuthorizationToken);
   }
 }

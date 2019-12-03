@@ -5,13 +5,15 @@ import feign.RequestTemplate;
 import feign.Util;
 
 import java.util.Objects;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class DynamicApiKeyRequestInterceptor  implements RequestInterceptor {
   private final String location;
   private final String name;
-  private AuthorizationToken dynamicValue;
+  private Supplier<String> dynamicValue;
 
-  public DynamicApiKeyRequestInterceptor(String location, String name, AuthorizationToken dynamicValue) {
+  public DynamicApiKeyRequestInterceptor(String location, String name, Supplier<String> dynamicValue) {
     this.location = location;
     this.name = name;
     this.dynamicValue = dynamicValue;
@@ -19,7 +21,7 @@ public class DynamicApiKeyRequestInterceptor  implements RequestInterceptor {
 
   @Override
   public void apply(RequestTemplate requestTemplate) {
-    String value = dynamicValue.getToken();
+    String value = dynamicValue.get();
 
     if (Objects.nonNull(value))
     {
