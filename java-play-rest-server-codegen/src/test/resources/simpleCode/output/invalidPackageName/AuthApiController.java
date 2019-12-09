@@ -3,6 +3,7 @@ package invalidPackageName;
 import invalidPackageName.Credential;
 
 import openapitools.JavaResponse;
+import openapitools.RestException;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
@@ -48,9 +49,15 @@ public class AuthApiController extends Controller {
         } else {
             throw new IllegalArgumentException("'Credential' parameter is required");
         }
-        JavaResponse<String> obj = imp.login(credential);
-        JsonNode result = mapper.valueToTree(obj.getContent());
-        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        try {
+            JavaResponse<String> obj = imp.login(credential);
+            JsonNode result = mapper.valueToTree(obj.getContent());
+            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
+        catch (RestException restException) {
+            JsonNode result = mapper.valueToTree(restException.getRestError());
+            return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
     }
 
     
@@ -63,8 +70,14 @@ public class AuthApiController extends Controller {
         } else {
             authorization = null;
         }
-        JavaResponse<Void> obj = imp.logout(sessionId, authorization);
-        JsonNode result = mapper.valueToTree(obj.getContent());
-        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        try {
+            JavaResponse<Void> obj = imp.logout(sessionId, authorization);
+            JsonNode result = mapper.valueToTree(obj.getContent());
+            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
+        catch (RestException restException) {
+            JsonNode result = mapper.valueToTree(restException.getRestError());
+            return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
     }
 }

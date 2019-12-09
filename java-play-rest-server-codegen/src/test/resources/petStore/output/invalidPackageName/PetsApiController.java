@@ -4,6 +4,7 @@ import invalidPackageName.Error;
 import invalidPackageName.Pet;
 
 import openapitools.JavaResponse;
+import openapitools.RestException;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
@@ -41,9 +42,15 @@ public class PetsApiController extends Controller {
     
     @RequestLine("POST /pets")
     static public Result createPets()  {
-        JavaResponse<Void> obj = imp.createPets();
-        JsonNode result = mapper.valueToTree(obj.getContent());
-        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        try {
+            JavaResponse<Void> obj = imp.createPets();
+            JsonNode result = mapper.valueToTree(obj.getContent());
+            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
+        catch (RestException restException) {
+            JsonNode result = mapper.valueToTree(restException.getRestError());
+            return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
     }
 
     
@@ -56,16 +63,28 @@ public class PetsApiController extends Controller {
         } else {
             limit = null;
         }
-        JavaResponse<List<Pet>> obj = imp.listPets(limit);
-        JsonNode result = mapper.valueToTree(obj.getContent());
-        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        try {
+            JavaResponse<List<Pet>> obj = imp.listPets(limit);
+            JsonNode result = mapper.valueToTree(obj.getContent());
+            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
+        catch (RestException restException) {
+            JsonNode result = mapper.valueToTree(restException.getRestError());
+            return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
     }
 
     
     @RequestLine("GET /pets/:petId")
     static public Result showPetById(String petId)  {
-        JavaResponse<Pet> obj = imp.showPetById(petId);
-        JsonNode result = mapper.valueToTree(obj.getContent());
-        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        try {
+            JavaResponse<Pet> obj = imp.showPetById(petId);
+            JsonNode result = mapper.valueToTree(obj.getContent());
+            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
+        catch (RestException restException) {
+            JsonNode result = mapper.valueToTree(restException.getRestError());
+            return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
     }
 }

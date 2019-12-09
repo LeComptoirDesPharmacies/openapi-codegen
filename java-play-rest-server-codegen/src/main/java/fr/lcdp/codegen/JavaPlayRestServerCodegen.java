@@ -220,6 +220,10 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
         utilsFolder,
         "JavaResponse.java"));
 
+    supportingFiles.add(new SupportingFile("exceptions" + File.separator + "restException.mustache",
+        utilsFolder,
+        "RestException.java"));
+
     additionalProperties.put("javaVersion", "1.8");
     additionalProperties.put("jdk8", "true");
     typeMapping.put("date", "LocalDate");

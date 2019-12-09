@@ -3,6 +3,7 @@ package invalidPackageName;
 import invalidPackageName.NotificationSending;
 
 import openapitools.JavaResponse;
+import openapitools.RestException;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
@@ -61,8 +62,14 @@ public class NotificationApiController extends Controller {
         } else {
             authorization = null;
         }
-        JavaResponse<List<NotificationSending>> obj = imp.getNotifications(authorization, number, page);
-        JsonNode result = mapper.valueToTree(obj.getContent());
-        return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        try {
+            JavaResponse<List<NotificationSending>> obj = imp.getNotifications(authorization, number, page);
+            JsonNode result = mapper.valueToTree(obj.getContent());
+            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
+        catch (RestException restException) {
+            JsonNode result = mapper.valueToTree(restException.getRestError());
+            return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
     }
 }

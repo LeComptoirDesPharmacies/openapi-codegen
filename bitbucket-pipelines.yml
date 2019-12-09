@@ -18,7 +18,7 @@ pipelines:
             - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
             - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
   branches:
-    evolution/*:
+    '{develop,feature/*}':
       - step:
           caches:
             - maven

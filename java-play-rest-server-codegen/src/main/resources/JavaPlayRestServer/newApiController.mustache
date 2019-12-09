@@ -4,6 +4,7 @@ package {{package}};
 {{/imports}}
 
 import openapitools.JavaResponse;
+import openapitools.RestException;
 import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
@@ -208,12 +209,15 @@ public class {{classname}}Controller extends Controller {
         {{/collectionFormat}}
         {{/headerParams}}
         {{^controllerOnly}}
+        {{^supportAsync}}
+        try {
+        {{/supportAsync}}
         {{^returnType}}
         {{#supportAsync}}
         return CompletableFuture.supplyAsync(() -> {
         {{/supportAsync}}
         {{/returnType}}
-        {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}imp.{{operationId}}({{#allParams}}{{paramName}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}
+        {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}    JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}imp.{{operationId}}({{#allParams}}{{paramName}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}
         {{#returnType}}
         {{^isResponseFile}}
         {{^returnTypeIsPrimitive}}
@@ -262,23 +266,44 @@ public class {{classname}}Controller extends Controller {
         {{/returnType}}
         {{#returnType}}
         {{#supportAsync}}
-        stage.thenApply(obj -> {
+        stage.exceptionally(exc -> {
+            if (exc instanceof RestException.class)
+            {
+                RestException restException = (RestException)exc;
+                JsonNode result = mapper.valueToTree(restException.getRestError());
+                return CompletableFuture.supplyAsync(() -> {
+                    return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+                });
+            }
+            else
+            {
+               throw exc;
+            }
+        })
+        .thenApply(obj -> {
         {{/supportAsync}}
         {{^isResponseFile}}
-        {{#supportAsync}}    {{/supportAsync}}JsonNode result = mapper.valueToTree(obj.getContent());
-        {{#supportAsync}}    {{/supportAsync}}return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            JsonNode result = mapper.valueToTree(obj.getContent());
+            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
         {{/isResponseFile}}
         {{#isResponseFile}}
-        {{#supportAsync}}    {{/supportAsync}}JsonNode result = mapper.valueToTree(obj.getContent());
-        {{#supportAsync}}    {{/supportAsync}}return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            JsonNode result = mapper.valueToTree(obj.getContent());
+            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
         {{/isResponseFile}}
         {{/returnType}}
         {{^returnType}}
-        {{#supportAsync}}    {{/supportAsync}}JsonNode result = mapper.valueToTree(obj.getContent());
-        {{#supportAsync}}    {{/supportAsync}}return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            JsonNode result = mapper.valueToTree(obj.getContent());
+            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
         {{/returnType}}
         {{#supportAsync}}
         });
+        {{/supportAsync}}
+        {{^supportAsync}}
+        }
+        catch (RestException restException) {
+            JsonNode result = mapper.valueToTree(restException.getRestError());
+            return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+        }
         {{/supportAsync}}
         {{/controllerOnly}}
         {{#controllerOnly}}
