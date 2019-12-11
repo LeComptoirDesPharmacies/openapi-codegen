@@ -12,6 +12,7 @@ import play.mvc.Http;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
+import java.util.Objects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.File;
@@ -56,7 +57,14 @@ public class AuthApiController extends Controller {
         }
         catch (RestException restException) {
             JsonNode result = mapper.valueToTree(restException.getRestError());
-            return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+            if (Objects.isNull(result))
+            {
+                return new Status(restException.getStatus());
+            }
+            else
+            {
+                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+            }
         }
     }
 
@@ -72,12 +80,18 @@ public class AuthApiController extends Controller {
         }
         try {
             JavaResponse<Void> obj = imp.logout(sessionId, authorization);
-            JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            return new Status(obj.getStatus());
         }
         catch (RestException restException) {
             JsonNode result = mapper.valueToTree(restException.getRestError());
-            return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+            if (Objects.isNull(result))
+            {
+                return new Status(restException.getStatus());
+            }
+            else
+            {
+                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+            }
         }
     }
 }
