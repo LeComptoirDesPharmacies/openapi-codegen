@@ -292,8 +292,7 @@ public class {{classname}}Controller extends Controller {
         {{/isResponseFile}}
         {{/returnType}}
         {{^returnType}}
-            JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            return new Status(obj.getStatus());
         {{/returnType}}
         {{#supportAsync}}
         });
