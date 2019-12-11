@@ -48,13 +48,13 @@ public class PetsApiController extends Controller {
             return new Status(obj.getStatus());
         }
         catch (RestException restException) {
-            JsonNode result = mapper.valueToTree(restException.getRestError());
-            if (Objects.isNull(result))
+            if (Objects.isNull(restException.getRestError()))
             {
                 return new Status(restException.getStatus());
             }
             else
             {
+                JsonNode result = mapper.valueToTree(restException.getRestError());
                 return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
             }
         }
@@ -76,13 +76,13 @@ public class PetsApiController extends Controller {
             return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
         }
         catch (RestException restException) {
-            JsonNode result = mapper.valueToTree(restException.getRestError());
-            if (Objects.isNull(result))
+            if (Objects.isNull(restException.getRestError()))
             {
                 return new Status(restException.getStatus());
             }
             else
             {
+                JsonNode result = mapper.valueToTree(restException.getRestError());
                 return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
             }
         }
@@ -97,13 +97,13 @@ public class PetsApiController extends Controller {
             return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
         }
         catch (RestException restException) {
-            JsonNode result = mapper.valueToTree(restException.getRestError());
-            if (Objects.isNull(result))
+            if (Objects.isNull(restException.getRestError()))
             {
                 return new Status(restException.getStatus());
             }
             else
             {
+                JsonNode result = mapper.valueToTree(restException.getRestError());
                 return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
             }
         }
