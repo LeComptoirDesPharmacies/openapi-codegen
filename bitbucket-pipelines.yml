@@ -10,26 +10,55 @@ pipelines:
       - step:
           caches:
             - maven
-          name: Build & Deploy the LCDP CODEGEN
+          name: Build & Deploy the LCDP CODEGEN to Maven
           script:
             # build and deploy jar
             - mvn deploy -f java-play-feign-client-codegen/pom.xml
             - mvn deploy -f java-play-rest-server-codegen/pom.xml
             - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
             - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
+      - step:
+          name: Build & Deploy the LCDP CODEGEN to NPM
+          script:
+            # build and deploy npm
+            - cd react-rest-client-codegen
+            - mvn package
+            - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm publish
+      - step:
+          name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
+          script:
+            # build and deploy npm
+            - cd openapi-custom-generator-cli
+            - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm publish
   branches:
     '{develop,feature/*}':
       - step:
           caches:
             - maven
-          name: Build & Deploy the LCDP CODEGEN
+          name: Build & Deploy the LCDP CODEGEN to Maven
           script:
-            - mvn --version
             # build and deploy jar
             - mvn deploy -f java-play-feign-client-codegen/pom.xml
             - mvn deploy -f java-play-rest-server-codegen/pom.xml
             - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
             - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
+      - step:
+          name: Build & Deploy the LCDP CODEGEN to NPM
+          script:
+            # build and deploy npm
+            - cd react-rest-client-codegen
+            - mvn package
+            - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm publish
+      - step:
+          name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
+          script:
+            # build and deploy npm
+            - cd openapi-custom-generator-cli
+            - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm publish
 definitions:
   services:
     docker:
