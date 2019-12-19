@@ -1,0 +1,18 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+# ~~~~
+
+GET     /api                        invalidPackageName.ApiDocController.api
+
+
+#Functions for Pets API
+POST     /v1/pets                     invalidPackageName.PetsApiController.createPets()
+GET     /v1/pets                     invalidPackageName.PetsApiController.listPets()
+GET     /v1/pets/:petId                     invalidPackageName.PetsApiController.showPetById(petId: String)
+
+# Map static resources from the /public folder to the /assets URL path
+GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)
+GET           /assets/css/*file                              invalidPackageName.Assets.css(path="/lcdp-css", file: Asset)
+GET           /assets/js/*file                               invalidPackageName.Assets.js(path="/lcdp-js", file: Asset)
+GET           /assets/img/*file                              invalidPackageName.Assets.img(path="/img", file: Asset)
+GET           /assets/doc/*file                              invalidPackageName.Assets.doc(path="/doc", file: Asset)

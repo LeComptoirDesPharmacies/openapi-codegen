@@ -1,0 +1,10 @@
+package {{package}};
+
+import org.springframework.cloud.openfeign.FeignClient;
+import {{configPackage}}.ClientConfiguration;
+
+{{=<% %>=}}
+@FeignClient(name="<%appName%>", contextId="<%baseName%>WithUri", url="${upstream.<%appName%>}", configuration = ClientConfiguration.class)
+<%={{ }}=%>
+public interface {{classname}}WithUriClient extends {{classname}}WithUri {
+}
