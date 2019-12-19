@@ -62,7 +62,6 @@ public class Pet {
   }
 
 
-
   public void setId(Long id) {
     this.id = id;
   }
@@ -85,7 +84,6 @@ public class Pet {
   public String getName() {
     return name;
   }
-
 
 
   public void setName(String name) {
@@ -111,7 +109,6 @@ public class Pet {
   public String getTag() {
     return tag;
   }
-
 
 
   public void setTag(String tag) {

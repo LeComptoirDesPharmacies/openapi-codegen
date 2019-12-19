@@ -59,7 +59,6 @@ public class Credential {
   }
 
 
-
   public void setLogin(String login) {
     this.login = login;
   }
@@ -83,7 +82,6 @@ public class Credential {
   public String getPassword() {
     return password;
   }
-
 
 
   public void setPassword(String password) {

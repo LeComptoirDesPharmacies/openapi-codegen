@@ -1,163 +1,111 @@
-# Auth Based on OAuth 2.0
-# https://tools.ietf.org/html/rfc6749
-
 openapi: "3.0.0"
-servers:
-  - url: 'https://lecomptoirdespharmacies.fr/api/v1'
-  - url: 'http://localhost:8080/api/v1'
-  - url: 'http://localhost:9000/api/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "lcdp-monolith-service"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
-  contact:
-    email: "contact@lecomptoirdespharmacies.fr"
+  version: 1.0.0
+  title: Swagger Petstore
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
-tags:
-- name: "auth"
-  description: "Authentication/Authorization of users"
+    name: MIT
+servers:
+  - url: http://petstore.swagger.io/v1
 paths:
-  /token:
-    post:
+  /pets:
+    get:
+      summary: List all pets
+      operationId: listPets
       tags:
-      - "auth"
-      summary: "Create a new session"
-      description: ""
-      operationId: "login"
-      requestBody:
-        description: "Credentials to use in order to create the session"
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/Authentication"
-            example:
-              login: "example@example.fr"
-              password: "mymagicpassword"
-              grantType: "password"
-      responses:
-        200:
-          description: "Session created"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Session"
-        4XX:
-          description: "Client error"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Authentication"
-        5XX:
-          description: "Server error"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Authentication"
-
-    delete:
-      tags:
-        - "auth"
-      summary: "Delete an existing session"
-      description: ""
-      operationId: "logout"
-      security:
-        - bearerAuth: []
+        - pets
       parameters:
-        - in: "path"
-          name: "refreshToken"
-          description: "Refresh token to delete"
-          required: true
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
           schema:
-            type: "string"
+            type: integer
+            format: int32
       responses:
-        4XX:
-          description: "Client error"
+        '200':
+          description: A paged array of pets
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Authentication"
-        5XX:
-          description: "Server error"
+                $ref: "#/components/schemas/Pets"
+        default:
+          description: unexpected error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Authentication"
-
+                $ref: "#/components/schemas/Error"
+    post:
+      summary: Create a pet
+      operationId: createPets
+      tags:
+        - pets
+      responses:
+        '201':
+          description: Null response
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /pets/{petId}:
+    get:
+      summary: Info for a specific pet
+      operationId: showPetById
+      tags:
+        - pets
+      parameters:
+        - name: petId
+          in: path
+          required: true
+          description: The id of the pet to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
   schemas:
-    # Issue : https://github.com/OpenAPITools/openapi-generator/issues/15
-    # Impossible d'utiliser les oneOf donc le client devra envoyé une requête correcte
-    # Et le serveur devra implémenter la validation des champs
-    Authentication:
-      oneOf:
-        - $ref: '#/components/schemas/Login'
-        - $ref: '#/components/schemas/RefreshSession'
-      type: "object"
-      properties:
-        grantType:
-          type: "string"
-          description: "Action allowed by the request"
-          pattern: "^(password|refresh_token)$"
+    Pet:
+      type: object
       required:
-        - grantType
-      discriminator:
-        propertyName: grantType
-        mapping:
-          password: '#/components/schemas/Login'
-          refresh_token: '#/components/schemas/RefreshSession'
-          
-    Login:
-      type: "object"
+        - id
+        - name
       properties:
-        grantType:
-          type: "string"
-          description: "Action allowed by the request"
-          pattern: "^(password|refresh_token)$"
-        login:
-          type: "string"
-          description: "User e-mail"
-        password:
-          type: "string"
-          description: "User password"
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        tag:
+          type: string
+    Pets:
+      type: array
+      items:
+        $ref: "#/components/schemas/Pet"
+    Error:
+      type: object
       required:
-        - login
-        - password
-
-    RefreshSession:
-      type: "object"
+        - code
+        - message
       properties:
-        grantType:
-          type: "string"
-          description: "Action allowed by the request"
-          pattern: "^(password|refresh_token)$"
-        refreshToken:
-          type: "string"
-      required:
-        - refreshToken
-
-    Session:
-      type: "object"
-      properties:
-        accessToken:
-          type: "string"
-          description: "Access Token who permit the user to connect"
-        refreshToken:
-          type: "string"
-          description: "Refresh Token who permit the user to renew his token"
-        expiredIn:
-          type: "integer"
-          description: "Expiration of access token in seconds"
-      required:
-        - accessToken
-        - refreshToken
-        - expiredIn
-
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

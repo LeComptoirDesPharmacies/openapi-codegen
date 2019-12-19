@@ -63,7 +63,6 @@ public class AdNotificationSending {
   }
 
 
-
   public void setNotification(Notification notification) {
     this.notification = notification;
   }
@@ -87,7 +86,6 @@ public class AdNotificationSending {
   public Ad getAd() {
     return ad;
   }
-
 
 
   public void setAd(Ad ad) {

@@ -181,7 +181,6 @@ public class Notification {
   }
 
 
-
   public void setName(NameEnum name) {
     this.name = name;
   }
@@ -205,7 +204,6 @@ public class Notification {
   public String getReadableName() {
     return readableName;
   }
-
 
 
   public void setReadableName(String readableName) {
@@ -233,7 +231,6 @@ public class Notification {
   }
 
 
-
   public void setSubject(String subject) {
     this.subject = subject;
   }
@@ -257,7 +254,6 @@ public class Notification {
   public String getContent() {
     return content;
   }
-
 
 
   public void setContent(String content) {
@@ -291,7 +287,6 @@ public class Notification {
   public List<NotificationSending> getNotificationSendings() {
     return notificationSendings;
   }
-
 
 
   public void setNotificationSendings(List<NotificationSending> notificationSendings) {

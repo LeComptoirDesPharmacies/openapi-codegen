@@ -56,7 +56,6 @@ public class AdNotificationSendingAllOf {
   }
 
 
-
   public void setAd(Ad ad) {
     this.ad = ad;
   }

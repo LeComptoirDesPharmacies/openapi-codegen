@@ -55,7 +55,6 @@ public class Ad {
   }
 
 
-
   public void setReference(String reference) {
     this.reference = reference;
   }

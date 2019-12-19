@@ -56,7 +56,6 @@ public class LOrderNotificationSendingAllOf {
   }
 
 
-
   public void setAd(LOrder ad) {
     this.ad = ad;
   }
