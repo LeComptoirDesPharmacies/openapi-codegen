@@ -1,6 +1,6 @@
 {
   "name": "@lcdp/react-rest-client-codegen",
-  "version": "0.0.3",
+  "version": "0.0.6",
   "description": "A npm package wrapper for https://github.com/OpenAPITools/openapi-generator",
   "keywords": [
     "openapi",

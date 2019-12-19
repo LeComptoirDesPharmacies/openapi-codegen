@@ -5,6 +5,9 @@ import org.openapitools.codegen.languages.SpringCodegen;
 import org.openapitools.codegen.languages.TypeScriptFetchClientCodegen;
 
 import java.io.File;
+import java.util.*;
+
+import static org.apache.commons.lang3.StringUtils.capitalize;
 
 public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
 
@@ -47,6 +50,8 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   public void processOpts() {
     super.processOpts();
 
-  }
+    this.modelTemplateFiles.remove("models.mustache");
 
+    this.modelTemplateFiles.put("custom-rrcc/models.mustache", ".ts");
+  }
 }
