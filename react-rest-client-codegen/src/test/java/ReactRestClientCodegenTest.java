@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ReactRestClientCodegenTest {
-    //@Test
+    @Test
     public void generateSimpleCode() throws IOException
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();
@@ -38,7 +38,7 @@ public class ReactRestClientCodegenTest {
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
 
-    //@Test
+    @Test
     public void generateCodeWithInheritance() throws IOException
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();
@@ -61,7 +61,7 @@ public class ReactRestClientCodegenTest {
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
 
-    //@Test
+    @Test
     public void generatePetStore() throws IOException {
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
