@@ -57,5 +57,11 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
       return supportingFile.templateFile.equals("runtime.mustache");
     });
     this.supportingFiles.add(new SupportingFile("custom-rrcc/runtime.mustache", "src", "runtime.ts"));
+
+    // Fix : gitignore will contain "INPUT STREAM CONTENT: from template 'typescript-fetch\gitignore'" without this fix
+    supportingFiles.removeIf(supportingFile -> {
+      return supportingFile.templateFile.equals("gitignore");
+    });
+    this.supportingFiles.add(new SupportingFile("custom-rrcc/gitignore.mustache", "", ".gitignore"));
   }
 }
