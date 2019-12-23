@@ -72,9 +72,10 @@ pipelines:
             - NEW_VERSION=${BITBUCKET_BRANCH#release/}
             # Update all NPM versions
             - cd react-rest-client-codegen
-            - npm version ${NEW_VERSION}
-            - cd ../openapi-custom-generator-cli
-            - npm version ${NEW_VERSION}
+            - npm version --allow-same-version ${NEW_VERSION}
+            - cd ..
+            - cd openapi-custom-generator-cli
+            - npm version --allow-same-version ${NEW_VERSION}
             # Commit change of version
             - cd ..
             - git add .
