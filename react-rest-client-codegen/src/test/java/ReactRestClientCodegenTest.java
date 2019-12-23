@@ -23,6 +23,7 @@ public class ReactRestClientCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("npmName", "simpleCode");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("react-rest-client")
                 .setAdditionalProperties(properties)
@@ -46,6 +47,7 @@ public class ReactRestClientCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("npmName", "codeWithInheritance");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("react-rest-client")
                 .setAdditionalProperties(properties)
@@ -68,6 +70,7 @@ public class ReactRestClientCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("npmName", "petStore");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("react-rest-client")
                 .setAdditionalProperties(properties)

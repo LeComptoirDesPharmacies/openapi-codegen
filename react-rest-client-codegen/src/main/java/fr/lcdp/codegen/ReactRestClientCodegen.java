@@ -51,7 +51,11 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
     super.processOpts();
 
     this.modelTemplateFiles.remove("models.mustache");
-
     this.modelTemplateFiles.put("custom-rrcc/models.mustache", ".ts");
+
+    supportingFiles.removeIf(supportingFile -> {
+      return supportingFile.templateFile.equals("runtime.mustache");
+    });
+    this.supportingFiles.add(new SupportingFile("custom-rrcc/runtime.mustache", "src", "runtime.ts"));
   }
 }

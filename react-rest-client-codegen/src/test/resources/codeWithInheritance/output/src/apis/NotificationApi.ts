@@ -1,4 +1,5 @@
 // tslint:disable
+// eslint-disable
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -60,9 +61,9 @@ export class NotificationApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
     }
 
-   /**
-    * Request all notifications
-    */
+    /**
+     * Request all notifications
+     */
     async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending>> {
         const response = await this.getNotificationsRaw(requestParameters);
         return await response.value();

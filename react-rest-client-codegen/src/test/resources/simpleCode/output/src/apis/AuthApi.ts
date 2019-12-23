@@ -1,4 +1,5 @@
 // tslint:disable
+// eslint-disable
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -55,12 +56,12 @@ export class AuthApi extends runtime.BaseAPI {
             body: CredentialToJSON(requestParameters.credential),
         });
 
-        return new runtime.TextApiResponse(response);
+        return new runtime.TextApiResponse(response) as any;
     }
 
-   /**
-    * Create a new session
-    */
+    /**
+     * Create a new session
+     */
     async login(requestParameters: LoginRequest): Promise<string> {
         const response = await this.loginRaw(requestParameters);
         return await response.value();
@@ -92,9 +93,9 @@ export class AuthApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
 
-   /**
-    * Delete an existing session
-    */
+    /**
+     * Delete an existing session
+     */
     async logout(requestParameters: LogoutRequest): Promise<void> {
         await this.logoutRaw(requestParameters);
     }
