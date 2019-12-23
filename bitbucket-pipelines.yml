@@ -82,11 +82,11 @@ pipelines:
             - git diff --quiet && git diff --staged --quiet || git commit -m "Updating version to ${NEW_VERSION} [skip ci]"
             - git push
             # Merge release branch to master and develop
-            - git fetch
-            - git checkout -b develop --track origin/develop
+            - git fetch --all
+            - git checkout develop
             - git merge ${BITBUCKET_BRANCH}
             - git push origin develop
-            - git checkout -b master --track origin/master
+            - git checkout master
             - git merge ${BITBUCKET_BRANCH}
             - git push origin master
             # Tag master and push
