@@ -83,13 +83,14 @@ pipelines:
             - git push
             # Merge release branch to master and develop
             - git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+            - git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://host.docker.internal:29418/
             - git fetch origin
             - git checkout develop
             - git merge ${BITBUCKET_BRANCH}
-            - git push origin develop
+            - git push
             - git checkout master
             - git merge ${BITBUCKET_BRANCH}
-            - git push origin master
+            - git push
             # Tag master and push
             - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
             - git push origin ${NEW_VERSION}
