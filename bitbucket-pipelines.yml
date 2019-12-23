@@ -40,14 +40,14 @@ pipelines:
           name: Update NPM versions
           script:
             # Discover new version
-            - NEW_VERSION=${BITBUCKET_BRANCH#feature/}
+            - NEW_VERSION=${BITBUCKET_BRANCH#release/}
             # Update all NPM versions
             - cd react-rest-client-codegen
             - npm version ${NEW_VERSION}
             - cd ../openapi-custom-generator-cli
             - npm version ${NEW_VERSION}
             # Commit change of version
-            - git commit -m "Updating version to ${NEW_VERSION}"
+            - git commit -m "Updating version to ${NEW_VERSION} [skip ci]"
             - git push
             # Merge release branch to master and develop
             - git checkout develop
