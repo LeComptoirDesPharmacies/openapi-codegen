@@ -35,6 +35,22 @@ pipelines:
             - npm version ${BITBUCKET_TAG}
             - npm publish
   branches:
+    'release/*':
+      - step:
+        name: Update NPM versions
+          - NEW_VERSION=${BITBUCKET_BRANCH#feature/}
+          - cd react-rest-client-codegen
+          - npm version ${NEW_VERSION}
+          - cd ../openapi-custom-generator-cli
+          - npm version ${NEW_VERSION}
+          - git commit -m "Updating version to ${NEW_VERSION}"
+          - git push
+          - git checkout develop
+          - git merge ${BITBUCKET_BRANCH}
+          - git checkout master
+          - git merge ${BITBUCKET_BRANCH}
+          - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
+          - git push origin ${NEW_VERSION}
     '{develop,feature/*}':
       - step:
           caches:
