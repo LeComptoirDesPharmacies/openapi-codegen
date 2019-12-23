@@ -84,6 +84,7 @@ pipelines:
             # Merge release branch to master and develop
             - git fetch --unshallow
             - git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+            - git fetch origin
             - git branch -r
             - git checkout develop
             - git merge ${BITBUCKET_BRANCH}
