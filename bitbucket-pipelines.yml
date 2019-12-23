@@ -79,13 +79,15 @@ pipelines:
             # Commit change of version
             - cd ..
             - git add .
-            - git commit -m "Updating version to ${NEW_VERSION} [skip ci]"
+            - git diff --quiet && git diff --staged --quiet || git commit -m "Updating version to ${NEW_VERSION} [skip ci]"
             - git push
             # Merge release branch to master and develop
             - git checkout origin/develop
             - git merge ${BITBUCKET_BRANCH}
+            - git push origin/develop
             - git checkout origin/master
             - git merge ${BITBUCKET_BRANCH}
+            - git push origin/master
             # Tag master and push
             - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
             - git push origin ${NEW_VERSION}
