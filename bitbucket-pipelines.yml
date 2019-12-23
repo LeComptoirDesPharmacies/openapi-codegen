@@ -24,6 +24,7 @@ pipelines:
             - cd react-rest-client-codegen
             - mvn package
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm version ${BITBUCKET_TAG}
             - npm publish
       - step:
           name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
@@ -31,8 +32,25 @@ pipelines:
             # build and deploy npm
             - cd openapi-custom-generator-cli
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm version ${BITBUCKET_TAG}
             - npm publish
   branches:
+    'release/*':
+      - step:
+        name: Update NPM versions
+          - NEW_VERSION=${BITBUCKET_BRANCH#feature/}
+          - cd react-rest-client-codegen
+          - npm version ${NEW_VERSION}
+          - cd ../openapi-custom-generator-cli
+          - npm version ${NEW_VERSION}
+          - git commit -m "Updating version to ${NEW_VERSION}"
+          - git push
+          - git checkout develop
+          - git merge ${BITBUCKET_BRANCH}
+          - git checkout master
+          - git merge ${BITBUCKET_BRANCH}
+          - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
+          - git push origin ${NEW_VERSION}
     '{develop,feature/*}':
       - step:
           caches:
@@ -51,6 +69,7 @@ pipelines:
             - cd react-rest-client-codegen
             - mvn package
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm version `awk -F\" '/"version":/ {print $4}' package.json`-feature.${BITBUCKET_BUILD_NUMBER}
             - npm publish
       - step:
           name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
@@ -58,6 +77,7 @@ pipelines:
             # build and deploy npm
             - cd openapi-custom-generator-cli
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
+            - npm version `awk -F\" '/"version":/ {print $4}' package.json`-feature.${BITBUCKET_BUILD_NUMBER}
             - npm publish
 definitions:
   services:
