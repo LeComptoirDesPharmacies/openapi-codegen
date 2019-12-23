@@ -58,7 +58,6 @@ public class Error {
   }
 
 
-
   public void setCode(Integer code) {
     this.code = code;
   }
@@ -81,7 +80,6 @@ public class Error {
   public String getMessage() {
     return message;
   }
-
 
 
   public void setMessage(String message) {

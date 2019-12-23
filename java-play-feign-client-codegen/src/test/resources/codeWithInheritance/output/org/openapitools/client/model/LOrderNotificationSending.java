@@ -63,7 +63,6 @@ public class LOrderNotificationSending {
   }
 
 
-
   public void setNotification(Notification notification) {
     this.notification = notification;
   }
@@ -87,7 +86,6 @@ public class LOrderNotificationSending {
   public LOrder getAd() {
     return ad;
   }
-
 
 
   public void setAd(LOrder ad) {

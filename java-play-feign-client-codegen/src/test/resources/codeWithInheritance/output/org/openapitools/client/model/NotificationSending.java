@@ -56,7 +56,6 @@ public class NotificationSending {
   }
 
 
-
   public void setNotification(Notification notification) {
     this.notification = notification;
   }
