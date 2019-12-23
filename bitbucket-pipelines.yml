@@ -47,6 +47,8 @@ pipelines:
             - cd ../openapi-custom-generator-cli
             - npm version ${NEW_VERSION}
             # Commit change of version
+            - cd ..
+            - git add .
             - git commit -m "Updating version to ${NEW_VERSION} [skip ci]"
             - git push
             # Merge release branch to master and develop
@@ -57,6 +59,7 @@ pipelines:
             # Tag master and push
             - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
             - git push origin ${NEW_VERSION}
+            - git push origin --delete ${BITBUCKET_BRANCH}
     '{develop,feature/*}':
       - step:
           caches:
