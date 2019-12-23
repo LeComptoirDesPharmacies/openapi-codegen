@@ -83,10 +83,10 @@ pipelines:
             - git push
             # Merge release branch to master and develop
             - git fetch
-            - git checkout develop
+            - git checkout -b develop --track origin/develop
             - git merge ${BITBUCKET_BRANCH}
             - git push origin develop
-            - git checkout master
+            - git checkout -b master --track origin/master
             - git merge ${BITBUCKET_BRANCH}
             - git push origin master
             # Tag master and push
