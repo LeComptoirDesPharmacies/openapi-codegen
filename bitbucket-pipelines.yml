@@ -83,7 +83,7 @@ pipelines:
             - git push
             # Merge release branch to master and develop
             - git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
-            - git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://host.docker.internal:29418/
+            - git remote set-url origin ${BITBUCKET_GIT_SSH_ORIGIN}
             - git fetch origin
             - git checkout develop
             - git merge ${BITBUCKET_BRANCH}
