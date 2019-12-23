@@ -79,7 +79,7 @@ pipelines:
             # Commit change of version
             - cd ..
             - git add .
-            - git diff --quiet && git diff --staged --quiet || git commit -m "Updating version to ${NEW_VERSION} [skip ci]"
+            - git diff --quiet && git diff --staged --quiet || git commit -m "Updating version to ${NEW_VERSION}"
             - git push
             # Merge release branch to master and develop
             - git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
