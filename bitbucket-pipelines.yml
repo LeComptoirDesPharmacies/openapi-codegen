@@ -83,6 +83,7 @@ pipelines:
             - git push
             # Merge release branch to master and develop
             - git fetch --all
+            - git branch -r
             - git checkout develop
             - git merge ${BITBUCKET_BRANCH}
             - git push origin develop
