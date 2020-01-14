@@ -16,6 +16,10 @@ import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
+{{#java8}}
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.databind.SerializationFeature;
+{{/java8}}
 import java.io.File;
 import be.objectify.deadbolt.java.actions.Restrict;
 import be.objectify.deadbolt.java.actions.Group;
@@ -51,7 +55,7 @@ public class {{classname}}Controller extends Controller {
     {{^controllerOnly}}
     private static final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp = new {{classname}}ControllerImp();
     {{/controllerOnly}}
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final ObjectMapper mapper = createObjectMapper();
     {{#useBeanValidation}}
     private final Configuration configuration;
     {{/useBeanValidation}}
@@ -60,6 +64,15 @@ public class {{classname}}Controller extends Controller {
         {{#useBeanValidation}}
         this.configuration = configuration;
         {{/useBeanValidation}}
+    }
+
+    private static ObjectMapper createObjectMapper() {
+      ObjectMapper mapper = new ObjectMapper();
+      {{#java8}}
+      mapper.registerModule(new JavaTimeModule());
+      mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+      {{/java8}}
+      return mapper;
     }
 
 {{#operation}}

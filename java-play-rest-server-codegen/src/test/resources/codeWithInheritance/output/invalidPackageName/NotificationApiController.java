@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import java.io.File;
 import be.objectify.deadbolt.java.actions.Restrict;
 import be.objectify.deadbolt.java.actions.Group;
@@ -33,9 +35,16 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class NotificationApiController extends Controller {
 
     private static final NotificationApiControllerImpInterface imp = new NotificationApiControllerImp();
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final ObjectMapper mapper = createObjectMapper();
 
     private NotificationApiController() {
+    }
+
+    private static ObjectMapper createObjectMapper() {
+      ObjectMapper mapper = new ObjectMapper();
+      mapper.registerModule(new JavaTimeModule());
+      mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+      return mapper;
     }
 
 
