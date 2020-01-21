@@ -26,14 +26,18 @@ import actions.ForwardHeaders;
 import utils.RestContext;
 import invalidPackageName.impl.PetsApiControllerImp;
 import java.io.IOException;
+import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
 
 @ForwardHeaders
-@RestContext(serviceName="Swagger Petstore", prefix="/v1")
 public class PetsApiController extends Controller {
+
+    /** Same default static as play.mvc.Results **/
+    static Codec utf8 = Codec.javaSupported("utf-8");
+    static int defaultChunkSize = 1024 * 8;
 
     private static final PetsApiControllerImpInterface imp = new PetsApiControllerImp();
     private static final ObjectMapper mapper = createObjectMapper();
@@ -50,7 +54,6 @@ public class PetsApiController extends Controller {
 
 
     
-    @RequestLine("POST /pets")
     static public Result createPets()  {
         try {
             JavaResponse<Void> obj = imp.createPets();
@@ -64,13 +67,12 @@ public class PetsApiController extends Controller {
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+                return new Status(restException.getStatus(), result, utf8);
             }
         }
     }
 
     
-    @RequestLine("GET /pets?limit={limit}")
     static public Result listPets()  {
         String valuelimit = request().getQueryString("limit");
         Integer limit;
@@ -82,7 +84,7 @@ public class PetsApiController extends Controller {
         try {
             JavaResponse<List<Pet>> obj = imp.listPets(limit);
             JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            return new Status(obj.getStatus(), result, utf8);
         }
         catch (RestException restException) {
             if (Objects.isNull(restException.getRestError()))
@@ -92,18 +94,17 @@ public class PetsApiController extends Controller {
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+                return new Status(restException.getStatus(), result, utf8);
             }
         }
     }
 
     
-    @RequestLine("GET /pets/:petId")
     static public Result showPetById(String petId)  {
         try {
             JavaResponse<Pet> obj = imp.showPetById(petId);
             JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            return new Status(obj.getStatus(), result, utf8);
         }
         catch (RestException restException) {
             if (Objects.isNull(restException.getRestError()))
@@ -113,7 +114,7 @@ public class PetsApiController extends Controller {
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+                return new Status(restException.getStatus(), result, utf8);
             }
         }
     }
