@@ -141,7 +141,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     additionalProperties.put("apiVersion", apiVersion);
 
     if(!additionalProperties.containsKey("moduleName"))
-      additionalProperties.put("moduleName", "invalid module name");
+      additionalProperties.put("moduleName", FilenameUtils.getBaseName(this.getInputSpec()));
 
     String moduleName = (String)additionalProperties.get("moduleName");
 
