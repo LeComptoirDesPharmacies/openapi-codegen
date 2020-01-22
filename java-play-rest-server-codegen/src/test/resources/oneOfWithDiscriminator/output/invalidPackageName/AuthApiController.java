@@ -25,14 +25,18 @@ import actions.ForwardHeaders;
 import utils.RestContext;
 import invalidPackageName.impl.AuthApiControllerImp;
 import java.io.IOException;
+import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
 
 @ForwardHeaders
-@RestContext(serviceName="LCDP REST API", prefix="/v1")
 public class AuthApiController extends Controller {
+
+    /** Same default static as play.mvc.Results **/
+    static Codec utf8 = Codec.javaSupported("utf-8");
+    static int defaultChunkSize = 1024 * 8;
 
     private static final AuthApiControllerImpInterface imp = new AuthApiControllerImp();
     private static final ObjectMapper mapper = createObjectMapper();
@@ -49,7 +53,6 @@ public class AuthApiController extends Controller {
 
 
     
-    @RequestLine("POST /token")
     static public Result login() throws IOException {
         JsonNode nodeanyAuthenticationCredential = request().body().asJson();
         AnyAuthenticationCredential anyAuthenticationCredential;
@@ -70,7 +73,7 @@ public class AuthApiController extends Controller {
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+                return new Status(restException.getStatus(), result, utf8);
             }
         }
     }

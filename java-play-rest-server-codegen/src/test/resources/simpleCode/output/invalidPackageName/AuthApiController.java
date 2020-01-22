@@ -25,14 +25,18 @@ import actions.ForwardHeaders;
 import utils.RestContext;
 import invalidPackageName.impl.AuthApiControllerImp;
 import java.io.IOException;
+import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
 
 @ForwardHeaders
-@RestContext(serviceName="LCDP REST API", prefix="/v1")
 public class AuthApiController extends Controller {
+
+    /** Same default static as play.mvc.Results **/
+    static Codec utf8 = Codec.javaSupported("utf-8");
+    static int defaultChunkSize = 1024 * 8;
 
     private static final AuthApiControllerImpInterface imp = new AuthApiControllerImp();
     private static final ObjectMapper mapper = createObjectMapper();
@@ -49,7 +53,6 @@ public class AuthApiController extends Controller {
 
 
     
-    @RequestLine("POST /session")
     @Restrict({ @Group(ClientRole.ADMINISTRATOR), @Group(ClientRole.SELLER_BUYER) })
     static public Result login() throws IOException {
         JsonNode nodecredential = request().body().asJson();
@@ -62,7 +65,7 @@ public class AuthApiController extends Controller {
         try {
             JavaResponse<String> obj = imp.login(credential);
             JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            return new Status(obj.getStatus(), result, utf8);
         }
         catch (RestException restException) {
             if (Objects.isNull(restException.getRestError()))
@@ -72,13 +75,12 @@ public class AuthApiController extends Controller {
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+                return new Status(restException.getStatus(), result, utf8);
             }
         }
     }
 
     
-    @RequestLine("DELETE /session/:sessionId")
     static public Result logout(Long sessionId)  {
         String valueauthorization = request().getHeader("authorization");
         String authorization;
@@ -99,7 +101,7 @@ public class AuthApiController extends Controller {
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+                return new Status(restException.getStatus(), result, utf8);
             }
         }
     }

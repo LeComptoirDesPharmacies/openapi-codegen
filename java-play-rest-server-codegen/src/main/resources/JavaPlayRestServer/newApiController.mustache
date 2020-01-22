@@ -29,6 +29,7 @@ import utils.RestContext;
 import {{package}}.impl.{{classname}}ControllerImp;
 {{^handleExceptions}}
 import java.io.IOException;
+import java.util.stream.Collectors;
 {{/handleExceptions}}
 import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -49,8 +50,11 @@ import openapitools.OpenAPIUtils.ApiAction;
 {{>generatedAnnotation}}
 {{#operations}}
 @ForwardHeaders
-@RestContext(serviceName="{{{appName}}}", prefix="{{{contextPath}}}")
 public class {{classname}}Controller extends Controller {
+
+    /** Same default static as play.mvc.Results **/
+    static Codec utf8 = Codec.javaSupported("utf-8");
+    static int defaultChunkSize = 1024 * 8;
 
     {{^controllerOnly}}
     private static final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp = new {{classname}}ControllerImp();
@@ -78,7 +82,6 @@ public class {{classname}}Controller extends Controller {
 {{#operation}}
 
     {{#wrapCalls}}@ApiAction{{/wrapCalls}}
-    @RequestLine("{{httpMethod}} {{{path}}}{{#hasQueryParams}}?{{/hasQueryParams}}{{#queryParams}}{{baseName}}={{=<% %>=}}{<%paramName%>}<%={{ }}=%>{{#hasMore}}&{{/hasMore}}{{/queryParams}}")
     {{#vendorExtensions.x-restrict}}
     @Restrict({ {{#vendorExtensions.x-restrict.roles}}@Group(ClientRole.{{.}}){{^-last}}, {{/-last}}{{/vendorExtensions.x-restrict.roles}} })
     {{/vendorExtensions.x-restrict}}
@@ -150,12 +153,22 @@ public class {{classname}}Controller extends Controller {
         {{/queryParams}}
         {{#formParams}}
         {{#isFile}}
+        {{#isListContainer}}
+        List<{{{dataType}}}> {{paramName}} = request().body().asMultipartFormData().getFiles().stream().filter(fp -> fp.getKey().equals("{{baseName}}")).collect(Collectors.toList());
+        {{#required}}
+        if (({{paramName}}.isEmpty() || {{paramName}}.stream().allMatch(fp -> fp.getFile().length() == 0))) {
+            throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
+        }
+        {{/required}}
+        {{/isListContainer}}
+        {{^isListContainer}}
         {{{dataType}}} {{paramName}} = request().body().asMultipartFormData().getFile("{{baseName}}");
         {{#required}}
         if (({{paramName}} == null || ((File) {{paramName}}.getFile()).length() == 0)) {
             throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
         }
         {{/required}}
+        {{/isListContainer}}
         {{/isFile}}
         {{^isFile}}
         {{#collectionFormat}}
@@ -292,7 +305,7 @@ public class {{classname}}Controller extends Controller {
                     else
                     {
                         JsonNode result = mapper.valueToTree(restException.getRestError());
-                        return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+                        return new Status(restException.getStatus(), result, utf8);
                     }
                 });
             }
@@ -305,11 +318,10 @@ public class {{classname}}Controller extends Controller {
         {{/supportAsync}}
         {{^isResponseFile}}
             JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            return new Status(obj.getStatus(), result, utf8);
         {{/isResponseFile}}
         {{#isResponseFile}}
-            JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            return new Status(obj.getStatus(), obj.getContent(), defaultChunkSize);
         {{/isResponseFile}}
         {{/returnType}}
         {{^returnType}}
@@ -328,7 +340,7 @@ public class {{classname}}Controller extends Controller {
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
+                return new Status(restException.getStatus(), result, utf8);
             }
         }
         {{/supportAsync}}
