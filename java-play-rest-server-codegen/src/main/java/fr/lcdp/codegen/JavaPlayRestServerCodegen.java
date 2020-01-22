@@ -140,8 +140,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
      */
     additionalProperties.put("apiVersion", apiVersion);
 
-    String moduleName = FilenameUtils.getBaseName(this.getInputSpec());
-    additionalProperties.put("moduleName", moduleName);
+    if(!additionalProperties.containsKey("moduleName"))
+      additionalProperties.put("moduleName", "invalid module name");
 
     /**
      * Models.  You can write model files using the modelTemplateFiles map.
