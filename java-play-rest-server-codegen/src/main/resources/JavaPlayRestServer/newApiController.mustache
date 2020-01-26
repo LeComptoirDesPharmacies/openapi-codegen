@@ -16,6 +16,8 @@ import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
+import javax.inject.Inject;
+import javax.inject.Singleton;
 {{#java8}}
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -57,14 +59,17 @@ public class {{classname}}Controller extends Controller {
     static int defaultChunkSize = 1024 * 8;
 
     {{^controllerOnly}}
-    private static final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp = new {{classname}}ControllerImp();
+    private final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp;
     {{/controllerOnly}}
-    private static final ObjectMapper mapper = createObjectMapper();
+    private final ObjectMapper mapper;
     {{#useBeanValidation}}
     private final Configuration configuration;
     {{/useBeanValidation}}
 
-    private {{classname}}Controller() {
+    @Inject
+    private {{classname}}Controller({{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp) {
+        this.imp = imp;
+        mapper = createObjectMapper();
         {{#useBeanValidation}}
         this.configuration = configuration;
         {{/useBeanValidation}}
@@ -85,7 +90,7 @@ public class {{classname}}Controller extends Controller {
     {{#vendorExtensions.x-restrict}}
     @Restrict({ {{#vendorExtensions.x-restrict.roles}}@Group(ClientRole.{{.}}){{^-last}}, {{/-last}}{{/vendorExtensions.x-restrict.roles}} })
     {{/vendorExtensions.x-restrict}}
-    static public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}{{#bodyParams}}throws IOException{{/bodyParams}}{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
+    public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}{{#bodyParams}}throws IOException{{/bodyParams}}{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
         {{#bodyParams}}
         {{^collectionFormat}}
         JsonNode node{{paramName}} = request().body().asJson();
