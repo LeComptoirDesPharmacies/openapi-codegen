@@ -1,13 +1,9 @@
 package fr.lcdp.codegen;
 
+import io.swagger.v3.oas.models.parameters.RequestBody;
 import org.openapitools.codegen.*;
-import org.openapitools.codegen.languages.SpringCodegen;
 import org.openapitools.codegen.languages.TypeScriptFetchClientCodegen;
-
-import java.io.File;
 import java.util.*;
-
-import static org.apache.commons.lang3.StringUtils.capitalize;
 
 public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
 
@@ -63,5 +59,22 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
       return supportingFile.templateFile.equals("gitignore");
     });
     this.supportingFiles.add(new SupportingFile("custom-rrcc/gitignore.mustache", "", ".gitignore"));
+  }
+
+  @Override
+  public List<CodegenParameter> fromRequestBodyToFormParameters(RequestBody body, Set<String> imports) {
+    List<CodegenParameter> parameters = super.fromRequestBodyToFormParameters(body, imports);
+    if (body != null) {
+      String contentType = this.getContentType(body);
+      boolean isMultipart = contentType.toLowerCase(Locale.ROOT).startsWith("multipart");
+      if (isMultipart) {
+        for (CodegenParameter parameter : parameters) {
+          if (parameter.isListContainer && parameter.baseType.equals("Blob")) {
+            parameter.isCollectionFormatMulti = true;
+          }
+        }
+      }
+    }
+    return parameters;
   }
 }

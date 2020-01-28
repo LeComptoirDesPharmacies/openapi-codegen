@@ -1,4 +1,4 @@
-# OpenAPI Generator for the spring-cloud-rest-server-codegen library
+dev# OpenAPI Generator for the spring-cloud-rest-server-codegen library
 
 ## Overview
 This is a boiler-plate project to generate your own project derived from an OpenAPI specification.
