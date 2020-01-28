@@ -64,6 +64,7 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   @Override
   public List<CodegenParameter> fromRequestBodyToFormParameters(RequestBody body, Set<String> imports) {
     List<CodegenParameter> parameters = super.fromRequestBodyToFormParameters(body, imports);
+    //Voir : https://github.com/OpenAPITools/openapi-generator/blob/master/modules/openapi-generator/src/main/resources/typescript-fetch/apis.mustache#L180
     if (body != null) {
       String contentType = this.getContentType(body);
       boolean isMultipart = contentType.toLowerCase(Locale.ROOT).startsWith("multipart");
