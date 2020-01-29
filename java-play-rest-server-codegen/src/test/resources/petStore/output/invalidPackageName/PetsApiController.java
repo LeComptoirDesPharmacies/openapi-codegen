@@ -9,6 +9,7 @@ import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
+import play.mvc.Results;
 import play.mvc.Http;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,8 @@ import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
+import javax.inject.Inject;
+import javax.inject.Singleton;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import java.io.File;
@@ -36,13 +39,16 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class PetsApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static Codec utf8 = Codec.javaSupported("utf-8");
+    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
-    private static final PetsApiControllerImpInterface imp = new PetsApiControllerImp();
-    private static final ObjectMapper mapper = createObjectMapper();
+    private final PetsApiControllerImpInterface imp;
+    private final ObjectMapper mapper;
 
-    private PetsApiController() {
+    @Inject
+    private PetsApiController(PetsApiControllerImp imp) {
+        this.imp = imp;
+        mapper = createObjectMapper();
     }
 
     private static ObjectMapper createObjectMapper() {
@@ -54,26 +60,26 @@ public class PetsApiController extends Controller {
 
 
     
-    static public Result createPets()  {
+    public Result createPets()  {
         try {
             JavaResponse<Void> obj = imp.createPets();
-            return new Status(obj.getStatus());
+            return Results.status(obj.getStatus());
         }
         catch (RestException restException) {
             if (Objects.isNull(restException.getRestError()))
             {
-                return new Status(restException.getStatus());
+                return Results.status(restException.getStatus());
             }
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, utf8);
+                return Results.status(restException.getStatus(), result, utf8);
             }
         }
     }
 
     
-    static public Result listPets()  {
+    public Result listPets()  {
         String valuelimit = request().getQueryString("limit");
         Integer limit;
         if (valuelimit != null) {
@@ -84,37 +90,37 @@ public class PetsApiController extends Controller {
         try {
             JavaResponse<List<Pet>> obj = imp.listPets(limit);
             JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, utf8);
+            return Results.status(obj.getStatus(), result, utf8);
         }
         catch (RestException restException) {
             if (Objects.isNull(restException.getRestError()))
             {
-                return new Status(restException.getStatus());
+                return Results.status(restException.getStatus());
             }
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, utf8);
+                return Results.status(restException.getStatus(), result, utf8);
             }
         }
     }
 
     
-    static public Result showPetById(String petId)  {
+    public Result showPetById(String petId)  {
         try {
             JavaResponse<Pet> obj = imp.showPetById(petId);
             JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, utf8);
+            return Results.status(obj.getStatus(), result, utf8);
         }
         catch (RestException restException) {
             if (Objects.isNull(restException.getRestError()))
             {
-                return new Status(restException.getStatus());
+                return Results.status(restException.getStatus());
             }
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, utf8);
+                return Results.status(restException.getStatus(), result, utf8);
             }
         }
     }

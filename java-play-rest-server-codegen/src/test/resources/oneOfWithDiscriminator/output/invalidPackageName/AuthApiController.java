@@ -8,6 +8,7 @@ import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
+import play.mvc.Results;
 import play.mvc.Http;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +16,8 @@ import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
+import javax.inject.Inject;
+import javax.inject.Singleton;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import java.io.File;
@@ -35,13 +38,16 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class AuthApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static Codec utf8 = Codec.javaSupported("utf-8");
+    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
-    private static final AuthApiControllerImpInterface imp = new AuthApiControllerImp();
-    private static final ObjectMapper mapper = createObjectMapper();
+    private final AuthApiControllerImpInterface imp;
+    private final ObjectMapper mapper;
 
-    private AuthApiController() {
+    @Inject
+    private AuthApiController(AuthApiControllerImp imp) {
+        this.imp = imp;
+        mapper = createObjectMapper();
     }
 
     private static ObjectMapper createObjectMapper() {
@@ -53,7 +59,7 @@ public class AuthApiController extends Controller {
 
 
     
-    static public Result login() throws IOException {
+    public Result login() throws IOException {
         JsonNode nodeanyAuthenticationCredential = request().body().asJson();
         AnyAuthenticationCredential anyAuthenticationCredential;
         if (nodeanyAuthenticationCredential != null) {
@@ -63,17 +69,17 @@ public class AuthApiController extends Controller {
         }
         try {
             JavaResponse<Void> obj = imp.login(anyAuthenticationCredential);
-            return new Status(obj.getStatus());
+            return Results.status(obj.getStatus());
         }
         catch (RestException restException) {
             if (Objects.isNull(restException.getRestError()))
             {
-                return new Status(restException.getStatus());
+                return Results.status(restException.getStatus());
             }
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, utf8);
+                return Results.status(restException.getStatus(), result, utf8);
             }
         }
     }

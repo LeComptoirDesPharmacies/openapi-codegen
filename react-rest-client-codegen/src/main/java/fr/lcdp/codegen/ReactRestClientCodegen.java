@@ -1,8 +1,12 @@
 package fr.lcdp.codegen;
 
+import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.parameters.Parameter;
+import io.swagger.v3.oas.models.parameters.RequestBody;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.SpringCodegen;
 import org.openapitools.codegen.languages.TypeScriptFetchClientCodegen;
+import org.openapitools.codegen.utils.ModelUtils;
 
 import java.io.File;
 import java.util.*;
@@ -63,5 +67,56 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
       return supportingFile.templateFile.equals("gitignore");
     });
     this.supportingFiles.add(new SupportingFile("custom-rrcc/gitignore.mustache", "", ".gitignore"));
+  }
+
+  @Override
+  public List<CodegenParameter> fromRequestBodyToFormParameters(RequestBody body, Set<String> imports) {
+    System.out.println("---------");
+
+        Schema schema = ModelUtils.getSchemaFromRequestBody(body);
+        schema = ModelUtils.getReferencedSchema(this.openAPI, schema);
+        if (schema.getProperties() != null && !schema.getProperties().isEmpty()) {
+          Map<String, Schema> properties = schema.getProperties();
+          for (Map.Entry<String, Schema> entry : properties.entrySet()) {
+            CodegenParameter codegenParameter = CodegenModelFactory.newInstance(CodegenModelType.PARAMETER);
+
+            // key => property name
+                // value => property schema
+                String collectionFormat = null;
+                Schema s = entry.getValue();
+                // array of schema
+                if (ModelUtils.isArraySchema(s)) {
+                  System.out.println(entry);
+                  s.getType()
+                }
+          }
+        }
+        List<CodegenParameter> parameters = super.fromRequestBodyToFormParameters(body, imports);
+
+        if (body != null) {
+            String contentType = this.getContentType(body);
+            Boolean isMultipart = contentType.toLowerCase(Locale.ROOT).startsWith("multipart");
+
+            if (isMultipart)
+            {
+                for (CodegenParameter parameter : parameters) {
+                    if (parameter.isListContainer && Objects.equals(parameter.baseType, "Blob") {
+                        parameter.isCollectionFormatMulti = true;
+                    }
+                }
+            }
+        }
+
+
+        return parameters;
+  }
+
+  @Override
+  public CodegenParameter fromParameter(Parameter parameter, Set<String> imports) {
+    System.out.println("############");
+    System.out.println(parameter.getExplode());
+    System.out.println(parameter.getName());
+
+    return super.fromParameter(parameter, imports);
   }
 }

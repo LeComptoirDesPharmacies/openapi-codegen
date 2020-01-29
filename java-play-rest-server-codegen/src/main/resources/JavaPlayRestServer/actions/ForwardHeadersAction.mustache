@@ -8,8 +8,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CompletionStage;
+import org.slf4j.LoggerFactory;
 
 public class ForwardHeadersAction extends Action<ForwardHeadersAction> {
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(ForwardHeadersAction.class);
+
     public CompletionStage<Result> call(Http.Context ctx) {
         List<String> headersToSaveInSession = Arrays.asList("authorization");
 
@@ -20,6 +23,11 @@ public class ForwardHeadersAction extends Action<ForwardHeadersAction> {
             }
         }
 
-        return delegate.call(ctx);
+        try {
+            return delegate.call(ctx);
+        } catch (Throwable throwable) {
+            LOG.error("Internal Error : ", throwable);
+            throw new RuntimeException(throwable);
+        }
     }
 }
