@@ -9,6 +9,7 @@ import feign.RequestLine;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
+import play.mvc.Results;
 import play.mvc.Http;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,8 @@ import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
+import javax.inject.Inject;
+import javax.inject.Singleton;
 {{#java8}}
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -53,18 +56,21 @@ import openapitools.OpenAPIUtils.ApiAction;
 public class {{classname}}Controller extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static Codec utf8 = Codec.javaSupported("utf-8");
+    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
     {{^controllerOnly}}
-    private static final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp = new {{classname}}ControllerImp();
+    private final {{classname}}ControllerImp{{#useInterfaces}}Interface{{/useInterfaces}} imp;
     {{/controllerOnly}}
-    private static final ObjectMapper mapper = createObjectMapper();
+    private final ObjectMapper mapper;
     {{#useBeanValidation}}
     private final Configuration configuration;
     {{/useBeanValidation}}
 
-    private {{classname}}Controller() {
+    @Inject
+    private {{classname}}Controller({{classname}}ControllerImp imp) {
+        this.imp = imp;
+        mapper = createObjectMapper();
         {{#useBeanValidation}}
         this.configuration = configuration;
         {{/useBeanValidation}}
@@ -85,7 +91,7 @@ public class {{classname}}Controller extends Controller {
     {{#vendorExtensions.x-restrict}}
     @Restrict({ {{#vendorExtensions.x-restrict.roles}}@Group(ClientRole.{{.}}){{^-last}}, {{/-last}}{{/vendorExtensions.x-restrict.roles}} })
     {{/vendorExtensions.x-restrict}}
-    static public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}{{#bodyParams}}throws IOException{{/bodyParams}}{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
+    public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}{{#bodyParams}}throws IOException{{/bodyParams}}{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
         {{#bodyParams}}
         {{^collectionFormat}}
         JsonNode node{{paramName}} = request().body().asJson();
@@ -300,12 +306,12 @@ public class {{classname}}Controller extends Controller {
                 return CompletableFuture.supplyAsync(() -> {
                     if (Objects.isNull(restException.getRestError()))
                     {
-                        return new Status(restException.getStatus());
+                        return Results.status(restException.getStatus());
                     }
                     else
                     {
                         JsonNode result = mapper.valueToTree(restException.getRestError());
-                        return new Status(restException.getStatus(), result, utf8);
+                        return Results.status(restException.getStatus(), result, utf8);
                     }
                 });
             }
@@ -318,14 +324,14 @@ public class {{classname}}Controller extends Controller {
         {{/supportAsync}}
         {{^isResponseFile}}
             JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, utf8);
+            return Results.status(obj.getStatus(), result, utf8);
         {{/isResponseFile}}
         {{#isResponseFile}}
-            return new Status(obj.getStatus(), obj.getContent(), defaultChunkSize);
+            return Results.status(obj.getStatus(), obj.getContent(), defaultChunkSize);
         {{/isResponseFile}}
         {{/returnType}}
         {{^returnType}}
-            return new Status(obj.getStatus());
+            return Results.status(obj.getStatus());
         {{/returnType}}
         {{#supportAsync}}
         });
@@ -335,12 +341,12 @@ public class {{classname}}Controller extends Controller {
         catch (RestException restException) {
             if (Objects.isNull(restException.getRestError()))
             {
-                return new Status(restException.getStatus());
+                return Results.status(restException.getStatus());
             }
             else
             {
                 JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, utf8);
+                return Results.status(restException.getStatus(), result, utf8);
             }
         }
         {{/supportAsync}}
