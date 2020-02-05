@@ -10,6 +10,7 @@ import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
 import play.mvc.Http;
+import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
@@ -70,24 +71,15 @@ public class AuthApiController extends Controller {
         }
         try {
             JavaResponse<String> obj = imp.login(credential);
-            JsonNode result = mapper.valueToTree(obj.getContent());
-            return Results.status(obj.getStatus(), result, utf8);
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return Results.status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return Results.status(restException.getStatus(), result, utf8);
-            }
+            return this.buildResult(restException.buildResponse());
         }
     }
 
     
-    public Result logout(Long sessionId)  {
+    public Result logout(Long sessionId) throws IOException {
         String valueauthorization = request().getHeader("authorization");
         String authorization;
         if (valueauthorization != null) {
@@ -97,18 +89,26 @@ public class AuthApiController extends Controller {
         }
         try {
             JavaResponse<Void> obj = imp.logout(sessionId, authorization);
-            return Results.status(obj.getStatus());
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return Results.status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return Results.status(restException.getStatus(), result, utf8);
-            }
+            return this.buildResult(restException.buildResponse());
         }
+    }
+
+    private Result buildResult(JavaResponse response)
+    {
+        if (Objects.isNull(response.getContent()))
+        {
+            return Results.status(response.getStatus());
+        }
+
+        if (response.getContent() instanceof InputStream)
+        {
+            return Results.status(response.getStatus(), (InputStream)response.getContent());
+        }
+
+        JsonNode result = mapper.valueToTree(response.getContent());
+        return Results.status(response.getStatus(), result, utf8);
     }
 }

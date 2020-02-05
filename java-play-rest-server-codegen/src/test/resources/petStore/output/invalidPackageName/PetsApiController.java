@@ -11,6 +11,7 @@ import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
 import play.mvc.Http;
+import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
@@ -60,26 +61,18 @@ public class PetsApiController extends Controller {
 
 
     
-    public Result createPets()  {
+    public Result createPets() throws IOException {
         try {
             JavaResponse<Void> obj = imp.createPets();
-            return Results.status(obj.getStatus());
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return Results.status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return Results.status(restException.getStatus(), result, utf8);
-            }
+            return this.buildResult(restException.buildResponse());
         }
     }
 
     
-    public Result listPets()  {
+    public Result listPets() throws IOException {
         String valuelimit = request().getQueryString("limit");
         Integer limit;
         if (valuelimit != null) {
@@ -89,39 +82,37 @@ public class PetsApiController extends Controller {
         }
         try {
             JavaResponse<List<Pet>> obj = imp.listPets(limit);
-            JsonNode result = mapper.valueToTree(obj.getContent());
-            return Results.status(obj.getStatus(), result, utf8);
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return Results.status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return Results.status(restException.getStatus(), result, utf8);
-            }
+            return this.buildResult(restException.buildResponse());
         }
     }
 
     
-    public Result showPetById(String petId)  {
+    public Result showPetById(String petId) throws IOException {
         try {
             JavaResponse<Pet> obj = imp.showPetById(petId);
-            JsonNode result = mapper.valueToTree(obj.getContent());
-            return Results.status(obj.getStatus(), result, utf8);
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return Results.status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return Results.status(restException.getStatus(), result, utf8);
-            }
+            return this.buildResult(restException.buildResponse());
         }
+    }
+
+    private Result buildResult(JavaResponse response)
+    {
+        if (Objects.isNull(response.getContent()))
+        {
+            return Results.status(response.getStatus());
+        }
+
+        if (response.getContent() instanceof InputStream)
+        {
+            return Results.status(response.getStatus(), (InputStream)response.getContent());
+        }
+
+        JsonNode result = mapper.valueToTree(response.getContent());
+        return Results.status(response.getStatus(), result, utf8);
     }
 }
