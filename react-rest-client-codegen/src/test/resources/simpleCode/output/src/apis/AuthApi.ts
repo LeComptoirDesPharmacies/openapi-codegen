@@ -1,5 +1,5 @@
-// tslint:disable
-// eslint-disable
+/* tslint:disable */
+/* eslint-disable */
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -37,7 +37,7 @@ export class AuthApi extends runtime.BaseAPI {
     /**
      * Create a new session
      */
-    async loginRaw(requestParameters: LoginRequest): Promise<runtime.ApiResponse<string>> {
+    async loginRaw(requestParameters: LoginRequest): Promise<runtime.ApiResponse<string | Blob>> {
         if (requestParameters.credential === null || requestParameters.credential === undefined) {
             throw new runtime.RequiredError('credential','Required parameter requestParameters.credential was null or undefined when calling login.');
         }
@@ -56,13 +56,19 @@ export class AuthApi extends runtime.BaseAPI {
             body: CredentialToJSON(requestParameters.credential),
         });
 
-        return new runtime.TextApiResponse(response) as any;
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.BlobApiResponse(response);
+        };
     }
 
     /**
      * Create a new session
      */
-    async login(requestParameters: LoginRequest): Promise<string> {
+    async login(requestParameters: LoginRequest): Promise<string | Blob> {
         const response = await this.loginRaw(requestParameters);
         return await response.value();
     }

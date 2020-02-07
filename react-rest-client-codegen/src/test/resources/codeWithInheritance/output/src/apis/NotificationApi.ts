@@ -1,5 +1,5 @@
-// tslint:disable
-// eslint-disable
+/* tslint:disable */
+/* eslint-disable */
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -34,7 +34,7 @@ export class NotificationApi extends runtime.BaseAPI {
     /**
      * Request all notifications
      */
-    async getNotificationsRaw(requestParameters: GetNotificationsRequest): Promise<runtime.ApiResponse<Array<NotificationSending>>> {
+    async getNotificationsRaw(requestParameters: GetNotificationsRequest): Promise<runtime.ApiResponse<Array<NotificationSending> | Blob>> {
         const queryParameters: runtime.HTTPQuery = {};
 
         if (requestParameters.number !== undefined) {
@@ -58,13 +58,19 @@ export class NotificationApi extends runtime.BaseAPI {
             query: queryParameters,
         });
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.BlobApiResponse(response);
+        };
     }
 
     /**
      * Request all notifications
      */
-    async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending>> {
+    async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending> | Blob> {
         const response = await this.getNotificationsRaw(requestParameters);
         return await response.value();
     }
