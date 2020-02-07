@@ -5,6 +5,11 @@ public class RestException extends RuntimeException {
 
     private Object restError;
 
+    public RestException(int status) {
+        this.status = status;
+        this.restError = null;
+    }
+
     public RestException(int status, Object restError) {
         this.status = status;
         this.restError = restError;
@@ -24,5 +29,10 @@ public class RestException extends RuntimeException {
 
     public void setRestError(Object error) {
         this.restError = error;
+    }
+
+    public JavaResponse buildResponse()
+    {
+        return new JavaResponse(status, restError);
     }
 }

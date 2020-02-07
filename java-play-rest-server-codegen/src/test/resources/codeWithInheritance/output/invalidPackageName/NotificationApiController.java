@@ -10,6 +10,7 @@ import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
 import play.mvc.Http;
+import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
@@ -59,7 +60,7 @@ public class NotificationApiController extends Controller {
 
 
     
-    public Result getNotifications()  {
+    public Result getNotifications() throws IOException {
         String valuenumber = request().getQueryString("number");
         Long number;
         if (valuenumber != null) {
@@ -83,19 +84,26 @@ public class NotificationApiController extends Controller {
         }
         try {
             JavaResponse<List<NotificationSending>> obj = imp.getNotifications(authorization, number, page);
-            JsonNode result = mapper.valueToTree(obj.getContent());
-            return Results.status(obj.getStatus(), result, utf8);
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return Results.status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return Results.status(restException.getStatus(), result, utf8);
-            }
+            return this.buildResult(restException.buildResponse());
         }
+    }
+
+    private Result buildResult(JavaResponse response)
+    {
+        if (Objects.isNull(response.getContent()))
+        {
+            return Results.status(response.getStatus());
+        }
+
+        if (response.getContent() instanceof InputStream)
+        {
+            return Results.status(response.getStatus(), (InputStream)response.getContent());
+        }
+
+        JsonNode result = mapper.valueToTree(response.getContent());
+        return Results.status(response.getStatus(), result, utf8);
     }
 }
