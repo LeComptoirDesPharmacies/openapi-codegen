@@ -49,6 +49,7 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
     super();
 
     library = FEIGN;
+    dateLibrary = "java8";
     feignVersion = FEIGN_10;
     testFolder = "";
     sourceFolder = "";

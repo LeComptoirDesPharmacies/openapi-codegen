@@ -269,7 +269,7 @@ public class Notification {
 
   public Notification addNotificationSendingsItem(NotificationSending notificationSendingsItem) {
     if (this.notificationSendings == null) {
-      this.notificationSendings = new ArrayList<NotificationSending>();
+      this.notificationSendings = new ArrayList<>();
     }
     this.notificationSendings.add(notificationSendingsItem);
     return this;
