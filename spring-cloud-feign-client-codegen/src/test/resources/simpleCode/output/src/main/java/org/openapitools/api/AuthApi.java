@@ -34,10 +34,12 @@ import java.util.Optional;
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
 public interface AuthApi {
 
+    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @ApiOperation(value = "Create a new session", nickname = "login", notes = "", response = String.class, tags={ "auth", })
     @ApiResponses(value = { 
         @ApiResponse(code = 200, message = "Session id created", response = String.class),
         @ApiResponse(code = 405, message = "Invalid input") })
+    */
     @RequestMapping(value = "/session",
         produces = "application/json", 
         consumes = "application/json",
@@ -45,10 +47,12 @@ public interface AuthApi {
     ResponseEntity<String> login(@ApiParam(value = "Credentials to use in order to create the session" ,required=true )  @Valid @RequestBody Credential credential);
 
 
+    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @ApiOperation(value = "Delete an existing session", nickname = "logout", notes = "", tags={ "auth", })
     @ApiResponses(value = { 
         @ApiResponse(code = 400, message = "Invalid ID supplied"),
         @ApiResponse(code = 404, message = "User not found") })
+    */
     @RequestMapping(value = "/session/{sessionId}",
         method = RequestMethod.DELETE)
     ResponseEntity<Void> logout(@ApiParam(value = "Session id to delete",required=true) @PathVariable("sessionId") Long sessionId,@ApiParam(value = "" ) @RequestHeader(value="authorization", required=false) String authorization);

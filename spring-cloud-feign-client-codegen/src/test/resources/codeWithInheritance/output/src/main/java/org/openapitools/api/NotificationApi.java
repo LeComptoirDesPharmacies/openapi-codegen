@@ -34,12 +34,14 @@ import java.util.Optional;
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
 public interface NotificationApi {
 
+    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @ApiOperation(value = "Request all notifications", nickname = "getNotifications", notes = "", response = NotificationSending.class, responseContainer = "List", tags={ "notification", })
     @ApiResponses(value = { 
         @ApiResponse(code = 200, message = "successful operation", response = NotificationSending.class, responseContainer = "List"),
         @ApiResponse(code = 400, message = "Invalid ID supplied"),
         @ApiResponse(code = 403, message = "Access denied"),
         @ApiResponse(code = 405, message = "User not found") })
+    */
     @RequestMapping(value = "/notification",
         produces = "application/json", 
         method = RequestMethod.GET)

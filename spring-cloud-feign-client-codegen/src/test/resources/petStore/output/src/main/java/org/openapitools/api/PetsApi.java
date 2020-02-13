@@ -35,30 +35,36 @@ import java.util.Optional;
 @RequestMapping("${openapi.swaggerPetstore.base-path:/v1}")
 public interface PetsApi {
 
+    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @ApiOperation(value = "Create a pet", nickname = "createPets", notes = "", tags={ "pets", })
     @ApiResponses(value = { 
         @ApiResponse(code = 201, message = "Null response"),
         @ApiResponse(code = 200, message = "unexpected error", response = Error.class) })
+    */
     @RequestMapping(value = "/pets",
         produces = "application/json", 
         method = RequestMethod.POST)
     ResponseEntity<Void> createPets();
 
 
+    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @ApiOperation(value = "List all pets", nickname = "listPets", notes = "", response = Pet.class, responseContainer = "List", tags={ "pets", })
     @ApiResponses(value = { 
         @ApiResponse(code = 200, message = "A paged array of pets", response = Pet.class, responseContainer = "List"),
         @ApiResponse(code = 200, message = "unexpected error", response = Error.class) })
+    */
     @RequestMapping(value = "/pets",
         produces = "application/json", 
         method = RequestMethod.GET)
     ResponseEntity<List<Pet>> listPets(@ApiParam(value = "How many items to return at one time (max 100)") @Valid @RequestParam(value = "limit", required = false) Integer limit);
 
 
+    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @ApiOperation(value = "Info for a specific pet", nickname = "showPetById", notes = "", response = Pet.class, tags={ "pets", })
     @ApiResponses(value = { 
         @ApiResponse(code = 200, message = "Expected response to a valid request", response = Pet.class),
         @ApiResponse(code = 200, message = "unexpected error", response = Error.class) })
+    */
     @RequestMapping(value = "/pets/{petId}",
         produces = "application/json", 
         method = RequestMethod.GET)
