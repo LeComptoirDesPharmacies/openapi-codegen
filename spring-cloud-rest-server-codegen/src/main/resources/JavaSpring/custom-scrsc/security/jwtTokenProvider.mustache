@@ -21,6 +21,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.X509EncodedKeySpec;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collection;
 import java.util.List;
@@ -56,11 +57,8 @@ public class JwtTokenProvider {
     public Authentication getAuthentication(String token) {
         Claims claims = getClaimsFromtoken(token);
         String clientId = (String)claims.get("id");
-        List<String> roles = (List)claims.get("roles");
-        Collection<GrantedAuthority> grantedAuthorities = roles
-                    .stream()
-                    .map(authority -> new SimpleGrantedAuthority("ROLE_"+authority))
-                    .collect(Collectors.toList());
+        String role = (String)claims.get("role");
+        Collection<GrantedAuthority> grantedAuthorities = Arrays.asList(new SimpleGrantedAuthority("ROLE_"+role));
         UserDetails userDetails = new User(clientId, "", grantedAuthorities);
         return new JsonWebTokenAuthentication(userDetails, token);
     }
