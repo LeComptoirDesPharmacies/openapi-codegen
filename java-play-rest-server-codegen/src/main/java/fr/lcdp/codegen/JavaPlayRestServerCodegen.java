@@ -75,6 +75,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     templateDir = "JavaPlayRestServer";
 
     additionalProperties.put("java8", true);
+    additionalProperties.put("dateLibrary", "java8");
     additionalProperties.put("jackson", "true");
 
     //Custom options for this generator
@@ -225,13 +226,6 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     supportingFiles.add(new SupportingFile("exceptions" + File.separator + "restException.mustache",
         utilsFolder,
         "RestException.java"));
-
-    additionalProperties.put("javaVersion", "1.8");
-    additionalProperties.put("jdk8", "true");
-    typeMapping.put("date", "LocalDate");
-    typeMapping.put("DateTime", "OffsetDateTime");
-    importMapping.put("LocalDate", "java.time.LocalDate");
-    importMapping.put("OffsetDateTime", "java.time.OffsetDateTime");
 
     importMapping.put("InputStream", "java.io.InputStream");
     typeMapping.put("file", "InputStream");
