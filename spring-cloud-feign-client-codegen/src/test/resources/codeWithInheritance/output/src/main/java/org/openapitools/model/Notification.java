@@ -10,8 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import org.openapitools.model.NotificationSending;
 import org.openapitools.jackson.nullable.JsonNullable;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
 
 /**
  * Notification
@@ -134,7 +132,7 @@ public class Notification   {
   private String content;
 
   @JsonProperty("notificationSendings")
-  @Valid
+  
   private List<NotificationSending> notificationSendings = null;
 
   public Notification name(NameEnum name) {
@@ -147,8 +145,6 @@ public class Notification   {
    * @return name
   */
   @ApiModelProperty(value = "Notification type")
-
-
   public NameEnum getName() {
     return name;
   }
@@ -167,8 +163,6 @@ public class Notification   {
    * @return readableName
   */
   @ApiModelProperty(value = "Human readable name")
-
-
   public String getReadableName() {
     return readableName;
   }
@@ -187,8 +181,6 @@ public class Notification   {
    * @return subject
   */
   @ApiModelProperty(value = "")
-
-
   public String getSubject() {
     return subject;
   }
@@ -207,8 +199,6 @@ public class Notification   {
    * @return content
   */
   @ApiModelProperty(value = "")
-
-
   public String getContent() {
     return content;
   }
@@ -235,9 +225,6 @@ public class Notification   {
    * @return notificationSendings
   */
   @ApiModelProperty(value = "")
-
-  @Valid
-
   public List<NotificationSending> getNotificationSendings() {
     return notificationSendings;
   }

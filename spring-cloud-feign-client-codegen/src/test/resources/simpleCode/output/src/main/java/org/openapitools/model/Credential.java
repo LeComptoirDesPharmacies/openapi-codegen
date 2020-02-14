@@ -6,8 +6,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.jackson.nullable.JsonNullable;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
 
 /**
  * Credential
@@ -30,8 +28,6 @@ public class Credential   {
    * @return login
   */
   @ApiModelProperty(value = "User e-mail")
-
-
   public String getLogin() {
     return login;
   }
@@ -50,8 +46,6 @@ public class Credential   {
    * @return password
   */
   @ApiModelProperty(value = "User password")
-
-
   public String getPassword() {
     return password;
   }

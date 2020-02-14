@@ -11,7 +11,6 @@ import io.swagger.annotations.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -22,19 +21,16 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.validation.Valid;
-import javax.validation.constraints.*;
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-@Validated
 @Api(value = "Auth", description = "the Auth API")
 public interface AuthApiWithUri {
 
     @RequestMapping(method = RequestMethod.POST)
-    ResponseEntity<String> login(URI baseUri, @ApiParam(value = "Credentials to use in order to create the session" ,required=true )  @Valid @RequestBody Credential credential);
+    ResponseEntity<String> login(URI baseUri, @ApiParam(value = "Credentials to use in order to create the session" ,required=true )   @RequestBody Credential credential);
 
 
     @RequestMapping(method = RequestMethod.DELETE)

@@ -11,7 +11,6 @@ import io.swagger.annotations.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -22,14 +21,11 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.validation.Valid;
-import javax.validation.constraints.*;
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-@Validated
 @Api(value = "Notification", description = "the Notification API")
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
 public interface NotificationApi {
@@ -45,6 +41,6 @@ public interface NotificationApi {
     @RequestMapping(value = "/notification",
         produces = "application/json", 
         method = RequestMethod.GET)
-    ResponseEntity<List<NotificationSending>> getNotifications(@ApiParam(value = "" ) @RequestHeader(value="authorization", required=false) String authorization,@Min(1L) @Max(10L) @ApiParam(value = "Number of notifications") @Valid @RequestParam(value = "number", required = false) Long number,@Min(1L) @Max(10L) @ApiParam(value = "Page number to search for") @Valid @RequestParam(value = "page", required = false) Long page);
+    ResponseEntity<List<NotificationSending>> getNotifications(@ApiParam(value = "" ) @RequestHeader(value="authorization", required=false) String authorization,@ApiParam(value = "Number of notifications")  @RequestParam(value = "number", required = false) Long number,@ApiParam(value = "Page number to search for")  @RequestParam(value = "page", required = false) Long page);
 
 }

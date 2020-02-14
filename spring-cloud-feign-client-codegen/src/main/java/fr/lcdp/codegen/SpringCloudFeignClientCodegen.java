@@ -46,6 +46,8 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
      */
     interfaceOnly = false;
     skipDefaultInterface = true;
+    // Do not use bean validation YET as oneOf merge the distinct objects together, resulting in exclusive required fields blocking the execution
+    this.setUseBeanValidation(false);
     this.setLibrary("spring-cloud");
   }
 

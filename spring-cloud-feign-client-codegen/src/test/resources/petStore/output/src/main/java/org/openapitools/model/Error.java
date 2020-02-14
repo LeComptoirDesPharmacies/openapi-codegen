@@ -6,8 +6,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.jackson.nullable.JsonNullable;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
 
 /**
  * Error
@@ -30,9 +28,6 @@ public class Error   {
    * @return code
   */
   @ApiModelProperty(required = true, value = "")
-  @NotNull
-
-
   public Integer getCode() {
     return code;
   }
@@ -51,9 +46,6 @@ public class Error   {
    * @return message
   */
   @ApiModelProperty(required = true, value = "")
-  @NotNull
-
-
   public String getMessage() {
     return message;
   }

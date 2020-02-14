@@ -12,7 +12,6 @@ import io.swagger.annotations.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -23,14 +22,11 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.validation.Valid;
-import javax.validation.constraints.*;
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-@Validated
 @Api(value = "Pets", description = "the Pets API")
 @RequestMapping("${openapi.swaggerPetstore.base-path:/v1}")
 public interface PetsApi {
@@ -56,7 +52,7 @@ public interface PetsApi {
     @RequestMapping(value = "/pets",
         produces = "application/json", 
         method = RequestMethod.GET)
-    ResponseEntity<List<Pet>> listPets(@ApiParam(value = "How many items to return at one time (max 100)") @Valid @RequestParam(value = "limit", required = false) Integer limit);
+    ResponseEntity<List<Pet>> listPets(@ApiParam(value = "How many items to return at one time (max 100)")  @RequestParam(value = "limit", required = false) Integer limit);
 
 
     /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
