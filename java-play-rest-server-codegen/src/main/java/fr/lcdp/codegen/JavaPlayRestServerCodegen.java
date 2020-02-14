@@ -1,6 +1,8 @@
 package fr.lcdp.codegen;
 
+import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.io.FilenameUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
@@ -12,6 +14,7 @@ import java.util.*;
 import java.io.File;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements BeanValidationFeatures {
 
@@ -385,6 +388,74 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   @Override
   public Map<String, Object> postProcessSupportingFileData(Map<String, Object> objs) {
     generateJSONSpecFile(objs);
+    fixPathShadowing(objs);
     return super.postProcessSupportingFileData(objs);
+  }
+
+  private void fixPathShadowing(Map<String, Object> objs)
+  {
+    // FIRST STEP : Sort APIs by tag order from openapi yaml
+    OpenAPI openAPI = (OpenAPI) objs.get("openAPI");
+
+    List<Tag> tags = Optional.ofNullable(openAPI.getTags())
+            .orElse(Collections.EMPTY_LIST);
+
+    List<String> orderedTags = tags.stream().map(Tag::getName).collect(Collectors.toList());
+
+    Map<String, Object> apiInfo = (Map<String, Object>) objs.get("apiInfo");
+    List<HashMap<String, Object>> apiList = (List<HashMap<String, Object>>) apiInfo.get("apis");
+
+    Collections.sort(apiList, new Comparator<HashMap<String, Object>>() {
+      @Override
+      public int compare(HashMap<String, Object> api1, HashMap<String, Object> api2) {
+         Integer indexOfApi1 = Optional.ofNullable(api1.get("baseName"))
+           .map(baseName -> orderedTags.indexOf(baseName))
+           .orElse(-1);
+         Integer indexOfApi2 = Optional.ofNullable(api2.get("baseName"))
+           .map(baseName -> orderedTags.indexOf(baseName))
+           .orElse(-1);
+        return Integer.compare(indexOfApi1, indexOfApi2);
+      }
+    });
+
+    // SECOND STEP : Sort OPERATIONS in APIs according to path parameters
+    // Sorted operations with static operations before the dynamic one
+    for (HashMap<String, Object> api : apiList) {
+        HashMap<String, Object> operations = (HashMap<String, Object>) api.get("operations");
+        List<CodegenOperation> operationList = (List<CodegenOperation>) operations.get("operation");
+
+        // Sort operations to avoid static routes shadowing
+        // ref: https://github.com/nikic/FastRoute/blob/master/src/DataGenerator/RegexBasedAbstract.php#L92-L101
+        Collections.sort(operationList, new Comparator<CodegenOperation>() {
+            @Override
+            public int compare(CodegenOperation one, CodegenOperation another) {
+              // Test equality first
+              if (one.path.equals(another.path))
+              {
+                return 0;
+              }
+
+              // First, check if path one is contained in path two
+              if (one.path.contains(another.path))
+              {
+                // Contained path should appear first
+                return -1;
+              }
+
+              // Check the reverse contain path
+              if (another.path.contains(one.path))
+              {
+                return 1;
+              }
+
+              // This should work as variables in path parameter are preceded with ':' and ':' is after classic letters
+              return one.path.compareTo(another.path);
+              // Another solution is to compare using haspathparams but it is less secured
+                /*if (one.getHasPathParams() && !another.getHasPathParams()) return 1;
+                if (!one.getHasPathParams() && another.getHasPathParams()) return -1;
+                return 0;*/
+            }
+        }.reversed()); // ATTENTION : WE HAVE REVERSED HERE
+    }
   }
 }
