@@ -10,8 +10,6 @@ import org.openapitools.model.LOrderNotificationSendingAllOf;
 import org.openapitools.model.Notification;
 import org.openapitools.model.NotificationSending;
 import org.openapitools.jackson.nullable.JsonNullable;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
 
 /**
  * LOrderNotificationSending
@@ -34,9 +32,6 @@ public class LOrderNotificationSending   {
    * @return notification
   */
   @ApiModelProperty(value = "")
-
-  @Valid
-
   public Notification getNotification() {
     return notification;
   }
@@ -55,9 +50,6 @@ public class LOrderNotificationSending   {
    * @return ad
   */
   @ApiModelProperty(value = "")
-
-  @Valid
-
   public LOrder getAd() {
     return ad;
   }

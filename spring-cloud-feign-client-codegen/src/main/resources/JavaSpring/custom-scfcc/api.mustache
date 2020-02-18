@@ -43,8 +43,8 @@ import reactor.core.publisher.Mono;
 {{#useBeanValidation}}
 import javax.validation.Valid;
 import javax.validation.constraints.*;
-import java.net.URI;
 {{/useBeanValidation}}
+import java.net.URI;
 import java.util.List;
 import java.util.Map;
 {{#jdk8-no-delegate}}
@@ -89,6 +89,7 @@ public interface {{classname}} {
 {{/jdk8-default-interface}}
 {{#operation}}
 
+    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     {{#virtualService}}
     @ApiVirtual
     {{/virtualService}}
@@ -108,6 +109,7 @@ public interface {{classname}} {
     {{/headerParams}}
     })
     {{/implicitHeaders}}
+    */
     @RequestMapping(value = "{{{path}}}",{{#singleContentTypes}}{{#hasProduces}}
         produces = "{{{vendorExtensions.x-accepts}}}", {{/hasProduces}}{{#hasConsumes}}
         consumes = "{{{vendorExtensions.x-contentType}}}",{{/hasConsumes}}{{/singleContentTypes}}{{^singleContentTypes}}{{#hasProduces}}

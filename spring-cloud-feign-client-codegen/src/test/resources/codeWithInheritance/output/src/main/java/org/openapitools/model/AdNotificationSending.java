@@ -10,8 +10,6 @@ import org.openapitools.model.AdNotificationSendingAllOf;
 import org.openapitools.model.Notification;
 import org.openapitools.model.NotificationSending;
 import org.openapitools.jackson.nullable.JsonNullable;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
 
 /**
  * AdNotificationSending
@@ -34,9 +32,6 @@ public class AdNotificationSending   {
    * @return notification
   */
   @ApiModelProperty(value = "")
-
-  @Valid
-
   public Notification getNotification() {
     return notification;
   }
@@ -55,9 +50,6 @@ public class AdNotificationSending   {
    * @return ad
   */
   @ApiModelProperty(value = "")
-
-  @Valid
-
   public Ad getAd() {
     return ad;
   }

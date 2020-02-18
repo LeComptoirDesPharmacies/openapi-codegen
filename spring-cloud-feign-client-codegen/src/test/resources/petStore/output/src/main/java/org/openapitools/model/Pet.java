@@ -6,8 +6,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.jackson.nullable.JsonNullable;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
 
 /**
  * Pet
@@ -33,9 +31,6 @@ public class Pet   {
    * @return id
   */
   @ApiModelProperty(required = true, value = "")
-  @NotNull
-
-
   public Long getId() {
     return id;
   }
@@ -54,9 +49,6 @@ public class Pet   {
    * @return name
   */
   @ApiModelProperty(required = true, value = "")
-  @NotNull
-
-
   public String getName() {
     return name;
   }
@@ -75,8 +67,6 @@ public class Pet   {
    * @return tag
   */
   @ApiModelProperty(value = "")
-
-
   public String getTag() {
     return tag;
   }
