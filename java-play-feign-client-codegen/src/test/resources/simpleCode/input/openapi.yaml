@@ -83,3 +83,6 @@ components:
         password:
           type: "string"
           description: "User password"
+        myDate:
+          type: string
+          format: date
