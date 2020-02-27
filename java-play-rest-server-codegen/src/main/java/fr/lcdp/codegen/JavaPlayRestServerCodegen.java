@@ -78,7 +78,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     templateDir = "JavaPlayRestServer";
 
     additionalProperties.put("java8", true);
-    additionalProperties.put("dateLibrary", "java8");
+    additionalProperties.put(DATE_LIBRARY, "java8");
     additionalProperties.put("jackson", "true");
 
     //Custom options for this generator

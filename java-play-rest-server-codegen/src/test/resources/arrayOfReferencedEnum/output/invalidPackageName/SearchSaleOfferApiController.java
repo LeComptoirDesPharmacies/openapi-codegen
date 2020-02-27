@@ -1,0 +1,97 @@
+package invalidPackageName;
+
+import invalidPackageName.SaleOfferStatus;
+
+import openapitools.JavaResponse;
+import openapitools.RestException;
+import feign.RequestLine;
+import play.api.mvc.Codec;
+import play.mvc.Controller;
+import play.mvc.Result;
+import play.mvc.Results;
+import play.mvc.Http;
+import java.io.InputStream;
+import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
+import java.util.Objects;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import javax.inject.Inject;
+import javax.inject.Singleton;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import java.io.File;
+import be.objectify.deadbolt.java.actions.Restrict;
+import be.objectify.deadbolt.java.actions.Group;
+import helpers.ClientRole;
+import actions.ForwardHeaders;
+import utils.RestContext;
+import invalidPackageName.impl.SearchSaleOfferApiControllerImp;
+import java.io.IOException;
+import java.util.stream.Collectors;
+import openapitools.OpenAPIUtils;
+import com.fasterxml.jackson.core.type.TypeReference;
+
+
+
+@ForwardHeaders
+public class SearchSaleOfferApiController extends Controller {
+
+    /** Same default static as play.mvc.Results **/
+    static String utf8 = "utf-8";
+    static int defaultChunkSize = 1024 * 8;
+
+    private final SearchSaleOfferApiControllerImpInterface imp;
+    private final ObjectMapper mapper;
+
+    @Inject
+    private SearchSaleOfferApiController(SearchSaleOfferApiControllerImp imp) {
+        this.imp = imp;
+        mapper = createObjectMapper();
+    }
+
+    private static ObjectMapper createObjectMapper() {
+      ObjectMapper mapper = new ObjectMapper();
+      mapper.registerModule(new JavaTimeModule());
+      mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+      return mapper;
+    }
+
+
+    
+    public Result getSaleOffers() throws IOException {
+        String[] stEqArray = request().queryString().get("st[eq]");
+        List<String> stEqList = OpenAPIUtils.parametersToList("multi", stEqArray);
+        List<SaleOfferStatus> stEq = new ArrayList<SaleOfferStatus>();
+        for (String curParam : stEqList) {
+            if (!curParam.isEmpty()) {
+                //noinspection UseBulkOperation
+                stEq.add(SaleOfferStatus.fromValue(curParam));
+            }
+        }
+        try {
+            JavaResponse<String> obj = imp.getSaleOffers(stEq);
+            return this.buildResult(obj);
+        }
+        catch (RestException restException) {
+            return this.buildResult(restException.buildResponse());
+        }
+    }
+
+    private Result buildResult(JavaResponse response)
+    {
+        if (Objects.isNull(response.getContent()))
+        {
+            return Results.status(response.getStatus());
+        }
+
+        if (response.getContent() instanceof InputStream)
+        {
+            return Results.status(response.getStatus(), (InputStream)response.getContent());
+        }
+
+        JsonNode result = mapper.valueToTree(response.getContent());
+        return Results.status(response.getStatus(), result, utf8);
+    }
+}
