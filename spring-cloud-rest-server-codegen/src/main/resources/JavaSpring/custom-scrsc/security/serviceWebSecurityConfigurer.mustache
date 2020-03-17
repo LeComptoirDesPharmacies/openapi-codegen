@@ -11,6 +11,8 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.http.SessionCreationPolicy;
 
+import java.util.StringJoiner;
+
 @Configuration
 public class {{classname}}WebSecurityConfigurer implements ServiceWebSecurityConfigurer {
 
@@ -26,10 +28,19 @@ public class {{classname}}WebSecurityConfigurer implements ServiceWebSecurityCon
           .authorizeRequests()
               .antMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}")
                   {{#vendorExtensions.x-restrict}}
-                  .hasAnyRole(
-                  {{#vendorExtensions.x-restrict.roles}}
-                      "{{.}}"{{^-last}}, {{/-last}}
-                  {{/vendorExtensions.x-restrict.roles}}
+                  .access(
+                      new StringJoiner(" and ")
+                      {{#vendorExtensions.x-restrict.roles}}
+                      {{#-first}}.add(hasAnyRole({{/-first}}
+                          "{{.}}"{{^-last}}, {{/-last}}
+                      {{#-last}})){{/-last}}
+                      {{/vendorExtensions.x-restrict.roles}}
+                      {{#vendorExtensions.x-restrict.capabilities}}
+                      {{#-first}}.add(hasAnyAuthority({{/-first}}
+                          "{{.}}"{{^-last}}, {{/-last}}
+                      {{#-last}})){{/-last}}
+                      {{/vendorExtensions.x-restrict.capabilities}}
+                    .toString()
                   )
                   {{/vendorExtensions.x-restrict}}
                   {{^vendorExtensions.x-restrict}}
@@ -39,4 +50,30 @@ public class {{classname}}WebSecurityConfigurer implements ServiceWebSecurityCon
           {{/operation}}
           {{/operations}};
     }
+
+    /** THE FOLLOWING CODE COME FROM ExpressionUrlAuthorizationConfigurer class **/
+    private static String hasAnyRole(String... authorities) {
+		String anyAuthorities = StringUtils.arrayToDelimitedString(authorities,
+				"','ROLE_");
+		return "hasAnyRole('ROLE_" + anyAuthorities + "')";
+	}
+
+	private static String hasRole(String role) {
+		Assert.notNull(role, "role cannot be null");
+		if (role.startsWith("ROLE_")) {
+			throw new IllegalArgumentException(
+					"role should not start with 'ROLE_' since it is automatically inserted. Got '"
+							+ role + "'");
+		}
+		return "hasRole('ROLE_" + role + "')";
+	}
+
+	private static String hasAuthority(String authority) {
+		return "hasAuthority('" + authority + "')";
+	}
+
+	private static String hasAnyAuthority(String... authorities) {
+		String anyAuthorities = StringUtils.arrayToDelimitedString(authorities, "','");
+		return "hasAnyAuthority('" + anyAuthorities + "')";
+	}
 }

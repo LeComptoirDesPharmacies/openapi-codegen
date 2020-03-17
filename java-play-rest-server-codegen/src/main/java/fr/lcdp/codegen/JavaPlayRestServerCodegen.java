@@ -1,9 +1,11 @@
 package fr.lcdp.codegen;
 
+
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.features.BeanValidationFeatures;
@@ -270,6 +272,116 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     return input.replace("\"", "\\\"");
   }
 
+  /**
+   * Default x-restrict is formatted as follow :
+   * x-restrict:
+   *  roles:
+   *   - R1
+   *   - R2
+   *  capabilities:
+   *   - C1
+   *   - C2
+   *
+   *   Check should be : Any(Role) AND Any(Capability)
+   *
+   *  Thus, to be compliant with Deadbolt syntax, we are going to transform this input to :
+   *   groups:
+   *   - {
+   *       "role" : R1,
+   *       "capability" : C1
+   *   }
+   *   - {
+   *       "role" : R1,
+   *       "capability" : C2
+   *   }
+   *   - {
+   *       "role" : R2,
+   *       "capability" : C1
+   *   }
+   *   - {
+   *       "role" : R2,
+   *       "capability" : C2
+   *   }
+   *
+   */
+  private void reformatRestrictExtension(Object xRestrict)
+  {
+    if (Objects.isNull(xRestrict))
+    {
+      return;
+    }
+
+    if (!(xRestrict instanceof Map))
+    {
+      throw new IllegalArgumentException("x-restrict should be a map with at least one field in 'roles' and 'capabilities'");
+    }
+
+    Map<String, Object> xRestrictMap = (Map<String, Object>) xRestrict;
+
+    Object restrictRoles = xRestrictMap.get("roles");
+    Object restrictCapabilities = xRestrictMap.get("capabilities");
+
+    if (Objects.isNull(restrictRoles) && Objects.isNull(restrictCapabilities))
+    {
+      throw new IllegalArgumentException("x-restrict should be a map with at least one field in 'roles' and 'capabilities'");
+    }
+
+    if (Objects.isNull(restrictRoles))
+    {
+      restrictRoles = new ArrayList<>();
+    }
+
+    if (Objects.isNull(restrictCapabilities))
+    {
+      restrictCapabilities = new ArrayList<>();
+    }
+
+    if (!(restrictRoles instanceof List))
+    {
+      throw new IllegalArgumentException("x-restrict : roles should be a list of string");
+    }
+    if (!(restrictCapabilities instanceof List))
+    {
+      throw new IllegalArgumentException("x-restrict : capabilities should be a list of string");
+    }
+
+    List<String> restrictRolesList = (List<String>) restrictRoles;
+    List<String> restrictCapabilitiesList = (List<String>) restrictCapabilities;
+
+    List<Map<String, String>> result = new ArrayList<>();
+
+    if (!restrictRolesList.isEmpty() && !restrictCapabilitiesList.isEmpty())
+    {
+      result = restrictRolesList.stream()
+              .flatMap(role -> restrictCapabilitiesList.stream()
+                      .map(capability -> {
+                        Map<String, String> group = new HashMap<>();
+                        group.put("role", role);
+                        group.put("capability", capability);
+                        return group;
+                      }))
+              .collect(Collectors.toList());
+    }
+    else if (!restrictRolesList.isEmpty()) {
+      result = restrictRolesList.stream()
+              .map(role -> {
+                  Map<String, String> group = new HashMap<>();
+                  group.put("role", role);
+                  return group;
+              }).collect(Collectors.toList());
+    }
+    else if (!restrictCapabilitiesList.isEmpty()) {
+      result = restrictCapabilitiesList.stream()
+              .map(capability -> {
+                  Map<String, String> group = new HashMap<>();
+                  group.put("capability", capability);
+                  return group;
+              }).collect(Collectors.toList());
+    }
+
+    xRestrictMap.put("groups", result);
+  }
+
   // FOLLOWING CODE COME FROM Java-Play-Framework standard generator
 
   @Override
@@ -374,6 +486,11 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             }
           }
         }
+      }
+
+      // Modify vendor extension restrict to be easier to process in mustache file
+      for (CodegenOperation operation : ops) {
+       reformatRestrictExtension(operation.vendorExtensions.get("x-restrict"));
       }
     }
 
