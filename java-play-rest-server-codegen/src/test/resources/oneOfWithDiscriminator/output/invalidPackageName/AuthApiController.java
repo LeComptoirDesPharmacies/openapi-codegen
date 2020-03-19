@@ -5,6 +5,7 @@ import invalidPackageName.AnyAuthenticationCredential;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import feign.RequestLine;
+import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -45,6 +46,8 @@ public class AuthApiController extends Controller {
     private final AuthApiControllerImpInterface imp;
     private final ObjectMapper mapper;
 
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(AuthApiController.class);
+
     @Inject
     private AuthApiController(AuthApiControllerImp imp) {
         this.imp = imp;
@@ -61,12 +64,19 @@ public class AuthApiController extends Controller {
 
     
     public Result login() throws IOException {
-        JsonNode nodeanyAuthenticationCredential = request().body().asJson();
-        AnyAuthenticationCredential anyAuthenticationCredential;
-        if (nodeanyAuthenticationCredential != null) {
-            anyAuthenticationCredential = mapper.readValue(nodeanyAuthenticationCredential.toString(), AnyAuthenticationCredential.class);
-        } else {
-            throw new IllegalArgumentException("'AnyAuthenticationCredential' parameter is required");
+        AnyAuthenticationCredential anyAuthenticationCredential = null;
+        try {
+            JsonNode nodeanyAuthenticationCredential = request().body().asJson();
+            if (nodeanyAuthenticationCredential != null) {
+                anyAuthenticationCredential = mapper.readValue(nodeanyAuthenticationCredential.toString(), AnyAuthenticationCredential.class);
+            } else {
+                throw new IllegalArgumentException("'AnyAuthenticationCredential' parameter is required");
+            }
+            
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
             JavaResponse<Void> obj = imp.login(anyAuthenticationCredential);

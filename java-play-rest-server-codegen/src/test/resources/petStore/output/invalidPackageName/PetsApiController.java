@@ -6,6 +6,7 @@ import invalidPackageName.Pet;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import feign.RequestLine;
+import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -46,6 +47,8 @@ public class PetsApiController extends Controller {
     private final PetsApiControllerImpInterface imp;
     private final ObjectMapper mapper;
 
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(PetsApiController.class);
+
     @Inject
     private PetsApiController(PetsApiControllerImp imp) {
         this.imp = imp;
@@ -63,6 +66,13 @@ public class PetsApiController extends Controller {
     
     public Result createPets() throws IOException {
         try {
+            // NOTHING TO DO
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
+        }
+        try {
             JavaResponse<Void> obj = imp.createPets();
             return this.buildResult(obj);
         }
@@ -73,12 +83,19 @@ public class PetsApiController extends Controller {
 
     
     public Result listPets() throws IOException {
-        String valuelimit = request().getQueryString("limit");
-        Integer limit;
-        if (valuelimit != null) {
-            limit = Integer.parseInt(valuelimit);
-        } else {
-            limit = null;
+        Integer limit = null;
+        try {
+            String valuelimit = request().getQueryString("limit");
+            if (valuelimit != null) {
+                limit = Integer.parseInt(valuelimit);
+            } else {
+                limit = null;
+            }
+            
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
             JavaResponse<List<Pet>> obj = imp.listPets(limit);
@@ -91,6 +108,13 @@ public class PetsApiController extends Controller {
 
     
     public Result showPetById(String petId) throws IOException {
+        try {
+            // NOTHING TO DO
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
+        }
         try {
             JavaResponse<Pet> obj = imp.showPetById(petId);
             return this.buildResult(obj);

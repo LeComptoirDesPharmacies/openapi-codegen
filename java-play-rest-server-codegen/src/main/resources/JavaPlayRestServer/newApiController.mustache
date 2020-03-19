@@ -6,6 +6,7 @@ package {{package}};
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import feign.RequestLine;
+import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -68,6 +69,8 @@ public class {{classname}}Controller extends Controller {
     private final Configuration configuration;
     {{/useBeanValidation}}
 
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger({{classname}}Controller.class);
+
     @Inject
     private {{classname}}Controller({{classname}}ControllerImp imp) {
         this.imp = imp;
@@ -94,154 +97,186 @@ public class {{classname}}Controller extends Controller {
     {{/vendorExtensions.x-restrict}}
     public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
         {{#bodyParams}}
-        {{^collectionFormat}}
-        JsonNode node{{paramName}} = request().body().asJson();
-        {{{dataType}}} {{paramName}};
-        if (node{{paramName}} != null) {
-            {{paramName}} = mapper.readValue(node{{paramName}}.toString(), {{#isContainer}}new TypeReference<{{{dataType}}}>(){}{{/isContainer}}{{^isContainer}}{{{dataType}}}.class{{/isContainer}});
-            {{#useBeanValidation}}
-            if (configuration.getBoolean("useInputBeanValidation")) {
-                {{#isListContainer}}
-                for ({{{items.baseType}}} curItem : {{paramName}}) {
-                    OpenAPIUtils.validate(curItem);
-                }
-                {{/isListContainer}}
-                {{#isMapContainer}}
-                for (Map.Entry<String, {{{items.baseType}}}> entry : {{paramName}}.entrySet()) {
-                    OpenAPIUtils.validate(entry.getValue());
-                }
-                {{/isMapContainer}}
-                {{^isContainer}}
-                OpenAPIUtils.validate({{paramName}});
-                {{/isContainer}}
-            }
-            {{/useBeanValidation}}
-        } else {
-            {{#required}}
-            throw new IllegalArgumentException("'{{baseName}}' parameter is required");
-            {{/required}}
-            {{^required}}
-            {{paramName}} = null;
-            {{/required}}
-        }
-        {{/collectionFormat}}
+        {{{dataType}}} {{paramName}} = null;
         {{/bodyParams}}
         {{#queryParams}}
-        {{#collectionFormat}}
-        String[] {{paramName}}Array = request().queryString().get("{{baseName}}");
-        {{#required}}
-        if ({{paramName}}Array == null) {
-            throw new IllegalArgumentException("'{{baseName}}' parameter is required");
-        }
-        {{/required}}
-        List<String> {{paramName}}List = OpenAPIUtils.parametersToList("{{collectionFormat}}", {{paramName}}Array);
-        {{{dataType}}} {{paramName}} = new Array{{{dataType}}}();
-        for (String curParam : {{paramName}}List) {
-            if (!curParam.isEmpty()) {
-                //noinspection UseBulkOperation
-                {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
-            }
-        }
-        {{/collectionFormat}}
-        {{^collectionFormat}}
-        String value{{paramName}} = request().getQueryString("{{baseName}}");
-        {{{dataType}}} {{paramName}};
-        if (value{{paramName}} != null) {
-            {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
-        } else {
-            {{#required}}
-            throw new IllegalArgumentException("'{{baseName}}' parameter is required");
-            {{/required}}
-            {{^required}}
-            {{paramName}} = {{>paramDefaultValue}};
-            {{/required}}
-        }
-        {{/collectionFormat}}
+        {{{dataType}}} {{paramName}} = null;
         {{/queryParams}}
         {{#formParams}}
         {{#isFile}}
         {{#isListContainer}}
-        List<{{{dataType}}}> {{paramName}} = request().body().asMultipartFormData().getFiles().stream().filter(fp -> fp.getKey().equals("{{baseName}}")).collect(Collectors.toList());
-        {{#required}}
-        if (({{paramName}}.isEmpty() || {{paramName}}.stream().allMatch(fp -> fp.getFile().length() == 0))) {
-            throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
-        }
-        {{/required}}
+        List<{{{dataType}}}> {{paramName}} = null;
         {{/isListContainer}}
         {{^isListContainer}}
-        {{{dataType}}} {{paramName}} = request().body().asMultipartFormData().getFile("{{baseName}}");
-        {{#required}}
-        if (({{paramName}} == null || ((File) {{paramName}}.getFile()).length() == 0)) {
-            throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
-        }
-        {{/required}}
+        {{{dataType}}} {{paramName}} = null;
         {{/isListContainer}}
         {{/isFile}}
         {{^isFile}}
-        {{#collectionFormat}}
-        String[] {{paramName}}Array = request().body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}");
-        {{#required}}
-        if ({{paramName}}Array == null) {
-            throw new IllegalArgumentException("'{{baseName}}' parameter is required");
-        }
-        {{/required}}
-        List<String> {{paramName}}List = OpenAPIUtils.parametersToList("{{collectionFormat}}", {{paramName}}Array);
-        {{{dataType}}} {{paramName}} = new Array{{{dataType}}}();
-        for (String curParam : {{paramName}}List) {
-            if (!curParam.isEmpty()) {
-                //noinspection UseBulkOperation
-                {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
-            }
-        }
-        {{/collectionFormat}}
-        {{^collectionFormat}}
-        String value{{paramName}} = (request().body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}"))[0];
-        {{{dataType}}} {{paramName}};
-        if (value{{paramName}} != null) {
-            {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
-        } else {
-            {{#required}}
-            throw new IllegalArgumentException("'{{baseName}}' parameter is required");
-            {{/required}}
-            {{^required}}
-            {{paramName}} = {{>paramDefaultValue}};
-            {{/required}}
-        }
-        {{/collectionFormat}}
+        {{{dataType}}} {{paramName}} = null;
         {{/isFile}}
         {{/formParams}}
         {{#headerParams}}
-        {{#collectionFormat}}
-        String[] {{paramName}}Array = request().headers().get("{{baseName}}");
-        {{#required}}
-        if ({{paramName}}Array == null) {
-            throw new IllegalArgumentException("'{{baseName}}' parameter is required");
-        }
-        {{/required}}
-        List<String> {{paramName}}List = OpenAPIUtils.parametersToList("{{collectionFormat}}", {{paramName}}Array);
-        {{{dataType}}} {{paramName}} = new Array{{{dataType}}}();
-        for (String curParam : {{paramName}}List) {
-            if (!curParam.isEmpty()) {
-                //noinspection UseBulkOperation
-                {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
-            }
-        }
-        {{/collectionFormat}}
-        {{^collectionFormat}}
-        String value{{paramName}} = request().getHeader("{{baseName}}");
-        {{{dataType}}} {{paramName}};
-        if (value{{paramName}} != null) {
-            {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
-        } else {
-            {{#required}}
-            throw new IllegalArgumentException("'{{baseName}}' parameter is required");
-            {{/required}}
-            {{^required}}
-            {{paramName}} = {{>paramDefaultValue}};
-            {{/required}}
-        }
-        {{/collectionFormat}}
+        {{{dataType}}} {{paramName}} = null;
         {{/headerParams}}
+        try {
+            {{#bodyParams}}
+            {{^collectionFormat}}
+            JsonNode node{{paramName}} = request().body().asJson();
+            if (node{{paramName}} != null) {
+                {{paramName}} = mapper.readValue(node{{paramName}}.toString(), {{#isContainer}}new TypeReference<{{{dataType}}}>(){}{{/isContainer}}{{^isContainer}}{{{dataType}}}.class{{/isContainer}});
+                {{#useBeanValidation}}
+                if (configuration.getBoolean("useInputBeanValidation")) {
+                    {{#isListContainer}}
+                    for ({{{items.baseType}}} curItem : {{paramName}}) {
+                        OpenAPIUtils.validate(curItem);
+                    }
+                    {{/isListContainer}}
+                    {{#isMapContainer}}
+                    for (Map.Entry<String, {{{items.baseType}}}> entry : {{paramName}}.entrySet()) {
+                        OpenAPIUtils.validate(entry.getValue());
+                    }
+                    {{/isMapContainer}}
+                    {{^isContainer}}
+                    OpenAPIUtils.validate({{paramName}});
+                    {{/isContainer}}
+                }
+                {{/useBeanValidation}}
+            } else {
+                {{#required}}
+                throw new IllegalArgumentException("'{{baseName}}' parameter is required");
+                {{/required}}
+                {{^required}}
+                {{paramName}} = null;
+                {{/required}}
+            }
+            {{/collectionFormat}}
+            {{/bodyParams}}
+            {{#queryParams}}
+            {{#collectionFormat}}
+            String[] {{paramName}}Array = request().queryString().get("{{baseName}}");
+            {{#required}}
+            if ({{paramName}}Array == null) {
+                throw new IllegalArgumentException("'{{baseName}}' parameter is required");
+            }
+            {{/required}}
+            List<String> {{paramName}}List = OpenAPIUtils.parametersToList("{{collectionFormat}}", {{paramName}}Array);
+            {{paramName}} = new Array{{{dataType}}}();
+            for (String curParam : {{paramName}}List) {
+                if (!curParam.isEmpty()) {
+                    //noinspection UseBulkOperation
+                    {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
+                }
+            }
+            {{/collectionFormat}}
+            {{^collectionFormat}}
+            String value{{paramName}} = request().getQueryString("{{baseName}}");
+            if (value{{paramName}} != null) {
+                {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
+            } else {
+                {{#required}}
+                throw new IllegalArgumentException("'{{baseName}}' parameter is required");
+                {{/required}}
+                {{^required}}
+                {{paramName}} = {{>paramDefaultValue}};
+                {{/required}}
+            }
+            {{/collectionFormat}}
+            {{/queryParams}}
+            {{#formParams}}
+            {{#isFile}}
+            {{#isListContainer}}
+            {{paramName}} = request().body().asMultipartFormData().getFiles().stream().filter(fp -> fp.getKey().equals("{{baseName}}")).collect(Collectors.toList());
+            {{#required}}
+            if (({{paramName}}.isEmpty() || {{paramName}}.stream().allMatch(fp -> fp.getFile().length() == 0))) {
+                throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
+            }
+            {{/required}}
+            {{/isListContainer}}
+            {{^isListContainer}}
+            {{paramName}} = request().body().asMultipartFormData().getFile("{{baseName}}");
+            {{#required}}
+            if (({{paramName}} == null || ((File) {{paramName}}.getFile()).length() == 0)) {
+                throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
+            }
+            {{/required}}
+            {{/isListContainer}}
+            {{/isFile}}
+            {{^isFile}}
+            {{#collectionFormat}}
+            String[] {{paramName}}Array = request().body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}");
+            {{#required}}
+            if ({{paramName}}Array == null) {
+                throw new IllegalArgumentException("'{{baseName}}' parameter is required");
+            }
+            {{/required}}
+            List<String> {{paramName}}List = OpenAPIUtils.parametersToList("{{collectionFormat}}", {{paramName}}Array);
+            {{paramName}} = new Array{{{dataType}}}();
+            for (String curParam : {{paramName}}List) {
+                if (!curParam.isEmpty()) {
+                    //noinspection UseBulkOperation
+                    {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
+                }
+            }
+            {{/collectionFormat}}
+            {{^collectionFormat}}
+            String value{{paramName}} = (request().body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}"))[0];
+            if (value{{paramName}} != null) {
+                {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
+            } else {
+                {{#required}}
+                throw new IllegalArgumentException("'{{baseName}}' parameter is required");
+                {{/required}}
+                {{^required}}
+                {{paramName}} = {{>paramDefaultValue}};
+                {{/required}}
+            }
+            {{/collectionFormat}}
+            {{/isFile}}
+            {{/formParams}}
+            {{#headerParams}}
+            {{#collectionFormat}}
+            String[] {{paramName}}Array = request().headers().get("{{baseName}}");
+            {{#required}}
+            if ({{paramName}}Array == null) {
+                throw new IllegalArgumentException("'{{baseName}}' parameter is required");
+            }
+            {{/required}}
+            List<String> {{paramName}}List = OpenAPIUtils.parametersToList("{{collectionFormat}}", {{paramName}}Array);
+            {{paramName}} = new Array{{{dataType}}}();
+            for (String curParam : {{paramName}}List) {
+                if (!curParam.isEmpty()) {
+                    //noinspection UseBulkOperation
+                    {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
+                }
+            }
+            {{/collectionFormat}}
+            {{^collectionFormat}}
+            String value{{paramName}} = request().getHeader("{{baseName}}");
+            if (value{{paramName}} != null) {
+                {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
+            } else {
+                {{#required}}
+                throw new IllegalArgumentException("'{{baseName}}' parameter is required");
+                {{/required}}
+                {{^required}}
+                {{paramName}} = {{>paramDefaultValue}};
+                {{/required}}
+            }
+            {{/collectionFormat}}
+            {{/headerParams}}
+            {{^bodyParams}}{{^queryParams}}{{^formParams}}{{^headerParams}}// NOTHING TO DO{{/headerParams}}{{/formParams}}{{/queryParams}}{{/bodyParams}}
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            {{^supportAsync}}
+            return Results.status(Http.Status.BAD_REQUEST);
+            {{/supportAsync}}
+            {{#supportAsync}}
+            return CompletableFuture.supplyAsync(() -> {
+                return Results.status(Http.Status.BAD_REQUEST);
+            }
+            {{/supportAsync}}
+        }
         {{^controllerOnly}}
         {{^supportAsync}}
         try {

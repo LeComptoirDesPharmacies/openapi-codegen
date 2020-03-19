@@ -5,6 +5,7 @@ import invalidPackageName.Credential;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import feign.RequestLine;
+import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -45,6 +46,8 @@ public class AuthApiController extends Controller {
     private final AuthApiControllerImpInterface imp;
     private final ObjectMapper mapper;
 
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(AuthApiController.class);
+
     @Inject
     private AuthApiController(AuthApiControllerImp imp) {
         this.imp = imp;
@@ -62,12 +65,19 @@ public class AuthApiController extends Controller {
     
     @Restrict({ @Group(ClientRole.ADMINISTRATOR), @Group(ClientRole.SELLER_BUYER) })
     public Result login() throws IOException {
-        JsonNode nodecredential = request().body().asJson();
-        Credential credential;
-        if (nodecredential != null) {
-            credential = mapper.readValue(nodecredential.toString(), Credential.class);
-        } else {
-            throw new IllegalArgumentException("'Credential' parameter is required");
+        Credential credential = null;
+        try {
+            JsonNode nodecredential = request().body().asJson();
+            if (nodecredential != null) {
+                credential = mapper.readValue(nodecredential.toString(), Credential.class);
+            } else {
+                throw new IllegalArgumentException("'Credential' parameter is required");
+            }
+            
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
             JavaResponse<String> obj = imp.login(credential);
@@ -80,12 +90,19 @@ public class AuthApiController extends Controller {
 
     
     public Result logout(Long sessionId) throws IOException {
-        String valueauthorization = request().getHeader("authorization");
-        String authorization;
-        if (valueauthorization != null) {
-            authorization = valueauthorization;
-        } else {
-            authorization = null;
+        String authorization = null;
+        try {
+            String valueauthorization = request().getHeader("authorization");
+            if (valueauthorization != null) {
+                authorization = valueauthorization;
+            } else {
+                authorization = null;
+            }
+            
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
             JavaResponse<Void> obj = imp.logout(sessionId, authorization);
