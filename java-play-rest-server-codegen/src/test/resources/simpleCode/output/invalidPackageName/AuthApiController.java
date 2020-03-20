@@ -63,7 +63,10 @@ public class AuthApiController extends Controller {
 
 
     
-    @Restrict({ @Group(ClientRole.ADMINISTRATOR), @Group(ClientRole.SELLER_BUYER) })
+    @Restrict({
+        @Group({ "ADMINISTRATOR" }), 
+        @Group({ "SELLER_BUYER" })
+    })
     public Result login() throws IOException {
         Credential credential = null;
         try {
