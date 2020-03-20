@@ -60,7 +60,10 @@ public class AuthApiController extends Controller {
 
 
     
-    @Restrict({ @Group(ClientRole.ADMINISTRATOR), @Group(ClientRole.SELLER_BUYER) })
+    @Restrict({
+        @Group({ "ADMINISTRATOR" }), 
+        @Group({ "SELLER_BUYER" })
+    })
     public Result login() throws IOException {
         JsonNode nodecredential = request().body().asJson();
         Credential credential;

@@ -24,7 +24,6 @@ import java.io.File;
 import be.objectify.deadbolt.java.actions.Restrict;
 import be.objectify.deadbolt.java.actions.Group;
 import helpers.ClientRole;
-import enums.FeatureEnum;
 import actions.ForwardHeaders;
 import utils.RestContext;
 import invalidPackageName.impl.AuthApiControllerImp;
@@ -60,10 +59,10 @@ public class AuthApiController extends Controller {
 
 
     
-        @Restrict({
-            @Group("PUB_READ"), 
-            @Group("PUB_WRITE")
-        })
+    @Restrict({
+        @Group({ "PUB_READ" }), 
+        @Group({ "PUB_WRITE" })
+    })
     public Result deleteRoute() throws IOException {
         try {
             JavaResponse<Void> obj = imp.deleteRoute();
@@ -75,10 +74,10 @@ public class AuthApiController extends Controller {
     }
 
     
-        @Restrict({
-            @Group("ADMINISTRATOR"), 
-            @Group("SELLER_BUYER")
-        })
+    @Restrict({
+        @Group({ "ADMINISTRATOR" }), 
+        @Group({ "SELLER_BUYER" })
+    })
     public Result getRoute() throws IOException {
         try {
             JavaResponse<String> obj = imp.getRoute();
@@ -90,12 +89,12 @@ public class AuthApiController extends Controller {
     }
 
     
-        @Restrict({
-            @Group("ADMINISTRATOR", "PUB_READ"), 
-            @Group("ADMINISTRATOR", "PUB_WRITE"), 
-            @Group("SELLER_BUYER", "PUB_READ"), 
-            @Group("SELLER_BUYER", "PUB_WRITE")
-        })
+    @Restrict({
+        @Group({ "ADMINISTRATOR", "PUB_READ" }), 
+        @Group({ "ADMINISTRATOR", "PUB_WRITE" }), 
+        @Group({ "SELLER_BUYER", "PUB_READ" }), 
+        @Group({ "SELLER_BUYER", "PUB_WRITE" })
+    })
     public Result postRoute() throws IOException {
         try {
             JavaResponse<String> obj = imp.postRoute();

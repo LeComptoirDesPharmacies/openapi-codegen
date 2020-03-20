@@ -10,6 +10,8 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.util.Assert;
+import org.springframework.util.StringUtils;
 
 import java.util.StringJoiner;
 
@@ -28,19 +30,13 @@ public class {{classname}}WebSecurityConfigurer implements ServiceWebSecurityCon
           .authorizeRequests()
               .antMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}")
                   {{#vendorExtensions.x-restrict}}
-                  .access(
-                      new StringJoiner(" and ")
-                      {{#vendorExtensions.x-restrict.roles}}
-                      {{#-first}}.add(hasAnyRole({{/-first}}
-                          "{{.}}"{{^-last}}, {{/-last}}
-                      {{#-last}})){{/-last}}
-                      {{/vendorExtensions.x-restrict.roles}}
-                      {{#vendorExtensions.x-restrict.capabilities}}
-                      {{#-first}}.add(hasAnyAuthority({{/-first}}
-                          "{{.}}"{{^-last}}, {{/-last}}
-                      {{#-last}})){{/-last}}
-                      {{/vendorExtensions.x-restrict.capabilities}}
-                    .toString()
+                  .access(new StringJoiner(" and ")
+                      {{#vendorExtensions.x-restrict.roles}}{{#-first}}.add(hasAnyRole({{/-first}}
+                        "{{.}}"{{^-last}}, {{/-last}}{{#-last}}
+                      )){{/-last}}{{/vendorExtensions.x-restrict.roles}}
+                      {{#vendorExtensions.x-restrict.capabilities}}{{#-first}}.add(hasAnyAuthority({{/-first}}
+                        "{{.}}"{{^-last}}, {{/-last}}{{#-last}}
+                      )){{/-last}}{{/vendorExtensions.x-restrict.capabilities}}.toString()
                   )
                   {{/vendorExtensions.x-restrict}}
                   {{^vendorExtensions.x-restrict}}
