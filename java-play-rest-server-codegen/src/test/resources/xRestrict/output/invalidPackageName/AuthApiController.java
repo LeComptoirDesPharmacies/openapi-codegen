@@ -4,6 +4,7 @@ package invalidPackageName;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import feign.RequestLine;
+import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -44,6 +45,8 @@ public class AuthApiController extends Controller {
     private final AuthApiControllerImpInterface imp;
     private final ObjectMapper mapper;
 
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(AuthApiController.class);
+
     @Inject
     private AuthApiController(AuthApiControllerImp imp) {
         this.imp = imp;
@@ -65,6 +68,13 @@ public class AuthApiController extends Controller {
     })
     public Result deleteRoute() throws IOException {
         try {
+            // NOTHING TO DO
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
+        }
+        try {
             JavaResponse<Void> obj = imp.deleteRoute();
             return this.buildResult(obj);
         }
@@ -79,6 +89,13 @@ public class AuthApiController extends Controller {
         @Group({ "SELLER_BUYER" })
     })
     public Result getRoute() throws IOException {
+        try {
+            // NOTHING TO DO
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
+        }
         try {
             JavaResponse<String> obj = imp.getRoute();
             return this.buildResult(obj);
@@ -96,6 +113,13 @@ public class AuthApiController extends Controller {
         @Group({ "SELLER_BUYER", "PUB_WRITE" })
     })
     public Result postRoute() throws IOException {
+        try {
+            // NOTHING TO DO
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
+        }
         try {
             JavaResponse<String> obj = imp.postRoute();
             return this.buildResult(obj);
