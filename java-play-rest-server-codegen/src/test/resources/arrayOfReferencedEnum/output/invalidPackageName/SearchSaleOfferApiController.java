@@ -5,6 +5,7 @@ import invalidPackageName.SaleOfferStatus;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import feign.RequestLine;
+import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -45,6 +46,8 @@ public class SearchSaleOfferApiController extends Controller {
     private final SearchSaleOfferApiControllerImpInterface imp;
     private final ObjectMapper mapper;
 
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(SearchSaleOfferApiController.class);
+
     @Inject
     private SearchSaleOfferApiController(SearchSaleOfferApiControllerImp imp) {
         this.imp = imp;
@@ -61,14 +64,22 @@ public class SearchSaleOfferApiController extends Controller {
 
     
     public Result getSaleOffers() throws IOException {
-        String[] stEqArray = request().queryString().get("st[eq]");
-        List<String> stEqList = OpenAPIUtils.parametersToList("multi", stEqArray);
-        List<SaleOfferStatus> stEq = new ArrayList<SaleOfferStatus>();
-        for (String curParam : stEqList) {
-            if (!curParam.isEmpty()) {
-                //noinspection UseBulkOperation
-                stEq.add(SaleOfferStatus.fromValue(curParam));
+        List<SaleOfferStatus> stEq = null;
+        try {
+            String[] stEqArray = request().queryString().get("st[eq]");
+            List<String> stEqList = OpenAPIUtils.parametersToList("multi", stEqArray);
+            stEq = new ArrayList<SaleOfferStatus>();
+            for (String curParam : stEqList) {
+                if (!curParam.isEmpty()) {
+                    //noinspection UseBulkOperation
+                    stEq.add(SaleOfferStatus.fromValue(curParam));
+                }
             }
+            
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
             JavaResponse<String> obj = imp.getSaleOffers(stEq);

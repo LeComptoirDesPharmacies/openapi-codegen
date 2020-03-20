@@ -5,6 +5,7 @@ import invalidPackageName.NotificationSending;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import feign.RequestLine;
+import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
@@ -45,6 +46,8 @@ public class NotificationApiController extends Controller {
     private final NotificationApiControllerImpInterface imp;
     private final ObjectMapper mapper;
 
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(NotificationApiController.class);
+
     @Inject
     private NotificationApiController(NotificationApiControllerImp imp) {
         this.imp = imp;
@@ -61,26 +64,33 @@ public class NotificationApiController extends Controller {
 
     
     public Result getNotifications() throws IOException {
-        String valuenumber = request().getQueryString("number");
-        Long number;
-        if (valuenumber != null) {
-            number = Long.parseLong(valuenumber);
-        } else {
-            number = null;
-        }
-        String valuepage = request().getQueryString("page");
-        Long page;
-        if (valuepage != null) {
-            page = Long.parseLong(valuepage);
-        } else {
-            page = null;
-        }
-        String valueauthorization = request().getHeader("authorization");
-        String authorization;
-        if (valueauthorization != null) {
-            authorization = valueauthorization;
-        } else {
-            authorization = null;
+        Long number = null;
+        Long page = null;
+        String authorization = null;
+        try {
+            String valuenumber = request().getQueryString("number");
+            if (valuenumber != null) {
+                number = Long.parseLong(valuenumber);
+            } else {
+                number = null;
+            }
+            String valuepage = request().getQueryString("page");
+            if (valuepage != null) {
+                page = Long.parseLong(valuepage);
+            } else {
+                page = null;
+            }
+            String valueauthorization = request().getHeader("authorization");
+            if (valueauthorization != null) {
+                authorization = valueauthorization;
+            } else {
+                authorization = null;
+            }
+            
+        } catch (IllegalArgumentException iae)
+        {
+            LOG.warn(iae.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
             JavaResponse<List<NotificationSending>> obj = imp.getNotifications(authorization, number, page);
