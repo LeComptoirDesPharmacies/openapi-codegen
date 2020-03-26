@@ -22,6 +22,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.MapperFeature;
 import java.io.File;
 import be.objectify.deadbolt.java.actions.Restrict;
 import be.objectify.deadbolt.java.actions.Group;
@@ -56,8 +57,11 @@ public class SearchSaleOfferApiController extends Controller {
 
     private static ObjectMapper createObjectMapper() {
       ObjectMapper mapper = new ObjectMapper();
+
+
       mapper.registerModule(new JavaTimeModule());
       mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+      mapper.disable(MapperFeature.ALLOW_COERCION_OF_SCALARS);
       return mapper;
     }
 
@@ -76,9 +80,10 @@ public class SearchSaleOfferApiController extends Controller {
                 }
             }
             
-        } catch (IllegalArgumentException iae)
+        } catch (Exception e)
         {
-            LOG.warn(iae.getMessage());
+            // An exception occured while decoding input parameters
+            LOG.warn(e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
