@@ -50,9 +50,20 @@ export class BaseAPI {
         if (response.status >= 200 && response.status < 300) {
             return response;
         }
+        // Response contain an error alike Http Code
         return response.text().then(err => {
-            const parsedERROR = JSON.parse(err);
-            throw parsedERROR;
+            try {
+                // Try to get custom error code/message from response body
+                const parsedERROR = JSON.parse(err);
+                throw parsedERROR;
+            } catch (e) {
+                // If response body is not a valid JSON String
+                // Build a custom error object from HTTP code/message
+                throw {
+                    code: response.status,
+                    message: response.statusText
+                }
+            }
         });
     }
 
