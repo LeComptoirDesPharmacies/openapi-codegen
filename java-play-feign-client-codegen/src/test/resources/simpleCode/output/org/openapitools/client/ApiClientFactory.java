@@ -1,8 +1,8 @@
 package org.openapitools.client;
 
 import java.util.Map;
-import controllers.auth.HttpBearerAuth;
-import controllers.custom.VersionRequestInterceptor;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.custom.VersionRequestInterceptor;
 import play.Play;
 import play.mvc.Http;
 import utils.RestContext;

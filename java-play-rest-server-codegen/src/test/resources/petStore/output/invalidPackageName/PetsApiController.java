@@ -30,7 +30,6 @@ import be.objectify.deadbolt.java.actions.Group;
 import helpers.ClientRole;
 import actions.ForwardHeaders;
 import utils.RestContext;
-import invalidPackageName.impl.PetsApiControllerImp;
 import java.io.IOException;
 import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
