@@ -10,6 +10,11 @@ import org.openapitools.codegen.*;
 import org.openapitools.codegen.config.GlobalSettings;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.features.BeanValidationFeatures;
+import org.openapitools.codegen.meta.features.DocumentationFeature;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import static org.openapitools.codegen.utils.OnceLogger.once;
 import static org.openapitools.codegen.utils.StringUtils.camelize;
 
 import java.nio.file.Paths;
@@ -20,6 +25,8 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements BeanValidationFeatures {
+
+  private static final Logger LOGGER = LoggerFactory.getLogger(JavaPlayRestServerCodegen.class);
 
   protected String apiVersion = "1.0.0";
   protected String confFolder = "conf";
@@ -74,6 +81,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
   public JavaPlayRestServerCodegen() {
     super();
+
+    modifyFeatureSet(features -> features.includeDocumentationFeatures(DocumentationFeature.Readme));
 
     apiDocPath = "controllers";
     sourceFolder = "/";
@@ -454,6 +463,10 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   @Override
   public Map<String, Object> postProcessOperationsWithModels(Map<String, Object> objs, List<Object> allModels) {
     Map<String, Object> operations = (Map<String, Object>) objs.get("operations");
+
+    // TODO: 5.0: Remove the camelCased vendorExtension below and ensure templates use the newer property naming.
+    once(LOGGER).warn("4.3.0 has deprecated the use of vendor extensions which don't follow lower-kebab casing standards with x- prefix.");
+
     if (operations != null) {
       List<CodegenOperation> ops = (List<CodegenOperation>) operations.get("operation");
       for (CodegenOperation operation : ops) {
@@ -480,10 +493,12 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
         if (operation.returnType != null) {
           if (operation.returnType.equals("Boolean")) {
-            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "true");
+            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "true");  // TODO: 5.0 Remove
+            operation.vendorExtensions.put("x-missing-return-info-if-needed", "true");
           }
           if (operation.returnType.equals("BigDecimal")) {
-            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "1.0");
+            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "1.0");  // TODO: 5.0 Remove
+            operation.vendorExtensions.put("x-missing-return-info-if-needed", "1.0");
           }
           if (operation.returnType.startsWith("List")) {
             String rt = operation.returnType;

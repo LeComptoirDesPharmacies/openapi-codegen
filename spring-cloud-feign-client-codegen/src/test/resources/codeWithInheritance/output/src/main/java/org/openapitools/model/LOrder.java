@@ -6,12 +6,14 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.jackson.nullable.JsonNullable;
+import javax.validation.Valid;
+import javax.validation.constraints.*;
 
 /**
  * LOrder
  */
 
-public class LOrder   {
+public class LOrder {
   @JsonProperty("reference")
   private String reference;
 
@@ -25,6 +27,8 @@ public class LOrder   {
    * @return reference
   */
   @ApiModelProperty(value = "")
+
+
   public String getReference() {
     return reference;
   }
@@ -72,4 +76,3 @@ public class LOrder   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

@@ -45,13 +45,7 @@ import {
  * @export
  * @interface AdNotificationSending
  */
-export interface AdNotificationSending {
-    /**
-     * 
-     * @type {Notification}
-     * @memberof AdNotificationSending
-     */
-    notification?: Notification;
+export interface AdNotificationSending extends NotificationSending {
     /**
      * 
      * @type {Ad}
@@ -69,8 +63,7 @@ export function AdNotificationSendingFromJSONTyped(json: any, ignoreDiscriminato
         return json;
     }
     return {
-        
-        'notification': !exists(json, 'notification') ? undefined : NotificationFromJSON(json['notification']),
+        ...NotificationSendingFromJSONTyped(json, ignoreDiscriminator),
         'ad': !exists(json, 'ad') ? undefined : AdFromJSON(json['ad']),
     };
 }
@@ -83,8 +76,7 @@ export function AdNotificationSendingToJSON(value?: AdNotificationSending | null
         return null;
     }
     return {
-        
-        'notification': NotificationToJSON(value.notification),
+        ...NotificationSendingToJSON(value),
         'ad': AdToJSON(value.ad),
     };
 }

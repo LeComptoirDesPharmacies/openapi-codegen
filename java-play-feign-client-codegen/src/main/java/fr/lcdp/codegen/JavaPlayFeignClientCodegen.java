@@ -74,6 +74,8 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
     removeSuportingFile("gradle-wrapper.jar");
     removeSuportingFile("git_push.sh.mustache");
     removeSuportingFile("gitignore.mustache");
+    removeSuportingFile("ServerVariable.mustache");
+    removeSuportingFile("ServerConfiguration.mustache");
 
     // Replace default ApiClient.mustache with ours
 	String invokerFolder = (this.sourceFolder + '/' + this.invokerPackage).replace(".", "/");

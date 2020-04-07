@@ -7,12 +7,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.model.Notification;
 import org.openapitools.jackson.nullable.JsonNullable;
+import javax.validation.Valid;
+import javax.validation.constraints.*;
 
 /**
  * NotificationSending
  */
 
-public class NotificationSending   {
+public class NotificationSending {
   @JsonProperty("notification")
   private Notification notification;
 
@@ -26,6 +28,9 @@ public class NotificationSending   {
    * @return notification
   */
   @ApiModelProperty(value = "")
+
+  @Valid
+
   public Notification getNotification() {
     return notification;
   }
@@ -73,4 +78,3 @@ public class NotificationSending   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

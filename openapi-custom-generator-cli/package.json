@@ -31,6 +31,6 @@
   ],
   "devDependencies": {},
   "dependencies": {
-    "@openapitools/openapi-generator-cli": "1.0.8-4.2.2"
+    "@openapitools/openapi-generator-cli": "1.0.12-4.3.0"
   }
 }
