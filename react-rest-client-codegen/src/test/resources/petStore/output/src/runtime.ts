@@ -52,10 +52,10 @@ export class BaseAPI {
         }
         // Response contain an error alike Http Code
         return response.text().then(err => {
+            let parsedERROR;
             try {
                 // Try to get custom error code/message from response body
-                const parsedERROR = JSON.parse(err);
-                throw parsedERROR;
+                parsedERROR = JSON.parse(err);
             } catch (e) {
                 // If response body is not a valid JSON String
                 // Build a custom error object from HTTP code/message
@@ -64,6 +64,7 @@ export class BaseAPI {
                     message: response.statusText
                 }
             }
+            throw parsedERROR;
         });
     }
 
