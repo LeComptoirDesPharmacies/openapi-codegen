@@ -7,7 +7,6 @@ import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.openapitools.codegen.*;
-import org.openapitools.codegen.config.GlobalSettings;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.features.BeanValidationFeatures;
 import org.openapitools.codegen.meta.features.DocumentationFeature;
@@ -33,15 +32,11 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   protected String publicFolder = "public";
 
   // Flags from standard Java Play Framework
-  public static final String RESOURCES_ONLY = "resourcesOnly";
-  public static final String SOURCES_ONLY = "sourcesOnly";
   public static final String CONTROLLER_ONLY = "controllerOnly";
   public static final String USE_INTERFACES = "useInterfaces";
   public static final String HANDLE_EXCEPTIONS = "handleExceptions";
   public static final String WRAP_CALLS = "wrapCalls";
   public static final String USE_SWAGGER_UI = "useSwaggerUI";
-  protected boolean resourcesOnly = false;
-  protected boolean sourcesOnly = false;
   protected boolean controllerOnly = false;
   protected boolean useInterfaces = true;
   protected boolean useBeanValidation = false;
@@ -99,9 +94,6 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     additionalProperties.put("dateLibrary", "java8");
 
     //Custom options for this generator
-    cliOptions.add(createBooleanCliWithDefault(RESOURCES_ONLY, "Whether to generate only resources.", resourcesOnly));
-    cliOptions.add(createBooleanCliWithDefault(SOURCES_ONLY, "Whether to generate only sources.", sourcesOnly));
-
     cliOptions.add(createBooleanCliWithDefault(CONTROLLER_ONLY, "Whether to generate only API interface stubs without the server files.", controllerOnly));
     cliOptions.add(createBooleanCliWithDefault(USE_BEANVALIDATION, "Use BeanValidation API annotations", useBeanValidation));
     cliOptions.add(createBooleanCliWithDefault(USE_INTERFACES, "Makes the controllerImp implements an interface to facilitate automatic completion when updating from version x to y of your spec", useInterfaces));
@@ -125,17 +117,6 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
     // Remove API test templates
     apiTestTemplateFiles.clear();
-
-    // Ours flags
-    if (additionalProperties.containsKey(RESOURCES_ONLY)) {
-      resourcesOnly = convertPropertyToBoolean(RESOURCES_ONLY);
-    }
-    writePropertyBack(RESOURCES_ONLY, resourcesOnly);
-
-    if (additionalProperties.containsKey(SOURCES_ONLY)) {
-      sourcesOnly = convertPropertyToBoolean(SOURCES_ONLY);
-    }
-    writePropertyBack(SOURCES_ONLY, sourcesOnly);
 
     // Flags from standard generator
     if (additionalProperties.containsKey(CONTROLLER_ONLY)) {
@@ -194,78 +175,72 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
      * class
      */
 
-    if (!sourcesOnly)
-    {
-      /**
-       * Supporting Files.  You can write single files for the generator with the
-       * entire object tree available.  If the input file has a suffix of `.mustache
-       * it will be processed by the template engine.  Otherwise, it will be copied
-       */
-      // Root folder
-      supportingFiles.add(new SupportingFile("README.mustache",
-              "", "README"));
-      supportingFiles.add(new SupportingFile("LICENSE.mustache",
-              "", "LICENSE"));
+    apiTemplateFiles.put(
+            "newApiController.mustache",   // the template to use
+            "Controller.java");       // the extension for each file to write
 
-      //Conf folder
-      supportingFiles.add(new SupportingFile("conf/logback.mustache",
-              confFolder,
-              "logback.xml"));
-      supportingFiles.add(new SupportingFile("conf/application.mustache",
-              confFolder,
-              moduleName + ".conf"));
-      supportingFiles.add(new SupportingFile("conf/routes.mustache",   // the input template or file
-              confFolder,                                                       // the destination folder, relative `outputFolder`
-              moduleName + ".routes"));                                  // the output file
+    apiTemplateFiles.put(
+            "newApiInterface.mustache",   // the template to use
+            "ControllerImpInterface.java");       // the extension for each file to write
 
-      //App/Controllers
-      supportingFiles.add(new SupportingFile("openapi.mustache",
-              publicFolder,
-              "openapi.json"));
-    }
+    /**
+     * Supporting Files.  You can write single files for the generator with the
+     * entire object tree available.  If the input file has a suffix of `.mustache
+     * it will be processed by the template engine.  Otherwise, it will be copied
+     */
+    // Root folder
+    supportingFiles.add(new SupportingFile("README.mustache",
+            "", "README"));
+    supportingFiles.add(new SupportingFile("LICENSE.mustache",
+            "", "LICENSE"));
 
-    if (!resourcesOnly) {
-      apiTemplateFiles.put(
-              "newApiController.mustache",   // the template to use
-              "Controller.java");       // the extension for each file to write
+    //Conf folder
+    supportingFiles.add(new SupportingFile("conf/logback.mustache",
+            confFolder,
+            "logback.xml"));
+    supportingFiles.add(new SupportingFile("conf/application.mustache",
+            confFolder,
+            moduleName + ".conf"));
+    supportingFiles.add(new SupportingFile("conf/routes.mustache",   // the input template or file
+            confFolder,                                                       // the destination folder, relative `outputFolder`
+            moduleName + ".routes"));                                  // the output file
 
-      apiTemplateFiles.put(
-              "newApiInterface.mustache",   // the template to use
-              "ControllerImpInterface.java");       // the extension for each file to write
+    // App/Utils folder
+    supportingFiles.add(new SupportingFile("openapiUtils.mustache",
+            "openapitools",
+            "OpenAPIUtils.java"));
+    //App/Controllers
+    supportingFiles.add(new SupportingFile("openapi.mustache",
+            publicFolder,
+            "openapi.json"));
 
-      // App/Utils folder
-      supportingFiles.add(new SupportingFile("openapiUtils.mustache",
-              "openapitools",
-              "OpenAPIUtils.java"));
+    String apiFolder = Locale.ROOT + this.sourceFolder + File.separator + this.apiPackage().replace('.', File.separatorChar);
+    supportingFiles.add(new SupportingFile("apiDocController.mustache",
+            apiFolder,
+            "ApiDocController.java"));
+    supportingFiles.add(new SupportingFile("assetsController.mustache",
+            apiFolder,
+            "Assets.scala"));
 
-      String apiFolder = Locale.ROOT + this.sourceFolder + File.separator + this.apiPackage().replace('.', File.separatorChar);
-      supportingFiles.add(new SupportingFile("apiDocController.mustache",
-              apiFolder,
-              "ApiDocController.java"));
-      supportingFiles.add(new SupportingFile("assetsController.mustache",
-              apiFolder,
-              "Assets.scala"));
+    // Add Forward Headers
+    String actionsFolder = Locale.ROOT + this.sourceFolder + File.separator + "actions";
+    supportingFiles.add(new SupportingFile("actions/ForwardHeaders.mustache",
+        actionsFolder,
+        "ForwardHeaders.java"));
 
-      // Add Forward Headers
-      String actionsFolder = Locale.ROOT + this.sourceFolder + File.separator + "actions";
-      supportingFiles.add(new SupportingFile("actions/ForwardHeaders.mustache",
-              actionsFolder,
-              "ForwardHeaders.java"));
+    supportingFiles.add(new SupportingFile("actions/ForwardHeadersAction.mustache",
+        actionsFolder,
+        "ForwardHeadersAction.java"));
 
-      supportingFiles.add(new SupportingFile("actions/ForwardHeadersAction.mustache",
-              actionsFolder,
-              "ForwardHeadersAction.java"));
+    // Add OpenApiTools Utility class
+    String utilsFolder = Locale.ROOT + this.sourceFolder + File.separator + "openapitools";
+    supportingFiles.add(new SupportingFile("javaResponse.mustache",
+        utilsFolder,
+        "JavaResponse.java"));
 
-      // Add OpenApiTools Utility class
-      String utilsFolder = Locale.ROOT + this.sourceFolder + File.separator + "openapitools";
-      supportingFiles.add(new SupportingFile("javaResponse.mustache",
-              utilsFolder,
-              "JavaResponse.java"));
-
-      supportingFiles.add(new SupportingFile("exceptions" + File.separator + "restException.mustache",
-              utilsFolder,
-              "RestException.java"));
-    }
+    supportingFiles.add(new SupportingFile("exceptions" + File.separator + "restException.mustache",
+        utilsFolder,
+        "RestException.java"));
 
     importMapping.put("InputStream", "java.io.InputStream");
     typeMapping.put("file", "InputStream");
