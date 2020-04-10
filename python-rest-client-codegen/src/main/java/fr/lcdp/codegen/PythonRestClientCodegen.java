@@ -47,27 +47,30 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         this.modelTemplateFiles.clear();
         this.modelTestTemplateFiles.clear();
         // remove unused files
-        this.removeSuportingFile("model.mustache");
-        this.removeSuportingFile("model_test.mustache");
-        this.removeSuportingFile("__init__model.mustache");
-        this.removeSuportingFile("gitignore.mustache");
-        this.removeSuportingFile("git_push.sh.mustache");
-        this.removeSuportingFile("gitlab-ci.mustache");
-        this.removeSuportingFile("tox.mustache");
-        this.removeSuportingFile("travis.mustache");
+        this.removeSupportingFile("model.mustache");
+        this.removeSupportingFile("model_test.mustache");
+        this.removeSupportingFile("__init__model.mustache");
+        this.removeSupportingFile("gitignore.mustache");
+        this.removeSupportingFile("git_push.sh.mustache");
+        this.removeSupportingFile("gitlab-ci.mustache");
+        this.removeSupportingFile("tox.mustache");
+        this.removeSupportingFile("travis.mustache");
         this.supportingFiles.add(new SupportingFile("lcdp/testapi.mustache", packagePath(), "testapi.py"));
         // Change api_client.mustache file
-        this.removeSuportingFile("api_client.mustache");
+        this.removeSupportingFile("api_client.mustache");
         this.supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", packagePath(), "api_client.py"));
         // Change rest.mustache file
-        this.removeSuportingFile("rest.mustache");
+        this.removeSupportingFile("rest.mustache");
         this.supportingFiles.add(new SupportingFile("lcdp/rest.mustache", packagePath(), "rest.py"));
         //Change api file
         this.apiTemplateFiles.remove("api.mustache");
         this.apiTemplateFiles.put("lcdp/api.mustache", ".py");
+        // Change __init__package.mustache file
+        this.removeSupportingFile("__init__package.mustache");
+        this.supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
     }
 
-    private void removeSuportingFile(String templateName)
+    private void removeSupportingFile(String templateName)
     {
         supportingFiles.removeIf(supportingFile -> {
             return supportingFile.templateFile.equals(templateName);
