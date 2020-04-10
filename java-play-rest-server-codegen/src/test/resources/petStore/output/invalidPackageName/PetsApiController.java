@@ -28,7 +28,6 @@ import java.io.File;
 import be.objectify.deadbolt.java.actions.Restrict;
 import be.objectify.deadbolt.java.actions.Group;
 import helpers.ClientRole;
-import actions.ForwardHeaders;
 import utils.RestContext;
 import java.io.IOException;
 import java.util.stream.Collectors;
@@ -36,8 +35,8 @@ import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+@actions.ForwardHeader
 
-@ForwardHeaders
 public class PetsApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/

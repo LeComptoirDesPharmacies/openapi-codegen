@@ -37,12 +37,14 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   public static final String HANDLE_EXCEPTIONS = "handleExceptions";
   public static final String WRAP_CALLS = "wrapCalls";
   public static final String USE_SWAGGER_UI = "useSwaggerUI";
+  public static final String ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS = "additionalControllerTypeAnnotations";
   protected boolean controllerOnly = false;
   protected boolean useInterfaces = true;
   protected boolean useBeanValidation = false;
   protected boolean handleExceptions = false;
   protected boolean wrapCalls = false;
   protected boolean useSwaggerUI = true;
+  protected List<String> additionalControllerTypeAnnotations = new ArrayList<>();
 
   /**
    * Configures the type of generator.
@@ -100,6 +102,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     cliOptions.add(createBooleanCliWithDefault(HANDLE_EXCEPTIONS, "Add a 'throw exception' to each controller function. Add also a custom error handler where you can put your custom logic", handleExceptions));
     cliOptions.add(createBooleanCliWithDefault(WRAP_CALLS, "Add a wrapper to each controller function to handle things like metrics, response modification, etc..", wrapCalls));
     cliOptions.add(createBooleanCliWithDefault(USE_SWAGGER_UI, "Add a route to /api which show your documentation in swagger-ui. Will also import needed dependencies", useSwaggerUI));
+    cliOptions.add(CliOption.newString(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, "Additional annotations for controller type(class level annotations)"));
   }
 
   @Override
@@ -148,6 +151,15 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
       this.setUseSwaggerUI(convertPropertyToBoolean(USE_SWAGGER_UI));
     }
     writePropertyBack(USE_SWAGGER_UI, useSwaggerUI);
+
+    /**
+     * Add our flags
+     */
+    String derivedInvokerPackage;
+    if (this.additionalProperties.containsKey("additionalControllerTypeAnnotations")) {
+        derivedInvokerPackage = this.additionalProperties.get("additionalControllerTypeAnnotations").toString();
+        this.setAdditionalControllerTypeAnnotations(Arrays.asList(derivedInvokerPackage.split(";")));
+    }
 
     // Add properties to templtizable values
     /**
@@ -222,25 +234,16 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             apiFolder,
             "Assets.scala"));
 
-    // Add Forward Headers
-    String actionsFolder = Locale.ROOT + this.sourceFolder + File.separator + "actions";
-    supportingFiles.add(new SupportingFile("actions/ForwardHeaders.mustache",
-        actionsFolder,
-        "ForwardHeaders.java"));
-
-    supportingFiles.add(new SupportingFile("actions/ForwardHeadersAction.mustache",
-        actionsFolder,
-        "ForwardHeadersAction.java"));
-
     // Add OpenApiTools Utility class
     String utilsFolder = Locale.ROOT + this.sourceFolder + File.separator + "openapitools";
     supportingFiles.add(new SupportingFile("javaResponse.mustache",
-        utilsFolder,
-        "JavaResponse.java"));
+            utilsFolder,
+            "JavaResponse.java"));
 
     supportingFiles.add(new SupportingFile("exceptions" + File.separator + "restException.mustache",
-        utilsFolder,
-        "RestException.java"));
+            utilsFolder,
+            "RestException.java"));
+
 
     importMapping.put("InputStream", "java.io.InputStream");
     typeMapping.put("file", "InputStream");
@@ -435,8 +438,18 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     this.useSwaggerUI = useSwaggerUI;
   }
 
+  public void setAdditionalControllerTypeAnnotations(List<String> additionalControllerTypeAnnotations) {
+      this.additionalControllerTypeAnnotations = additionalControllerTypeAnnotations;
+  }
+
   @Override
   public Map<String, Object> postProcessOperationsWithModels(Map<String, Object> objs, List<Object> allModels) {
+    super.postProcessOperationsWithModels(objs, allModels);
+
+    if (!this.additionalControllerTypeAnnotations.isEmpty()) {
+      objs.put(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, this.additionalControllerTypeAnnotations);
+    }
+
     Map<String, Object> operations = (Map<String, Object>) objs.get("operations");
 
     // TODO: 5.0: Remove the camelCased vendorExtension below and ensure templates use the newer property naming.
