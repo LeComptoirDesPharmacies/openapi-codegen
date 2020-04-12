@@ -11,29 +11,9 @@ import java.util.Objects;
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class RefreshSessionCredential   {
-  @JsonProperty("grantType")
-  private String grantType;
-
+public class RefreshSessionCredential extends AuthenticationCredential  {
   @JsonProperty("refreshToken")
   private String refreshToken;
-
-  public RefreshSessionCredential grantType(String grantType) {
-    this.grantType = grantType;
-    return this;
-  }
-
-   /**
-   * Action allowed by the request
-   * @return grantType
-  **/
-    public String getGrantType() {
-    return grantType;
-  }
-
-  public void setGrantType(String grantType) {
-    this.grantType = grantType;
-  }
 
   public RefreshSessionCredential refreshToken(String refreshToken) {
     this.refreshToken = refreshToken;
@@ -62,13 +42,13 @@ public class RefreshSessionCredential   {
       return false;
     }
     RefreshSessionCredential refreshSessionCredential = (RefreshSessionCredential) o;
-    return Objects.equals(grantType, refreshSessionCredential.grantType) &&
-        Objects.equals(refreshToken, refreshSessionCredential.refreshToken);
+    return Objects.equals(refreshToken, refreshSessionCredential.refreshToken) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(grantType, refreshToken);
+    return Objects.hash(refreshToken, super.hashCode());
   }
 
   @SuppressWarnings("StringBufferReplaceableByString")
@@ -76,8 +56,7 @@ public class RefreshSessionCredential   {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class RefreshSessionCredential {\n");
-    
-    sb.append("    grantType: ").append(toIndentedString(grantType)).append("\n");
+    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    refreshToken: ").append(toIndentedString(refreshToken)).append("\n");
     sb.append("}");
     return sb.toString();

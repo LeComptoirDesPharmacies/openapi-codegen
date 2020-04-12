@@ -23,6 +23,7 @@ public class JavaPlayRestServerCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("additionalControllerTypeAnnotations", "@actions.ForwardHeader");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-rest-server")
                 .setAdditionalProperties(properties)
@@ -46,6 +47,7 @@ public class JavaPlayRestServerCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("additionalControllerTypeAnnotations", "@actions.ForwardHeader");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-rest-server")
                 .setAdditionalProperties(properties)
@@ -68,6 +70,7 @@ public class JavaPlayRestServerCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("additionalControllerTypeAnnotations", "@actions.ForwardHeader");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-rest-server")
                 .setAdditionalProperties(properties)
@@ -91,6 +94,7 @@ public class JavaPlayRestServerCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("additionalControllerTypeAnnotations", "@actions.ForwardHeader");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-rest-server")
                 .setAdditionalProperties(properties)
@@ -114,6 +118,7 @@ public class JavaPlayRestServerCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("additionalControllerTypeAnnotations", "@actions.ForwardHeader");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-rest-server")
                 .setAdditionalProperties(properties)
@@ -137,6 +142,7 @@ public class JavaPlayRestServerCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("additionalControllerTypeAnnotations", "@actions.ForwardHeader");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-rest-server")
                 .setAdditionalProperties(properties)

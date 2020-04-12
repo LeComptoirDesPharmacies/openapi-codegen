@@ -7,9 +7,13 @@ import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.openapitools.codegen.*;
-import org.openapitools.codegen.config.GlobalSettings;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.features.BeanValidationFeatures;
+import org.openapitools.codegen.meta.features.DocumentationFeature;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import static org.openapitools.codegen.utils.OnceLogger.once;
 import static org.openapitools.codegen.utils.StringUtils.camelize;
 
 import java.nio.file.Paths;
@@ -21,26 +25,26 @@ import java.util.stream.Collectors;
 
 public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements BeanValidationFeatures {
 
+  private static final Logger LOGGER = LoggerFactory.getLogger(JavaPlayRestServerCodegen.class);
+
   protected String apiVersion = "1.0.0";
   protected String confFolder = "conf";
   protected String publicFolder = "public";
 
   // Flags from standard Java Play Framework
-  public static final String RESOURCES_ONLY = "resourcesOnly";
-  public static final String SOURCES_ONLY = "sourcesOnly";
   public static final String CONTROLLER_ONLY = "controllerOnly";
   public static final String USE_INTERFACES = "useInterfaces";
   public static final String HANDLE_EXCEPTIONS = "handleExceptions";
   public static final String WRAP_CALLS = "wrapCalls";
   public static final String USE_SWAGGER_UI = "useSwaggerUI";
-  protected boolean resourcesOnly = false;
-  protected boolean sourcesOnly = false;
+  public static final String ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS = "additionalControllerTypeAnnotations";
   protected boolean controllerOnly = false;
   protected boolean useInterfaces = true;
   protected boolean useBeanValidation = false;
   protected boolean handleExceptions = false;
   protected boolean wrapCalls = false;
   protected boolean useSwaggerUI = true;
+  protected List<String> additionalControllerTypeAnnotations = new ArrayList<>();
 
   /**
    * Configures the type of generator.
@@ -75,6 +79,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   public JavaPlayRestServerCodegen() {
     super();
 
+    modifyFeatureSet(features -> features.includeDocumentationFeatures(DocumentationFeature.Readme));
+
     apiDocPath = "controllers";
     sourceFolder = "/";
 
@@ -90,15 +96,13 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     additionalProperties.put("dateLibrary", "java8");
 
     //Custom options for this generator
-    cliOptions.add(createBooleanCliWithDefault(RESOURCES_ONLY, "Whether to generate only resources.", resourcesOnly));
-    cliOptions.add(createBooleanCliWithDefault(SOURCES_ONLY, "Whether to generate only sources.", sourcesOnly));
-
     cliOptions.add(createBooleanCliWithDefault(CONTROLLER_ONLY, "Whether to generate only API interface stubs without the server files.", controllerOnly));
     cliOptions.add(createBooleanCliWithDefault(USE_BEANVALIDATION, "Use BeanValidation API annotations", useBeanValidation));
     cliOptions.add(createBooleanCliWithDefault(USE_INTERFACES, "Makes the controllerImp implements an interface to facilitate automatic completion when updating from version x to y of your spec", useInterfaces));
     cliOptions.add(createBooleanCliWithDefault(HANDLE_EXCEPTIONS, "Add a 'throw exception' to each controller function. Add also a custom error handler where you can put your custom logic", handleExceptions));
     cliOptions.add(createBooleanCliWithDefault(WRAP_CALLS, "Add a wrapper to each controller function to handle things like metrics, response modification, etc..", wrapCalls));
     cliOptions.add(createBooleanCliWithDefault(USE_SWAGGER_UI, "Add a route to /api which show your documentation in swagger-ui. Will also import needed dependencies", useSwaggerUI));
+    cliOptions.add(CliOption.newString(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, "Additional annotations for controller type(class level annotations)"));
   }
 
   @Override
@@ -116,17 +120,6 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
     // Remove API test templates
     apiTestTemplateFiles.clear();
-
-    // Ours flags
-    if (additionalProperties.containsKey(RESOURCES_ONLY)) {
-      resourcesOnly = convertPropertyToBoolean(RESOURCES_ONLY);
-    }
-    writePropertyBack(RESOURCES_ONLY, resourcesOnly);
-
-    if (additionalProperties.containsKey(SOURCES_ONLY)) {
-      sourcesOnly = convertPropertyToBoolean(SOURCES_ONLY);
-    }
-    writePropertyBack(SOURCES_ONLY, sourcesOnly);
 
     // Flags from standard generator
     if (additionalProperties.containsKey(CONTROLLER_ONLY)) {
@@ -159,6 +152,15 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     }
     writePropertyBack(USE_SWAGGER_UI, useSwaggerUI);
 
+    /**
+     * Add our flags
+     */
+    String derivedInvokerPackage;
+    if (this.additionalProperties.containsKey("additionalControllerTypeAnnotations")) {
+        derivedInvokerPackage = this.additionalProperties.get("additionalControllerTypeAnnotations").toString();
+        this.setAdditionalControllerTypeAnnotations(Arrays.asList(derivedInvokerPackage.split(";")));
+    }
+
     // Add properties to templtizable values
     /**
      * Additional Properties.  These values can be passed to the templates and
@@ -185,78 +187,63 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
      * class
      */
 
-    if (!sourcesOnly)
-    {
-      /**
-       * Supporting Files.  You can write single files for the generator with the
-       * entire object tree available.  If the input file has a suffix of `.mustache
-       * it will be processed by the template engine.  Otherwise, it will be copied
-       */
-      // Root folder
-      supportingFiles.add(new SupportingFile("README.mustache",
-              "", "README"));
-      supportingFiles.add(new SupportingFile("LICENSE.mustache",
-              "", "LICENSE"));
+    apiTemplateFiles.put(
+            "newApiController.mustache",   // the template to use
+            "Controller.java");       // the extension for each file to write
 
-      //Conf folder
-      supportingFiles.add(new SupportingFile("conf/logback.mustache",
-              confFolder,
-              "logback.xml"));
-      supportingFiles.add(new SupportingFile("conf/application.mustache",
-              confFolder,
-              moduleName + ".conf"));
-      supportingFiles.add(new SupportingFile("conf/routes.mustache",   // the input template or file
-              confFolder,                                                       // the destination folder, relative `outputFolder`
-              moduleName + ".routes"));                                  // the output file
+    apiTemplateFiles.put(
+            "newApiInterface.mustache",   // the template to use
+            "ControllerImpInterface.java");       // the extension for each file to write
 
-      //App/Controllers
-      supportingFiles.add(new SupportingFile("openapi.mustache",
-              publicFolder,
-              "openapi.json"));
-    }
+    /**
+     * Supporting Files.  You can write single files for the generator with the
+     * entire object tree available.  If the input file has a suffix of `.mustache
+     * it will be processed by the template engine.  Otherwise, it will be copied
+     */
+    // Root folder
+    supportingFiles.add(new SupportingFile("README.mustache",
+            "", "README"));
+    supportingFiles.add(new SupportingFile("LICENSE.mustache",
+            "", "LICENSE"));
 
-    if (!resourcesOnly) {
-      apiTemplateFiles.put(
-              "newApiController.mustache",   // the template to use
-              "Controller.java");       // the extension for each file to write
+    //Conf folder
+    supportingFiles.add(new SupportingFile("conf/logback.mustache",
+            confFolder,
+            "logback.xml"));
+    supportingFiles.add(new SupportingFile("conf/application.mustache",
+            confFolder,
+            moduleName + ".conf"));
+    supportingFiles.add(new SupportingFile("conf/routes.mustache",   // the input template or file
+            confFolder,                                                       // the destination folder, relative `outputFolder`
+            moduleName + ".routes"));                                  // the output file
 
-      apiTemplateFiles.put(
-              "newApiInterface.mustache",   // the template to use
-              "ControllerImpInterface.java");       // the extension for each file to write
+    // App/Utils folder
+    supportingFiles.add(new SupportingFile("openapiUtils.mustache",
+            "openapitools",
+            "OpenAPIUtils.java"));
+    //App/Controllers
+    supportingFiles.add(new SupportingFile("openapi.mustache",
+            publicFolder,
+            "openapi.json"));
 
-      // App/Utils folder
-      supportingFiles.add(new SupportingFile("openapiUtils.mustache",
-              "openapitools",
-              "OpenAPIUtils.java"));
+    String apiFolder = Locale.ROOT + this.sourceFolder + File.separator + this.apiPackage().replace('.', File.separatorChar);
+    supportingFiles.add(new SupportingFile("apiDocController.mustache",
+            apiFolder,
+            "ApiDocController.java"));
+    supportingFiles.add(new SupportingFile("assetsController.mustache",
+            apiFolder,
+            "Assets.scala"));
 
-      String apiFolder = Locale.ROOT + this.sourceFolder + File.separator + this.apiPackage().replace('.', File.separatorChar);
-      supportingFiles.add(new SupportingFile("apiDocController.mustache",
-              apiFolder,
-              "ApiDocController.java"));
-      supportingFiles.add(new SupportingFile("assetsController.mustache",
-              apiFolder,
-              "Assets.scala"));
+    // Add OpenApiTools Utility class
+    String utilsFolder = Locale.ROOT + this.sourceFolder + File.separator + "openapitools";
+    supportingFiles.add(new SupportingFile("javaResponse.mustache",
+            utilsFolder,
+            "JavaResponse.java"));
 
-      // Add Forward Headers
-      String actionsFolder = Locale.ROOT + this.sourceFolder + File.separator + "actions";
-      supportingFiles.add(new SupportingFile("actions/ForwardHeaders.mustache",
-              actionsFolder,
-              "ForwardHeaders.java"));
+    supportingFiles.add(new SupportingFile("exceptions" + File.separator + "restException.mustache",
+            utilsFolder,
+            "RestException.java"));
 
-      supportingFiles.add(new SupportingFile("actions/ForwardHeadersAction.mustache",
-              actionsFolder,
-              "ForwardHeadersAction.java"));
-
-      // Add OpenApiTools Utility class
-      String utilsFolder = Locale.ROOT + this.sourceFolder + File.separator + "openapitools";
-      supportingFiles.add(new SupportingFile("javaResponse.mustache",
-              utilsFolder,
-              "JavaResponse.java"));
-
-      supportingFiles.add(new SupportingFile("exceptions" + File.separator + "restException.mustache",
-              utilsFolder,
-              "RestException.java"));
-    }
 
     importMapping.put("InputStream", "java.io.InputStream");
     typeMapping.put("file", "InputStream");
@@ -451,9 +438,23 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     this.useSwaggerUI = useSwaggerUI;
   }
 
+  public void setAdditionalControllerTypeAnnotations(List<String> additionalControllerTypeAnnotations) {
+      this.additionalControllerTypeAnnotations = additionalControllerTypeAnnotations;
+  }
+
   @Override
   public Map<String, Object> postProcessOperationsWithModels(Map<String, Object> objs, List<Object> allModels) {
+    super.postProcessOperationsWithModels(objs, allModels);
+
+    if (!this.additionalControllerTypeAnnotations.isEmpty()) {
+      objs.put(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, this.additionalControllerTypeAnnotations);
+    }
+
     Map<String, Object> operations = (Map<String, Object>) objs.get("operations");
+
+    // TODO: 5.0: Remove the camelCased vendorExtension below and ensure templates use the newer property naming.
+    once(LOGGER).warn("4.3.0 has deprecated the use of vendor extensions which don't follow lower-kebab casing standards with x- prefix.");
+
     if (operations != null) {
       List<CodegenOperation> ops = (List<CodegenOperation>) operations.get("operation");
       for (CodegenOperation operation : ops) {
@@ -480,10 +481,12 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
         if (operation.returnType != null) {
           if (operation.returnType.equals("Boolean")) {
-            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "true");
+            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "true");  // TODO: 5.0 Remove
+            operation.vendorExtensions.put("x-missing-return-info-if-needed", "true");
           }
           if (operation.returnType.equals("BigDecimal")) {
-            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "1.0");
+            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "1.0");  // TODO: 5.0 Remove
+            operation.vendorExtensions.put("x-missing-return-info-if-needed", "1.0");
           }
           if (operation.returnType.startsWith("List")) {
             String rt = operation.returnType;

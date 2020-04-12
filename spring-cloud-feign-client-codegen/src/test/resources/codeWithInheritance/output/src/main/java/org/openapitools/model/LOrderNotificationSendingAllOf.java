@@ -7,12 +7,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.model.LOrder;
 import org.openapitools.jackson.nullable.JsonNullable;
+import javax.validation.Valid;
+import javax.validation.constraints.*;
 
 /**
  * LOrderNotificationSendingAllOf
  */
 
-public class LOrderNotificationSendingAllOf   {
+public class LOrderNotificationSendingAllOf {
   @JsonProperty("ad")
   private LOrder ad;
 
@@ -26,6 +28,9 @@ public class LOrderNotificationSendingAllOf   {
    * @return ad
   */
   @ApiModelProperty(value = "")
+
+  @Valid
+
   public LOrder getAd() {
     return ad;
   }
@@ -73,4 +78,3 @@ public class LOrderNotificationSendingAllOf   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

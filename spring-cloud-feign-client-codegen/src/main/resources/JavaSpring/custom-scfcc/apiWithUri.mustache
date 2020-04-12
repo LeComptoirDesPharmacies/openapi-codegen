@@ -87,7 +87,7 @@ public interface {{classname}}WithUri {
 {{#operation}}
 
     @RequestMapping(method = RequestMethod.{{httpMethod}})
-    {{#jdk8-default-interface}}default {{/jdk8-default-interface}}{{#responseWrapper}}{{.}}<{{/responseWrapper}}ResponseEntity<{{>returnTypes}}>{{#responseWrapper}}>{{/responseWrapper}} {{#delegate-method}}_{{/delegate-method}}{{operationId}}(URI baseUri{{#allParams}}{{^isQueryParam}}{{^isPathParam}}, {{>headerParams}}{{>bodyParams}}{{>formParams}}{{#reactive}}, {{/reactive}}{{/isPathParam}}{{/isQueryParam}}{{/allParams}}{{#reactive}}ServerWebExchange exchange{{/reactive}}){{^jdk8-default-interface}};{{/jdk8-default-interface}}{{#jdk8-default-interface}}{{#unhandledException}} throws Exception{{/unhandledException}} {
+    {{#jdk8-default-interface}}default {{/jdk8-default-interface}}{{#responseWrapper}}{{.}}<{{/responseWrapper}}ResponseEntity<{{>returnTypes}}>{{#responseWrapper}}>{{/responseWrapper}} {{#delegate-method}}_{{/delegate-method}}{{operationId}}(URI baseUri{{#allParams}}{{^isQueryParam}}{{^isPathParam}}, {{>headerParams}}{{>bodyParams}}{{>formParams}}{{>cookieParams}}{{#reactive}}, {{/reactive}}{{/isPathParam}}{{/isQueryParam}}{{/allParams}}{{#reactive}}ServerWebExchange exchange{{/reactive}}){{^jdk8-default-interface}};{{/jdk8-default-interface}}{{#jdk8-default-interface}}{{#unhandledException}} throws Exception{{/unhandledException}} {
         {{#delegate-method}}
         return {{operationId}}({{#allParams}}{{paramName}}{{#hasMore}}, {{/hasMore}}{{/allParams}}{{#reactive}}{{#hasParams}}, {{/hasParams}}exchange{{/reactive}});
     }
