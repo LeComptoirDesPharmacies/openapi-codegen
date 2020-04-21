@@ -1,4 +1,4 @@
 {{! First, check if non-primitive type (object)
-}}{{^isPrimitiveType}}{{! Test if complex object or referenced enum}}{{^allowableValues}}mapper.readValue({{/allowableValues}}{{#allowableValues}}{{items.dataType}}.fromValue({{/allowableValues}}{{/isPrimitiveType}}{{!
+}}{{^isPrimitiveType}}{{! Test if complex object or referenced enum}}{{^allowableValues}}mapper.readValue({{/allowableValues}}{{#allowableValues}}{{dataType}}.fromValue({{/allowableValues}}{{/isPrimitiveType}}{{!
 Then, check if primitive type
 }}{{#isPrimitiveType}}{{#isBoolean}}OpenAPIUtils.stringToBool({{/isBoolean}}{{#isInteger}}Integer.parseInt({{/isInteger}}{{#isDouble}}Double.parseDouble({{/isDouble}}{{#isLong}}Long.parseLong({{/isLong}}{{#isFloat}}Float.parseFloat({{/isFloat}}{{#isUuid}}UUID.fromString({{/isUuid}}{{#isDateTime}}OffsetDateTime.parse({{/isDateTime}}{{#isDate}}LocalDate.parse({{/isDate}}{{#isByteArray}}{{/isByteArray}}{{#isNumber}}new BigDecimal({{/isNumber}}{{/isPrimitiveType}}
