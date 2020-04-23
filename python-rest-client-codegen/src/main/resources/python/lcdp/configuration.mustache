@@ -131,8 +131,7 @@ class Configuration(object):
 
     _default = None
 
-    def __init__(self, host="{{{basePath}}}",
-                 title="{{appName}}",
+    def __init__(self, title="{{appName}}", host=None,
                  api_key=None, api_key_prefix=None,
                  username=None, password=None,
                  discard_unknown_keys=False,
@@ -142,11 +141,11 @@ class Configuration(object):
                  ):
         """Constructor
         """
-        self.host = host
-        """Default Base url
-        """
         self.title = title
         """App title
+        """
+        self.host = self.set_host_from_upstream()
+        """Base url
         """
         self.temp_folder_path = None
         """Temp file folder for downloading files
@@ -557,3 +556,65 @@ class Configuration(object):
             url = url.replace("{" + variable_name + "}", used_value)
 
         return url
+
+    def set_host_from_upstream(self):
+        """ Set api host from docker env upstream.
+
+        If not found, sets default api host
+
+        :return: configuration with host set
+        """
+
+        path = self.get_host_path_from_default_host()
+        if not path:
+            path = "api/v1"
+
+        port = self.get_host_port_from_upstream()
+        if port:
+            host_url = "{}:{}/{}".format("http://localhost", port, path)
+        else:
+            host_url = self.get_default_host()
+
+        return host_url
+
+    def get_host_port_from_upstream(self):
+        """ Get port from docker upstream
+
+        :return: port from docker upstream, none if not found
+        """
+        title = self.title
+
+        port = None
+
+        upstreams = os.getenv("SERVICE_UPSTREAMS").split(",")
+
+        if upstreams:
+            for upstream in upstreams:
+                if title in upstream:
+                    port = upstream.split(":")[-1]
+
+        return port
+
+    def get_host_path_from_default_host(self):
+        """Get host url path from default url
+
+        :return: host url path, none if not found
+        """
+
+        path = None
+
+        try:
+            path = "/".join(self.get_default_host().split("/")[-2:])
+        except IndexError:
+            self.logger["package_logger"].error("No host setting found, setting path to default: api/v1")
+
+        return path
+
+    def get_default_host(self):
+        """ Get default host defined in api yaml
+
+        :return: default host
+        """
+        default_host = self.get_host_settings()[0]["url"]
+
+        return default_host
