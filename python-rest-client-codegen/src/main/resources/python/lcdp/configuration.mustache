@@ -132,10 +132,10 @@ class Configuration(object):
 
     _default = None
 
-    def __init__(self, title="{{appName}}", host=None,
-                 api_key=None, api_key_prefix=None,
-                 username=None, password=None,
-                 discard_unknown_keys=False,
+    def __init__(self, title="{{appName}}",
+                 host="{{{basePath}}}", api_key=None,
+                 api_key_prefix=None, username=None,
+                 password=None, discard_unknown_keys=False,
 {{#hasHttpSignatureMethods}}
                  signing_info=None,
 {{/hasHttpSignatureMethods}}
@@ -145,8 +145,8 @@ class Configuration(object):
         self.title = title
         """App title
         """
-        self.host = self.set_host_from_upstream()
-        """Base url
+        self.host = host
+        """Default Base url
         """
         self.temp_folder_path = None
         """Temp file folder for downloading files
@@ -558,64 +558,52 @@ class Configuration(object):
 
         return url
 
-    def set_host_from_upstream(self):
-        """ Set api host from docker env upstream.
 
-        If not found, sets default api host
+def build_configuration_from_upstream_path(path):
+    """Build an api configuration from path
 
-        :return: configuration with host set
-        """
+    :param path:
 
-        path = self.get_host_path_from_default_host()
-        if not path:
-            path = "api/v1"
+    :return: build configuration
+    """
+    configuration = Configuration()
+    configuration.host = get_host_from_upstream_and_path(configuration, path)
+    return configuration
 
-        port = self.get_host_port_from_upstream()
-        if port:
-            host_url = "{}:{}/{}".format("http://localhost", port, path)
-        else:
-            host_url = self.get_default_host()
 
-        return host_url
+def get_host_from_upstream_and_path(configuration, path):
+    """ Set api host from docker env upstream.
 
-    def get_host_port_from_upstream(self):
-        """ Get port from docker upstream
+    If not found, sets default api host
 
-        :return: port from docker upstream, none if not found
-        """
-        title = self.title
+    :return: configuration with host set
+    """
+    if not path:
+        path = "api/v1"
 
-        port = None
+    port = get_host_port_from_upstream(configuration)
+    if port:
+        host_url = "{}:{}/{}".format("http://localhost", port, path)
+    else:
+        host_url = None
 
-        upstreams = os.getenv("SERVICE_UPSTREAMS").split(",")
+    return host_url
 
-        if upstreams:
-            for upstream in upstreams:
-                if title in upstream:
-                    port = upstream.split(":")[-1]
 
-        return port
+def get_host_port_from_upstream(configuration):
+    """ Get port from docker upstream
 
-    def get_host_path_from_default_host(self):
-        """Get host url path from default url
+    :return: port from docker upstream, none if not found
+    """
+    title = configuration.title
 
-        :return: host url path, none if not found
-        """
+    port = None
 
-        path = None
+    upstreams = os.getenv("SERVICE_UPSTREAMS").split(",")
 
-        try:
-            path = "/".join(self.get_default_host().split("/")[-2:])
-        except IndexError:
-            self.logger["package_logger"].error("No host setting found, setting path to default: api/v1")
+    if upstreams:
+        for upstream in upstreams:
+            if title in upstream:
+                port = upstream.split(":")[-1]
 
-        return path
-
-    def get_default_host(self):
-        """ Get default host defined in api yaml
-
-        :return: default host
-        """
-        default_host = self.get_host_settings()[0]["url"]
-
-        return default_host
+    return port
