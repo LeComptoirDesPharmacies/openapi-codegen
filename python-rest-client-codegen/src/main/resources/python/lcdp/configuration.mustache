@@ -603,7 +603,7 @@ class ConfigurationBuilder:
 
         port = self.get_port_from_upstream()
 
-        port_in_url = ":{}".format(port) if not port else ""
+        port_in_url = "" if not port else ":{}".format(port)
 
         protocol = "https" if self.isSecured else "http"
 
@@ -622,7 +622,7 @@ class ConfigurationBuilder:
         if upstreams_var:
             upstreams = upstreams_var.split(",")
             for upstream in upstreams:
-                if self.upstream_var_name == upstream:
+                if self.upstream_var_name in upstream:
                     port = upstream.split(":")[-1]
 
         return port
