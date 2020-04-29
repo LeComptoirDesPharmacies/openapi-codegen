@@ -8,6 +8,9 @@ import java.io.Serializable;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
+{{#useOptional}}
+import java.util.Optional;
+{{/useOptional}}
 {{#models}}
 {{#model}}
 {{#isEnum}}

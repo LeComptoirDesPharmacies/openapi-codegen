@@ -26,15 +26,15 @@ public class {{classname}} {{#parent}}extends {{{parent}}}{{/parent}} {{#seriali
   @SerializedName("{{baseName}}")
   {{/gson}}
   {{#isContainer}}
-  private {{{datatypeWithEnum}}} {{name}}{{#required}} = {{{defaultValue}}}{{/required}}{{^required}} = null{{/required}};
+  private {{#useOptional}}{{^required}}Optional<{{/required}}{{/useOptional}}{{{datatypeWithEnum}}}{{#useOptional}}{{^required}}>{{/required}}{{/useOptional}} {{name}}{{#required}} = {{{defaultValue}}}{{/required}}{{^required}}{{#useOptional}} = Optional.empty(){{/useOptional}}{{^useOptional}} = null{{/useOptional}}{{/required}};
   {{/isContainer}}
   {{^isContainer}}
-  private {{{datatypeWithEnum}}} {{name}}{{#defaultValue}} = {{{.}}}{{/defaultValue}};
+  private {{#useOptional}}{{^required}}Optional<{{/required}}{{/useOptional}}{{{datatypeWithEnum}}}{{#useOptional}}{{^required}}>{{/required}}{{/useOptional}} {{name}}{{#defaultValue}} = {{#useOptional}}{{^required}}Optional.of({{/required}}{{/useOptional}}{{{.}}}{{#useOptional}}{{^required}}){{/required}}{{/useOptional}}{{/defaultValue}}{{^defaultValue}}{{#useOptional}}{{^required}} = Optional.empty(){{/required}}{{/useOptional}}{{/defaultValue}};
   {{/isContainer}}
 
   {{/vars}}
   {{#vars}}
-  public {{classname}} {{name}}({{{datatypeWithEnum}}} {{name}}) {
+  public {{classname}} {{name}}({{#useOptional}}{{^required}}Optional<{{/required}}{{/useOptional}}{{{datatypeWithEnum}}}{{#useOptional}}{{^required}}>{{/required}}{{/useOptional}} {{name}}) {
     this.{{name}} = {{name}};
     return this;
   }
@@ -42,11 +42,11 @@ public class {{classname}} {{#parent}}extends {{{parent}}}{{/parent}} {{#seriali
 
   public {{classname}} add{{nameInCamelCase}}Item({{{items.datatypeWithEnum}}} {{name}}Item) {
     {{^required}}
-    if ({{name}} == null) {
-      {{name}} = {{{defaultValue}}};
+    {{#useOptional}}if (!{{name}}.isPresent()) { {{/useOptional}}{{^useOptional}}if ({{name}} == null) { {{/useOptional}}
+      {{name}} = {{#useOptional}}Optional.of({{/useOptional}}{{{defaultValue}}}{{#useOptional}}){{/useOptional}};
     }
     {{/required}}
-    {{name}}.add({{name}}Item);
+    {{name}}{{#useOptional}}{{^required}}.get(){{/required}}{{/useOptional}}.add({{name}}Item);
     return this;
   }
   {{/isListContainer}}
@@ -54,11 +54,11 @@ public class {{classname}} {{#parent}}extends {{{parent}}}{{/parent}} {{#seriali
 
   public {{classname}} put{{nameInCamelCase}}Item(String key, {{{items.datatypeWithEnum}}} {{name}}Item) {
     {{^required}}
-    if (this.{{name}} == null) {
-      this.{{name}} = {{{defaultValue}}};
+    {{#useOptional}}if (!this.{{name}}.isPresent()) { {{/useOptional}}{{^useOptional}}if (this.{{name}} == null) { {{/useOptional}}
+      this.{{name}} = {{#useOptional}}Optional.of({{/useOptional}}{{{defaultValue}}}{{#useOptional}}){{/useOptional}};
     }
     {{/required}}
-    this.{{name}}.put(key, {{name}}Item);
+    this.{{name}}{{#useOptional}}{{^required}}.get(){{/required}}{{/useOptional}}.put(key, {{name}}Item);
     return this;
   }
   {{/isMapContainer}}
@@ -81,11 +81,11 @@ public class {{classname}} {{#parent}}extends {{{parent}}}{{/parent}} {{#seriali
  {{#vendorExtensions.extraAnnotation}}
   {{{vendorExtensions.extraAnnotation}}}
   {{/vendorExtensions.extraAnnotation}}
-  {{#useBeanValidation}}{{>beanValidation}}{{/useBeanValidation}}  public {{{datatypeWithEnum}}} {{getter}}() {
+  {{#useBeanValidation}}{{>beanValidation}}{{/useBeanValidation}}  public {{#useOptional}}{{^required}}Optional<{{/required}}{{/useOptional}}{{{datatypeWithEnum}}}{{#useOptional}}{{^required}}>{{/required}}{{/useOptional}} {{getter}}() {
     return {{name}};
   }
 
-  public void {{setter}}({{{datatypeWithEnum}}} {{name}}) {
+  public void {{setter}}({{#useOptional}}{{^required}}Optional<{{/required}}{{/useOptional}}{{{datatypeWithEnum}}}{{#useOptional}}{{^required}}>{{/required}}{{/useOptional}} {{name}}) {
     this.{{name}} = {{name}};
   }
 
