@@ -51,7 +51,7 @@ export interface Notification {
      * @type {string}
      * @memberof Notification
      */
-    content?: string;
+    content?: string | null;
     /**
      * 
      * @type {Array<NotificationSending>}
@@ -73,8 +73,8 @@ export function NotificationFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'name': !exists(json, 'name') ? undefined : json['name'],
         'readableName': !exists(json, 'readableName') ? undefined : json['readableName'],
         'subject': !exists(json, 'subject') ? undefined : json['subject'],
-        'content': !exists(json, 'content') ? undefined : json['content'],
-        'notificationSendings': !exists(json, 'notificationSendings') ? undefined : (json['notificationSendings'] as Array<any>).map(NotificationSendingFromJSON),
+        'content': !exists(json, 'content') ? json['content'] : json['content'],
+        'notificationSendings': !exists(json, 'notificationSendings') ? undefined : ((json['notificationSendings'] as Array<any>).map(NotificationSendingFromJSON)),
     };
 }
 

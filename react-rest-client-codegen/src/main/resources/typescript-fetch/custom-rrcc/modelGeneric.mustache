@@ -68,10 +68,10 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
         {{#vars}}
         {{#isPrimitiveType}}
         {{#isDate}}
-        '{{name}}': {{^required}}!exists(json, '{{baseName}}') ? {{#isNullable}}json['{{baseName}}']{{/isNullable}}{{^isNullable}}undefined{{/isNullable}} : {{/required}}new Date(json['{{baseName}}']),
+        '{{name}}': {{^required}}!exists(json, '{{baseName}}') ? {{#isNullable}}json['{{baseName}}']{{/isNullable}}{{^isNullable}}undefined{{/isNullable}} : {{/required}}({{#required}}{{#isNullable}}json['{{baseName}}'] === null ? null : {{/isNullable}}{{/required}}new Date(json['{{baseName}}'])),
         {{/isDate}}
         {{#isDateTime}}
-        '{{name}}': {{^required}}!exists(json, '{{baseName}}') ? {{#isNullable}}json['{{baseName}}']{{/isNullable}}{{^isNullable}}undefined{{/isNullable}} : {{/required}}new Date(json['{{baseName}}']),
+        '{{name}}': {{^required}}!exists(json, '{{baseName}}') ? {{#isNullable}}json['{{baseName}}']{{/isNullable}}{{^isNullable}}undefined{{/isNullable}} : {{/required}}({{#required}}{{#isNullable}}json['{{baseName}}'] === null ? null : {{/isNullable}}{{/required}}new Date(json['{{baseName}}'])),
         {{/isDateTime}}
         {{^isDate}}
         {{^isDateTime}}
@@ -81,10 +81,10 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
         {{/isPrimitiveType}}
         {{^isPrimitiveType}}
         {{#isListContainer}}
-        '{{name}}': {{^required}}!exists(json, '{{baseName}}') ? {{#isNullable}}json['{{baseName}}']{{/isNullable}}{{^isNullable}}undefined{{/isNullable}} : {{/required}}(json['{{baseName}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}FromJSON),
+        '{{name}}': {{^required}}!exists(json, '{{baseName}}') ? {{#isNullable}}json['{{baseName}}']{{/isNullable}}{{^isNullable}}undefined{{/isNullable}} : {{/required}}({{#required}}{{#isNullable}}json['{{baseName}}'] === null ? null : {{/isNullable}}{{/required}}(json['{{baseName}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}FromJSON)),
         {{/isListContainer}}
         {{#isMapContainer}}
-        '{{name}}': {{^required}}!exists(json, '{{baseName}}') ? {{#isNullable}}json['{{baseName}}']{{/isNullable}}{{^isNullable}}undefined{{/isNullable}} : {{/required}}mapValues(json['{{baseName}}'], {{#items}}{{datatype}}{{/items}}FromJSON),
+        '{{name}}': {{^required}}!exists(json, '{{baseName}}') ? {{#isNullable}}json['{{baseName}}']{{/isNullable}}{{^isNullable}}undefined{{/isNullable}} : {{/required}}({{#required}}{{#isNullable}}json['{{baseName}}'] === null ? null : {{/isNullable}}{{/required}}mapValues(json['{{baseName}}'], {{#items}}{{datatype}}{{/items}}FromJSON)),
         {{/isMapContainer}}
         {{^isListContainer}}
         {{^isMapContainer}}

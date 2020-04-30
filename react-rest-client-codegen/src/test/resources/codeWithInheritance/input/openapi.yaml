@@ -130,6 +130,7 @@ components:
           description: ""
         content:
           type: "string"
+          nullable: true
           description: ""
         notificationSendings:
           type: "array"
