@@ -5,6 +5,7 @@ package {{package}};
 
 import openapitools.JavaResponse;
 import openapitools.RestException;
+import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
@@ -12,6 +13,7 @@ import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
 import play.mvc.Http;
+import play.mvc.BodyParser;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
@@ -104,6 +106,7 @@ public class {{classname}}Controller extends Controller {
         {{/vendorExtensions.x-restrict.groups}}
     })
     {{/vendorExtensions.x-restrict}}
+    @BodyParser.Of(CustomBodyParser.class)
     public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
         {{#bodyParams}}
         {{{dataType}}} {{paramName}} = null;
