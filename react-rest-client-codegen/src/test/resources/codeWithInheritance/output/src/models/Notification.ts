@@ -74,7 +74,7 @@ export function NotificationFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'readableName': !exists(json, 'readableName') ? undefined : json['readableName'],
         'subject': !exists(json, 'subject') ? undefined : json['subject'],
         'content': !exists(json, 'content') ? undefined : json['content'],
-        'notificationSendings': !exists(json, 'notificationSendings') ? undefined : ((json['notificationSendings'] as Array<any>).map(NotificationSendingFromJSON)),
+        'notificationSendings': !exists(json, 'notificationSendings') ? undefined : (json['notificationSendings'] as Array<any>).map(NotificationSendingFromJSON),
     };
 }
 
