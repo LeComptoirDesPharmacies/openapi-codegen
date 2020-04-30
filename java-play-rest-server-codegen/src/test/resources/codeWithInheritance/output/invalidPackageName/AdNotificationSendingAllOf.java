@@ -4,6 +4,7 @@ import invalidPackageName.Ad;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 /**
  * AdNotificationSendingAllOf

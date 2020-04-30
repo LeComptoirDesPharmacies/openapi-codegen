@@ -6,6 +6,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 /**
  * Notification
@@ -126,7 +127,7 @@ public class Notification   {
   private String subject;
 
   @JsonProperty("content")
-  private String content;
+  private JsonNullable<String> content = JsonNullable.undefined();
 
   @JsonProperty("notificationSendings")
   private List<NotificationSending> notificationSendings = null;
@@ -183,7 +184,7 @@ public class Notification   {
   }
 
   public Notification content(String content) {
-    this.content = content;
+    this.content = JsonNullable.of(content);
     return this;
   }
 
@@ -191,11 +192,11 @@ public class Notification   {
    * Get content
    * @return content
   **/
-    public String getContent() {
+    public JsonNullable<String> getContent() {
     return content;
   }
 
-  public void setContent(String content) {
+  public void setContent(JsonNullable<String> content) {
     this.content = content;
   }
 
@@ -205,10 +206,10 @@ public class Notification   {
   }
 
   public Notification addNotificationSendingsItem(NotificationSending notificationSendingsItem) {
-    if (notificationSendings == null) {
-      notificationSendings = new ArrayList<>();
+    if (this.notificationSendings == null) {
+      this.notificationSendings = new ArrayList<>();
     }
-    notificationSendings.add(notificationSendingsItem);
+    this.notificationSendings.add(notificationSendingsItem);
     return this;
   }
 
