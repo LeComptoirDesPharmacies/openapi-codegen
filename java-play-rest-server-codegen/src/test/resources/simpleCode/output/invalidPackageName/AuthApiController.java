@@ -4,6 +4,7 @@ import invalidPackageName.Credential;
 
 import openapitools.JavaResponse;
 import openapitools.RestException;
+import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
@@ -11,6 +12,7 @@ import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
 import play.mvc.Http;
+import play.mvc.BodyParser;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
@@ -73,6 +75,7 @@ public class AuthApiController extends Controller {
         @Group({ "ADMINISTRATOR" }), 
         @Group({ "SELLER_BUYER" })
     })
+    @BodyParser.Of(CustomBodyParser.class)
     public Result login() throws IOException {
         Credential credential = null;
         try {
@@ -99,6 +102,7 @@ public class AuthApiController extends Controller {
     }
 
     
+    @BodyParser.Of(CustomBodyParser.class)
     public Result logout(Long sessionId) throws IOException {
         String authorization = null;
         try {

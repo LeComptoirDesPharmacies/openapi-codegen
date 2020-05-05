@@ -5,6 +5,7 @@ import invalidPackageName.Pet;
 
 import openapitools.JavaResponse;
 import openapitools.RestException;
+import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
@@ -12,6 +13,7 @@ import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
 import play.mvc.Http;
+import play.mvc.BodyParser;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
@@ -70,6 +72,7 @@ public class PetsApiController extends Controller {
 
 
     
+    @BodyParser.Of(CustomBodyParser.class)
     public Result createPets() throws IOException {
         try {
             // NOTHING TO DO
@@ -89,6 +92,7 @@ public class PetsApiController extends Controller {
     }
 
     
+    @BodyParser.Of(CustomBodyParser.class)
     public Result listPets() throws IOException {
         Integer limit = null;
         try {
@@ -115,6 +119,7 @@ public class PetsApiController extends Controller {
     }
 
     
+    @BodyParser.Of(CustomBodyParser.class)
     public Result showPetById(String petId) throws IOException {
         try {
             // NOTHING TO DO
