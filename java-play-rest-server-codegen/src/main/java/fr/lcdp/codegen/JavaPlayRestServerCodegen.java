@@ -244,6 +244,9 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             utilsFolder,
             "RestException.java"));
 
+    supportingFiles.add(new SupportingFile("utils" + File.separator + "customBodyParser.mustache",
+        utilsFolder,
+        "CustomBodyParser.java"));
 
     importMapping.put("InputStream", "java.io.InputStream");
     typeMapping.put("file", "InputStream");

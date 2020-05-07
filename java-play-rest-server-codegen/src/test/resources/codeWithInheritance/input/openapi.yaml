@@ -131,6 +131,7 @@ components:
         content:
           type: "string"
           description: ""
+          nullable: true
         notificationSendings:
           type: "array"
           items:

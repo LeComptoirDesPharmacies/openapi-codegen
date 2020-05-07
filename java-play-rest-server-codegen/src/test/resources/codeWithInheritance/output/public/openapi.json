@@ -130,6 +130,7 @@
             "type" : "string"
           },
           "content" : {
+            "nullable" : true,
             "type" : "string"
           },
           "notificationSendings" : {
