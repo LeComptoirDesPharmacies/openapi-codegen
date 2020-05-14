@@ -7,6 +7,11 @@ public class RestException extends RuntimeException {
 
     private Object restError;
 
+    public RestException(HttpStatus status) {
+        this.status = status;
+        this.restError = null;
+    }
+
     public RestException(HttpStatus status, Object restError) {
         this.status = status;
         this.restError = restError;
