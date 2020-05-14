@@ -12,6 +12,6 @@ public class ErrorController {
     @ExceptionHandler(RestException.class)
     public ResponseEntity<?> handleError(HttpServletRequest req, RestException ex)
     {
-        return new ResponseEntity(ex.getRestError(), ex.getStatus());
+        return ResponseEntity.status(ex.getStatus()).body(ex.getRestError());
     }
 }
