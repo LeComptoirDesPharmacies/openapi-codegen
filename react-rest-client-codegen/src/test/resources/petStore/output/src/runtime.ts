@@ -267,6 +267,17 @@ export function canConsumeForm(consumes: Consume[]): boolean {
     return false;
 }
 
+const toDateISOString(date: Date): string {
+    return timeZoneRelatedDate.toLocaleDateString(
+        'ja-JP',
+        {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }
+    ).replace(/\//gi,'-'));
+}
+
 export interface Consume {
     contentType: string
 }
