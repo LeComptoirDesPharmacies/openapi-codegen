@@ -37,7 +37,7 @@ public class JavaPlayRestServerCodegenTest {
         GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/test/resources/simpleCode/output");
-        Assert.assertTrue(true);//"Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
 
     @Test
@@ -61,7 +61,7 @@ public class JavaPlayRestServerCodegenTest {
         GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/test/resources/codeWithInheritance/output");
-        Assert.assertTrue(true);//"Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
 
     @Test
@@ -84,7 +84,7 @@ public class JavaPlayRestServerCodegenTest {
         GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/test/resources/petStore/output");
-        Assert.assertTrue(true);//"Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
 
     }
 
@@ -108,7 +108,7 @@ public class JavaPlayRestServerCodegenTest {
         GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/test/resources/oneOfWithDiscriminator/output");
-        Assert.assertTrue(true);//"Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
 
     }
 
@@ -132,7 +132,7 @@ public class JavaPlayRestServerCodegenTest {
         GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/test/resources/arrayOfReferencedEnum/output");
-        Assert.assertTrue(true);//"Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
 
     }
 
@@ -156,7 +156,7 @@ public class JavaPlayRestServerCodegenTest {
         GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/test/resources/xRestrict/output");
-        Assert.assertTrue(true);//"Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
 
     }
 }
