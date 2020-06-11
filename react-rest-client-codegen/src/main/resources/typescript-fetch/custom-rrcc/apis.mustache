@@ -233,20 +233,23 @@ export class {{classname}} extends BaseAPI {
         {{#formParams}}
         {{#isListContainer}}
         if (requestParameters.{{paramName}}) {
-            {{#isCollectionFormatMulti}}
             requestParameters.{{paramName}}.forEach((element) => {
-                formParams.append('{{baseName}}', element as any, instanceOfBlobWithMeta(element) ? element.filename : undefined);
+                if (useForm && instanceOfBlobWithMeta(element)) {
+                    formParams.append('{{baseName}}', element.blob as any, element.filename);
+                } else {
+                    formParams.append('{{baseName}}', element as any);
+                }
             })
-            {{/isCollectionFormatMulti}}
-            {{^isCollectionFormatMulti}}
-            formParams.append('{{baseName}}', requestParameters.{{paramName}}.join(COLLECTION_FORMATS["{{collectionFormat}}"]), instanceOfBlobWithMeta(requestParameters.{{paramName}}) ? requestParameters.{{paramName}} : undefined);
-            {{/isCollectionFormatMulti}}
         }
 
         {{/isListContainer}}
         {{^isListContainer}}
         if (requestParameters.{{paramName}} !== undefined) {
-            formParams.append('{{baseName}}', requestParameters.{{paramName}} as any, instanceOfBlobWithMeta(requestParameters.{{paramName}}) ? requestParameters.{{paramName}}.filename : undefined);
+            if (useForm && instanceOfBlobWithMeta(requestParameters.{{paramName}})) {
+                formParams.append('{{baseName}}', requestParameters.{{paramName}}.blob as any, requestParameters.{{paramName}}.filename);
+            } else {
+                formParams.append('{{baseName}}', requestParameters.{{paramName}} as any);
+            }
         }
 
         {{/isListContainer}}
