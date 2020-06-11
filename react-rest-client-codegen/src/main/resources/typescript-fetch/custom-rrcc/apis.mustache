@@ -2,7 +2,15 @@
 /* eslint-disable */
 {{>licenseInfo}}
 
-import * as runtime from '../runtime';
+import {
+    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders
+    COLLECTION_FORMATS,
+    toDateISOString, canConsumeForm, Consume, toDateISOString,
+    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
+    BlobWithMetaApiResponse,
+    BlobWithMeta, instanceOfBlobWithMeta
+} from '../runtime';
+
 {{#imports.0}}
 import {
     {{#imports}}
@@ -47,7 +55,7 @@ export interface {{classname}}Interface {
      * @throws {RequiredError}
      * @memberof {{classname}}Interface
      */
-    {{nickname}}Raw({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request{{/allParams.0}}): Promise<runtime.ApiResponse<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}>>;
+    {{nickname}}Raw({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request{{/allParams.0}}): Promise<ApiResponse<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}>>;
 
     /**
      {{#notes}}
@@ -74,10 +82,10 @@ export interface {{classname}}Interface {
  * {{#description}}{{{description}}}{{/description}}{{^description}}no description{{/description}}
  */
  {{#withInterfaces}}
-export class {{classname}} extends runtime.BaseAPI implements {{classname}}Interface {
+export class {{classname}} extends BaseAPI implements {{classname}}Interface {
 {{/withInterfaces}}
 {{^withInterfaces}}
-export class {{classname}} extends runtime.BaseAPI {
+export class {{classname}} extends BaseAPI {
 {{/withInterfaces}}
 
     {{#operation}}
@@ -89,16 +97,16 @@ export class {{classname}} extends runtime.BaseAPI {
      * {{&summary}}
      {{/summary}}
      */
-    async {{nickname}}Raw({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request{{/allParams.0}}): Promise<runtime.ApiResponse<{{#returnType}}{{{returnType}}}{{^isResponseFile}} | runtime.BlobWithMeta{{/isResponseFile}}{{/returnType}}{{^returnType}}void{{/returnType}}>> {
+    async {{nickname}}Raw({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request{{/allParams.0}}): Promise<ApiResponse<{{#returnType}}{{{returnType}}}{{^isResponseFile}} | BlobWithMeta{{/isResponseFile}}{{/returnType}}{{^returnType}}void{{/returnType}}>> {
         {{#allParams}}
         {{#required}}
         if (requestParameters.{{paramName}} === null || requestParameters.{{paramName}} === undefined) {
-            throw new runtime.RequiredError('{{paramName}}','Required parameter requestParameters.{{paramName}} was null or undefined when calling {{nickname}}.');
+            throw new RequiredError('{{paramName}}','Required parameter requestParameters.{{paramName}} was null or undefined when calling {{nickname}}.');
         }
 
         {{/required}}
         {{/allParams}}
-        const queryParameters: runtime.HTTPQuery = {};
+        const queryParameters: HTTPQuery = {};
 
         {{#queryParams}}
         {{#isListContainer}}
@@ -107,7 +115,7 @@ export class {{classname}} extends runtime.BaseAPI {
             queryParameters['{{baseName}}'] = requestParameters.{{paramName}};
             {{/isCollectionFormatMulti}}
             {{^isCollectionFormatMulti}}
-            queryParameters['{{baseName}}'] = requestParameters.{{paramName}}.join(runtime.COLLECTION_FORMATS["{{collectionFormat}}"]);
+            queryParameters['{{baseName}}'] = requestParameters.{{paramName}}.join(COLLECTION_FORMATS["{{collectionFormat}}"]);
             {{/isCollectionFormatMulti}}
         }
 
@@ -119,7 +127,7 @@ export class {{classname}} extends runtime.BaseAPI {
             {{/isDateTime}}
             {{^isDateTime}}
             {{#isDate}}
-            queryParameters['{{baseName}}'] = runtime.toDateISOString(requestParameters.{{paramName}} as any);
+            queryParameters['{{baseName}}'] = toDateISOString(requestParameters.{{paramName}} as any);
             {{/isDate}}
             {{^isDate}}
             queryParameters['{{baseName}}'] = requestParameters.{{paramName}};
@@ -129,7 +137,7 @@ export class {{classname}} extends runtime.BaseAPI {
 
         {{/isListContainer}}
         {{/queryParams}}
-        const headerParameters: runtime.HTTPHeaders = {};
+        const headerParameters: HTTPHeaders = {};
 
         {{#bodyParam}}
         {{^consumes}}
@@ -144,7 +152,7 @@ export class {{classname}} extends runtime.BaseAPI {
         {{#headerParams}}
         {{#isListContainer}}
         if (requestParameters.{{paramName}}) {
-            headerParameters['{{baseName}}'] = requestParameters.{{paramName}}.join(runtime.COLLECTION_FORMATS["{{collectionFormat}}"]);
+            headerParameters['{{baseName}}'] = requestParameters.{{paramName}}.join(COLLECTION_FORMATS["{{collectionFormat}}"]);
         }
 
         {{/isListContainer}}
@@ -200,15 +208,15 @@ export class {{classname}} extends runtime.BaseAPI {
         {{/isOAuth}}
         {{/authMethods}}
         {{#hasFormParams}}
-        const consumes: runtime.Consume[] = [
+        const consumes: Consume[] = [
             {{#consumes}}
             { contentType: '{{{mediaType}}}' },
             {{/consumes}}
         ];
         // @ts-ignore: canConsumeForm may be unused
-        const canConsumeForm = runtime.canConsumeForm(consumes);
+        const canConsumeForm = canConsumeForm(consumes);
 
-        let formParams: { append(param: string, value: any): any };
+        let formParams: { append(param: string, value: any, filename?: string): any };
         let useForm = false;
         {{#formParams}}
         {{#isFile}}
@@ -227,18 +235,18 @@ export class {{classname}} extends runtime.BaseAPI {
         if (requestParameters.{{paramName}}) {
             {{#isCollectionFormatMulti}}
             requestParameters.{{paramName}}.forEach((element) => {
-                formParams.append('{{baseName}}', element as any);
+                formParams.append('{{baseName}}', element as any, instanceOfBlobWithMeta(element) ? element.filename : undefined);
             })
             {{/isCollectionFormatMulti}}
             {{^isCollectionFormatMulti}}
-            formParams.append('{{baseName}}', requestParameters.{{paramName}}.join(runtime.COLLECTION_FORMATS["{{collectionFormat}}"]));
+            formParams.append('{{baseName}}', requestParameters.{{paramName}}.join(COLLECTION_FORMATS["{{collectionFormat}}"]), instanceOfBlobWithMeta(requestParameters.{{paramName}}) ? requestParameters.{{paramName}} : undefined);
             {{/isCollectionFormatMulti}}
         }
 
         {{/isListContainer}}
         {{^isListContainer}}
         if (requestParameters.{{paramName}} !== undefined) {
-            formParams.append('{{baseName}}', requestParameters.{{paramName}} as any);
+            formParams.append('{{baseName}}', requestParameters.{{paramName}} as any, instanceOfBlobWithMeta(requestParameters.{{paramName}}) ? requestParameters.{{paramName}}.filename : undefined);
         }
 
         {{/isListContainer}}
@@ -274,30 +282,30 @@ export class {{classname}} extends runtime.BaseAPI {
         if (contentType && contentType.indexOf("application/json") !== -1) {
             {{#returnTypeIsPrimitive}}
             {{#isMapContainer}}
-            return new runtime.JSONApiResponse<any>(response);
+            return new JSONApiResponse<any>(response);
             {{/isMapContainer}}
             {{#isListContainer}}
-            return new runtime.JSONApiResponse<any>(response);
+            return new JSONApiResponse<any>(response);
             {{/isListContainer}}
             {{#returnSimpleType}}
-            return new runtime.TextApiResponse(response) as any;
+            return new TextApiResponse(response) as any;
             {{/returnSimpleType}}
             {{/returnTypeIsPrimitive}}
             {{^returnTypeIsPrimitive}}
             {{#isListContainer}}
-            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map({{returnBaseType}}FromJSON));
+            return new JSONApiResponse(response, (jsonValue) => jsonValue.map({{returnBaseType}}FromJSON));
             {{/isListContainer}}
             {{^isListContainer}}
-            return new runtime.JSONApiResponse(response, (jsonValue) => {{returnBaseType}}FromJSON(jsonValue));
+            return new JSONApiResponse(response, (jsonValue) => {{returnBaseType}}FromJSON(jsonValue));
             {{/isListContainer}}
             {{/returnTypeIsPrimitive}}
         } else {
             // TODO : Better handling of others application types
-            return new runtime.BlobWithMetaApiResponse(response);
+            return new BlobWithMetaApiResponse(response);
         };
         {{/returnType}}
         {{^returnType}}
-        return new runtime.VoidApiResponse(response);
+        return new VoidApiResponse(response);
         {{/returnType}}
     }
 
@@ -310,7 +318,7 @@ export class {{classname}} extends runtime.BaseAPI {
      {{/summary}}
      */
     {{^useSingleRequestParameter}}
-    async {{nickname}}({{#allParams}}{{paramName}}{{^required}}?{{/required}}: {{#isEnum}}{{{datatypeWithEnum}}}{{/isEnum}}{{^isEnum}}{{{dataType}}}{{#isNullable}} | null{{/isNullable}}{{/isEnum}}{{#hasMore}}, {{/hasMore}}{{/allParams}}): Promise<{{#returnType}}{{{returnType}}}{{^isResponseFile}} | runtime.BlobWithMeta{{/isResponseFile}}{{/returnType}}{{^returnType}}void{{/returnType}}> {
+    async {{nickname}}({{#allParams}}{{paramName}}{{^required}}?{{/required}}: {{#isEnum}}{{{datatypeWithEnum}}}{{/isEnum}}{{^isEnum}}{{{dataType}}}{{#isNullable}} | null{{/isNullable}}{{/isEnum}}{{#hasMore}}, {{/hasMore}}{{/allParams}}): Promise<{{#returnType}}{{{returnType}}}{{^isResponseFile}} | BlobWithMeta{{/isResponseFile}}{{/returnType}}{{^returnType}}void{{/returnType}}> {
         {{#returnType}}
         const response = await this.{{nickname}}Raw({{#allParams.0}}{ {{#allParams}}{{paramName}}: {{paramName}}{{#hasMore}}, {{/hasMore}}{{/allParams}} }{{/allParams.0}});
         return await response.value();
@@ -321,7 +329,7 @@ export class {{classname}} extends runtime.BaseAPI {
     }
     {{/useSingleRequestParameter}}
     {{#useSingleRequestParameter}}
-    async {{nickname}}({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request{{/allParams.0}}): Promise<{{#returnType}}{{{returnType}}}{{^isResponseFile}} | runtime.BlobWithMeta{{/isResponseFile}}{{/returnType}}{{^returnType}}void{{/returnType}}> {
+    async {{nickname}}({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request{{/allParams.0}}): Promise<{{#returnType}}{{{returnType}}}{{^isResponseFile}} | BlobWithMeta{{/isResponseFile}}{{/returnType}}{{^returnType}}void{{/returnType}}> {
         {{#returnType}}
         const response = await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
         return await response.value();

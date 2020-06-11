@@ -94,7 +94,7 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
      */
     String typeDeclaration = super.getTypeDeclaration(p);
     if (typeDeclaration == "Blob") {
-      return "runtime.BlobWithMeta";
+      return "BlobWithMeta";
     }
     return typeDeclaration;
   }

@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString } from '../runtime';
+import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 
 
 

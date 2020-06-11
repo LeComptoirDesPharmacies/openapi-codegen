@@ -13,7 +13,15 @@
  */
 
 
-import * as runtime from '../runtime';
+import {
+    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders
+    COLLECTION_FORMATS,
+    toDateISOString, canConsumeForm, Consume, toDateISOString,
+    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
+    BlobWithMetaApiResponse,
+    BlobWithMeta, instanceOfBlobWithMeta
+} from '../runtime';
+
 import {
     NotificationSending,
     NotificationSendingFromJSON,
@@ -29,13 +37,13 @@ export interface GetNotificationsRequest {
 /**
  * no description
  */
-export class NotificationApi extends runtime.BaseAPI {
+export class NotificationApi extends BaseAPI {
 
     /**
      * Request all notifications
      */
-    async getNotificationsRaw(requestParameters: GetNotificationsRequest): Promise<runtime.ApiResponse<Array<NotificationSending> | runtime.BlobWithMeta>> {
-        const queryParameters: runtime.HTTPQuery = {};
+    async getNotificationsRaw(requestParameters: GetNotificationsRequest): Promise<ApiResponse<Array<NotificationSending> | BlobWithMeta>> {
+        const queryParameters: HTTPQuery = {};
 
         if (requestParameters.number !== undefined) {
             queryParameters['number'] = requestParameters.number;
@@ -45,7 +53,7 @@ export class NotificationApi extends runtime.BaseAPI {
             queryParameters['page'] = requestParameters.page;
         }
 
-        const headerParameters: runtime.HTTPHeaders = {};
+        const headerParameters: HTTPHeaders = {};
 
         if (requestParameters.authorization !== undefined && requestParameters.authorization !== null) {
             headerParameters['authorization'] = String(requestParameters.authorization);
@@ -60,17 +68,17 @@ export class NotificationApi extends runtime.BaseAPI {
 
         const contentType = response.headers.get("content-type");
         if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
+            return new JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
         } else {
             // TODO : Better handling of others application types
-            return new runtime.BlobWithMetaApiResponse(response);
+            return new BlobWithMetaApiResponse(response);
         };
     }
 
     /**
      * Request all notifications
      */
-    async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending> | runtime.BlobWithMeta> {
+    async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending> | BlobWithMeta> {
         const response = await this.getNotificationsRaw(requestParameters);
         return await response.value();
     }
