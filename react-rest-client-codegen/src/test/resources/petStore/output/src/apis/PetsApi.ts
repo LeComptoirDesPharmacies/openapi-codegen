@@ -82,7 +82,7 @@ export class PetsApi extends runtime.BaseAPI {
             return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
         } else {
             // TODO : Better handling of others application types
-            return new runtime.BlobApiResponse(response);
+            return new runtime.BlobWithMetaApiResponse(response);
         };
     }
 
@@ -118,7 +118,7 @@ export class PetsApi extends runtime.BaseAPI {
             return new runtime.JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
         } else {
             // TODO : Better handling of others application types
-            return new runtime.BlobApiResponse(response);
+            return new runtime.BlobWithMetaApiResponse(response);
         };
     }
 

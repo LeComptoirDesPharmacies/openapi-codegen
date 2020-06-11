@@ -293,7 +293,7 @@ export class {{classname}} extends runtime.BaseAPI {
             {{/returnTypeIsPrimitive}}
         } else {
             // TODO : Better handling of others application types
-            return new runtime.BlobApiResponse(response);
+            return new runtime.BlobWithMetaApiResponse(response);
         };
         {{/returnType}}
         {{^returnType}}

@@ -63,7 +63,7 @@ export class NotificationApi extends runtime.BaseAPI {
             return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
         } else {
             // TODO : Better handling of others application types
-            return new runtime.BlobApiResponse(response);
+            return new runtime.BlobWithMetaApiResponse(response);
         };
     }
 

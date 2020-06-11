@@ -337,7 +337,7 @@ export interface BlobWithMeta {
   filename: string;
 }
 
-export class BlobApiResponse {
+export class BlobWithMetaApiResponse {
   constructor(public raw: Response) {
   }
 
