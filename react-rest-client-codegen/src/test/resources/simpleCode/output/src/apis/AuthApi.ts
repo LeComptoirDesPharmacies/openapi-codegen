@@ -37,7 +37,7 @@ export class AuthApi extends runtime.BaseAPI {
     /**
      * Create a new session
      */
-    async loginRaw(requestParameters: LoginRequest): Promise<runtime.ApiResponse<string | BlobWithMeta>> {
+    async loginRaw(requestParameters: LoginRequest): Promise<runtime.ApiResponse<string | runtime.BlobWithMeta>> {
         if (requestParameters.credential === null || requestParameters.credential === undefined) {
             throw new runtime.RequiredError('credential','Required parameter requestParameters.credential was null or undefined when calling login.');
         }
@@ -68,7 +68,7 @@ export class AuthApi extends runtime.BaseAPI {
     /**
      * Create a new session
      */
-    async login(requestParameters: LoginRequest): Promise<string | BlobWithMeta> {
+    async login(requestParameters: LoginRequest): Promise<string | runtime.BlobWithMeta> {
         const response = await this.loginRaw(requestParameters);
         return await response.value();
     }
