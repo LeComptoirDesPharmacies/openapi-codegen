@@ -34,7 +34,7 @@ export class NotificationApi extends runtime.BaseAPI {
     /**
      * Request all notifications
      */
-    async getNotificationsRaw(requestParameters: GetNotificationsRequest): Promise<runtime.ApiResponse<Array<NotificationSending> | Blob>> {
+    async getNotificationsRaw(requestParameters: GetNotificationsRequest): Promise<runtime.ApiResponse<Array<NotificationSending> | BlobWithMeta>> {
         const queryParameters: runtime.HTTPQuery = {};
 
         if (requestParameters.number !== undefined) {
@@ -70,7 +70,7 @@ export class NotificationApi extends runtime.BaseAPI {
     /**
      * Request all notifications
      */
-    async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending> | Blob> {
+    async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending> | BlobWithMeta> {
         const response = await this.getNotificationsRaw(requestParameters);
         return await response.value();
     }

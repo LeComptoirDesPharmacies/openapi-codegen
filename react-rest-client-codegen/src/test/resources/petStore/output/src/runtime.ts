@@ -268,6 +268,13 @@ export function canConsumeForm(consumes: Consume[]): boolean {
 }
 
 export function toDateISOString(date: Date): string {
+    if (date === undefined) {
+        return undefined;
+    }
+    if (date === null) {
+        return null;
+    }
+
     return date.toLocaleDateString(
         'ja-JP',
         {
@@ -325,12 +332,37 @@ export class VoidApiResponse {
     }
 }
 
-export class BlobApiResponse {
-    constructor(public raw: Response) {}
+export interface BlobWithMeta {
+  blob: Blob;
+  filename: string;
+}
 
-    async value(): Promise<Blob> {
-        return await this.raw.blob();
+export class BlobApiResponse {
+  constructor(public raw: Response) {
+  }
+
+  async value(): Promise<BlobWithMeta> {
+    return {
+      blob: await this.raw.blob(),
+      filename: this.extractFilename(this.raw.headers),
     };
+  };
+
+  private extractFilename(headers: Headers) : string {
+    const headerName = 'Content-Disposition';
+    if (headers.has(headerName)) {
+      const headerValue = headers.get(headerName);
+      const filenameRegex = /filename[^;=\n]*=(?:(\\?['"])(.*?)\1|(?:[^\s]+'.*?')?([^;\n]*))/;
+      const matches = filenameRegex.exec(headerValue);
+      if (matches != null && matches[1]) {
+        return matches[1];
+      } else {
+        return undefined;
+      }
+    } else {
+      return undefined;
+    }
+  }
 }
 
 export class TextApiResponse {

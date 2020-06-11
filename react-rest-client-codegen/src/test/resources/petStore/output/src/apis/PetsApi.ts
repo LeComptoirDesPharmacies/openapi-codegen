@@ -61,7 +61,7 @@ export class PetsApi extends runtime.BaseAPI {
     /**
      * List all pets
      */
-    async listPetsRaw(requestParameters: ListPetsRequest): Promise<runtime.ApiResponse<Array<Pet> | Blob>> {
+    async listPetsRaw(requestParameters: ListPetsRequest): Promise<runtime.ApiResponse<Array<Pet> | BlobWithMeta>> {
         const queryParameters: runtime.HTTPQuery = {};
 
         if (requestParameters.limit !== undefined) {
@@ -89,7 +89,7 @@ export class PetsApi extends runtime.BaseAPI {
     /**
      * List all pets
      */
-    async listPets(requestParameters: ListPetsRequest): Promise<Array<Pet> | Blob> {
+    async listPets(requestParameters: ListPetsRequest): Promise<Array<Pet> | BlobWithMeta> {
         const response = await this.listPetsRaw(requestParameters);
         return await response.value();
     }
@@ -97,7 +97,7 @@ export class PetsApi extends runtime.BaseAPI {
     /**
      * Info for a specific pet
      */
-    async showPetByIdRaw(requestParameters: ShowPetByIdRequest): Promise<runtime.ApiResponse<Pet | Blob>> {
+    async showPetByIdRaw(requestParameters: ShowPetByIdRequest): Promise<runtime.ApiResponse<Pet | BlobWithMeta>> {
         if (requestParameters.petId === null || requestParameters.petId === undefined) {
             throw new runtime.RequiredError('petId','Required parameter requestParameters.petId was null or undefined when calling showPetById.');
         }
@@ -125,7 +125,7 @@ export class PetsApi extends runtime.BaseAPI {
     /**
      * Info for a specific pet
      */
-    async showPetById(requestParameters: ShowPetByIdRequest): Promise<Pet | Blob> {
+    async showPetById(requestParameters: ShowPetByIdRequest): Promise<Pet | BlobWithMeta> {
         const response = await this.showPetByIdRaw(requestParameters);
         return await response.value();
     }
