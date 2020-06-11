@@ -345,7 +345,7 @@ export class BlobWithMetaApiResponse {
     const headerName = 'Content-Disposition';
     if (headers.has(headerName)) {
       const headerValue = headers.get(headerName);
-      const filenameRegex = /filename[^;=\n]*=(?:(\\?['"])(.*?)\1|(?:[^\s]+'.*?')?([^;\n]*))/;
+      const filenameRegex = /filename\*?=['"]?(?:UTF-\d['"]*)?([^;\r\n"']*)['"]?;?/;
       const matches = filenameRegex.exec(headerValue);
       if (matches != null && matches[1]) {
         return matches[1];
