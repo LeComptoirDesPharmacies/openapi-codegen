@@ -337,7 +337,7 @@ export interface BlobWithMeta {
   filename: string;
 }
 
-function instanceOfBlobWithMeta(object: any): object is BlobWithMeta {
+export function instanceOfBlobWithMeta(object: any): object is BlobWithMeta {
   return 'filename' in object && 'blob' in object;
 }
 
