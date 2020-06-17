@@ -1,8 +1,12 @@
 package fr.lcdp.codegen;
 
+import io.swagger.v3.oas.models.media.ArraySchema;
+import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.parameters.RequestBody;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.TypeScriptFetchClientCodegen;
+import org.openapitools.codegen.utils.ModelUtils;
+
 import java.util.*;
 
 public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
@@ -40,6 +44,7 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   public ReactRestClientCodegen() {
     super();
 
+    this.customizeExtraReservedWords();
   }
 
   @Override
@@ -80,5 +85,22 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
       }
     }
     return parameters;
+  }
+
+  @Override
+  public String getTypeDeclaration(Schema p) {
+    /**
+     * Override Blob with BlobWithMeta
+     */
+    String typeDeclaration = super.getTypeDeclaration(p);
+    if (typeDeclaration == "Blob") {
+      return "BlobWithMeta";
+    }
+    return typeDeclaration;
+  }
+
+  private void customizeExtraReservedWords() {
+    this.reservedWords.remove("BlobApiResponse");
+    this.reservedWords.add("BlobWithMetaApiResponse");
   }
 }

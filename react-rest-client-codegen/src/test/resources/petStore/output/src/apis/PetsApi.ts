@@ -13,7 +13,15 @@
  */
 
 
-import * as runtime from '../runtime';
+import {
+    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
+    COLLECTION_FORMATS, toDateISOString,
+    canConsumeForm, Consume,
+    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
+    BlobWithMetaApiResponse,
+    BlobWithMeta, instanceOfBlobWithMeta,
+} from '../runtime';
+
 import {
     Pet,
     PetFromJSON,
@@ -31,15 +39,15 @@ export interface ShowPetByIdRequest {
 /**
  * no description
  */
-export class PetsApi extends runtime.BaseAPI {
+export class PetsApi extends BaseAPI {
 
     /**
      * Create a pet
      */
-    async createPetsRaw(): Promise<runtime.ApiResponse<void>> {
-        const queryParameters: runtime.HTTPQuery = {};
+    async createPetsRaw(): Promise<ApiResponse<void>> {
+        const queryParameters: HTTPQuery = {};
 
-        const headerParameters: runtime.HTTPHeaders = {};
+        const headerParameters: HTTPHeaders = {};
 
         const response = await this.request({
             path: `/pets`,
@@ -48,7 +56,7 @@ export class PetsApi extends runtime.BaseAPI {
             query: queryParameters,
         });
 
-        return new runtime.VoidApiResponse(response);
+        return new VoidApiResponse(response);
     }
 
     /**
@@ -61,14 +69,14 @@ export class PetsApi extends runtime.BaseAPI {
     /**
      * List all pets
      */
-    async listPetsRaw(requestParameters: ListPetsRequest): Promise<runtime.ApiResponse<Array<Pet> | Blob>> {
-        const queryParameters: runtime.HTTPQuery = {};
+    async listPetsRaw(requestParameters: ListPetsRequest): Promise<ApiResponse<Array<Pet> | BlobWithMeta>> {
+        const queryParameters: HTTPQuery = {};
 
         if (requestParameters.limit !== undefined) {
             queryParameters['limit'] = requestParameters.limit;
         }
 
-        const headerParameters: runtime.HTTPHeaders = {};
+        const headerParameters: HTTPHeaders = {};
 
         const response = await this.request({
             path: `/pets`,
@@ -79,17 +87,17 @@ export class PetsApi extends runtime.BaseAPI {
 
         const contentType = response.headers.get("content-type");
         if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
+            return new JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
         } else {
             // TODO : Better handling of others application types
-            return new runtime.BlobApiResponse(response);
+            return new BlobWithMetaApiResponse(response);
         };
     }
 
     /**
      * List all pets
      */
-    async listPets(requestParameters: ListPetsRequest): Promise<Array<Pet> | Blob> {
+    async listPets(requestParameters: ListPetsRequest): Promise<Array<Pet> | BlobWithMeta> {
         const response = await this.listPetsRaw(requestParameters);
         return await response.value();
     }
@@ -97,14 +105,14 @@ export class PetsApi extends runtime.BaseAPI {
     /**
      * Info for a specific pet
      */
-    async showPetByIdRaw(requestParameters: ShowPetByIdRequest): Promise<runtime.ApiResponse<Pet | Blob>> {
+    async showPetByIdRaw(requestParameters: ShowPetByIdRequest): Promise<ApiResponse<Pet | BlobWithMeta>> {
         if (requestParameters.petId === null || requestParameters.petId === undefined) {
-            throw new runtime.RequiredError('petId','Required parameter requestParameters.petId was null or undefined when calling showPetById.');
+            throw new RequiredError('petId','Required parameter requestParameters.petId was null or undefined when calling showPetById.');
         }
 
-        const queryParameters: runtime.HTTPQuery = {};
+        const queryParameters: HTTPQuery = {};
 
-        const headerParameters: runtime.HTTPHeaders = {};
+        const headerParameters: HTTPHeaders = {};
 
         const response = await this.request({
             path: `/pets/{petId}`.replace(`{${"petId"}}`, encodeURIComponent(String(requestParameters.petId))),
@@ -115,17 +123,17 @@ export class PetsApi extends runtime.BaseAPI {
 
         const contentType = response.headers.get("content-type");
         if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new runtime.JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
+            return new JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
         } else {
             // TODO : Better handling of others application types
-            return new runtime.BlobApiResponse(response);
+            return new BlobWithMetaApiResponse(response);
         };
     }
 
     /**
      * Info for a specific pet
      */
-    async showPetById(requestParameters: ShowPetByIdRequest): Promise<Pet | Blob> {
+    async showPetById(requestParameters: ShowPetByIdRequest): Promise<Pet | BlobWithMeta> {
         const response = await this.showPetByIdRaw(requestParameters);
         return await response.value();
     }

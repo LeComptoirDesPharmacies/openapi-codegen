@@ -13,7 +13,15 @@
  */
 
 
-import * as runtime from '../runtime';
+import {
+    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
+    COLLECTION_FORMATS, toDateISOString,
+    canConsumeForm, Consume,
+    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
+    BlobWithMetaApiResponse,
+    BlobWithMeta, instanceOfBlobWithMeta,
+} from '../runtime';
+
 import {
     Credential,
     CredentialFromJSON,
@@ -32,19 +40,19 @@ export interface LogoutRequest {
 /**
  * no description
  */
-export class AuthApi extends runtime.BaseAPI {
+export class AuthApi extends BaseAPI {
 
     /**
      * Create a new session
      */
-    async loginRaw(requestParameters: LoginRequest): Promise<runtime.ApiResponse<string | Blob>> {
+    async loginRaw(requestParameters: LoginRequest): Promise<ApiResponse<string | BlobWithMeta>> {
         if (requestParameters.credential === null || requestParameters.credential === undefined) {
-            throw new runtime.RequiredError('credential','Required parameter requestParameters.credential was null or undefined when calling login.');
+            throw new RequiredError('credential','Required parameter requestParameters.credential was null or undefined when calling login.');
         }
 
-        const queryParameters: runtime.HTTPQuery = {};
+        const queryParameters: HTTPQuery = {};
 
-        const headerParameters: runtime.HTTPHeaders = {};
+        const headerParameters: HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
 
@@ -58,17 +66,17 @@ export class AuthApi extends runtime.BaseAPI {
 
         const contentType = response.headers.get("content-type");
         if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new runtime.TextApiResponse(response) as any;
+            return new TextApiResponse(response) as any;
         } else {
             // TODO : Better handling of others application types
-            return new runtime.BlobApiResponse(response);
+            return new BlobWithMetaApiResponse(response);
         };
     }
 
     /**
      * Create a new session
      */
-    async login(requestParameters: LoginRequest): Promise<string | Blob> {
+    async login(requestParameters: LoginRequest): Promise<string | BlobWithMeta> {
         const response = await this.loginRaw(requestParameters);
         return await response.value();
     }
@@ -76,14 +84,14 @@ export class AuthApi extends runtime.BaseAPI {
     /**
      * Delete an existing session
      */
-    async logoutRaw(requestParameters: LogoutRequest): Promise<runtime.ApiResponse<void>> {
+    async logoutRaw(requestParameters: LogoutRequest): Promise<ApiResponse<void>> {
         if (requestParameters.sessionId === null || requestParameters.sessionId === undefined) {
-            throw new runtime.RequiredError('sessionId','Required parameter requestParameters.sessionId was null or undefined when calling logout.');
+            throw new RequiredError('sessionId','Required parameter requestParameters.sessionId was null or undefined when calling logout.');
         }
 
-        const queryParameters: runtime.HTTPQuery = {};
+        const queryParameters: HTTPQuery = {};
 
-        const headerParameters: runtime.HTTPHeaders = {};
+        const headerParameters: HTTPHeaders = {};
 
         if (requestParameters.authorization !== undefined && requestParameters.authorization !== null) {
             headerParameters['authorization'] = String(requestParameters.authorization);
@@ -96,7 +104,7 @@ export class AuthApi extends runtime.BaseAPI {
             query: queryParameters,
         });
 
-        return new runtime.VoidApiResponse(response);
+        return new VoidApiResponse(response);
     }
 
     /**
