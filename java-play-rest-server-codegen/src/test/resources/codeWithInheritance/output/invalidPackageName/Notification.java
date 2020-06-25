@@ -7,13 +7,14 @@ import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * Notification
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class Notification   {
+public class Notification  {
   /**
    * Notification type
    */

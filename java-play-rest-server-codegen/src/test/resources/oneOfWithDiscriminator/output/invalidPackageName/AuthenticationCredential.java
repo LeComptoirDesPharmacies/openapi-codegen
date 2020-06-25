@@ -4,13 +4,14 @@ import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * AuthenticationCredential
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class AuthenticationCredential   {
+public class AuthenticationCredential  {
   @JsonProperty("grantType")
   private String grantType;
 

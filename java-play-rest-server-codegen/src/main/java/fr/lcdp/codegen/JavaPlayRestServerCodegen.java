@@ -103,6 +103,9 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     cliOptions.add(createBooleanCliWithDefault(WRAP_CALLS, "Add a wrapper to each controller function to handle things like metrics, response modification, etc..", wrapCalls));
     cliOptions.add(createBooleanCliWithDefault(USE_SWAGGER_UI, "Add a route to /api which show your documentation in swagger-ui. Will also import needed dependencies", useSwaggerUI));
     cliOptions.add(CliOption.newString(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, "Additional annotations for controller type(class level annotations)"));
+
+    // May be removed in the future
+    customInit();
   }
 
   @Override
@@ -250,6 +253,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
     importMapping.put("InputStream", "java.io.InputStream");
     typeMapping.put("file", "InputStream");
+
+    customProcessOpts();
   }
 
   /**
@@ -606,5 +611,38 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             }
         }.reversed()); // ATTENTION : WE HAVE REVERSED HERE
     }
+  }
+
+  /** IMPORTANT NOTE : WAITING FOR https://github.com/OpenAPITools/openapi-generator/issues/15#issuecomment-607852463
+   * I INSPIRE MYSELF FROM https://github.com/mmalygin/openapi-generator/commit/3303da5e39dcd2d5b5812ef73452ded0b9d413b8
+   * IN ORDER TO MAKE ONEOF WORKING. PLEASE REMOVE THE FOLLOWING WHEN ALL WILL BE AVAILABLE FOR SPRING
+   * HERE ARE THE MUSTACHE TO DELETE/ROLLBACK WHEN DELETING THIS PATCH :
+   * - model.mustache (rollback)
+   * - oneof_interface.mustache (delete)
+   * - pojo.mustache (rollback)
+   * - typeInfoAnnotation.mustache (rollback)
+   * - xmlAnnotation.mustache (delete)
+   *
+   * You can see this too : https://github.com/OpenAPITools/openapi-generator/issues/5381#issuecomment-593302627
+   * **/
+  public static final String USE_ONEOF_INTERFACES = "useOneOfInterfaces";
+
+  private void customInit()
+  {
+    cliOptions.add(CliOption.newBoolean(USE_ONEOF_INTERFACES, "Generate interfaces for OneOf types", useOneOfInterfaces));
+
+    // Force use oneof interfaces for our generated code
+    additionalProperties.put(USE_ONEOF_INTERFACES, true);
+  }
+
+  private void customProcessOpts()
+  {
+      // Patch temporary some files
+      this.modelTemplateFiles.put("model.mustache", ".java");
+
+      if(additionalProperties.containsKey(USE_ONEOF_INTERFACES)) {
+          useOneOfInterfaces = Boolean.valueOf(additionalProperties.get(USE_ONEOF_INTERFACES).toString());
+          addOneOfInterfaceImports = useOneOfInterfaces;
+      }
   }
 }

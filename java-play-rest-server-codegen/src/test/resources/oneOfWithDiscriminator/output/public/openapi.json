@@ -66,7 +66,8 @@
           "$ref" : "#/components/schemas/LoginCredential"
         }, {
           "$ref" : "#/components/schemas/RefreshSessionCredential"
-        } ]
+        } ],
+        "x-oneOf-name" : "AnyAuthenticationCredential"
       },
       "AuthenticationCredential" : {
         "properties" : {
