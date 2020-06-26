@@ -4,13 +4,14 @@ import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * LOrder
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class LOrder   {
+public class LOrder  {
   @JsonProperty("reference")
   private String reference;
 

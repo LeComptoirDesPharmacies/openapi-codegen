@@ -8,13 +8,14 @@ import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * LOrderNotificationSending
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class LOrderNotificationSending extends NotificationSending  {
+public class LOrderNotificationSending extends NotificationSending {
   @JsonProperty("ad")
   private LOrder ad;
 

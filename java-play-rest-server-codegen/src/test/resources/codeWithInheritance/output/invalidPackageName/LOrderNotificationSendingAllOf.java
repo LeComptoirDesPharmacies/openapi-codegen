@@ -5,13 +5,14 @@ import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * LOrderNotificationSendingAllOf
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class LOrderNotificationSendingAllOf   {
+public class LOrderNotificationSendingAllOf  {
   @JsonProperty("ad")
   private LOrder ad;
 

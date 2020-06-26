@@ -5,13 +5,14 @@ import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * NotificationSending
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class NotificationSending   {
+public class NotificationSending  {
   @JsonProperty("notification")
   private Notification notification;
 

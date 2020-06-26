@@ -4,13 +4,14 @@ import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * Ad
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class Ad   {
+public class Ad  {
   @JsonProperty("reference")
   private String reference;
 

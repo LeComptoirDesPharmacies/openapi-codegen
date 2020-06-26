@@ -8,13 +8,14 @@ import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * AdNotificationSending
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class AdNotificationSending extends NotificationSending  {
+public class AdNotificationSending extends NotificationSending {
   @JsonProperty("ad")
   private Ad ad;
 
