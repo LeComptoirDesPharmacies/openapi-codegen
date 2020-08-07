@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues } from '../runtime';
+import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 
 
 import {
@@ -45,13 +45,7 @@ import {
  * @export
  * @interface LOrderNotificationSending
  */
-export interface LOrderNotificationSending {
-    /**
-     * 
-     * @type {Notification}
-     * @memberof LOrderNotificationSending
-     */
-    notification?: Notification;
+export interface LOrderNotificationSending extends NotificationSending {
     /**
      * 
      * @type {LOrder}
@@ -69,8 +63,7 @@ export function LOrderNotificationSendingFromJSONTyped(json: any, ignoreDiscrimi
         return json;
     }
     return {
-        
-        'notification': !exists(json, 'notification') ? undefined : NotificationFromJSON(json['notification']),
+        ...NotificationSendingFromJSONTyped(json, ignoreDiscriminator),
         'ad': !exists(json, 'ad') ? undefined : LOrderFromJSON(json['ad']),
     };
 }
@@ -83,8 +76,7 @@ export function LOrderNotificationSendingToJSON(value?: LOrderNotificationSendin
         return null;
     }
     return {
-        
-        'notification': NotificationToJSON(value.notification),
+        ...NotificationSendingToJSON(value),
         'ad': LOrderToJSON(value.ad),
     };
 }

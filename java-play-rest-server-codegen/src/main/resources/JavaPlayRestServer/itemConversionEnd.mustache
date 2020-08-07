@@ -1,1 +1,4 @@
-{{#items.isBoolean}}){{/items.isBoolean}}{{#items.isInteger}}){{/items.isInteger}}{{#items.isDouble}}){{/items.isDouble}}{{#items.isLong}}){{/items.isLong}}{{#items.isFloat}}){{/items.isFloat}}{{#items.isUuid}}){{/items.isUuid}}{{#items.isDateTime}}){{/items.isDateTime}}{{#items.isDate}}){{/items.isDate}}{{#isByteArray}}.getBytes(){{/isByteArray}}{{#isNumber}}){{/isNumber}}
+{{! First, check if non-primitive type (object)
+}}{{^items.isPrimitiveType}}{{! Test if complex object or referenced enum}}{{^items.allowableValues}}, {{items.dataType}}.class){{/items.allowableValues}}{{#items.allowableValues}}){{/items.allowableValues}}{{/items.isPrimitiveType}}{{!
+Then, check if primitive type
+}}{{#items.isPrimitiveType}}{{#items.isBoolean}}){{/items.isBoolean}}{{#items.isInteger}}){{/items.isInteger}}{{#items.isDouble}}){{/items.isDouble}}{{#items.isLong}}){{/items.isLong}}{{#items.isFloat}}){{/items.isFloat}}{{#items.isUuid}}){{/items.isUuid}}{{#items.isDateTime}}){{/items.isDateTime}}{{#items.isDate}}){{/items.isDate}}{{#isByteArray}}.getBytes(){{/isByteArray}}{{#isNumber}}){{/isNumber}}{{/items.isPrimitiveType}}

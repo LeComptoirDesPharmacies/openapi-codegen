@@ -13,7 +13,7 @@ import javax.validation.constraints.*;
  * Pet
  */
 
-public class Pet   {
+public class Pet {
   @JsonProperty("id")
   private Long id;
 
@@ -128,4 +128,3 @@ public class Pet   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

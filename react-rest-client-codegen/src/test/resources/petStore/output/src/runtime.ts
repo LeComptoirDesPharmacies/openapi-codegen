@@ -50,8 +50,20 @@ export class BaseAPI {
         if (response.status >= 200 && response.status < 300) {
             return response;
         }
+        // Response contain an error alike Http Code
         return response.text().then(err => {
-            const parsedERROR = JSON.parse(err);
+            let parsedERROR;
+            try {
+                // Try to get custom error code/message from response body
+                parsedERROR = JSON.parse(err);
+            } catch (e) {
+                // If response body is not a valid JSON String
+                // Build a custom error object from HTTP code/message
+                throw {
+                    code: response.status,
+                    message: response.statusText
+                }
+            }
             throw parsedERROR;
         });
     }
@@ -147,7 +159,7 @@ export class Configuration {
     constructor(private configuration: ConfigurationParameters = {}) {}
 
     get basePath(): string {
-        return this.configuration.basePath || BASE_PATH;
+        return this.configuration.basePath != null ? this.configuration.basePath : BASE_PATH;
     }
 
     get fetchApi(): FetchAPI {
@@ -196,7 +208,7 @@ export class Configuration {
 }
 
 export type Json = any;
-export type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS';
+export type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS' | 'HEAD';
 export type HTTPHeaders = { [key: string]: string };
 export type HTTPQuery = { [key: string]: string | number | null | boolean | Array<string | number | null | boolean> | HTTPQuery };
 export type HTTPBody = Json | FormData | URLSearchParams;
@@ -255,6 +267,24 @@ export function canConsumeForm(consumes: Consume[]): boolean {
     return false;
 }
 
+export function toDateISOString(date: Date): string {
+    if (date === undefined) {
+        return undefined;
+    }
+    if (date === null) {
+        return null;
+    }
+
+    return date.toLocaleDateString(
+        'ja-JP',
+        {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }
+    ).replace(/\//gi,'-');
+}
+
 export interface Consume {
     contentType: string
 }
@@ -302,12 +332,41 @@ export class VoidApiResponse {
     }
 }
 
-export class BlobApiResponse {
-    constructor(public raw: Response) {}
+export interface BlobWithMeta {
+  blob: Blob;
+  filename: string;
+}
 
-    async value(): Promise<Blob> {
-        return await this.raw.blob();
+export function instanceOfBlobWithMeta(object: any): object is BlobWithMeta {
+  return 'filename' in object && 'blob' in object;
+}
+
+export class BlobWithMetaApiResponse {
+  constructor(public raw: Response) {
+  }
+
+  async value(): Promise<BlobWithMeta> {
+    return {
+      blob: await this.raw.blob(),
+      filename: this.extractFilename(this.raw.headers),
     };
+  };
+
+  private extractFilename(headers: Headers) : string {
+    const headerName = 'Content-Disposition';
+    if (headers.has(headerName)) {
+      const headerValue = headers.get(headerName);
+      const filenameRegex = /filename\*?=['"]?(?:UTF-\d['"]*)?([^;\r\n"']*)['"]?;?/;
+      const matches = filenameRegex.exec(headerValue);
+      if (matches != null && matches[1]) {
+        return matches[1];
+      } else {
+        return undefined;
+      }
+    } else {
+      return undefined;
+    }
+  }
 }
 
 export class TextApiResponse {

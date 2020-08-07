@@ -13,7 +13,7 @@ import javax.validation.constraints.*;
  * Credential
  */
 
-public class Credential   {
+public class Credential {
   @JsonProperty("login")
   private String login;
 
@@ -101,4 +101,3 @@ public class Credential   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

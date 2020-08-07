@@ -14,7 +14,7 @@ import javax.validation.constraints.*;
  * NotificationSending
  */
 
-public class NotificationSending   {
+public class NotificationSending {
   @JsonProperty("notification")
   private Notification notification;
 
@@ -78,4 +78,3 @@ public class NotificationSending   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

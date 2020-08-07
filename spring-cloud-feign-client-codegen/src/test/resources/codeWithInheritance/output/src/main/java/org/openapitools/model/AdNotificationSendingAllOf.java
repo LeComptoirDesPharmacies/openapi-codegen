@@ -14,7 +14,7 @@ import javax.validation.constraints.*;
  * AdNotificationSendingAllOf
  */
 
-public class AdNotificationSendingAllOf   {
+public class AdNotificationSendingAllOf {
   @JsonProperty("ad")
   private Ad ad;
 
@@ -78,4 +78,3 @@ public class AdNotificationSendingAllOf   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

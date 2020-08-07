@@ -1,8 +1,8 @@
 image:
-  name: 209949595441.dkr.ecr.eu-west-3.amazonaws.com/atlassian-default-image-jdk11-awscli:latest
+  name: 721041490777.dkr.ecr.us-east-1.amazonaws.com/atlassian-jdk11-node-awscli:latest
   aws:
-    access-key: $AWS_ACCESS_KEY_ID
-    secret-key: $AWS_SECRET_ACCESS_KEY
+    access-key: $AWS_STAGING_ACCESS_KEY_ID
+    secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
 
 pipelines:
   tags:
@@ -17,6 +17,7 @@ pipelines:
             - mvn deploy -f java-play-rest-server-codegen/pom.xml
             - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
             - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
+            - mvn deploy -f python-rest-client-codegen/pom.xml
       - step:
           name: Build & Deploy the LCDP CODEGEN to NPM
           script:
@@ -46,6 +47,7 @@ pipelines:
             - mvn deploy -f java-play-rest-server-codegen/pom.xml
             - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
             - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
+            - mvn deploy -f python-rest-client-codegen/pom.xml
       - step:
           name: Build & Deploy the LCDP CODEGEN to NPM
           script:

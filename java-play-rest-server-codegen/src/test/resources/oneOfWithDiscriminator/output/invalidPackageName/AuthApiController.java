@@ -4,65 +4,110 @@ import invalidPackageName.AnyAuthenticationCredential;
 
 import openapitools.JavaResponse;
 import openapitools.RestException;
+import openapitools.CustomBodyParser;
 import feign.RequestLine;
+import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
+import play.mvc.Results;
 import play.mvc.Http;
+import play.mvc.BodyParser;
+import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import javax.inject.Inject;
+import javax.inject.Singleton;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.MapperFeature;
+import org.openapitools.jackson.nullable.JsonNullableModule;
 import java.io.File;
-import be.objectify.deadbolt.java.actions.Restrict;
-import be.objectify.deadbolt.java.actions.Group;
 import helpers.ClientRole;
-import actions.ForwardHeaders;
 import utils.RestContext;
-import invalidPackageName.impl.AuthApiControllerImp;
 import java.io.IOException;
+import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+@actions.ForwardHeader
 
-@ForwardHeaders
-@RestContext(serviceName="LCDP REST API", prefix="/v1")
 public class AuthApiController extends Controller {
 
-    private static final AuthApiControllerImpInterface imp = new AuthApiControllerImp();
-    private static final ObjectMapper mapper = new ObjectMapper();
+    /** Same default static as play.mvc.Results **/
+    static String utf8 = "utf-8";
+    static int defaultChunkSize = 1024 * 8;
 
-    private AuthApiController() {
+    private final AuthApiControllerImpInterface imp;
+    private final ObjectMapper mapper;
+
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(AuthApiController.class);
+
+    @Inject
+    private AuthApiController(AuthApiControllerImp imp) {
+        this.imp = imp;
+        mapper = createObjectMapper();
+    }
+
+    private static ObjectMapper createObjectMapper() {
+      ObjectMapper mapper = new ObjectMapper();
+
+
+      mapper.registerModule(new JavaTimeModule());
+      mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS); // Write date as ISO instead of timestamp
+      mapper.disable(MapperFeature.ALLOW_COERCION_OF_SCALARS); // Do not decode wrong primitive (ex : "true" instead of true)
+      mapper.registerModule(new JsonNullableModule()); // Allow management of 'nullable: true' on schema field
+      mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL); // Do not serialize 'null'. If you want null capability, set 'nullable: true' on your field in yaml
+      return mapper;
     }
 
 
     
-    @RequestLine("POST /token")
-    static public Result login() throws IOException {
-        JsonNode nodeanyAuthenticationCredential = request().body().asJson();
-        AnyAuthenticationCredential anyAuthenticationCredential;
-        if (nodeanyAuthenticationCredential != null) {
-            anyAuthenticationCredential = mapper.readValue(nodeanyAuthenticationCredential.toString(), AnyAuthenticationCredential.class);
-        } else {
-            throw new IllegalArgumentException("'AnyAuthenticationCredential' parameter is required");
+    @BodyParser.Of(CustomBodyParser.class)
+    public Result login() throws IOException {
+        AnyAuthenticationCredential anyAuthenticationCredential = null;
+        try {
+            JsonNode nodeanyAuthenticationCredential = request().body().asJson();
+            if (nodeanyAuthenticationCredential != null) {
+                anyAuthenticationCredential = mapper.readValue(nodeanyAuthenticationCredential.toString(), AnyAuthenticationCredential.class);
+            } else {
+                throw new IllegalArgumentException("'AnyAuthenticationCredential' parameter is required");
+            }
+            
+        } catch (Exception e)
+        {
+            // An exception occured while decoding input parameters
+            LOG.warn(e.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
             JavaResponse<Void> obj = imp.login(anyAuthenticationCredential);
-            return new Status(obj.getStatus());
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return new Status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
-            }
+            return this.buildResult(restException.buildResponse());
         }
+    }
+
+    private Result buildResult(JavaResponse response)
+    {
+        if (Objects.isNull(response.getContent()))
+        {
+            return Results.status(response.getStatus());
+        }
+
+        if (response.getContent() instanceof InputStream)
+        {
+            return Results.status(response.getStatus(), (InputStream)response.getContent());
+        }
+
+        JsonNode result = mapper.valueToTree(response.getContent());
+        return Results.status(response.getStatus(), result, utf8);
     }
 }

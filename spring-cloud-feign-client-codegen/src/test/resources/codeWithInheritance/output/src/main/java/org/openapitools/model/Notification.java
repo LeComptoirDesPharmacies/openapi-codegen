@@ -17,7 +17,7 @@ import javax.validation.constraints.*;
  * Notification
  */
 
-public class Notification   {
+public class Notification {
   /**
    * Notification type
    */
@@ -104,8 +104,12 @@ public class Notification   {
       this.value = value;
     }
 
-    @Override
     @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
     public String toString() {
       return String.valueOf(value);
     }
@@ -293,4 +297,3 @@ public class Notification   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

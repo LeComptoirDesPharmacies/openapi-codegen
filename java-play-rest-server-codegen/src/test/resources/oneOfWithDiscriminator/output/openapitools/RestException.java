@@ -1,22 +1,25 @@
 package openapitools;
 
-import play.api.mvc.Results.Status;
-
 public class RestException extends RuntimeException {
-    private Status status;
+    private int status;
 
     private Object restError;
 
-    public RestException(Status status, Object restError) {
+    public RestException(int status) {
+        this.status = status;
+        this.restError = null;
+    }
+
+    public RestException(int status, Object restError) {
         this.status = status;
         this.restError = restError;
     }
 
-    public Status getStatus() {
+    public int getStatus() {
         return status;
     }
 
-    public void setStatus(Status status) {
+    public void setStatus(int status) {
         this.status = status;
     }
 
@@ -26,5 +29,10 @@ public class RestException extends RuntimeException {
 
     public void setRestError(Object error) {
         this.restError = error;
+    }
+
+    public JavaResponse buildResponse()
+    {
+        return new JavaResponse(status, restError);
     }
 }

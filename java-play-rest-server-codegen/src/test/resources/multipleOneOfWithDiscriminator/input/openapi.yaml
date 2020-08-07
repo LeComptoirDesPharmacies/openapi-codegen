@@ -1,0 +1,81 @@
+openapi: "3.0.0"
+info:
+  description: "This is the REST API"
+  version: "1.0.0"
+  title: "title"
+paths:
+  /modes:
+    get:
+      operationId: "getMode"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnyMode"
+
+components:
+  schemas:
+    AnyMode:
+      oneOf:
+        - $ref: "#/components/schemas/ModeA"
+        - $ref: "#/components/schemas/ModeB"
+      discriminator:
+        propertyName: distributionType
+        mapping:
+          A: "#/components/schemas/ModeA"
+          B: "#/components/schemas/ModeB"
+
+    AnyIdentifiedMode:
+      oneOf:
+        - $ref: "#/components/schemas/ModeC"
+        - $ref: "#/components/schemas/ModeB"
+      discriminator:
+        propertyName: distributionType
+        mapping:
+          A: "#/components/schemas/ModeC"
+          B: "#/components/schemas/ModeB"
+
+    Mode:
+      type: object
+      required:
+        - distributionType
+      properties:
+        distributionType:
+          type: string
+          description: "Type of distribution"
+          pattern: "^(A|B|C)$"
+
+    ModeA:
+      allOf:
+        - $ref: "#/components/schemas/Mode"
+        - type: "object"
+          properties:
+            anyPropA:
+              type: string
+          required:
+            - anyPropA
+
+
+    ModeC:
+      allOf:
+        - $ref: "#/components/schemas/Mode"
+        - type: "object"
+          properties:
+            anyPropB:
+              type: string
+          required:
+            - anyPropB
+
+
+    ModeB:
+      allOf:
+        - $ref: "#/components/schemas/Mode"
+        - type: "object"
+          properties:
+            anyPropC:
+              type: string
+          required:
+            - anyPropC
+

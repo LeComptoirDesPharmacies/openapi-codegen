@@ -13,7 +13,7 @@ import javax.validation.constraints.*;
  * Ad
  */
 
-public class Ad   {
+public class Ad {
   @JsonProperty("reference")
   private String reference;
 
@@ -76,4 +76,3 @@ public class Ad   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

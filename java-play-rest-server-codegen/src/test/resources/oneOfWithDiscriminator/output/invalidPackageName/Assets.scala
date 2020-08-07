@@ -1,14 +1,15 @@
 package invalidPackageName
 
 import controllers.Assets.Asset
-import play.api.Play
-import play.api.Play.current
+import javax.inject.Inject
+import play.api.{Configuration, Play}
+import play.api.http.DefaultHttpErrorHandler
 
 /**
   * Permet de configurer les routes d'accès aux fichiers statiques
   */
-object Assets extends controllers.AssetsBuilder {
-  val ASSETS_PATH = Play.application.configuration.getString("assets.openapi.root.path")
+class Assets @Inject() (configuration: Configuration) extends controllers.AssetsBuilder(DefaultHttpErrorHandler) {
+  val ASSETS_PATH = configuration.getString("assets.openapi.root.path")
 
   def public (path: String, file: Asset) = {
     versioned(ASSETS_PATH.get+path, file)

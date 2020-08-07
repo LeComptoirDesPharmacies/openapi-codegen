@@ -1,19 +1,34 @@
 package fr.lcdp.codegen;
 
+
+import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.features.BeanValidationFeatures;
+import org.openapitools.codegen.meta.features.DocumentationFeature;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import static org.openapitools.codegen.utils.OnceLogger.once;
 import static org.openapitools.codegen.utils.StringUtils.camelize;
 
 import java.nio.file.Paths;
 import java.util.*;
 import java.io.File;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements BeanValidationFeatures {
+
+  private static final Logger LOGGER = LoggerFactory.getLogger(JavaPlayRestServerCodegen.class);
 
   protected String apiVersion = "1.0.0";
   protected String confFolder = "conf";
@@ -25,12 +40,14 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   public static final String HANDLE_EXCEPTIONS = "handleExceptions";
   public static final String WRAP_CALLS = "wrapCalls";
   public static final String USE_SWAGGER_UI = "useSwaggerUI";
+  public static final String ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS = "additionalControllerTypeAnnotations";
   protected boolean controllerOnly = false;
   protected boolean useInterfaces = true;
   protected boolean useBeanValidation = false;
   protected boolean handleExceptions = false;
   protected boolean wrapCalls = false;
   protected boolean useSwaggerUI = true;
+  protected List<String> additionalControllerTypeAnnotations = new ArrayList<>();
 
   /**
    * Configures the type of generator.
@@ -65,6 +82,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   public JavaPlayRestServerCodegen() {
     super();
 
+    modifyFeatureSet(features -> features.includeDocumentationFeatures(DocumentationFeature.Readme));
+
     apiDocPath = "controllers";
     sourceFolder = "/";
 
@@ -75,7 +94,9 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     templateDir = "JavaPlayRestServer";
 
     additionalProperties.put("java8", true);
+    additionalProperties.put(DATE_LIBRARY, "java8");
     additionalProperties.put("jackson", "true");
+    additionalProperties.put("dateLibrary", "java8");
 
     //Custom options for this generator
     cliOptions.add(createBooleanCliWithDefault(CONTROLLER_ONLY, "Whether to generate only API interface stubs without the server files.", controllerOnly));
@@ -84,6 +105,10 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     cliOptions.add(createBooleanCliWithDefault(HANDLE_EXCEPTIONS, "Add a 'throw exception' to each controller function. Add also a custom error handler where you can put your custom logic", handleExceptions));
     cliOptions.add(createBooleanCliWithDefault(WRAP_CALLS, "Add a wrapper to each controller function to handle things like metrics, response modification, etc..", wrapCalls));
     cliOptions.add(createBooleanCliWithDefault(USE_SWAGGER_UI, "Add a route to /api which show your documentation in swagger-ui. Will also import needed dependencies", useSwaggerUI));
+    cliOptions.add(CliOption.newString(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, "Additional annotations for controller type(class level annotations)"));
+
+    // May be removed in the future
+    customInit();
   }
 
   @Override
@@ -133,6 +158,15 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     }
     writePropertyBack(USE_SWAGGER_UI, useSwaggerUI);
 
+    /**
+     * Add our flags
+     */
+    String derivedInvokerPackage;
+    if (this.additionalProperties.containsKey("additionalControllerTypeAnnotations")) {
+        derivedInvokerPackage = this.additionalProperties.get("additionalControllerTypeAnnotations").toString();
+        this.setAdditionalControllerTypeAnnotations(Arrays.asList(derivedInvokerPackage.split(";")));
+    }
+
     // Add properties to templtizable values
     /**
      * Additional Properties.  These values can be passed to the templates and
@@ -140,8 +174,10 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
      */
     additionalProperties.put("apiVersion", apiVersion);
 
-    String moduleName = FilenameUtils.getBaseName(this.getInputSpec());
-    additionalProperties.put("moduleName", moduleName);
+    if(!additionalProperties.containsKey("moduleName"))
+      additionalProperties.put("moduleName", FilenameUtils.getBaseName(this.getInputSpec()));
+
+    String moduleName = (String)additionalProperties.get("moduleName");
 
     /**
      * Models.  You can write model files using the modelTemplateFiles map.
@@ -204,35 +240,24 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
             apiFolder,
             "Assets.scala"));
 
-    // Add Forward Headers
-    String actionsFolder = Locale.ROOT + this.sourceFolder + File.separator + "actions";
-    supportingFiles.add(new SupportingFile("actions/ForwardHeaders.mustache",
-        actionsFolder,
-        "ForwardHeaders.java"));
-
-    supportingFiles.add(new SupportingFile("actions/ForwardHeadersAction.mustache",
-        actionsFolder,
-        "ForwardHeadersAction.java"));
-
     // Add OpenApiTools Utility class
     String utilsFolder = Locale.ROOT + this.sourceFolder + File.separator + "openapitools";
     supportingFiles.add(new SupportingFile("javaResponse.mustache",
-        utilsFolder,
-        "JavaResponse.java"));
+            utilsFolder,
+            "JavaResponse.java"));
 
     supportingFiles.add(new SupportingFile("exceptions" + File.separator + "restException.mustache",
-        utilsFolder,
-        "RestException.java"));
+            utilsFolder,
+            "RestException.java"));
 
-    additionalProperties.put("javaVersion", "1.8");
-    additionalProperties.put("jdk8", "true");
-    typeMapping.put("date", "LocalDate");
-    typeMapping.put("DateTime", "OffsetDateTime");
-    importMapping.put("LocalDate", "java.time.LocalDate");
-    importMapping.put("OffsetDateTime", "java.time.OffsetDateTime");
+    supportingFiles.add(new SupportingFile("utils" + File.separator + "customBodyParser.mustache",
+        utilsFolder,
+        "CustomBodyParser.java"));
 
     importMapping.put("InputStream", "java.io.InputStream");
     typeMapping.put("file", "InputStream");
+
+    customProcessOpts();
   }
 
   /**
@@ -268,6 +293,116 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   public String escapeQuotationMark(String input) {
     //TODO: check that this logic is safe to escape quotation mark to avoid code injection
     return input.replace("\"", "\\\"");
+  }
+
+  /**
+   * Default x-restrict is formatted as follow :
+   * x-restrict:
+   *  roles:
+   *   - R1
+   *   - R2
+   *  capabilities:
+   *   - C1
+   *   - C2
+   *
+   *   Check should be : Any(Role) AND Any(Capability)
+   *
+   *  Thus, to be compliant with Deadbolt syntax, we are going to transform this input to :
+   *   groups:
+   *   - {
+   *       "role" : R1,
+   *       "capability" : C1
+   *   }
+   *   - {
+   *       "role" : R1,
+   *       "capability" : C2
+   *   }
+   *   - {
+   *       "role" : R2,
+   *       "capability" : C1
+   *   }
+   *   - {
+   *       "role" : R2,
+   *       "capability" : C2
+   *   }
+   *
+   */
+  private void reformatRestrictExtension(Object xRestrict)
+  {
+    if (Objects.isNull(xRestrict))
+    {
+      return;
+    }
+
+    if (!(xRestrict instanceof Map))
+    {
+      throw new IllegalArgumentException("x-restrict should be a map with at least one field in 'roles' and 'capabilities'");
+    }
+
+    Map<String, Object> xRestrictMap = (Map<String, Object>) xRestrict;
+
+    Object restrictRoles = xRestrictMap.get("roles");
+    Object restrictCapabilities = xRestrictMap.get("capabilities");
+
+    if (Objects.isNull(restrictRoles) && Objects.isNull(restrictCapabilities))
+    {
+      throw new IllegalArgumentException("x-restrict should be a map with at least one field in 'roles' and 'capabilities'");
+    }
+
+    if (Objects.isNull(restrictRoles))
+    {
+      restrictRoles = new ArrayList<>();
+    }
+
+    if (Objects.isNull(restrictCapabilities))
+    {
+      restrictCapabilities = new ArrayList<>();
+    }
+
+    if (!(restrictRoles instanceof List))
+    {
+      throw new IllegalArgumentException("x-restrict : roles should be a list of string");
+    }
+    if (!(restrictCapabilities instanceof List))
+    {
+      throw new IllegalArgumentException("x-restrict : capabilities should be a list of string");
+    }
+
+    List<String> restrictRolesList = (List<String>) restrictRoles;
+    List<String> restrictCapabilitiesList = (List<String>) restrictCapabilities;
+
+    List<Map<String, String>> result = new ArrayList<>();
+
+    if (!restrictRolesList.isEmpty() && !restrictCapabilitiesList.isEmpty())
+    {
+      result = restrictRolesList.stream()
+              .flatMap(role -> restrictCapabilitiesList.stream()
+                      .map(capability -> {
+                        Map<String, String> group = new HashMap<>();
+                        group.put("role", role);
+                        group.put("capability", capability);
+                        return group;
+                      }))
+              .collect(Collectors.toList());
+    }
+    else if (!restrictRolesList.isEmpty()) {
+      result = restrictRolesList.stream()
+              .map(role -> {
+                  Map<String, String> group = new HashMap<>();
+                  group.put("role", role);
+                  return group;
+              }).collect(Collectors.toList());
+    }
+    else if (!restrictCapabilitiesList.isEmpty()) {
+      result = restrictCapabilitiesList.stream()
+              .map(capability -> {
+                  Map<String, String> group = new HashMap<>();
+                  group.put("capability", capability);
+                  return group;
+              }).collect(Collectors.toList());
+    }
+
+    xRestrictMap.put("groups", result);
   }
 
   // FOLLOWING CODE COME FROM Java-Play-Framework standard generator
@@ -314,9 +449,23 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     this.useSwaggerUI = useSwaggerUI;
   }
 
+  public void setAdditionalControllerTypeAnnotations(List<String> additionalControllerTypeAnnotations) {
+      this.additionalControllerTypeAnnotations = additionalControllerTypeAnnotations;
+  }
+
   @Override
   public Map<String, Object> postProcessOperationsWithModels(Map<String, Object> objs, List<Object> allModels) {
+    super.postProcessOperationsWithModels(objs, allModels);
+
+    if (!this.additionalControllerTypeAnnotations.isEmpty()) {
+      objs.put(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, this.additionalControllerTypeAnnotations);
+    }
+
     Map<String, Object> operations = (Map<String, Object>) objs.get("operations");
+
+    // TODO: 5.0: Remove the camelCased vendorExtension below and ensure templates use the newer property naming.
+    once(LOGGER).warn("4.3.0 has deprecated the use of vendor extensions which don't follow lower-kebab casing standards with x- prefix.");
+
     if (operations != null) {
       List<CodegenOperation> ops = (List<CodegenOperation>) operations.get("operation");
       for (CodegenOperation operation : ops) {
@@ -343,10 +492,12 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
         if (operation.returnType != null) {
           if (operation.returnType.equals("Boolean")) {
-            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "true");
+            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "true");  // TODO: 5.0 Remove
+            operation.vendorExtensions.put("x-missing-return-info-if-needed", "true");
           }
           if (operation.returnType.equals("BigDecimal")) {
-            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "1.0");
+            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "1.0");  // TODO: 5.0 Remove
+            operation.vendorExtensions.put("x-missing-return-info-if-needed", "1.0");
           }
           if (operation.returnType.startsWith("List")) {
             String rt = operation.returnType;
@@ -375,6 +526,11 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
           }
         }
       }
+
+      // Modify vendor extension restrict to be easier to process in mustache file
+      for (CodegenOperation operation : ops) {
+       reformatRestrictExtension(operation.vendorExtensions.get("x-restrict"));
+      }
     }
 
     return objs;
@@ -389,6 +545,149 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   @Override
   public Map<String, Object> postProcessSupportingFileData(Map<String, Object> objs) {
     generateJSONSpecFile(objs);
+    fixPathShadowing(objs);
     return super.postProcessSupportingFileData(objs);
+  }
+
+  private void fixPathShadowing(Map<String, Object> objs)
+  {
+    // FIRST STEP : Sort APIs by tag order from openapi yaml
+    OpenAPI openAPI = (OpenAPI) objs.get("openAPI");
+
+    List<Tag> tags = Optional.ofNullable(openAPI.getTags())
+            .orElse(Collections.EMPTY_LIST);
+
+    List<String> orderedTags = tags.stream().map(Tag::getName).collect(Collectors.toList());
+
+    Map<String, Object> apiInfo = (Map<String, Object>) objs.get("apiInfo");
+    List<HashMap<String, Object>> apiList = (List<HashMap<String, Object>>) apiInfo.get("apis");
+
+    Collections.sort(apiList, new Comparator<HashMap<String, Object>>() {
+      @Override
+      public int compare(HashMap<String, Object> api1, HashMap<String, Object> api2) {
+         Integer indexOfApi1 = Optional.ofNullable(api1.get("baseName"))
+           .map(baseName -> orderedTags.indexOf(baseName))
+           .orElse(-1);
+         Integer indexOfApi2 = Optional.ofNullable(api2.get("baseName"))
+           .map(baseName -> orderedTags.indexOf(baseName))
+           .orElse(-1);
+        return Integer.compare(indexOfApi1, indexOfApi2);
+      }
+    });
+
+    // SECOND STEP : Sort OPERATIONS in APIs according to path parameters
+    // Sorted operations with static operations before the dynamic one
+    for (HashMap<String, Object> api : apiList) {
+        HashMap<String, Object> operations = (HashMap<String, Object>) api.get("operations");
+        List<CodegenOperation> operationList = (List<CodegenOperation>) operations.get("operation");
+
+        // Sort operations to avoid static routes shadowing
+        // ref: https://github.com/nikic/FastRoute/blob/master/src/DataGenerator/RegexBasedAbstract.php#L92-L101
+        Collections.sort(operationList, new Comparator<CodegenOperation>() {
+            @Override
+            public int compare(CodegenOperation one, CodegenOperation another) {
+              // Test equality first
+              if (one.path.equals(another.path))
+              {
+                return 0;
+              }
+
+              // First, check if path one is contained in path two
+              if (one.path.contains(another.path))
+              {
+                // Contained path should appear first
+                return -1;
+              }
+
+              // Check the reverse contain path
+              if (another.path.contains(one.path))
+              {
+                return 1;
+              }
+
+              // This should work as variables in path parameter are preceded with ':' and ':' is after classic letters
+              return one.path.compareTo(another.path);
+              // Another solution is to compare using haspathparams but it is less secured
+                /*if (one.getHasPathParams() && !another.getHasPathParams()) return 1;
+                if (!one.getHasPathParams() && another.getHasPathParams()) return -1;
+                return 0;*/
+            }
+        }.reversed()); // ATTENTION : WE HAVE REVERSED HERE
+    }
+  }
+
+  /** IMPORTANT NOTE : WAITING FOR https://github.com/OpenAPITools/openapi-generator/issues/15#issuecomment-607852463
+   * I INSPIRE MYSELF FROM https://github.com/mmalygin/openapi-generator/commit/3303da5e39dcd2d5b5812ef73452ded0b9d413b8
+   * IN ORDER TO MAKE ONEOF WORKING. PLEASE REMOVE THE FOLLOWING WHEN ALL WILL BE AVAILABLE FOR SPRING
+   * HERE ARE THE MUSTACHE TO DELETE/ROLLBACK WHEN DELETING THIS PATCH :
+   * - model.mustache (rollback)
+   * - oneof_interface.mustache (delete)
+   * - pojo.mustache (rollback)
+   * - typeInfoAnnotation.mustache (rollback)
+   * - xmlAnnotation.mustache (delete)
+   *
+   * You can see this too : https://github.com/OpenAPITools/openapi-generator/issues/5381#issuecomment-593302627
+   * **/
+  public static final String USE_ONEOF_INTERFACES = "useOneOfInterfaces";
+
+  private void customInit()
+  {
+    cliOptions.add(CliOption.newBoolean(USE_ONEOF_INTERFACES, "Generate interfaces for OneOf types", useOneOfInterfaces));
+
+    // Force use oneof interfaces for our generated code
+    additionalProperties.put(USE_ONEOF_INTERFACES, true);
+  }
+
+  private void customProcessOpts()
+  {
+      // Patch temporary some files
+      this.modelTemplateFiles.put("model.mustache", ".java");
+
+      if(additionalProperties.containsKey(USE_ONEOF_INTERFACES)) {
+          useOneOfInterfaces = Boolean.valueOf(additionalProperties.get(USE_ONEOF_INTERFACES).toString());
+          addOneOfInterfaceImports = useOneOfInterfaces;
+      }
+  }
+
+    /** ALL CODE AFTER THIS LINE SHOULD BE REMOVED WHEN THIS ISSUE IS FIXED : https://github.com/OpenAPITools/openapi-generator/issues/5852 **/
+  public static <T> Predicate<T> distinctByKey(
+    Function<? super T, ?> keyExtractor) {
+
+    Map<Object, Boolean> seen = new ConcurrentHashMap<>();
+    return t -> seen.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
+  }
+
+  @Override
+  public Map<String, Object> postProcessAllModels(Map<String, Object> objs) {
+    objs = super.postProcessAllModels(objs);
+
+    if (this.useOneOfInterfaces) {
+      for (Map.Entry modelsEntry : objs.entrySet()) {
+        Map<String, Object> modelsAttrs = (Map<String, Object>) modelsEntry.getValue();
+        List<Object> models = (List<Object>) modelsAttrs.get("models");
+        for (Object _mo : models) {
+          Map<String, Object> mo = (Map<String, Object>) _mo;
+          CodegenModel cm = (CodegenModel) mo.get("model");
+          if (cm.getVendorExtensions().containsKey("implements"))
+          {
+            if (cm.vars.size() > 0) {
+              // Filter duplicate
+              cm.vars = cm.vars.stream()
+                      .filter(distinctByKey(codegenProperty -> codegenProperty.baseName))
+                      .collect(Collectors.toList());
+
+              // Re-compute hasMore flag
+              CodegenProperty last = cm.vars.remove(cm.vars.size() - 1);
+              last.hasMore = false;
+              cm.vars.stream().map(codegenProperty -> codegenProperty.hasMore=true);
+              cm.vars.add(last);
+              cm.hasVars = true;
+            }
+          }
+        }
+      }
+    }
+
+    return objs;
   }
 }

@@ -5,107 +5,150 @@ import invalidPackageName.Pet;
 
 import openapitools.JavaResponse;
 import openapitools.RestException;
+import openapitools.CustomBodyParser;
 import feign.RequestLine;
+import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
 import play.mvc.Controller;
 import play.mvc.Result;
+import play.mvc.Results;
 import play.mvc.Http;
+import play.mvc.BodyParser;
+import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import javax.inject.Inject;
+import javax.inject.Singleton;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.MapperFeature;
+import org.openapitools.jackson.nullable.JsonNullableModule;
 import java.io.File;
-import be.objectify.deadbolt.java.actions.Restrict;
-import be.objectify.deadbolt.java.actions.Group;
 import helpers.ClientRole;
-import actions.ForwardHeaders;
 import utils.RestContext;
-import invalidPackageName.impl.PetsApiControllerImp;
 import java.io.IOException;
+import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+@actions.ForwardHeader
 
-@ForwardHeaders
-@RestContext(serviceName="Swagger Petstore", prefix="/v1")
 public class PetsApiController extends Controller {
 
-    private static final PetsApiControllerImpInterface imp = new PetsApiControllerImp();
-    private static final ObjectMapper mapper = new ObjectMapper();
+    /** Same default static as play.mvc.Results **/
+    static String utf8 = "utf-8";
+    static int defaultChunkSize = 1024 * 8;
 
-    private PetsApiController() {
+    private final PetsApiControllerImpInterface imp;
+    private final ObjectMapper mapper;
+
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(PetsApiController.class);
+
+    @Inject
+    private PetsApiController(PetsApiControllerImp imp) {
+        this.imp = imp;
+        mapper = createObjectMapper();
+    }
+
+    private static ObjectMapper createObjectMapper() {
+      ObjectMapper mapper = new ObjectMapper();
+
+
+      mapper.registerModule(new JavaTimeModule());
+      mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS); // Write date as ISO instead of timestamp
+      mapper.disable(MapperFeature.ALLOW_COERCION_OF_SCALARS); // Do not decode wrong primitive (ex : "true" instead of true)
+      mapper.registerModule(new JsonNullableModule()); // Allow management of 'nullable: true' on schema field
+      mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL); // Do not serialize 'null'. If you want null capability, set 'nullable: true' on your field in yaml
+      return mapper;
     }
 
 
     
-    @RequestLine("POST /pets")
-    static public Result createPets()  {
+    @BodyParser.Of(CustomBodyParser.class)
+    public Result createPets() throws IOException {
+        try {
+            // NOTHING TO DO
+        } catch (Exception e)
+        {
+            // An exception occured while decoding input parameters
+            LOG.warn(e.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
+        }
         try {
             JavaResponse<Void> obj = imp.createPets();
-            return new Status(obj.getStatus());
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return new Status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
-            }
+            return this.buildResult(restException.buildResponse());
         }
     }
 
     
-    @RequestLine("GET /pets?limit={limit}")
-    static public Result listPets()  {
-        String valuelimit = request().getQueryString("limit");
-        Integer limit;
-        if (valuelimit != null) {
-            limit = Integer.parseInt(valuelimit);
-        } else {
-            limit = null;
+    @BodyParser.Of(CustomBodyParser.class)
+    public Result listPets() throws IOException {
+        Integer limit = null;
+        try {
+            String valuelimit = request().getQueryString("limit");
+            if (valuelimit != null) {
+                limit = Integer.parseInt(valuelimit);
+            } else {
+                limit = null;
+            }
+            
+        } catch (Exception e)
+        {
+            // An exception occured while decoding input parameters
+            LOG.warn(e.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
             JavaResponse<List<Pet>> obj = imp.listPets(limit);
-            JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return new Status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
-            }
+            return this.buildResult(restException.buildResponse());
         }
     }
 
     
-    @RequestLine("GET /pets/:petId")
-    static public Result showPetById(String petId)  {
+    @BodyParser.Of(CustomBodyParser.class)
+    public Result showPetById(String petId) throws IOException {
+        try {
+            // NOTHING TO DO
+        } catch (Exception e)
+        {
+            // An exception occured while decoding input parameters
+            LOG.warn(e.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
+        }
         try {
             JavaResponse<Pet> obj = imp.showPetById(petId);
-            JsonNode result = mapper.valueToTree(obj.getContent());
-            return new Status(obj.getStatus(), result, Codec.javaSupported("utf-8"));
+            return this.buildResult(obj);
         }
         catch (RestException restException) {
-            if (Objects.isNull(restException.getRestError()))
-            {
-                return new Status(restException.getStatus());
-            }
-            else
-            {
-                JsonNode result = mapper.valueToTree(restException.getRestError());
-                return new Status(restException.getStatus(), result, Codec.javaSupported("utf-8"));
-            }
+            return this.buildResult(restException.buildResponse());
         }
+    }
+
+    private Result buildResult(JavaResponse response)
+    {
+        if (Objects.isNull(response.getContent()))
+        {
+            return Results.status(response.getStatus());
+        }
+
+        if (response.getContent() instanceof InputStream)
+        {
+            return Results.status(response.getStatus(), (InputStream)response.getContent());
+        }
+
+        JsonNode result = mapper.valueToTree(response.getContent());
+        return Results.status(response.getStatus(), result, utf8);
     }
 }

@@ -13,7 +13,7 @@ import javax.validation.constraints.*;
  * LOrder
  */
 
-public class LOrder   {
+public class LOrder {
   @JsonProperty("reference")
   private String reference;
 
@@ -76,4 +76,3 @@ public class LOrder   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

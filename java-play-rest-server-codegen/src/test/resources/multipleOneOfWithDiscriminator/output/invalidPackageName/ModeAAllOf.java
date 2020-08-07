@@ -1,0 +1,75 @@
+package invalidPackageName;
+
+import com.fasterxml.jackson.annotation.*;
+import java.util.Set;
+import javax.validation.*;
+import org.openapitools.jackson.nullable.JsonNullable;
+
+import java.util.Objects;
+/**
+ * ModeAAllOf
+ */
+
+@SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
+public class ModeAAllOf  {
+  @JsonProperty("anyPropA")
+  private String anyPropA;
+
+  public ModeAAllOf anyPropA(String anyPropA) {
+    this.anyPropA = anyPropA;
+    return this;
+  }
+
+   /**
+   * Get anyPropA
+   * @return anyPropA
+  **/
+    public String getAnyPropA() {
+    return anyPropA;
+  }
+
+  public void setAnyPropA(String anyPropA) {
+    this.anyPropA = anyPropA;
+  }
+
+
+  @Override
+  public boolean equals(java.lang.Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    ModeAAllOf modeAAllOf = (ModeAAllOf) o;
+    return Objects.equals(anyPropA, modeAAllOf.anyPropA);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(anyPropA);
+  }
+
+  @SuppressWarnings("StringBufferReplaceableByString")
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class ModeAAllOf {\n");
+    
+    sb.append("    anyPropA: ").append(toIndentedString(anyPropA)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(java.lang.Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
+}
+

@@ -13,7 +13,7 @@ import javax.validation.constraints.*;
  * Error
  */
 
-public class Error   {
+public class Error {
   @JsonProperty("code")
   private Integer code;
 
@@ -103,4 +103,3 @@ public class Error   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-

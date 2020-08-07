@@ -31,41 +31,12 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
  * LOrderNotificationSending
  */
 @JsonPropertyOrder({
-  LOrderNotificationSending.JSON_PROPERTY_NOTIFICATION,
   LOrderNotificationSending.JSON_PROPERTY_AD
 })
 
-public class LOrderNotificationSending {
-  public static final String JSON_PROPERTY_NOTIFICATION = "notification";
-  private Notification notification;
-
+public class LOrderNotificationSending extends NotificationSending {
   public static final String JSON_PROPERTY_AD = "ad";
   private LOrder ad;
-
-
-  public LOrderNotificationSending notification(Notification notification) {
-    
-    this.notification = notification;
-    return this;
-  }
-
-   /**
-   * Get notification
-   * @return notification
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-  @JsonProperty(JSON_PROPERTY_NOTIFICATION)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public Notification getNotification() {
-    return notification;
-  }
-
-
-  public void setNotification(Notification notification) {
-    this.notification = notification;
-  }
 
 
   public LOrderNotificationSending ad(LOrder ad) {
@@ -102,13 +73,13 @@ public class LOrderNotificationSending {
       return false;
     }
     LOrderNotificationSending lorderNotificationSending = (LOrderNotificationSending) o;
-    return Objects.equals(this.notification, lorderNotificationSending.notification) &&
-        Objects.equals(this.ad, lorderNotificationSending.ad);
+    return Objects.equals(this.ad, lorderNotificationSending.ad) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(notification, ad);
+    return Objects.hash(ad, super.hashCode());
   }
 
 
@@ -116,7 +87,7 @@ public class LOrderNotificationSending {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LOrderNotificationSending {\n");
-    sb.append("    notification: ").append(toIndentedString(notification)).append("\n");
+    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    ad: ").append(toIndentedString(ad)).append("\n");
     sb.append("}");
     return sb.toString();

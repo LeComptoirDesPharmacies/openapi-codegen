@@ -1,19 +1,24 @@
 package openapitools;
 
-import play.api.mvc.Results.Status;
+import play.mvc.Http;
 
 public class JavaResponse<T> {
 
-    private final Status status;
+    private final int status;
 
     private final T content;
 
-    public JavaResponse(Status status, T content) {
+    public JavaResponse(int status) {
+        this.status = status;
+        this.content = null;
+    }
+
+    public JavaResponse(int status, T content) {
         this.status = status;
         this.content = content;
     }
 
-    public Status getStatus() {
+    public int getStatus() {
         return status;
     }
 

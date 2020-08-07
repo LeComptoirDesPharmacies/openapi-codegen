@@ -47,6 +47,9 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
     interfaceOnly = false;
     skipDefaultInterface = true;
     this.setLibrary("spring-cloud");
+
+    // May be removed in the future
+    customInit();
   }
 
   @Override
@@ -77,6 +80,41 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
     this.apiTemplateFiles.remove("api.mustache");
     this.apiTemplateFiles.put("custom-scfcc/api.mustache", ".java");
     this.apiTemplateFiles.put("custom-scfcc/apiWithUri.mustache", "WithUri.java");
+
+    customProcessOpts();
+  }
+
+
+  /** IMPORTANT NOTE : WAITING FOR https://github.com/OpenAPITools/openapi-generator/issues/15#issuecomment-607852463
+   * I INSPIRE MYSELF FROM https://github.com/mmalygin/openapi-generator/commit/3303da5e39dcd2d5b5812ef73452ded0b9d413b8
+   * IN ORDER TO MAKE ONEOF WORKING. PLEASE REMOVE THE FOLLOWING WHEN ALL WILL BE AVAILABLE FOR SPRING
+   * HERE ARE THE MUSTACHE TO DELETE WHEN DELETING THIS PATCH :
+   * - custom-sfcc/model.mustache
+   * - custom-sfcc/oneof_interface.mustache
+   * - custom-sfcc/pojo.mustache
+   *
+   * You can see this too : https://github.com/OpenAPITools/openapi-generator/issues/5381#issuecomment-593302627
+   * **/
+  public static final String USE_ONEOF_INTERFACES = "useOneOfInterfaces";
+
+  private void customInit()
+  {
+    cliOptions.add(CliOption.newBoolean(USE_ONEOF_INTERFACES, "Generate interfaces for OneOf types", useOneOfInterfaces));
+
+    // Force use oneof interfaces for our generated code
+    additionalProperties.put(USE_ONEOF_INTERFACES, true);
+  }
+
+  private void customProcessOpts()
+  {
+      // Patch temporary some files
+      this.modelTemplateFiles.remove("model.mustache");
+      this.modelTemplateFiles.put("custom-scfcc/model.mustache", ".java");
+
+      if(additionalProperties.containsKey(USE_ONEOF_INTERFACES)) {
+          useOneOfInterfaces = Boolean.valueOf(additionalProperties.get(USE_ONEOF_INTERFACES).toString());
+          addOneOfInterfaceImports = useOneOfInterfaces;
+      }
   }
 
 }

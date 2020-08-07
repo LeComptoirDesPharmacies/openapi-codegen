@@ -3,13 +3,15 @@ package invalidPackageName;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
+import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * Error
  */
 
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class Error   {
+public class Error  {
   @JsonProperty("code")
   private Integer code;
 

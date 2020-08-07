@@ -14,7 +14,7 @@ import javax.validation.constraints.*;
  * LOrderNotificationSendingAllOf
  */
 
-public class LOrderNotificationSendingAllOf   {
+public class LOrderNotificationSendingAllOf {
   @JsonProperty("ad")
   private LOrder ad;
 
@@ -78,4 +78,3 @@ public class LOrderNotificationSendingAllOf   {
     return o.toString().replace("\n", "\n    ");
   }
 }
-
