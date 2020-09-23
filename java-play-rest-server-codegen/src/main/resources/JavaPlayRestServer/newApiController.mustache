@@ -104,11 +104,10 @@ public class {{classname}}Controller extends Controller {
         {{/vendorExtensions.x-restrict.groups}}
     })
     {{/vendorExtensions.x-restrict}}
-    /* hello */
     {{#authMethods}}
-        {{#isApiKey}}
-            // x-recaptcha-token
-        {{/isApiKey}}
+    {{#isApiKey}}
+    @actions.ApiKey
+    {{/isApiKey}}
     {{/authMethods}}
     @BodyParser.Of(CustomBodyParser.class)
     public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {

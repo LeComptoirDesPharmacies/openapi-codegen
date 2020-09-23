@@ -183,4 +183,28 @@ public class JavaPlayRestServerCodegenTest {
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
 
     }
+
+    @Test
+    public void generateApiKey() throws IOException {
+        File tempDirectory = Files.createTempDirectory("test").toFile();
+        Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hideGenerationTimestamp", true);
+        properties.put("additionalControllerTypeAnnotations", "@actions.ForwardHeader");
+        final CodegenConfigurator configurator = new CodegenConfigurator()
+                .setGeneratorName("java-play-rest-server")
+                .setAdditionalProperties(properties)
+                .setInputSpec("src/test/resources/apiKey/input/openapi.yaml")
+                .setOutputDir(outputPath.toString().replace("\\", "/"));
+        MockDefaultGenerator generator = new MockDefaultGenerator();
+        final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.opts(clientOptInput).generate();
+
+        GeneratorUtils.writeGeneratedFiles(generator);
+
+        Path expectedContent = Paths.get("src/test/resources/apiKey/output");
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+
+    }
 }
