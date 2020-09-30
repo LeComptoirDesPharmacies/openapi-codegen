@@ -106,7 +106,12 @@ public class {{classname}}Controller extends Controller {
     {{/vendorExtensions.x-restrict}}
     {{#authMethods}}
     {{#isApiKey}}
-    @actions.ApiKey
+    @fr.lcdp.java.actions.ApiKey(
+        {{#isKeyInHeader}}keyLocation = "header"{{/isKeyInHeader}}
+        {{#isKeyInQuery}}keyLocation = "query"{{/isKeyInQuery}}
+        {{#isKeyInCookie}}keyLocation = "cookie"{{/isKeyInCookie}},
+        keyName = "{{keyParamName}}"
+    )
     {{/isApiKey}}
     {{/authMethods}}
     @BodyParser.Of(CustomBodyParser.class)

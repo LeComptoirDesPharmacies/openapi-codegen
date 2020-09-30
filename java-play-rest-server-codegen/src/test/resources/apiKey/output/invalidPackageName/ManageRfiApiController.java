@@ -68,7 +68,12 @@ public class ManageRfiApiController extends Controller {
 
 
     
-    @actions.ApiKey
+    @fr.lcdp.java.actions.ApiKey(
+        keyLocation = "header"
+        
+        ,
+        keyName = "x-recaptcha-token"
+    )
     @BodyParser.Of(CustomBodyParser.class)
     public Result createRfi() throws IOException {
         try {
