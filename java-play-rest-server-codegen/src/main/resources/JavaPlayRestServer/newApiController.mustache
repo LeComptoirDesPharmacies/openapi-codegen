@@ -97,6 +97,9 @@ public class {{classname}}Controller extends Controller {
 {{#operation}}
 
     {{#wrapCalls}}@ApiAction{{/wrapCalls}}
+
+    {{#authMethods}}
+    {{#isBasicBearer}}
     {{#vendorExtensions.x-restrict}}
         @be.objectify.deadbolt.java.actions.Restrict({
         {{#vendorExtensions.x-restrict.groups}}
@@ -104,8 +107,6 @@ public class {{classname}}Controller extends Controller {
         {{/vendorExtensions.x-restrict.groups}}
         })
     {{/vendorExtensions.x-restrict}}
-    {{#authMethods}}
-    {{#isBasicBearer}}
     {{^vendorExtensions.x-restrict}}
         @be.objectify.deadbolt.java.actions.SubjectPresent
     {{/vendorExtensions.x-restrict}}
