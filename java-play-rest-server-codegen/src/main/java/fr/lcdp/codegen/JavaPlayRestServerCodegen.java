@@ -535,7 +535,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
        // Propagate x-restrict to security
        // This will allow us to use x-restrict in bearer basic authentication
        Object xRestrict = operation.vendorExtensions.getOrDefault("x-restrict", null);
-       if (Objects.nonNull(xRestrict)) {
+       if (Objects.nonNull(xRestrict) && Objects.nonNull(operation.authMethods)) {
          operation.authMethods.stream().forEach(authMethod -> {
            authMethod.vendorExtensions.putIfAbsent("x-restrict", xRestrict);
          });

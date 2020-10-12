@@ -32,6 +32,9 @@
             "description" : "User not found"
           }
         },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ],
         "summary" : "Delete route",
         "tags" : [ "auth" ],
         "x-restrict" : {
@@ -72,6 +75,9 @@
             "description" : "Invalid input"
           }
         },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ],
         "summary" : "Get route",
         "tags" : [ "auth" ],
         "x-restrict" : {
@@ -112,6 +118,9 @@
             "description" : "Invalid input"
           }
         },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ],
         "summary" : "Create route",
         "tags" : [ "auth" ],
         "x-restrict" : {
@@ -136,6 +145,13 @@
     }
   },
   "components" : {
-    "schemas" : { }
+    "schemas" : { },
+    "securitySchemes" : {
+      "bearerAuth" : {
+        "bearerFormat" : "JWT",
+        "scheme" : "bearer",
+        "type" : "http"
+      }
+    }
   }
 }
