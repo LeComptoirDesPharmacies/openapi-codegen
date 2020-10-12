@@ -69,10 +69,10 @@ public class AuthApiController extends Controller {
 
 
     
-        @be.objectify.deadbolt.java.actions.Restrict({
-            @be.objectify.deadbolt.java.actions.Group({ "ADMINISTRATOR" }), 
-            @be.objectify.deadbolt.java.actions.Group({ "SELLER_BUYER" })
-        })
+    @be.objectify.deadbolt.java.actions.Restrict({
+        @be.objectify.deadbolt.java.actions.Group({ "ADMINISTRATOR" }), 
+        @be.objectify.deadbolt.java.actions.Group({ "SELLER_BUYER" })
+    })
     @BodyParser.Of(CustomBodyParser.class)
     public Result login() throws IOException {
         Credential credential = null;

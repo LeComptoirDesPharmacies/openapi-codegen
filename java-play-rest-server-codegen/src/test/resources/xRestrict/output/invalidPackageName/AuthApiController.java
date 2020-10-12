@@ -68,10 +68,10 @@ public class AuthApiController extends Controller {
 
 
     
-        @be.objectify.deadbolt.java.actions.Restrict({
-            @be.objectify.deadbolt.java.actions.Group({ "PUB_READ" }), 
-            @be.objectify.deadbolt.java.actions.Group({ "PUB_WRITE" })
-        })
+    @be.objectify.deadbolt.java.actions.Restrict({
+        @be.objectify.deadbolt.java.actions.Group({ "PUB_READ" }), 
+        @be.objectify.deadbolt.java.actions.Group({ "PUB_WRITE" })
+    })
     @BodyParser.Of(CustomBodyParser.class)
     public Result deleteRoute() throws IOException {
         try {
@@ -92,10 +92,10 @@ public class AuthApiController extends Controller {
     }
 
     
-        @be.objectify.deadbolt.java.actions.Restrict({
-            @be.objectify.deadbolt.java.actions.Group({ "ADMINISTRATOR" }), 
-            @be.objectify.deadbolt.java.actions.Group({ "SELLER_BUYER" })
-        })
+    @be.objectify.deadbolt.java.actions.Restrict({
+        @be.objectify.deadbolt.java.actions.Group({ "ADMINISTRATOR" }), 
+        @be.objectify.deadbolt.java.actions.Group({ "SELLER_BUYER" })
+    })
     @BodyParser.Of(CustomBodyParser.class)
     public Result getRoute() throws IOException {
         try {
@@ -116,12 +116,12 @@ public class AuthApiController extends Controller {
     }
 
     
-        @be.objectify.deadbolt.java.actions.Restrict({
-            @be.objectify.deadbolt.java.actions.Group({ "ADMINISTRATOR", "PUB_READ" }), 
-            @be.objectify.deadbolt.java.actions.Group({ "ADMINISTRATOR", "PUB_WRITE" }), 
-            @be.objectify.deadbolt.java.actions.Group({ "SELLER_BUYER", "PUB_READ" }), 
-            @be.objectify.deadbolt.java.actions.Group({ "SELLER_BUYER", "PUB_WRITE" })
-        })
+    @be.objectify.deadbolt.java.actions.Restrict({
+        @be.objectify.deadbolt.java.actions.Group({ "ADMINISTRATOR", "PUB_READ" }), 
+        @be.objectify.deadbolt.java.actions.Group({ "ADMINISTRATOR", "PUB_WRITE" }), 
+        @be.objectify.deadbolt.java.actions.Group({ "SELLER_BUYER", "PUB_READ" }), 
+        @be.objectify.deadbolt.java.actions.Group({ "SELLER_BUYER", "PUB_WRITE" })
+    })
     @BodyParser.Of(CustomBodyParser.class)
     public Result postRoute() throws IOException {
         try {

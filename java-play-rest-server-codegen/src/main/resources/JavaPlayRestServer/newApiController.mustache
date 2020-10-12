@@ -98,16 +98,16 @@ public class {{classname}}Controller extends Controller {
 
     {{#wrapCalls}}@ApiAction{{/wrapCalls}}
     {{#vendorExtensions.x-restrict}}
-        @be.objectify.deadbolt.java.actions.Restrict({
+    @be.objectify.deadbolt.java.actions.Restrict({
         {{#vendorExtensions.x-restrict.groups}}
-            @be.objectify.deadbolt.java.actions.Group({ {{#role}}"{{.}}"{{/role}}{{#capability}}{{#role}}, {{/role}}"{{.}}"{{/capability}} }){{^-last}}, {{/-last}}
+        @be.objectify.deadbolt.java.actions.Group({ {{#role}}"{{.}}"{{/role}}{{#capability}}{{#role}}, {{/role}}"{{.}}"{{/capability}} }){{^-last}}, {{/-last}}
         {{/vendorExtensions.x-restrict.groups}}
-        })
+    })
     {{/vendorExtensions.x-restrict}}
     {{#authMethods}}
     {{#isBasicBearer}}
     {{^vendorExtensions.x-restrict}}
-        @be.objectify.deadbolt.java.actions.SubjectPresent
+    @be.objectify.deadbolt.java.actions.SubjectPresent
     {{/vendorExtensions.x-restrict}}
     {{/isBasicBearer}}
     {{#isApiKey}}

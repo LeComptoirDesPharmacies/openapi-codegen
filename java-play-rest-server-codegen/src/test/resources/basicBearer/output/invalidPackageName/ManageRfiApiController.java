@@ -68,7 +68,7 @@ public class ManageRfiApiController extends Controller {
 
 
     
-        @be.objectify.deadbolt.java.actions.SubjectPresent
+    @be.objectify.deadbolt.java.actions.SubjectPresent
     @BodyParser.Of(CustomBodyParser.class)
     public Result createRfi() throws IOException {
         try {
