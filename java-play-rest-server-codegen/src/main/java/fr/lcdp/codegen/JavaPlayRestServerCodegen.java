@@ -3,6 +3,7 @@ package fr.lcdp.codegen;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.ArrayUtils;
@@ -530,6 +531,17 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
       // Modify vendor extension restrict to be easier to process in mustache file
       for (CodegenOperation operation : ops) {
        reformatRestrictExtension(operation.vendorExtensions.get("x-restrict"));
+
+       if (Objects.nonNull(operation.authMethods)) {
+          // Propagate x-restrict to security
+         // This will allow us to use x-restrict in bearer basic authentication
+         Object xRestrict = operation.vendorExtensions.getOrDefault("x-restrict", null);
+         if (Objects.nonNull(xRestrict)) {
+           operation.authMethods.stream().forEach(authMethod -> {
+             authMethod.vendorExtensions.putIfAbsent("x-restrict", xRestrict);
+           });
+         }
+       }
       }
     }
 

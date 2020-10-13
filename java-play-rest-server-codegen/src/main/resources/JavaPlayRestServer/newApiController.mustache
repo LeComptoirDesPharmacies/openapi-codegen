@@ -97,6 +97,8 @@ public class {{classname}}Controller extends Controller {
 {{#operation}}
 
     {{#wrapCalls}}@ApiAction{{/wrapCalls}}
+    {{#authMethods}}
+    {{#isBasicBearer}}
     {{#vendorExtensions.x-restrict}}
     @be.objectify.deadbolt.java.actions.Restrict({
         {{#vendorExtensions.x-restrict.groups}}
@@ -104,6 +106,17 @@ public class {{classname}}Controller extends Controller {
         {{/vendorExtensions.x-restrict.groups}}
     })
     {{/vendorExtensions.x-restrict}}
+    {{^vendorExtensions.x-restrict}}
+    @be.objectify.deadbolt.java.actions.SubjectPresent
+    {{/vendorExtensions.x-restrict}}
+    {{/isBasicBearer}}
+    {{#isApiKey}}
+    @fr.lcdp.java.actions.ApiKey(
+        {{#isKeyInHeader}}keyLocation = "header"{{/isKeyInHeader}}{{#isKeyInQuery}}keyLocation = "query"{{/isKeyInQuery}}{{#isKeyInCookie}}keyLocation = "cookie"{{/isKeyInCookie}},
+        keyName = "{{keyParamName}}"
+    )
+    {{/isApiKey}}
+    {{/authMethods}}
     @BodyParser.Of(CustomBodyParser.class)
     public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
         {{#bodyParams}}
