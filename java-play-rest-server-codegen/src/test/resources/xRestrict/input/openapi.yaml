@@ -22,6 +22,8 @@ paths:
       summary: "Get route"
       description: ""
       operationId: "getRoute"
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -47,6 +49,8 @@ paths:
       summary: "Create route"
       description: ""
       operationId: "postRoute"
+      security:
+        - bearerAuth: []
       x-restrict:
         roles:
           - ADMINISTRATOR
@@ -76,6 +80,8 @@ paths:
       summary: "Delete route"
       description: ""
       operationId: "deleteRoute"
+      security:
+        - bearerAuth: []
       x-restrict:
         capabilities:
           - PUB_READ
@@ -85,3 +91,10 @@ paths:
           description: "Invalid ID supplied"
         404:
           description: "User not found"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
