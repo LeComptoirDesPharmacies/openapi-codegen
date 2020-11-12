@@ -47,7 +47,33 @@ paths:
         405:
           description: "Invalid input"
 
+  /sale-offers/{saleOfferStatus}:
+    get:
+      tags:
+        - "searchSaleOffer"
+      summary: "Search sale offers by status"
+      operationId: "getSaleOffersByStatus"
+      parameters:
+        - $ref: "#/components/parameters/SaleOfferStatusParameter"
+      responses:
+        200:
+          description: "Success"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+
+
 components:
+
+  parameters:
+    SaleOfferStatusParameter:
+      in: path
+      name: saleOfferStatus
+      required: true
+      schema:
+        $ref: '#/components/schemas/SaleOfferStatus'
+
   schemas:
     SaleOfferStatus:
       type: string

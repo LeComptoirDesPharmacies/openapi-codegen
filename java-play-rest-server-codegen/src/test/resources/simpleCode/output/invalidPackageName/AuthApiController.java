@@ -87,6 +87,7 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<String> obj = imp.login(credential);
             return this.buildResult(obj);
         }
@@ -114,6 +115,7 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<Void> obj = imp.logout(sessionId, authorization);
             return this.buildResult(obj);
         }

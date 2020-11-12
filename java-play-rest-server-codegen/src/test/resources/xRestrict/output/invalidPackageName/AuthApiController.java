@@ -83,6 +83,7 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<Void> obj = imp.deleteRoute();
             return this.buildResult(obj);
         }
@@ -107,6 +108,7 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<String> obj = imp.getRoute();
             return this.buildResult(obj);
         }
@@ -133,6 +135,7 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<String> obj = imp.postRoute();
             return this.buildResult(obj);
         }
