@@ -2,10 +2,12 @@
 import com.fasterxml.jackson.annotation.JsonCreator;
 {{/jackson}}
 
+import play.mvc.PathBindable;
+
 /**
  * {{^description}}Gets or Sets {{{name}}}{{/description}}{{#description}}{{{description}}}{{/description}}
  */
-public enum {{#datatypeWithEnum}}{{{.}}}{{/datatypeWithEnum}}{{^datatypeWithEnum}}{{{classname}}}{{/datatypeWithEnum}} {
+public enum {{#datatypeWithEnum}}{{{.}}}{{/datatypeWithEnum}}{{^datatypeWithEnum}}{{{classname}}}{{/datatypeWithEnum}}{
   {{#gson}}
   {{#allowableValues}}{{#enumVars}}
   @SerializedName({{#isInteger}}"{{/isInteger}}{{#isDouble}}"{{/isDouble}}{{#isLong}}"{{/isLong}}{{#isFloat}}"{{/isFloat}}{{{value}}}{{#isInteger}}"{{/isInteger}}{{#isDouble}}"{{/isDouble}}{{#isLong}}"{{/isLong}}{{#isFloat}}"{{/isFloat}})
@@ -39,4 +41,31 @@ public enum {{#datatypeWithEnum}}{{{.}}}{{/datatypeWithEnum}}{{^datatypeWithEnum
     }
     {{#isNullable}}return null;{{/isNullable}}{{^isNullable}}throw new IllegalArgumentException("Unexpected value '" + value + "'");{{/isNullable}}
   }
+
+
+    public static class EnumWrapper implements PathBindable<EnumWrapper> {
+
+        private {{{classname}}} value;
+        //getter setter
+
+        @Override
+        public EnumWrapper bind(String key, String txt) {
+            this.value = {{{classname}}}.valueOf(txt);
+            return this;
+        }
+
+        public {{{classname}}} get(){
+            return value;
+        }
+
+        @Override
+        public String unbind(String key) {
+            return this.value.name();
+        }
+
+        @Override
+        public String javascriptUnbind() {
+            return this.value.name();
+        }
+    }
 }

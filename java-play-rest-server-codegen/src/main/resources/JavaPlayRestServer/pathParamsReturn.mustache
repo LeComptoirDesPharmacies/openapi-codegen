@@ -1,0 +1,1 @@
+{{#allParams}}{{#isPathParam}}{{#isPrimitiveType}}{{paramName}}{{/isPrimitiveType}}{{^isPrimitiveType}}{{paramName}}.get(){{/isPrimitiveType}}{{/isPathParam}}{{^isPathParam}}{{paramName}}{{/isPathParam}}{{#hasMore}}, {{/hasMore}}{{/allParams}}

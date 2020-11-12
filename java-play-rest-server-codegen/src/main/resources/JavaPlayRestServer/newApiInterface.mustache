@@ -21,7 +21,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings("RedundantThrows")
 public interface {{classname}}ControllerImpInterface {
 {{#operation}}
-    {{#supportAsync}}CompletionStage<{{/supportAsync}}JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}>{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#allParams}}{{>pathParams}}{{>queryParams}}{{>bodyParams}}{{>formParams}}{{>headerParams}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#handleExceptions}} throws Exception{{/handleExceptions}};
+    {{#supportAsync}}CompletionStage<{{/supportAsync}}JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}>{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#allParams}}{{>pathParamsInterface}}{{>queryParams}}{{>bodyParams}}{{>formParams}}{{>headerParams}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#handleExceptions}} throws Exception{{/handleExceptions}};
 
 {{/operation}}
 }
