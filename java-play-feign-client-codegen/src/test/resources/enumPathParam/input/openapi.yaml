@@ -1,0 +1,50 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "LCDP REST API"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "searchSaleOffer"
+    description: "Search sale offer"
+paths:
+
+  /sale-offers/{saleOfferStatus}:
+    get:
+      tags:
+        - "searchSaleOffer"
+      summary: "Search sale offers by status"
+      operationId: "getSaleOffersByStatus"
+      parameters:
+        - $ref: "#/components/parameters/SaleOfferStatusParameter"
+      responses:
+        200:
+          description: "Success"
+        403:
+          description: "Access denied"
+        400:
+          description: "Bad Request"
+
+
+components:
+
+  parameters:
+    SaleOfferStatusParameter:
+      in: path
+      name: saleOfferStatus
+      required: true
+      schema:
+        $ref: '#/components/schemas/SaleOfferStatus'
+
+  schemas:
+    SaleOfferStatus:
+      type: string
+      enum: ["WAITING_FOR_PRODUCT", "ENABLED", "DISABLED", "REFUSED", "ARCHIVED", "HOLIDAY", "ASKING_FOR_INVOICE"]
+      description: "Is this sale offer enabled or not"
