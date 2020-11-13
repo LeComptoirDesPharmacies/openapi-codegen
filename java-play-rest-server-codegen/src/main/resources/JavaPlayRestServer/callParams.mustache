@@ -1,1 +1,1 @@
-{{#allParams}}{{#isPathParam}}{{#isPrimitiveType}}{{paramName}}{{/isPrimitiveType}}{{^isPrimitiveType}}{{paramName}}.get(){{/isPrimitiveType}}{{/isPathParam}}{{^isPathParam}}{{paramName}}{{/isPathParam}}{{#hasMore}}, {{/hasMore}}{{/allParams}}
+{{#allParams}}{{#isPathParam}}{{#allowableValues}}{{#isPrimitiveType}}{{paramName}}{{/isPrimitiveType}}{{^isPrimitiveType}}{{paramName}}.get(){{/isPrimitiveType}}{{/allowableValues}}{{^allowableValues}}{{paramName}}{{/allowableValues}}{{/isPathParam}}{{^isPathParam}}{{paramName}}{{/isPathParam}}{{#hasMore}}, {{/hasMore}}{{/allParams}}
