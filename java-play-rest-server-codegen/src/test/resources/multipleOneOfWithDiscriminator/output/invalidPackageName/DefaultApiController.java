@@ -80,6 +80,7 @@ public class DefaultApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<AnyMode> obj = imp.getMode();
             return this.buildResult(obj);
         }

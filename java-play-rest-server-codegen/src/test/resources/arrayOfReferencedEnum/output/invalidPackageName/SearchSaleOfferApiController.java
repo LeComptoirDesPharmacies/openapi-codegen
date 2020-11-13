@@ -90,7 +90,29 @@ public class SearchSaleOfferApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<String> obj = imp.getSaleOffers(stEq);
+            return this.buildResult(obj);
+        }
+        catch (RestException restException) {
+            return this.buildResult(restException.buildResponse());
+        }
+    }
+
+    
+    @BodyParser.Of(CustomBodyParser.class)
+    public Result getSaleOffersByStatus(SaleOfferStatus.EnumWrapper saleOfferStatus) throws IOException {
+        try {
+            // NOTHING TO DO
+        } catch (Exception e)
+        {
+            // An exception occured while decoding input parameters
+            LOG.warn(e.getMessage());
+            return Results.status(Http.Status.BAD_REQUEST);
+        }
+        try {
+
+            JavaResponse<Void> obj = imp.getSaleOffersByStatus(saleOfferStatus.get());
             return this.buildResult(obj);
         }
         catch (RestException restException) {

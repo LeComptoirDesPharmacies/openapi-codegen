@@ -68,9 +68,50 @@
         "tags" : [ "searchSaleOffer" ],
         "x-accepts" : "application/json"
       }
+    },
+    "/sale-offers/{saleOfferStatus}" : {
+      "get" : {
+        "operationId" : "getSaleOffersByStatus",
+        "parameters" : [ {
+          "explode" : false,
+          "in" : "path",
+          "name" : "saleOfferStatus",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/SaleOfferStatus"
+          },
+          "style" : "simple"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Success"
+          },
+          "403" : {
+            "description" : "Access denied"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          }
+        },
+        "summary" : "Search sale offers by status",
+        "tags" : [ "searchSaleOffer" ],
+        "x-accepts" : "application/json"
+      }
     }
   },
   "components" : {
+    "parameters" : {
+      "SaleOfferStatusParameter" : {
+        "explode" : false,
+        "in" : "path",
+        "name" : "saleOfferStatus",
+        "required" : true,
+        "schema" : {
+          "$ref" : "#/components/schemas/SaleOfferStatus"
+        },
+        "style" : "simple"
+      }
+    },
     "schemas" : {
       "SaleOfferStatus" : {
         "description" : "Is this sale offer enabled or not",

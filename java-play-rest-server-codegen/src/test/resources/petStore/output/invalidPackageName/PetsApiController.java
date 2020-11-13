@@ -81,6 +81,7 @@ public class PetsApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<Void> obj = imp.createPets();
             return this.buildResult(obj);
         }
@@ -108,6 +109,7 @@ public class PetsApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<List<Pet>> obj = imp.listPets(limit);
             return this.buildResult(obj);
         }
@@ -128,6 +130,7 @@ public class PetsApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<Pet> obj = imp.showPetById(petId);
             return this.buildResult(obj);
         }

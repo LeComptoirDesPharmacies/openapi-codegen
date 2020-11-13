@@ -101,6 +101,7 @@ public class NotificationApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<List<NotificationSending>> obj = imp.getNotifications(authorization, number, page);
             return this.buildResult(obj);
         }

@@ -118,7 +118,7 @@ public class {{classname}}Controller extends Controller {
     {{/isApiKey}}
     {{/authMethods}}
     @BodyParser.Of(CustomBodyParser.class)
-    public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{#pathParams}}{{>pathParams}}{{#hasMore}},{{/hasMore}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
+    public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{paramName}}{{#pathParams}}{{>pathParams}}{{#hasMore}}, {{/hasMore}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
         {{#bodyParams}}
         {{{dataType}}} {{paramName}} = null;
         {{/bodyParams}}
@@ -310,7 +310,8 @@ public class {{classname}}Controller extends Controller {
         return CompletableFuture.supplyAsync(() -> {
         {{/supportAsync}}
         {{/returnType}}
-        {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}    JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}imp.{{operationId}}({{#allParams}}{{paramName}}{{#hasMore}}, {{/hasMore}}{{/allParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}
+
+        {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}    JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}imp.{{operationId}}({{>callParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}
         {{#returnType}}
         {{^isResponseFile}}
         {{^returnTypeIsPrimitive}}

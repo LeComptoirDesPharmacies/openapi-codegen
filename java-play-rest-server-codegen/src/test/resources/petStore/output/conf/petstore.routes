@@ -8,7 +8,7 @@ GET     /api                        invalidPackageName.ApiDocController.api
 #Functions for Pets API
 POST     /v1/pets                     invalidPackageName.PetsApiController.createPets()
 GET     /v1/pets                     invalidPackageName.PetsApiController.listPets()
-GET     /v1/pets/:petId                     invalidPackageName.PetsApiController.showPetById(petId: String)
+GET     /v1/pets/:petId                     invalidPackageName.PetsApiController.showPetById(petId:String)
 
 # Map static resources from the /public folder to the /assets URL path
 GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)

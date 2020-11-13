@@ -80,6 +80,7 @@ public class ManageRfiApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
+
             JavaResponse<Void> obj = imp.createRfi();
             return this.buildResult(obj);
         }

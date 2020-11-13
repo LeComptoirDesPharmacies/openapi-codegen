@@ -13,4 +13,6 @@ import openapitools.JavaResponse;
 public interface SearchSaleOfferApiControllerImpInterface {
     JavaResponse<String> getSaleOffers(List<SaleOfferStatus> stEq);
 
+    JavaResponse<Void> getSaleOffersByStatus(SaleOfferStatus saleOfferStatus);
+
 }
