@@ -1,0 +1,86 @@
+{
+  "openapi" : "3.0.0",
+  "info" : {
+    "contact" : {
+      "email" : "contact@lecomptoirdespharmacies.fr"
+    },
+    "description" : "This is the REST API of LCDP products",
+    "license" : {
+      "name" : "Apache 2.0",
+      "url" : "http://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "termsOfService" : "https://www.lecomptoirdespharmacies.fr/mentions-legales",
+    "title" : "LCDP REST API",
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "https://lecomptoirdespharmacies.fr/v1"
+  } ],
+  "tags" : [ {
+    "description" : "Authentication/Authorization of users",
+    "name" : "auth"
+  } ],
+  "paths" : {
+    "/session/{sessionId}" : {
+      "get" : {
+        "operationId" : "getSession",
+        "parameters" : [ {
+          "description" : "The id of the session to retrieve",
+          "explode" : false,
+          "in" : "path",
+          "name" : "sessionId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Session"
+                }
+              }
+            },
+            "description" : "Session"
+          }
+        },
+        "tags" : [ "auth" ],
+        "x-accepts" : "application/json"
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "Session" : {
+        "example" : {
+          "user" : ""
+        },
+        "properties" : {
+          "user" : {
+            "allOf" : [ {
+              "$ref" : "#/components/schemas/User"
+            } ],
+            "nullable" : true
+          }
+        },
+        "type" : "object"
+      },
+      "User" : {
+        "properties" : {
+          "login" : {
+            "description" : "User e-mail",
+            "type" : "string"
+          },
+          "password" : {
+            "description" : "User password",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      }
+    }
+  }
+}
