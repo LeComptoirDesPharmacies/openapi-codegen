@@ -1,12 +1,11 @@
 package {{invokerPackage}};
 
+import com.typesafe.config.Config;
 import java.util.Map;
 import {{invokerPackage}}.auth.HttpBearerAuth;
 import {{invokerPackage}}.custom.VersionRequestInterceptor;
-import play.Play;
 import play.mvc.Http;
 import utils.RestContext;
-import play.Configuration;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import {{invokerPackage}}.ApiClient;
@@ -14,10 +13,10 @@ import {{invokerPackage}}.ApiClient;
 @Singleton
 public class ApiClientFactory {
 
-  private Configuration configuration;
+  private Config configuration;
 
   @Inject
-  public ApiClientFactory(Configuration configuration)
+  public ApiClientFactory(Config configuration)
   {
     this.configuration = configuration;
   }
