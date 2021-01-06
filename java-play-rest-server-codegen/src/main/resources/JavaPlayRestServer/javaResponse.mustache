@@ -25,6 +25,7 @@ public class JavaResponse<T> {
     public JavaResponse(int status, T content) {
         this.status = status;
         this.content = content;
+        this.headers = new HashMap<>();
     }
 
     public int getStatus() {
