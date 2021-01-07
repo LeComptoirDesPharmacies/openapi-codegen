@@ -6,7 +6,7 @@ GET     /api                        invalidPackageName.ApiDocController.api
 
 
 #Functions for Default API
-GET     /modes                     invalidPackageName.DefaultApiController.getMode()
+GET     /modes                     invalidPackageName.DefaultApiController.getMode(request: Request)
 
 # Map static resources from the /public folder to the /assets URL path
 GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)

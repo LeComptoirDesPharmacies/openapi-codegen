@@ -10,6 +10,6 @@ import openapitools.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface ManageRfiApiControllerImpInterface {
-    JavaResponse<Void> createRfi();
+    JavaResponse<Void> createRfi(Http.Request request);
 
 }

@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Objects;
+import com.fasterxml.jackson.core.JsonEncoding;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -29,7 +30,6 @@ import com.fasterxml.jackson.databind.MapperFeature;
 import org.openapitools.jackson.nullable.JsonNullableModule;
 import java.io.File;
 import helpers.ClientRole;
-import utils.RestContext;
 import java.io.IOException;
 import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
@@ -41,7 +41,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class DefaultApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
     private final DefaultApiControllerImpInterface imp;
@@ -70,7 +69,7 @@ public class DefaultApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result getMode() throws IOException {
+    public Result getMode(Http.Request request) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)
@@ -81,7 +80,7 @@ public class DefaultApiController extends Controller {
         }
         try {
 
-            JavaResponse<AnyMode> obj = imp.getMode();
+            JavaResponse<AnyMode> obj = imp.getMode(request);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -102,6 +101,10 @@ public class DefaultApiController extends Controller {
         }
 
         JsonNode result = mapper.valueToTree(response.getContent());
-        return Results.status(response.getStatus(), result, utf8);
+
+        String[] headers = response.getHeaders();
+
+        return Results.status(response.getStatus(), result, JsonEncoding.UTF8)
+            .withHeaders(headers);
     }
 }

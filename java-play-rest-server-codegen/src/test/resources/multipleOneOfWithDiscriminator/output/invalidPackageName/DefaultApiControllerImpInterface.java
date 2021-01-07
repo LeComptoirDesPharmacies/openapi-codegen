@@ -11,6 +11,6 @@ import openapitools.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface DefaultApiControllerImpInterface {
-    JavaResponse<AnyMode> getMode();
+    JavaResponse<AnyMode> getMode(Http.Request request);
 
 }

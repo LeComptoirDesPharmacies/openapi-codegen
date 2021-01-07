@@ -6,7 +6,7 @@ GET     /api                        invalidPackageName.ApiDocController.api
 
 
 #Functions for ManageRfi API
-POST     /api/v1/rfis                     invalidPackageName.ManageRfiApiController.createRfi()
+POST     /api/v1/rfis                     invalidPackageName.ManageRfiApiController.createRfi(request: Request)
 
 # Map static resources from the /public folder to the /assets URL path
 GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)

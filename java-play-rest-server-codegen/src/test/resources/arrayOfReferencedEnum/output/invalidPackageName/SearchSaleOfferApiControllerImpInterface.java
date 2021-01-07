@@ -11,8 +11,8 @@ import openapitools.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface SearchSaleOfferApiControllerImpInterface {
-    JavaResponse<String> getSaleOffers(List<SaleOfferStatus> stEq);
+    JavaResponse<String> getSaleOffers(Http.Request request, List<SaleOfferStatus> stEq);
 
-    JavaResponse<Void> getSaleOffersByStatus(SaleOfferStatus saleOfferStatus);
+    JavaResponse<Void> getSaleOffersByStatus(Http.Request request, SaleOfferStatus saleOfferStatus);
 
 }

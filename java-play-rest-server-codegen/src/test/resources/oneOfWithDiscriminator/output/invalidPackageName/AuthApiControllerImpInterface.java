@@ -11,6 +11,6 @@ import openapitools.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface AuthApiControllerImpInterface {
-    JavaResponse<Void> login(AnyAuthenticationCredential anyAuthenticationCredential);
+    JavaResponse<Void> login(Http.Request request, AnyAuthenticationCredential anyAuthenticationCredential);
 
 }

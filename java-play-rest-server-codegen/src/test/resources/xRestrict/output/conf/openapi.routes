@@ -6,9 +6,9 @@ GET     /api                        invalidPackageName.ApiDocController.api
 
 
 #Functions for Auth API
-DELETE     /v1/route                     invalidPackageName.AuthApiController.deleteRoute()
-GET     /v1/route                     invalidPackageName.AuthApiController.getRoute()
-POST     /v1/route                     invalidPackageName.AuthApiController.postRoute()
+DELETE     /v1/route                     invalidPackageName.AuthApiController.deleteRoute(request: Request)
+GET     /v1/route                     invalidPackageName.AuthApiController.getRoute(request: Request)
+POST     /v1/route                     invalidPackageName.AuthApiController.postRoute(request: Request)
 
 # Map static resources from the /public folder to the /assets URL path
 GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)

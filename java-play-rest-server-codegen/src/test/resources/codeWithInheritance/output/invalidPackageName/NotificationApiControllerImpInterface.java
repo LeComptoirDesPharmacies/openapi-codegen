@@ -11,6 +11,6 @@ import openapitools.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface NotificationApiControllerImpInterface {
-    JavaResponse<List<NotificationSending>> getNotifications(String authorization, Long number, Long page);
+    JavaResponse<List<NotificationSending>> getNotifications(Http.Request request, String authorization, Long number, Long page);
 
 }

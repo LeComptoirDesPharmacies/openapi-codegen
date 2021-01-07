@@ -6,7 +6,7 @@ GET     /api                        invalidPackageName.ApiDocController.api
 
 
 #Functions for SearchSaleOffer API
-GET     /v1/sale-offers/:saleOfferStatus                     invalidPackageName.SearchSaleOfferApiController.getSaleOffersByStatus(saleOfferStatus:invalidPackageName.SaleOfferStatus.EnumWrapper)
+GET     /v1/sale-offers/:saleOfferStatus                     invalidPackageName.SearchSaleOfferApiController.getSaleOffersByStatus(request: Request, saleOfferStatus:invalidPackageName.SaleOfferStatus.EnumWrapper)
 
 # Map static resources from the /public folder to the /assets URL path
 GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)
