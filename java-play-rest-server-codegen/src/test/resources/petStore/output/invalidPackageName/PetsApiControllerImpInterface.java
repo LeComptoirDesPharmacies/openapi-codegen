@@ -12,10 +12,10 @@ import openapitools.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface PetsApiControllerImpInterface {
-    JavaResponse<Void> createPets();
+    JavaResponse<Void> createPets(Http.Request request);
 
-    JavaResponse<List<Pet>> listPets(Integer limit);
+    JavaResponse<List<Pet>> listPets(Http.Request request, Integer limit);
 
-    JavaResponse<Pet> showPetById(String petId);
+    JavaResponse<Pet> showPetById(Http.Request request, String petId);
 
 }

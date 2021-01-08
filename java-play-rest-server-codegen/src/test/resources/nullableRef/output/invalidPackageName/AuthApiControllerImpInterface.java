@@ -11,6 +11,6 @@ import openapitools.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface AuthApiControllerImpInterface {
-    JavaResponse<Session> getSession(String sessionId);
+    JavaResponse<Session> getSession(Http.Request request, String sessionId);
 
 }

@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Objects;
+import com.fasterxml.jackson.core.JsonEncoding;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -32,7 +33,6 @@ import org.openapitools.jackson.nullable.JsonNullableModule;
 {{/java8}}
 import java.io.File;
 import helpers.ClientRole;
-import utils.RestContext;
 {{^handleExceptions}}
 import java.io.IOException;
 import java.util.stream.Collectors;
@@ -58,7 +58,6 @@ import openapitools.OpenAPIUtils.ApiAction;
 public class {{classname}}Controller extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
     {{^controllerOnly}}
@@ -118,7 +117,7 @@ public class {{classname}}Controller extends Controller {
     {{/isApiKey}}
     {{/authMethods}}
     @BodyParser.Of(CustomBodyParser.class)
-    public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}({{paramName}}{{#pathParams}}{{>pathParams}}{{#hasMore}}, {{/hasMore}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
+    public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}(Http.Request request{{#hasPathParams}}, {{/hasPathParams}}{{#pathParams}}{{>pathParams}}{{#hasMore}}, {{/hasMore}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
         {{#bodyParams}}
         {{{dataType}}} {{paramName}} = null;
         {{/bodyParams}}
@@ -144,7 +143,7 @@ public class {{classname}}Controller extends Controller {
         try {
             {{#bodyParams}}
             {{^collectionFormat}}
-            JsonNode node{{paramName}} = request().body().asJson();
+            JsonNode node{{paramName}} = request.body().asJson();
             if (node{{paramName}} != null) {
                 {{paramName}} = mapper.readValue(node{{paramName}}.toString(), {{#isContainer}}new TypeReference<{{{dataType}}}>(){}{{/isContainer}}{{^isContainer}}{{{dataType}}}.class{{/isContainer}});
                 {{#useBeanValidation}}
@@ -176,7 +175,7 @@ public class {{classname}}Controller extends Controller {
             {{/bodyParams}}
             {{#queryParams}}
             {{#collectionFormat}}
-            String[] {{paramName}}Array = request().queryString().get("{{baseName}}");
+            String[] {{paramName}}Array = request.queryString().get("{{baseName}}");
             {{#required}}
             if ({{paramName}}Array == null) {
                 throw new IllegalArgumentException("'{{baseName}}' parameter is required");
@@ -192,7 +191,7 @@ public class {{classname}}Controller extends Controller {
             }
             {{/collectionFormat}}
             {{^collectionFormat}}
-            String value{{paramName}} = request().getQueryString("{{baseName}}");
+            String value{{paramName}} = request.getQueryString("{{baseName}}");
             if (value{{paramName}} != null) {
                 {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
             } else {
@@ -208,7 +207,7 @@ public class {{classname}}Controller extends Controller {
             {{#formParams}}
             {{#isFile}}
             {{#isListContainer}}
-            {{paramName}} = request().body().asMultipartFormData().getFiles().stream().filter(fp -> fp.getKey().equals("{{baseName}}")).collect(Collectors.toList());
+            {{paramName}} = request.body().asMultipartFormData().getFiles().stream().filter(fp -> fp.getKey().equals("{{baseName}}")).collect(Collectors.toList());
             {{#required}}
             if (({{paramName}}.isEmpty() || {{paramName}}.stream().allMatch(fp -> fp.getFile().length() == 0))) {
                 throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
@@ -216,9 +215,9 @@ public class {{classname}}Controller extends Controller {
             {{/required}}
             {{/isListContainer}}
             {{^isListContainer}}
-            {{paramName}} = request().body().asMultipartFormData().getFile("{{baseName}}");
+            {{paramName}} = request.body().asMultipartFormData().getFile("{{baseName}}");
             {{#required}}
-            if (({{paramName}} == null || ((File) {{paramName}}.getFile()).length() == 0)) {
+            if (({{paramName}} == null || ((File) {{paramName}}.getRef()).length() == 0)) {
                 throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
             }
             {{/required}}
@@ -226,7 +225,7 @@ public class {{classname}}Controller extends Controller {
             {{/isFile}}
             {{^isFile}}
             {{#collectionFormat}}
-            String[] {{paramName}}Array = request().body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}");
+            String[] {{paramName}}Array = request.body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}");
             {{#required}}
             if ({{paramName}}Array == null) {
                 throw new IllegalArgumentException("'{{baseName}}' parameter is required");
@@ -242,7 +241,7 @@ public class {{classname}}Controller extends Controller {
             }
             {{/collectionFormat}}
             {{^collectionFormat}}
-            String value{{paramName}} = (request().body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}"))[0];
+            String value{{paramName}} = (request.body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}"))[0];
             if (value{{paramName}} != null) {
                 {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
             } else {
@@ -258,7 +257,7 @@ public class {{classname}}Controller extends Controller {
             {{/formParams}}
             {{#headerParams}}
             {{#collectionFormat}}
-            String[] {{paramName}}Array = request().headers().get("{{baseName}}");
+            String[] {{paramName}}Array = request.headers().get("{{baseName}}");
             {{#required}}
             if ({{paramName}}Array == null) {
                 throw new IllegalArgumentException("'{{baseName}}' parameter is required");
@@ -274,7 +273,7 @@ public class {{classname}}Controller extends Controller {
             }
             {{/collectionFormat}}
             {{^collectionFormat}}
-            String value{{paramName}} = request().getHeader("{{baseName}}");
+            String value{{paramName}} = request.getHeader("{{baseName}}");
             if (value{{paramName}} != null) {
                 {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
             } else {
@@ -409,7 +408,11 @@ public class {{classname}}Controller extends Controller {
         }
 
         JsonNode result = mapper.valueToTree(response.getContent());
-        return Results.status(response.getStatus(), result, utf8);
+
+        String[] headers = response.getHeaders();
+
+        return Results.status(response.getStatus(), result, JsonEncoding.UTF8)
+            .withHeaders(headers);
     }
 }
 {{/operations}}

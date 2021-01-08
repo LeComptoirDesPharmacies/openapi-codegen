@@ -6,7 +6,7 @@ GET     /api                        invalidPackageName.ApiDocController.api
 
 
 #Functions for Auth API
-GET     /v1/session/:sessionId                     invalidPackageName.AuthApiController.getSession(sessionId:String)
+GET     /v1/session/:sessionId                     invalidPackageName.AuthApiController.getSession(request: Request, sessionId:String)
 
 # Map static resources from the /public folder to the /assets URL path
 GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)

@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Objects;
+import com.fasterxml.jackson.core.JsonEncoding;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -29,7 +30,6 @@ import com.fasterxml.jackson.databind.MapperFeature;
 import org.openapitools.jackson.nullable.JsonNullableModule;
 import java.io.File;
 import helpers.ClientRole;
-import utils.RestContext;
 import java.io.IOException;
 import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
@@ -41,7 +41,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class SearchSaleOfferApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
     private final SearchSaleOfferApiControllerImpInterface imp;
@@ -70,10 +69,10 @@ public class SearchSaleOfferApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result getSaleOffers() throws IOException {
+    public Result getSaleOffers(Http.Request request) throws IOException {
         List<SaleOfferStatus> stEq = null;
         try {
-            String[] stEqArray = request().queryString().get("st[eq]");
+            String[] stEqArray = request.queryString().get("st[eq]");
             List<String> stEqList = OpenAPIUtils.parametersToList("multi", stEqArray);
             stEq = new ArrayList<SaleOfferStatus>();
             for (String curParam : stEqList) {
@@ -91,7 +90,7 @@ public class SearchSaleOfferApiController extends Controller {
         }
         try {
 
-            JavaResponse<String> obj = imp.getSaleOffers(stEq);
+            JavaResponse<String> obj = imp.getSaleOffers(request, stEq);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -101,7 +100,7 @@ public class SearchSaleOfferApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result getSaleOffersByStatus(SaleOfferStatus.EnumWrapper saleOfferStatus) throws IOException {
+    public Result getSaleOffersByStatus(Http.Request request, SaleOfferStatus.EnumWrapper saleOfferStatus) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)
@@ -112,7 +111,7 @@ public class SearchSaleOfferApiController extends Controller {
         }
         try {
 
-            JavaResponse<Void> obj = imp.getSaleOffersByStatus(saleOfferStatus.get());
+            JavaResponse<Void> obj = imp.getSaleOffersByStatus(request, saleOfferStatus.get());
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -133,6 +132,10 @@ public class SearchSaleOfferApiController extends Controller {
         }
 
         JsonNode result = mapper.valueToTree(response.getContent());
-        return Results.status(response.getStatus(), result, utf8);
+
+        String[] headers = response.getHeaders();
+
+        return Results.status(response.getStatus(), result, JsonEncoding.UTF8)
+            .withHeaders(headers);
     }
 }

@@ -11,8 +11,8 @@ import openapitools.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface AuthApiControllerImpInterface {
-    JavaResponse<String> login(Credential credential);
+    JavaResponse<String> login(Http.Request request, Credential credential);
 
-    JavaResponse<Void> logout(Long sessionId, String authorization);
+    JavaResponse<Void> logout(Http.Request request, Long sessionId, String authorization);
 
 }

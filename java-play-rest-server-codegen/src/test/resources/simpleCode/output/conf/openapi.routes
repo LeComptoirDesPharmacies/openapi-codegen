@@ -6,8 +6,8 @@ GET     /api                        invalidPackageName.ApiDocController.api
 
 
 #Functions for Auth API
-POST     /v1/session                     invalidPackageName.AuthApiController.login()
-DELETE     /v1/session/:sessionId                     invalidPackageName.AuthApiController.logout(sessionId:Long)
+POST     /v1/session                     invalidPackageName.AuthApiController.login(request: Request)
+DELETE     /v1/session/:sessionId                     invalidPackageName.AuthApiController.logout(request: Request, sessionId:Long)
 
 # Map static resources from the /public folder to the /assets URL path
 GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)
