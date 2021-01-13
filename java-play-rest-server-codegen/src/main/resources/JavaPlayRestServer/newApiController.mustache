@@ -9,6 +9,7 @@ import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
+import play.libs.Files;
 import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
@@ -217,7 +218,7 @@ public class {{classname}}Controller extends Controller {
             {{^isListContainer}}
             {{paramName}} = request.body().asMultipartFormData().getFile("{{baseName}}");
             {{#required}}
-            if (({{paramName}} == null || ((File) {{paramName}}.getRef()).length() == 0)) {
+            if (({{paramName}} == null || (((Files.DelegateTemporaryFile) {{paramName}}.getRef()).path().toFile()).length() == 0)) {
                 throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
             }
             {{/required}}
