@@ -7,7 +7,7 @@ import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
-import play.libs.Files;
+import play.libs.Files.TemporaryFile;
 import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
