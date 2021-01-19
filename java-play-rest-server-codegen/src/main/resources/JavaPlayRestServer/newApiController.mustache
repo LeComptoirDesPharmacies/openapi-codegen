@@ -9,6 +9,7 @@ import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
+import play.libs.Files.TemporaryFile;
 import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
@@ -207,7 +208,8 @@ public class {{classname}}Controller extends Controller {
             {{#formParams}}
             {{#isFile}}
             {{#isListContainer}}
-            {{paramName}} = request.body().asMultipartFormData().getFiles().stream().filter(fp -> fp.getKey().equals("{{baseName}}")).collect(Collectors.toList());
+            Http.MultipartFormData<TemporaryFile> body{{paramName}} = request.body().asMultipartFormData();
+            {{paramName}} = body{{paramName}}.getFiles().stream().filter(fp -> fp.getKey().equals("{{baseName}}")).collect(Collectors.toList());
             {{#required}}
             if (({{paramName}}.isEmpty() || {{paramName}}.stream().allMatch(fp -> fp.getFile().length() == 0))) {
                 throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
@@ -215,9 +217,10 @@ public class {{classname}}Controller extends Controller {
             {{/required}}
             {{/isListContainer}}
             {{^isListContainer}}
-            {{paramName}} = request.body().asMultipartFormData().getFile("{{baseName}}");
+            Http.MultipartFormData<TemporaryFile> body{{paramName}} = request.body().asMultipartFormData();
+            {{paramName}} = body{{paramName}}.getFile("{{baseName}}");
             {{#required}}
-            if (({{paramName}} == null || ((File) {{paramName}}.getRef()).length() == 0)) {
+            if (({{paramName}} == null || {{paramName}}.getFileSize() == 0)) {
                 throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
             }
             {{/required}}
