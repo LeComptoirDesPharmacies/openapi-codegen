@@ -400,6 +400,8 @@ public class {{classname}}Controller extends Controller {
 
     private Result buildResult(JavaResponse response)
     {
+        String[] headers = response.getHeaders();
+
         if (Objects.isNull(response.getContent()))
         {
             return Results
@@ -415,8 +417,6 @@ public class {{classname}}Controller extends Controller {
         }
 
         JsonNode result = mapper.valueToTree(response.getContent());
-
-        String[] headers = response.getHeaders();
 
         return Results
                 .status(response.getStatus(), result, JsonEncoding.UTF8)

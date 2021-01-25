@@ -141,21 +141,26 @@ public class PetsApiController extends Controller {
 
     private Result buildResult(JavaResponse response)
     {
+        String[] headers = response.getHeaders();
+
         if (Objects.isNull(response.getContent()))
         {
-            return Results.status(response.getStatus());
+            return Results
+                    .status(response.getStatus())
+                    .withHeaders(headers);
         }
 
         if (response.getContent() instanceof InputStream)
         {
-            return Results.status(response.getStatus(), (InputStream)response.getContent());
+            return Results
+                    .status(response.getStatus(), (InputStream)response.getContent())
+                    .withHeaders(headers);
         }
 
         JsonNode result = mapper.valueToTree(response.getContent());
 
-        String[] headers = response.getHeaders();
-
-        return Results.status(response.getStatus(), result, JsonEncoding.UTF8)
-            .withHeaders(headers);
+        return Results
+                .status(response.getStatus(), result, JsonEncoding.UTF8)
+                .withHeaders(headers);
     }
 }
