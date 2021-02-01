@@ -1,0 +1,57 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "LCDP REST API"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "auth"
+  description: "Authentication/Authorization of users"
+paths:
+  /session/{sessionId}:
+    get:
+      tags:
+      - "auth"
+      operationId: "getSession"
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          description: The id of the session to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: "Session"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+
+components:
+  schemas:
+    Session:
+      type: object
+      properties:
+        user:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/User"
+
+
+    User:
+      type: object
+      properties:
+        login:
+          type: string
+          description: "User e-mail"
+        password:
+          type: string
+          description: "User password"

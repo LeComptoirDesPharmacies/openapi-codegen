@@ -9,6 +9,7 @@ import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
+import play.libs.Files.TemporaryFile;
 import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Objects;
+import com.fasterxml.jackson.core.JsonEncoding;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -30,7 +32,6 @@ import com.fasterxml.jackson.databind.MapperFeature;
 import org.openapitools.jackson.nullable.JsonNullableModule;
 import java.io.File;
 import helpers.ClientRole;
-import utils.RestContext;
 import java.io.IOException;
 import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
@@ -42,7 +43,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class PetsApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
     private final PetsApiControllerImpInterface imp;
@@ -71,7 +71,7 @@ public class PetsApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result createPets() throws IOException {
+    public Result createPets(Http.Request request) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)
@@ -82,7 +82,7 @@ public class PetsApiController extends Controller {
         }
         try {
 
-            JavaResponse<Void> obj = imp.createPets();
+            JavaResponse<Void> obj = imp.createPets(request);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -92,10 +92,10 @@ public class PetsApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result listPets() throws IOException {
+    public Result listPets(Http.Request request) throws IOException {
         Integer limit = null;
         try {
-            String valuelimit = request().getQueryString("limit");
+            String valuelimit = request.getQueryString("limit");
             if (valuelimit != null) {
                 limit = Integer.parseInt(valuelimit);
             } else {
@@ -110,7 +110,7 @@ public class PetsApiController extends Controller {
         }
         try {
 
-            JavaResponse<List<Pet>> obj = imp.listPets(limit);
+            JavaResponse<List<Pet>> obj = imp.listPets(request, limit);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -120,7 +120,7 @@ public class PetsApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result showPetById(String petId) throws IOException {
+    public Result showPetById(Http.Request request, String petId) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)
@@ -131,7 +131,7 @@ public class PetsApiController extends Controller {
         }
         try {
 
-            JavaResponse<Pet> obj = imp.showPetById(petId);
+            JavaResponse<Pet> obj = imp.showPetById(request, petId);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -141,17 +141,26 @@ public class PetsApiController extends Controller {
 
     private Result buildResult(JavaResponse response)
     {
+        String[] headers = response.getHeaders();
+
         if (Objects.isNull(response.getContent()))
         {
-            return Results.status(response.getStatus());
+            return Results
+                    .status(response.getStatus())
+                    .withHeaders(headers);
         }
 
         if (response.getContent() instanceof InputStream)
         {
-            return Results.status(response.getStatus(), (InputStream)response.getContent());
+            return Results
+                    .status(response.getStatus(), (InputStream)response.getContent())
+                    .withHeaders(headers);
         }
 
         JsonNode result = mapper.valueToTree(response.getContent());
-        return Results.status(response.getStatus(), result, utf8);
+
+        return Results
+                .status(response.getStatus(), result, JsonEncoding.UTF8)
+                .withHeaders(headers);
     }
 }

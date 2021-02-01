@@ -10,10 +10,10 @@ import openapitools.JavaResponse;
 
 @SuppressWarnings("RedundantThrows")
 public interface AuthApiControllerImpInterface {
-    JavaResponse<Void> deleteRoute();
+    JavaResponse<Void> deleteRoute(Http.Request request);
 
-    JavaResponse<String> getRoute();
+    JavaResponse<String> getRoute(Http.Request request);
 
-    JavaResponse<String> postRoute();
+    JavaResponse<String> postRoute(Http.Request request);
 
 }

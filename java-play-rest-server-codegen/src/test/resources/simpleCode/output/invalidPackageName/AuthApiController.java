@@ -8,6 +8,7 @@ import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
+import play.libs.Files.TemporaryFile;
 import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
@@ -18,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Objects;
+import com.fasterxml.jackson.core.JsonEncoding;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -29,7 +31,6 @@ import com.fasterxml.jackson.databind.MapperFeature;
 import org.openapitools.jackson.nullable.JsonNullableModule;
 import java.io.File;
 import helpers.ClientRole;
-import utils.RestContext;
 import java.io.IOException;
 import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
@@ -41,7 +42,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class AuthApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
     private final AuthApiControllerImpInterface imp;
@@ -70,10 +70,10 @@ public class AuthApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result login() throws IOException {
+    public Result login(Http.Request request) throws IOException {
         Credential credential = null;
         try {
-            JsonNode nodecredential = request().body().asJson();
+            JsonNode nodecredential = request.body().asJson();
             if (nodecredential != null) {
                 credential = mapper.readValue(nodecredential.toString(), Credential.class);
             } else {
@@ -88,7 +88,7 @@ public class AuthApiController extends Controller {
         }
         try {
 
-            JavaResponse<String> obj = imp.login(credential);
+            JavaResponse<String> obj = imp.login(request, credential);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -98,10 +98,10 @@ public class AuthApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result logout(Long sessionId) throws IOException {
+    public Result logout(Http.Request request, Long sessionId) throws IOException {
         String authorization = null;
         try {
-            String valueauthorization = request().getHeader("authorization");
+            String valueauthorization = request.getHeader("authorization");
             if (valueauthorization != null) {
                 authorization = valueauthorization;
             } else {
@@ -116,7 +116,7 @@ public class AuthApiController extends Controller {
         }
         try {
 
-            JavaResponse<Void> obj = imp.logout(sessionId, authorization);
+            JavaResponse<Void> obj = imp.logout(request, sessionId, authorization);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -126,17 +126,26 @@ public class AuthApiController extends Controller {
 
     private Result buildResult(JavaResponse response)
     {
+        String[] headers = response.getHeaders();
+
         if (Objects.isNull(response.getContent()))
         {
-            return Results.status(response.getStatus());
+            return Results
+                    .status(response.getStatus())
+                    .withHeaders(headers);
         }
 
         if (response.getContent() instanceof InputStream)
         {
-            return Results.status(response.getStatus(), (InputStream)response.getContent());
+            return Results
+                    .status(response.getStatus(), (InputStream)response.getContent())
+                    .withHeaders(headers);
         }
 
         JsonNode result = mapper.valueToTree(response.getContent());
-        return Results.status(response.getStatus(), result, utf8);
+
+        return Results
+                .status(response.getStatus(), result, JsonEncoding.UTF8)
+                .withHeaders(headers);
     }
 }

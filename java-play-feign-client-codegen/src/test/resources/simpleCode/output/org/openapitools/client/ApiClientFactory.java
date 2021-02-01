@@ -1,12 +1,11 @@
 package org.openapitools.client;
 
+import com.typesafe.config.Config;
 import java.util.Map;
 import org.openapitools.client.auth.HttpBearerAuth;
 import org.openapitools.client.custom.VersionRequestInterceptor;
-import play.Play;
 import play.mvc.Http;
 import utils.RestContext;
-import play.Configuration;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import org.openapitools.client.ApiClient;
@@ -14,10 +13,10 @@ import org.openapitools.client.ApiClient;
 @Singleton
 public class ApiClientFactory {
 
-  private Configuration configuration;
+  private Config configuration;
 
   @Inject
-  public ApiClientFactory(Configuration configuration)
+  public ApiClientFactory(Config configuration)
   {
     this.configuration = configuration;
   }
@@ -25,9 +24,8 @@ public class ApiClientFactory {
   /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  private ApiClient buildBaseClient() {
+  private ApiClient buildBaseClient(String userToken) {
     HttpBearerAuth authInterceptor = new HttpBearerAuth(null);
-    String userToken = Http.Context.current().session().getOrDefault("authorization", "");
     authInterceptor.setBearerToken(userToken);
     VersionRequestInterceptor versionInterceptor = new VersionRequestInterceptor();
     String userVersion = this.configuration.getString("application.version");
@@ -42,8 +40,8 @@ public class ApiClientFactory {
   /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  public <T extends ApiClient.Api> T buildClient(Class<T> clientClass) {
-    ApiClient apiClient = this.buildBaseClient();
+  public <T extends ApiClient.Api> T buildClient(String userToken, Class<T> clientClass) {
+    ApiClient apiClient = this.buildBaseClient(userToken);
 
     RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
 
@@ -60,8 +58,8 @@ public class ApiClientFactory {
     /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  public <T extends ApiClient.Api> T buildClientWithUri(Class<T> clientClass) {
-    ApiClient apiClient = this.buildBaseClient();
+  public <T extends ApiClient.Api> T buildClientWithUri(String userToken, Class<T> clientClass) {
+    ApiClient apiClient = this.buildBaseClient(userToken);
 
     // Compute basepath
     apiClient.setBasePath("");

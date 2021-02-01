@@ -8,6 +8,7 @@ import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
+import play.libs.Files.TemporaryFile;
 import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
@@ -18,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Objects;
+import com.fasterxml.jackson.core.JsonEncoding;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -29,7 +31,6 @@ import com.fasterxml.jackson.databind.MapperFeature;
 import org.openapitools.jackson.nullable.JsonNullableModule;
 import java.io.File;
 import helpers.ClientRole;
-import utils.RestContext;
 import java.io.IOException;
 import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
@@ -41,7 +42,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class AuthApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
     private final AuthApiControllerImpInterface imp;
@@ -70,10 +70,10 @@ public class AuthApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result login() throws IOException {
+    public Result login(Http.Request request) throws IOException {
         AnyAuthenticationCredential anyAuthenticationCredential = null;
         try {
-            JsonNode nodeanyAuthenticationCredential = request().body().asJson();
+            JsonNode nodeanyAuthenticationCredential = request.body().asJson();
             if (nodeanyAuthenticationCredential != null) {
                 anyAuthenticationCredential = mapper.readValue(nodeanyAuthenticationCredential.toString(), AnyAuthenticationCredential.class);
             } else {
@@ -88,7 +88,7 @@ public class AuthApiController extends Controller {
         }
         try {
 
-            JavaResponse<Void> obj = imp.login(anyAuthenticationCredential);
+            JavaResponse<Void> obj = imp.login(request, anyAuthenticationCredential);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -98,17 +98,26 @@ public class AuthApiController extends Controller {
 
     private Result buildResult(JavaResponse response)
     {
+        String[] headers = response.getHeaders();
+
         if (Objects.isNull(response.getContent()))
         {
-            return Results.status(response.getStatus());
+            return Results
+                    .status(response.getStatus())
+                    .withHeaders(headers);
         }
 
         if (response.getContent() instanceof InputStream)
         {
-            return Results.status(response.getStatus(), (InputStream)response.getContent());
+            return Results
+                    .status(response.getStatus(), (InputStream)response.getContent())
+                    .withHeaders(headers);
         }
 
         JsonNode result = mapper.valueToTree(response.getContent());
-        return Results.status(response.getStatus(), result, utf8);
+
+        return Results
+                .status(response.getStatus(), result, JsonEncoding.UTF8)
+                .withHeaders(headers);
     }
 }

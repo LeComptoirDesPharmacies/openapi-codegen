@@ -8,6 +8,7 @@ import openapitools.CustomBodyParser;
 import feign.RequestLine;
 import org.slf4j.LoggerFactory;
 import play.api.mvc.Codec;
+import play.libs.Files.TemporaryFile;
 import play.mvc.Controller;
 import play.mvc.Result;
 import play.mvc.Results;
@@ -18,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Objects;
+import com.fasterxml.jackson.core.JsonEncoding;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -29,7 +31,6 @@ import com.fasterxml.jackson.databind.MapperFeature;
 import org.openapitools.jackson.nullable.JsonNullableModule;
 import java.io.File;
 import helpers.ClientRole;
-import utils.RestContext;
 import java.io.IOException;
 import java.util.stream.Collectors;
 import openapitools.OpenAPIUtils;
@@ -41,7 +42,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class NotificationApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
-    static String utf8 = "utf-8";
     static int defaultChunkSize = 1024 * 8;
 
     private final NotificationApiControllerImpInterface imp;
@@ -70,24 +70,24 @@ public class NotificationApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result getNotifications() throws IOException {
+    public Result getNotifications(Http.Request request) throws IOException {
         Long number = null;
         Long page = null;
         String authorization = null;
         try {
-            String valuenumber = request().getQueryString("number");
+            String valuenumber = request.getQueryString("number");
             if (valuenumber != null) {
                 number = Long.parseLong(valuenumber);
             } else {
                 number = null;
             }
-            String valuepage = request().getQueryString("page");
+            String valuepage = request.getQueryString("page");
             if (valuepage != null) {
                 page = Long.parseLong(valuepage);
             } else {
                 page = null;
             }
-            String valueauthorization = request().getHeader("authorization");
+            String valueauthorization = request.getHeader("authorization");
             if (valueauthorization != null) {
                 authorization = valueauthorization;
             } else {
@@ -102,7 +102,7 @@ public class NotificationApiController extends Controller {
         }
         try {
 
-            JavaResponse<List<NotificationSending>> obj = imp.getNotifications(authorization, number, page);
+            JavaResponse<List<NotificationSending>> obj = imp.getNotifications(request, authorization, number, page);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
@@ -112,17 +112,26 @@ public class NotificationApiController extends Controller {
 
     private Result buildResult(JavaResponse response)
     {
+        String[] headers = response.getHeaders();
+
         if (Objects.isNull(response.getContent()))
         {
-            return Results.status(response.getStatus());
+            return Results
+                    .status(response.getStatus())
+                    .withHeaders(headers);
         }
 
         if (response.getContent() instanceof InputStream)
         {
-            return Results.status(response.getStatus(), (InputStream)response.getContent());
+            return Results
+                    .status(response.getStatus(), (InputStream)response.getContent())
+                    .withHeaders(headers);
         }
 
         JsonNode result = mapper.valueToTree(response.getContent());
-        return Results.status(response.getStatus(), result, utf8);
+
+        return Results
+                .status(response.getStatus(), result, JsonEncoding.UTF8)
+                .withHeaders(headers);
     }
 }
