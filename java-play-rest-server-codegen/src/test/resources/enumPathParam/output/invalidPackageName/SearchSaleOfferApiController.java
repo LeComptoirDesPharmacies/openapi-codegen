@@ -91,26 +91,30 @@ public class SearchSaleOfferApiController extends Controller {
 
     private Result buildResult(JavaResponse response)
     {
-        String[] headers = response.getHeaders();
-
+        Result result;
+        // Retrieve the status and content
         if (Objects.isNull(response.getContent()))
         {
-            return Results
-                    .status(response.getStatus())
-                    .withHeaders(headers);
+            result = Results
+                    .status(response.getStatus());
+        } else if (response.getContent() instanceof InputStream) {
+            result = Results
+                    .status(response.getStatus(), (InputStream)response.getContent());
+        } else {
+            JsonNode jsonNode = mapper.valueToTree(response.getContent());
+
+            result = Results
+                .status(response.getStatus(), jsonNode, JsonEncoding.UTF8);
         }
 
-        if (response.getContent() instanceof InputStream)
-        {
-            return Results
-                    .status(response.getStatus(), (InputStream)response.getContent())
-                    .withHeaders(headers);
-        }
+        // Add headers to result
+        result = result
+                .withHeaders(response.getHeaders());
 
-        JsonNode result = mapper.valueToTree(response.getContent());
+        // If custom content type set, use it
+        if (Objects.nonNull(response.getContentType()))
+            result = result.as(response.getContentType());
 
-        return Results
-                .status(response.getStatus(), result, JsonEncoding.UTF8)
-                .withHeaders(headers);
+        return result;
     }
 }

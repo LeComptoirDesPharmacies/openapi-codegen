@@ -14,17 +14,21 @@ public class JavaResponse<T> {
 
     private final T content;
 
+    private String contentType;
+
     private Map<String, String> headers;
 
     public JavaResponse(int status) {
         this.status = status;
         this.content = null;
+        this.contentType = null;
         this.headers = new HashMap<>();
     }
 
     public JavaResponse(int status, T content) {
         this.status = status;
         this.content = content;
+        this.contentType = null;
         this.headers = new HashMap<>();
     }
 
@@ -36,8 +40,17 @@ public class JavaResponse<T> {
         return content;
     }
 
+    public String getContentType() {
+        return this.contentType;
+    }
+
     public JavaResponse<T> withHeader(String key, String value) {
         this.headers.put(key, value);
+        return this;
+    }
+
+    public JavaResponse<T> withContentType(String value) {
+        this.contentType = value;
         return this;
     }
 
