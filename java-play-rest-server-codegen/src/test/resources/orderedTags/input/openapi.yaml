@@ -1,0 +1,57 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://lecomptoirdespharmacies.fr/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "LCDP REST API"
+  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: searchUserFeature
+    description: Search in user features
+  - name: searchUser
+    description: Retrieve users informations
+paths:
+  /users/{userId}:
+    get:
+      tags:
+        - searchUser
+      summary: "Retrieve one user"
+      description: ""
+      operationId: "getUser"
+      parameters:
+        - $ref: '#/components/parameters/UserIdParameter'
+      responses:
+        200:
+          description: successful operation
+        404:
+          description: User not found
+
+  /users/features:
+    get:
+      tags:
+        - "searchUserFeature"
+      summary: "Get features relatives to an user"
+      operationId: "getUserFeatures"
+      responses:
+        200:
+          description: "Features found"
+        403:
+          description: "Access denied"
+
+components:
+  parameters:
+
+    UserIdParameter:
+      in: "path"
+      name: "userId"
+      required: true
+      description: The id of the user concerned by the request
+      schema:
+        type: integer
+        format: int64
