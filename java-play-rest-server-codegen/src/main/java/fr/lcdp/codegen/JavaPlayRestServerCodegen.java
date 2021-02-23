@@ -567,6 +567,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     List<Tag> tags = Optional.ofNullable(openAPI.getTags())
             .orElse(Collections.EMPTY_LIST);
 
+    // Compare tagName and Api Base name tag in strtolower
     List<String> orderedTags = tags.stream().map(t -> t.getName().toLowerCase()).collect(Collectors.toList());
 
     Map<String, Object> apiInfo = (Map<String, Object>) objs.get("apiInfo");
