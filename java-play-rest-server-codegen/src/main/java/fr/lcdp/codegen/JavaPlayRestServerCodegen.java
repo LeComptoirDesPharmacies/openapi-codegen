@@ -567,7 +567,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     List<Tag> tags = Optional.ofNullable(openAPI.getTags())
             .orElse(Collections.EMPTY_LIST);
 
-    List<String> orderedTags = tags.stream().map(Tag::getName).collect(Collectors.toList());
+    // We should lower the tags as we are going to match lower operations "basename"
+    List<String> orderedTags = tags.stream().map(t -> t.getName().toLowerCase()).collect(Collectors.toList());
 
     Map<String, Object> apiInfo = (Map<String, Object>) objs.get("apiInfo");
     List<HashMap<String, Object>> apiList = (List<HashMap<String, Object>>) apiInfo.get("apis");
@@ -575,11 +576,12 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     Collections.sort(apiList, new Comparator<HashMap<String, Object>>() {
       @Override
       public int compare(HashMap<String, Object> api1, HashMap<String, Object> api2) {
+         // Operation "basename" should be lowered as it may be camelcased
          Integer indexOfApi1 = Optional.ofNullable(api1.get("baseName"))
-           .map(baseName -> orderedTags.indexOf(baseName))
+           .map(baseName -> orderedTags.indexOf(baseName.toString().toLowerCase()))
            .orElse(-1);
          Integer indexOfApi2 = Optional.ofNullable(api2.get("baseName"))
-           .map(baseName -> orderedTags.indexOf(baseName))
+           .map(baseName -> orderedTags.indexOf(baseName.toString().toLowerCase()))
            .orElse(-1);
         return Integer.compare(indexOfApi1, indexOfApi2);
       }
