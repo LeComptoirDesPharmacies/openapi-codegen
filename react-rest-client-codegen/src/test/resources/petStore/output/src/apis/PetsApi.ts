@@ -88,6 +88,8 @@ export class PetsApi extends BaseAPI {
         const contentType = response.headers.get("content-type");
         if (contentType && contentType.indexOf("application/json") !== -1) {
             return new JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1){
+            return new TextApiResponse(response) as any;
         } else {
             // TODO : Better handling of others application types
             return new BlobWithMetaApiResponse(response);
@@ -124,6 +126,8 @@ export class PetsApi extends BaseAPI {
         const contentType = response.headers.get("content-type");
         if (contentType && contentType.indexOf("application/json") !== -1) {
             return new JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1){
+            return new TextApiResponse(response) as any;
         } else {
             // TODO : Better handling of others application types
             return new BlobWithMetaApiResponse(response);
