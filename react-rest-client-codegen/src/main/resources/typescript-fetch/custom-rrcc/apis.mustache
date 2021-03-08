@@ -300,6 +300,8 @@ export class {{classname}} extends BaseAPI {
             return new JSONApiResponse(response, (jsonValue) => {{returnBaseType}}FromJSON(jsonValue));
             {{/isListContainer}}
             {{/returnTypeIsPrimitive}}
+        } else if (contentType && contentType.indexOf("text/plain") !== -1){
+            return new TextApiResponse(response) as any;
         } else {
             // TODO : Better handling of others application types
             return new BlobWithMetaApiResponse(response);
