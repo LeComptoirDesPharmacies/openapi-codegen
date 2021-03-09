@@ -67,6 +67,8 @@ export class AuthApi extends BaseAPI {
         const contentType = response.headers.get("content-type");
         if (contentType && contentType.indexOf("application/json") !== -1) {
             return new TextApiResponse(response) as any;
+        } else if (contentType && contentType.indexOf("text/plain") !== -1){
+            return new TextApiResponse(response) as any;
         } else {
             // TODO : Better handling of others application types
             return new BlobWithMetaApiResponse(response);
