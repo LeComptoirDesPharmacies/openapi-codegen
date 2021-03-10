@@ -93,18 +93,26 @@ public class AuthApiController extends Controller {
     {
         Result result;
         // Retrieve the status and content
-        if (Objects.isNull(response.getContent()))
-        {
+        if (Objects.isNull(response.getContent())) {
             result = Results
                     .status(response.getStatus());
-        } else if (response.getContent() instanceof InputStream) {
-            result = Results
-                    .status(response.getStatus(), (InputStream)response.getContent());
         } else {
-            JsonNode jsonNode = mapper.valueToTree(response.getContent());
+            if (Objects.isNull(response.getContentType()))
+                throw new RuntimeException("No content type set for java response : " + response.getContent());
 
-            result = Results
-                .status(response.getStatus(), jsonNode, JsonEncoding.UTF8);
+            if (Objects.equals(response.getContentType(), "application/json")) {
+                JsonNode jsonNode = mapper.valueToTree(response.getContent());
+
+                result = Results
+                        .status(response.getStatus(), jsonNode);
+            } else if (Objects.equals(response.getContentType(), "text/plain")) {
+                result = Results
+                        .status(response.getStatus(), response.getContent().toString());
+            } else {
+                // Default we consider that response is an input stream
+                result = Results
+                        .status(response.getStatus(), (InputStream) response.getContent());
+            }
         }
 
         // Add headers to result
