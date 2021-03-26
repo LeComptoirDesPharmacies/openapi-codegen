@@ -418,9 +418,9 @@ public class {{classname}}Controller extends Controller {
                 result = Results
                         .status(response.getStatus(), response.getContent().toString());
             } else {
-                // Default we consider that response is an input stream
+                // Default we consider that response is a binary data
                 result = Results
-                        .status(response.getStatus(), (InputStream) response.getContent());
+                        .status(response.getStatus(), (byte[]) response.getContent());
             }
         }
 

@@ -252,9 +252,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     supportingFiles.add(new SupportingFile("utils" + File.separator + "customBodyParser.mustache",
         utilsFolder,
         "CustomBodyParser.java"));
-
-    importMapping.put("InputStream", "java.io.InputStream");
-    typeMapping.put("file", "InputStream");
+    
+    typeMapping.put("file", "byte[]");
 
     customProcessOpts();
   }
