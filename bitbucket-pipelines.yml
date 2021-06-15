@@ -18,6 +18,7 @@ pipelines:
             - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
             - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
             - mvn deploy -f python-rest-client-codegen/pom.xml
+            - mvn deploy -f python-rest-server-codegen/pom.xml
       - step:
           name: Build & Deploy the LCDP CODEGEN to NPM
           script:
@@ -48,6 +49,7 @@ pipelines:
             - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
             - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
             - mvn deploy -f python-rest-client-codegen/pom.xml
+            - mvn deploy -f python-rest-server-codegen/pom.xml
       - step:
           name: Build & Deploy the LCDP CODEGEN to NPM
           script:

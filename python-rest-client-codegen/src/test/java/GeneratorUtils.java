@@ -1,5 +1,3 @@
-package java;
-
 import org.openapitools.codegen.MockDefaultGenerator;
 
 import java.io.*;
