@@ -41,10 +41,12 @@ pipelines:
           script:
             # build and deploy PyPi python-rest-client-codegen
             - cd python-rest-client-codegen
+            - mvn clean install
             - python3 setup.py sdist
             - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
             # build and deploy PyPi python-rest-server-codegen
             - cd ../python-rest-server-codegen
+            - mvn clean install
             - python3 setup.py sdist
             - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
   branches:
