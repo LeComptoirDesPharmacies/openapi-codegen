@@ -59,14 +59,6 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         // Remove API test templates
         apiTestTemplateFiles.clear();
 
-        // We remove the default controller.mustache and security_controller_ that is used
-        this.apiTemplateFiles.remove("controller.mustache");
-        this.apiTemplateFiles.remove("security_controller_.mustache");
-
-        // Add new custom templates
-        this.apiTemplateFiles.put("new_controller.mustache", ".py");
-        this.apiTemplateFiles.put("new_security_controller.mustache", ".py");
-
         // Add file to manage token
         supportingFiles.add(new SupportingFile("token.mustache",
                 "", this.additionalProperties.get(CodegenConstants.PACKAGE_NAME) + File.separator +  "token.py"));

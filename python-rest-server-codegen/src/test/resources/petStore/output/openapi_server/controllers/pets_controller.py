@@ -4,6 +4,10 @@ import six
 from openapi_server.models.error import Error  # noqa: E501
 from openapi_server.models.pet import Pet  # noqa: E501
 from openapi_server import util
+from api.server.petstore.controllers import pets_controller_impl;
+
+
+
 
 
 def create_pets():  # noqa: E501
@@ -14,7 +18,10 @@ def create_pets():  # noqa: E501
 
     :rtype: None
     """
-    return 'do some magic!'
+
+    return pets_controller_impl.create_pets()
+
+
 
 
 def list_pets(limit=None):  # noqa: E501
@@ -27,7 +34,10 @@ def list_pets(limit=None):  # noqa: E501
 
     :rtype: List[Pet]
     """
-    return 'do some magic!'
+
+    return pets_controller_impl.list_pets(limit)
+
+
 
 
 def show_pet_by_id(pet_id):  # noqa: E501
@@ -40,4 +50,6 @@ def show_pet_by_id(pet_id):  # noqa: E501
 
     :rtype: Pet
     """
-    return 'do some magic!'
+
+    return pets_controller_impl.show_pet_by_id(pet_id)
+
