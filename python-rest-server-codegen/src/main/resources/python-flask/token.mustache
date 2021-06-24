@@ -3,7 +3,7 @@ import os
 from werkzeug.exceptions import Unauthorized, Forbidden
 
 # Authentication constants
-PUBLIC_KEY_ENV_VAR = 'PUBLIC_KEY_RSA'
+PUBLIC_KEY_ENV_VAR = 'LCDP_RSA_PUBLIC_KEY'
 PUBLIC_KEY_HEADER = '-----BEGIN PUBLIC KEY-----\n'
 PUBLIC_KEY_FOOTER = '\n-----END PUBLIC KEY-----'
 PUBLIC_KEY = str.encode('{}{}{}'.format(PUBLIC_KEY_HEADER, os.getenv(PUBLIC_KEY_ENV_VAR), PUBLIC_KEY_FOOTER))
