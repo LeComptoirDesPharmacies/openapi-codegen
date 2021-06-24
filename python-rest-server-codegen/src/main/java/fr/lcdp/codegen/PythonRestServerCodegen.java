@@ -1,15 +1,26 @@
 package fr.lcdp.codegen;
 
+import org.apache.commons.io.FilenameUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.PythonFlaskConnexionServerCodegen;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.File;
 
 public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(PythonRestServerCodegen.class);
+
     /**
      * Constructor
      */
     public PythonRestServerCodegen(){
         super();
+
+        LOGGER.info("Start PythonRestServerCodegen");
     }
+
     /**
      * Configures the type of generator.
      *
@@ -42,15 +53,37 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
     @Override
     public void processOpts() {
+
         super.processOpts();
+
         // Remove API test templates
-        this.modelTemplateFiles.clear();
-        this.modelTestTemplateFiles.clear();
-        // remove unused files
-        this.removeSupportingFile("model.mustache");
-        this.removeSupportingFile("model_test.mustache");
+        apiTestTemplateFiles.clear();
+
+        // We remove the default controller.mustache and security_controller_ that is used
+        this.apiTemplateFiles.remove("controller.mustache");
+        this.apiTemplateFiles.remove("security_controller_.mustache");
+
+        // Add new custom templates
+        this.apiTemplateFiles.put("new_controller.mustache", ".py");
+        this.apiTemplateFiles.put("new_security_controller.mustache", ".py");
+
+        // Add file to manage token
+        supportingFiles.add(new SupportingFile("token.mustache",
+                "", this.additionalProperties.get(CodegenConstants.PACKAGE_NAME) + File.separator +  "token.py"));
+
+        // Get module name and assign it
+        if(!additionalProperties.containsKey("moduleName"))
+            additionalProperties.put("moduleName", FilenameUtils.getBaseName(this.getInputSpec()));
+
+        // Remove useless files
         this.removeSupportingFile("__init__model.mustache");
+        this.removeSupportingFile("dockerignore.mustache");
         this.removeSupportingFile("gitignore.mustache");
+        this.removeSupportingFile("Dockerfile.mustache");
+        this.removeSupportingFile("README.mustache");
+        this.removeSupportingFile("requirements.mustache");
+        this.removeSupportingFile("setup.mustache");
+        this.removeSupportingFile("test-requirements.mustache");
         this.removeSupportingFile("git_push.sh.mustache");
         this.removeSupportingFile("gitlab-ci.mustache");
         this.removeSupportingFile("tox.mustache");

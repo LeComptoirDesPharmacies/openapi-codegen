@@ -21,7 +21,7 @@ public class PythonRestServerCodegenTest {
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("python-flask")
+                .setGeneratorName("python-rest-server-codegen")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/simpleCode/input/openapi.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
@@ -43,7 +43,7 @@ public class PythonRestServerCodegenTest {
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("python-flask")
+                .setGeneratorName("python-rest-server-codegen")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/petStore/input/petstore.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
@@ -54,6 +54,29 @@ public class PythonRestServerCodegenTest {
         GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/test/resources/petStore/output");
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+
+    }
+
+    @Test
+    public void generateProductApi() throws IOException {
+        File tempDirectory = Files.createTempDirectory("test").toFile();
+        Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hideGenerationTimestamp", true);
+        final CodegenConfigurator configurator = new CodegenConfigurator()
+                .setGeneratorName("python-rest-server-codegen")
+                .setAdditionalProperties(properties)
+                .setInputSpec("src/test/resources/productApi/input/product.yaml")
+                .setOutputDir(outputPath.toString().replace("\\", "/"));
+        MockDefaultGenerator generator = new MockDefaultGenerator();
+        final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.opts(clientOptInput).generate();
+
+        GeneratorUtils.writeGeneratedFiles(generator);
+
+        Path expectedContent = Paths.get("src/test/resources/productApi/output");
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
 
     }
