@@ -63,9 +63,16 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         supportingFiles.add(new SupportingFile("token.mustache",
                 "", this.additionalProperties.get(CodegenConstants.PACKAGE_NAME) + File.separator +  "token.py"));
 
+        // Add file to resolve API Operations
+        supportingFiles.add(new SupportingFile("api_resolver.mustache",
+                "", this.additionalProperties.get(CodegenConstants.PACKAGE_NAME) + File.separator +  "api_resolver.py"));
+
         // Get module name and assign it
         if(!additionalProperties.containsKey("moduleName"))
             additionalProperties.put("moduleName", FilenameUtils.getBaseName(this.getInputSpec()));
+
+        // Assign package implementation path
+        additionalProperties.put("packageImpl", "api.server");
 
         // Remove useless files
         this.removeSupportingFile("__init__model.mustache");

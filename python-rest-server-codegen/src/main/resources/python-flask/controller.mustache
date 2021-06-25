@@ -4,7 +4,8 @@ import six
 {{#imports}}{{import}}  # noqa: E501
 {{/imports}}
 from {{packageName}} import util
-from api.server.{{moduleName}}.controllers import {{classFilename}}_impl;
+from {{packageImpl}}.{{moduleName}}.controllers import {{classFilename}}_impl;
+from {{packageName}}.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 {{#operations}}
@@ -62,6 +63,15 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
     :rtype: {{#returnType}}{{.}}{{/returnType}}{{^returnType}}None{{/returnType}}
     """
 
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
     {{#allParams}}
         {{^isContainer}}
             {{#isDate}}
@@ -92,6 +102,7 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
                 {{#complexType}}
     if connexion.request.is_json:
         {{paramName}} = [{{complexType}}.from_dict(d) for d in connexion.request.get_json()]  # noqa: E501
+
                 {{/complexType}}
             {{/items}}
         {{/isArray}}
@@ -112,7 +123,7 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
             {{/items}}
         {{/isMap}}
     {{/allParams}}
-    return {{classFilename}}_impl.{{operationId}}({{#allParams}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
+    return {{classFilename}}_impl.{{operationId}}(decoded_token{{#allParams}}{{#-first}}, {{/-first}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
 
 {{/operation}}
 {{/operations}}
