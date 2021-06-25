@@ -7,6 +7,7 @@ from openapi_server.models.product_status import ProductStatus  # noqa: E501
 from openapi_server.models.rest_error import RestError  # noqa: E501
 from openapi_server import util
 from api.server.product.controllers import search_product_controller_impl;
+from openapi_server.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 
@@ -23,7 +24,16 @@ def get_product(product_id):  # noqa: E501
     :rtype: Product
     """
 
-    return search_product_controller_impl.get_product(product_id)
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
+    return search_product_controller_impl.get_product(decoded_token, product_id)
 
 
 
@@ -55,5 +65,14 @@ def get_products(q=None, vidal_package_eq=None, st_eq=None, pt_eq=None, spt_eq=N
     :rtype: PaginatedProducts
     """
 
-    return search_product_controller_impl.get_products(q, vidal_package_eq, st_eq, pt_eq, spt_eq, lab_eq, s_waiting_sale_offer_count_gte, order_by, p, pp)
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
+    return search_product_controller_impl.get_products(decoded_token, q, vidal_package_eq, st_eq, pt_eq, spt_eq, lab_eq, s_waiting_sale_offer_count_gte, order_by, p, pp)
 

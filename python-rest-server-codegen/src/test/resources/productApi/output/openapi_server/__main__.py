@@ -2,6 +2,7 @@
 
 import connexion
 
+from openapi_server.api_resolver import ApiResolver
 from openapi_server import encoder
 
 
@@ -9,8 +10,10 @@ def main():
     app = connexion.App(__name__, specification_dir='./openapi/')
     app.app.json_encoder = encoder.JSONEncoder
     app.add_api('openapi.yaml',
+                resolver=ApiResolver('openapi_server.controllers'),
                 arguments={'title': 'lcdp-monolith-service'},
                 pythonic_params=True)
+
     app.run(port=8080)
 
 

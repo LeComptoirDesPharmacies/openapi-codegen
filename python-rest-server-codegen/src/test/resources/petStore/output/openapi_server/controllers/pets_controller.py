@@ -5,6 +5,7 @@ from openapi_server.models.error import Error  # noqa: E501
 from openapi_server.models.pet import Pet  # noqa: E501
 from openapi_server import util
 from api.server.petstore.controllers import pets_controller_impl;
+from openapi_server.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 
@@ -19,7 +20,16 @@ def create_pets():  # noqa: E501
     :rtype: None
     """
 
-    return pets_controller_impl.create_pets()
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
+    return pets_controller_impl.create_pets(decoded_token)
 
 
 
@@ -35,7 +45,16 @@ def list_pets(limit=None):  # noqa: E501
     :rtype: List[Pet]
     """
 
-    return pets_controller_impl.list_pets(limit)
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
+    return pets_controller_impl.list_pets(decoded_token, limit)
 
 
 
@@ -51,5 +70,14 @@ def show_pet_by_id(pet_id):  # noqa: E501
     :rtype: Pet
     """
 
-    return pets_controller_impl.show_pet_by_id(pet_id)
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
+    return pets_controller_impl.show_pet_by_id(decoded_token, pet_id)
 

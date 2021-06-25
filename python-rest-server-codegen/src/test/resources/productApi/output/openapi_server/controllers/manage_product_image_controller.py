@@ -3,6 +3,7 @@ import six
 
 from openapi_server import util
 from api.server.product.controllers import manage_product_image_controller_impl;
+from openapi_server.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 
@@ -20,7 +21,16 @@ def create_product_image(product_id, images=None):  # noqa: E501
     :rtype: None
     """
 
-    return manage_product_image_controller_impl.create_product_image(product_id, images)
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
+    return manage_product_image_controller_impl.create_product_image(decoded_token, product_id, images)
 
 
 
@@ -38,5 +48,14 @@ def delete_product_image(product_id, image_id):  # noqa: E501
     :rtype: None
     """
 
-    return manage_product_image_controller_impl.delete_product_image(product_id, image_id)
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
+    return manage_product_image_controller_impl.delete_product_image(decoded_token, product_id, image_id)
 

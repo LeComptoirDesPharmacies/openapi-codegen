@@ -6,6 +6,7 @@ from openapi_server.models.product_proscription_creation_parameters import Produ
 from openapi_server.models.rest_error import RestError  # noqa: E501
 from openapi_server import util
 from api.server.product.controllers import manage_product_proscription_controller_impl;
+from openapi_server.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 
@@ -24,9 +25,18 @@ def create_product_proscription(product_id, product_proscription_creation_parame
     :rtype: ProductProscription
     """
 
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
     if connexion.request.is_json:
         product_proscription_creation_parameters = ProductProscriptionCreationParameters.from_dict(connexion.request.get_json())  # noqa: E501
-    return manage_product_proscription_controller_impl.create_product_proscription(product_id, product_proscription_creation_parameters)
+    return manage_product_proscription_controller_impl.create_product_proscription(decoded_token, product_id, product_proscription_creation_parameters)
 
 
 
@@ -44,5 +54,14 @@ def delete_product_proscription(product_id, proscription_id):  # noqa: E501
     :rtype: None
     """
 
-    return manage_product_proscription_controller_impl.delete_product_proscription(product_id, proscription_id)
+    # Get user token
+    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
+
+    # Check for roles and capabilities
+    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
+
+    # Decode token
+    decoded_token = decode_jwt(user_token)
+
+    return manage_product_proscription_controller_impl.delete_product_proscription(decoded_token, product_id, proscription_id)
 
