@@ -37,9 +37,11 @@ class Product(Model):
     Do not edit the class manually.
     """
 
-    def __init__(self, id=None, vidal_package=None, is_automatic_vidal_sync_enabled=None, barcodes=None, name=None, short_name=None, dci=None, unit_weight=None, unit_price=None, manufacturer_price=None, type=None, secondary_type=None, laboratory=None, vat=None, narcotic_prescription=None, storage_type=None, status=None, market_status=None, dispensation_place=None, is_otc=None, is_drug_in_sport=None, images=None, created_at=None, statistics=None, restricted=None, proscriptions=None):  # noqa: E501
+    def __init__(self, any_type=None, id=None, vidal_package=None, is_automatic_vidal_sync_enabled=None, barcodes=None, name=None, short_name=None, dci=None, unit_weight=None, unit_price=None, manufacturer_price=None, type=None, secondary_type=None, laboratory=None, vat=None, narcotic_prescription=None, storage_type=None, status=None, market_status=None, dispensation_place=None, is_otc=None, is_drug_in_sport=None, images=None, created_at=None, statistics=None, restricted=None, proscriptions=None):  # noqa: E501
         """Product - a model defined in OpenAPI
 
+        :param any_type: The any_type of this Product.  # noqa: E501
+        :type any_type: object
         :param id: The id of this Product.  # noqa: E501
         :type id: int
         :param vidal_package: The vidal_package of this Product.  # noqa: E501
@@ -94,6 +96,7 @@ class Product(Model):
         :type proscriptions: HttpLink
         """
         self.openapi_types = {
+            'any_type': object,
             'id': int,
             'vidal_package': VidalPackageLink,
             'is_automatic_vidal_sync_enabled': bool,
@@ -123,6 +126,7 @@ class Product(Model):
         }
 
         self.attribute_map = {
+            'any_type': 'anyType',
             'id': 'id',
             'vidal_package': 'vidalPackage',
             'is_automatic_vidal_sync_enabled': 'isAutomaticVidalSyncEnabled',
@@ -151,6 +155,7 @@ class Product(Model):
             'proscriptions': 'proscriptions'
         }
 
+        self._any_type = any_type
         self._id = id
         self._vidal_package = vidal_package
         self._is_automatic_vidal_sync_enabled = is_automatic_vidal_sync_enabled
@@ -188,6 +193,27 @@ class Product(Model):
         :rtype: Product
         """
         return util.deserialize_model(dikt, cls)
+
+    @property
+    def any_type(self):
+        """Gets the any_type of this Product.
+
+
+        :return: The any_type of this Product.
+        :rtype: object
+        """
+        return self._any_type
+
+    @any_type.setter
+    def any_type(self, any_type):
+        """Sets the any_type of this Product.
+
+
+        :param any_type: The any_type of this Product.
+        :type any_type: object
+        """
+
+        self._any_type = any_type
 
     @property
     def id(self):

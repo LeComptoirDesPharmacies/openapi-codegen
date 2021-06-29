@@ -843,6 +843,7 @@ components:
       example:
         vidalPackage: ""
         unitWeight: 1.6027456183070403
+        anyType: ""
         dispensationPlace: ""
         isDrugInSport: true
         dci: dci
@@ -874,6 +875,7 @@ components:
         statistics:
           waitingSaleOfferCount: 5
       properties:
+        anyType: {}
         id:
           format: int64
           type: integer

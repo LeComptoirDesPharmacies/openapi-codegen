@@ -689,6 +689,7 @@ components:
     Product:
       type: object
       properties:
+        anyType: {}
         id:
           type: integer
           format: int64
