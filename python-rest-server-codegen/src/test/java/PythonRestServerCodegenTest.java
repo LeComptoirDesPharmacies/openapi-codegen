@@ -31,6 +31,6 @@ public class PythonRestServerCodegenTest {
         GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/test/resources/productApi/output");
-        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+       Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
 }

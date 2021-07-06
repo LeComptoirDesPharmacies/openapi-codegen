@@ -1,5 +1,5 @@
 from werkzeug.exceptions import Unauthorized
-from {{packageName}}.token import decode_jwt
+from {{packageNamePrefix}}.utils.token import decode_jwt
 
 {{#authMethods}}
 {{#isBasicBearer}}

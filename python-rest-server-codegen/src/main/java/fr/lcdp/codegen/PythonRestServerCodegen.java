@@ -12,6 +12,8 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PythonRestServerCodegen.class);
 
+    public static final String PACKAGE_NAME_PREFIX = "packageNamePrefix";
+
     /**
      * Constructor
      */
@@ -52,6 +54,15 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     }
 
     @Override
+    public String toModelImport(String name) {
+        if ("".equals(modelPackage())) {
+            return name;
+        } else {
+            return "from "+ additionalProperties.get(PACKAGE_NAME_PREFIX) + ".gen." + modelPackage() + "." + name;
+        }
+    }
+
+    @Override
     public void processOpts() {
 
         super.processOpts();
@@ -59,20 +70,20 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         // Remove API test templates
         apiTestTemplateFiles.clear();
 
+        // Assign package prefix for imports
+        additionalProperties.put(PACKAGE_NAME_PREFIX, "api.server");
+
         // Add file to manage token
         supportingFiles.add(new SupportingFile("token.mustache",
-                "", this.additionalProperties.get(CodegenConstants.PACKAGE_NAME) + File.separator +  "token.py"));
+                "", "utils" + File.separator + "token.py"));
 
         // Add file to resolve API Operations
         supportingFiles.add(new SupportingFile("api_resolver.mustache",
-                "", this.additionalProperties.get(CodegenConstants.PACKAGE_NAME) + File.separator +  "api_resolver.py"));
+                "", "utils" + File.separator + "api_resolver.py")); // this.additionalProperties.get(CodegenConstants.PACKAGE_NAME) + File.separator +  "api_resolver.py"));
 
         // Get module name and assign it
         if(!additionalProperties.containsKey("moduleName"))
             additionalProperties.put("moduleName", FilenameUtils.getBaseName(this.getInputSpec()));
-
-        // Assign package implementation path
-        additionalProperties.put("packageImpl", "api.server");
 
         // Remove useless files
         this.removeSupportingFile("__init__model.mustache");

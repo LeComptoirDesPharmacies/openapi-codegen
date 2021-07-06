@@ -1,12 +1,12 @@
 import connexion
 import six
 
-from openapi_server.models.product_secondary_type import ProductSecondaryType  # noqa: E501
-from openapi_server.models.product_type import ProductType  # noqa: E501
-from openapi_server.models.rest_error import RestError  # noqa: E501
-from openapi_server import util
+from api.server.gen.openapi_server.models.ProductSecondaryType  # noqa: E501
+from api.server.gen.openapi_server.models.ProductType  # noqa: E501
+from api.server.gen.openapi_server.models.RestError  # noqa: E501
+from api.server.gen.openapi_server import util
 from api.server.product.controllers import search_product_metadata_controller_impl;
-from openapi_server.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
+from api.server.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 

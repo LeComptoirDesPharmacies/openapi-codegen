@@ -1,13 +1,13 @@
 import connexion
 import six
 
-from openapi_server.models.paginated_products import PaginatedProducts  # noqa: E501
-from openapi_server.models.product import Product  # noqa: E501
-from openapi_server.models.product_status import ProductStatus  # noqa: E501
-from openapi_server.models.rest_error import RestError  # noqa: E501
-from openapi_server import util
+from api.server.gen.openapi_server.models.PaginatedProducts  # noqa: E501
+from api.server.gen.openapi_server.models.Product  # noqa: E501
+from api.server.gen.openapi_server.models.ProductStatus  # noqa: E501
+from api.server.gen.openapi_server.models.RestError  # noqa: E501
+from api.server.gen.openapi_server import util
 from api.server.product.controllers import search_product_controller_impl;
-from openapi_server.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
+from api.server.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 

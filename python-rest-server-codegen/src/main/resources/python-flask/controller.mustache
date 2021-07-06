@@ -3,9 +3,9 @@ import six
 
 {{#imports}}{{import}}  # noqa: E501
 {{/imports}}
-from {{packageName}} import util
-from {{packageImpl}}.{{moduleName}}.controllers import {{classFilename}}_impl;
-from {{packageName}}.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
+from {{packageNamePrefix}}.gen.{{packageName}} import util
+from {{packageNamePrefix}}.{{moduleName}}.controllers import {{classFilename}}_impl;
+from {{packageNamePrefix}}.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 {{#operations}}

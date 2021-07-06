@@ -1,6 +1,6 @@
 from connexion.apis import flask_utils
 
-import openapi_server.token as token_manager
+from api.server.utils.token as token_manager
 from connexion.resolver import RestyResolver, Resolver
 import re
 

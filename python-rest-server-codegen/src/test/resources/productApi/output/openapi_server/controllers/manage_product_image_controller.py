@@ -1,9 +1,9 @@
 import connexion
 import six
 
-from openapi_server import util
+from api.server.gen.openapi_server import util
 from api.server.product.controllers import manage_product_image_controller_impl;
-from openapi_server.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
+from api.server.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 

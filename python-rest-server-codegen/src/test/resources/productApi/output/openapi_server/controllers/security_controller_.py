@@ -1,5 +1,5 @@
 from werkzeug.exceptions import Unauthorized
-from openapi_server.token import decode_jwt
+from api.server.utils.token import decode_jwt
 
 
 def info_from_bearerAuth(token):
