@@ -4,17 +4,17 @@ from datetime import date, datetime  # noqa: F401
 from typing import List, Dict  # noqa: F401
 
 from api.server.gen.openapi_server.models.base_model_ import Model
-from api.server.gen.openapi_server.models.Barcodes
-from api.server.gen.openapi_server.models.HttpLink
-from api.server.gen.openapi_server.models.LaboratoryLink
-from api.server.gen.openapi_server.models.ProductDispensationPlace
-from api.server.gen.openapi_server.models.ProductMarketStatus
-from api.server.gen.openapi_server.models.ProductSecondaryType
-from api.server.gen.openapi_server.models.ProductStatus
-from api.server.gen.openapi_server.models.ProductType
-from api.server.gen.openapi_server.models.Statistics
-from api.server.gen.openapi_server.models.Vat
-from api.server.gen.openapi_server.models.VidalPackageLink
+from api.server.gen.openapi_server.models.barcodes import Barcodes
+from api.server.gen.openapi_server.models.http_link import HttpLink
+from api.server.gen.openapi_server.models.laboratory_link import LaboratoryLink
+from api.server.gen.openapi_server.models.product_dispensation_place import ProductDispensationPlace
+from api.server.gen.openapi_server.models.product_market_status import ProductMarketStatus
+from api.server.gen.openapi_server.models.product_secondary_type import ProductSecondaryType
+from api.server.gen.openapi_server.models.product_status import ProductStatus
+from api.server.gen.openapi_server.models.product_type import ProductType
+from api.server.gen.openapi_server.models.statistics import Statistics
+from api.server.gen.openapi_server.models.vat import Vat
+from api.server.gen.openapi_server.models.vidal_package_link import VidalPackageLink
 from openapi_server import util
 
         class Product(Model):

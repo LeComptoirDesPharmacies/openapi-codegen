@@ -4,7 +4,7 @@ from datetime import date, datetime  # noqa: F401
 from typing import List, Dict  # noqa: F401
 
 from api.server.gen.openapi_server.models.base_model_ import Model
-from api.server.gen.openapi_server.models.ProductProscription
+from api.server.gen.openapi_server.models.product_proscription import ProductProscription
 from openapi_server import util
 
         class PaginatedProductProscriptionsAllOf(Model):

@@ -8,6 +8,7 @@ import io.swagger.v3.oas.models.parameters.Parameter;
 import io.swagger.v3.oas.models.parameters.RequestBody;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.PythonFlaskConnexionServerCodegen;
 import org.slf4j.Logger;
@@ -66,11 +67,17 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
     @Override
     public String toModelImport(String name) {
-        if ("".equals(modelPackage())) {
-            return name;
+        String modelImport;
+        if (StringUtils.startsWithAny(name, "import", "from")) {
+            modelImport = name;
         } else {
-            return "from "+ getPackageNamePrefix() + ".gen." + modelPackage() + "." + name;
+            modelImport = "from " + getPackageNamePrefix() + ".gen.";
+            if (!"".equals(modelPackage())) {
+                modelImport += modelPackage() + ".";
+            }
+            modelImport += toModelFilename(name) + " import " + name;
         }
+        return modelImport;
     }
 
     public String getPackageNamePrefix(){

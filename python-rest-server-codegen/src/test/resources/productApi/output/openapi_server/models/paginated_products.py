@@ -4,10 +4,10 @@ from datetime import date, datetime  # noqa: F401
 from typing import List, Dict  # noqa: F401
 
 from api.server.gen.openapi_server.models.base_model_ import Model
-from api.server.gen.openapi_server.models.PaginatedObject
-from api.server.gen.openapi_server.models.PaginatedProductsAllOf
-from api.server.gen.openapi_server.models.PagingMetadata
-from api.server.gen.openapi_server.models.Product
+from api.server.gen.openapi_server.models.paginated_object import PaginatedObject
+from api.server.gen.openapi_server.models.paginated_products_all_of import PaginatedProductsAllOf
+from api.server.gen.openapi_server.models.paging_metadata import PagingMetadata
+from api.server.gen.openapi_server.models.product import Product
 from openapi_server import util
 
         class PaginatedProducts(Model):
