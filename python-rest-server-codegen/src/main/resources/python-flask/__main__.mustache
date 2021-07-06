@@ -10,8 +10,8 @@ import connexion
 from flask_cors import CORS
 {{/featureCORS}}
 
-from {{packageNamePrefix}}.utils.api_resolver import ApiResolver
-from {{packageNamePrefix}}.{{packageName}} import encoder
+from {{packageNamePrefix}}.gen.utils.api_resolver import ApiResolver
+from {{packageNamePrefix}}.gen.{{packageName}} import encoder
 
 
 def main():

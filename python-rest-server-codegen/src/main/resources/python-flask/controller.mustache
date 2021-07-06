@@ -5,8 +5,7 @@ import six
 {{/imports}}
 from {{packageNamePrefix}}.gen.{{packageName}} import util
 from {{packageNamePrefix}}.{{moduleName}}.controllers import {{classFilename}}_impl;
-from {{packageNamePrefix}}.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
-
+from {{packageNamePrefix}}.gen.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 {{#operations}}
 {{#operation}}

@@ -7,8 +7,7 @@ from api.server.gen.openapi_server.models.rest_error import RestError  # noqa: E
 from api.server.gen.openapi_server.models.update_vidal_package_parameters import UpdateVidalPackageParameters  # noqa: E501
 from api.server.gen.openapi_server import util
 from api.server.product.controllers import manage_product_controller_impl;
-from api.server.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
-
+from api.server.gen.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
 
 
 

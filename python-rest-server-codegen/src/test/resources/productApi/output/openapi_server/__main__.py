@@ -2,8 +2,8 @@
 
 import connexion
 
-from api.server.utils.api_resolver import ApiResolver
-from api.server.openapi_server import encoder
+from api.server.gen.utils.api_resolver import ApiResolver
+from api.server.gen.openapi_server import encoder
 
 
 def main():
