@@ -84,24 +84,38 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         return (String) additionalProperties.get(PACKAGE_NAME_PREFIX);
     }
 
-    @Override
-    public void processOpts() {
-
-        super.processOpts();
-
-        // Remove API test templates
-        apiTestTemplateFiles.clear();
-
-        // Assign package prefix for imports
-        additionalProperties.put(PACKAGE_NAME_PREFIX, "api.server");
-
+    protected void addSupportingFiles() {
         // Add file to manage token
         supportingFiles.add(new SupportingFile("token.mustache",
                 "", "utils" + File.separator + "token.py"));
 
         // Add file to resolve API Operations
         supportingFiles.add(new SupportingFile("api_resolver.mustache",
-                "", "utils" + File.separator + "api_resolver.py")); // this.additionalProperties.get(CodegenConstants.PACKAGE_NAME) + File.separator +  "api_resolver.py"));
+                "", "utils" + File.separator + "api_resolver.py"));
+    }
+
+    @Override
+    public void processOpts() {
+
+        // We remove the default controller.mustache and security_controller_ that is used
+        this.apiTemplateFiles.remove("controller.mustache");
+
+        super.processOpts();
+
+        // Remove API test templates
+        apiTestTemplateFiles.clear();
+
+        // Add new custom templates
+        this.apiTemplateFiles.put("__main__.mustache", ".py");
+        this.apiTemplateFiles.put("api_resolver.mustache", ".py");
+        this.apiTemplateFiles.put("controller.mustache", ".py");
+        this.apiTemplateFiles.put("encoder.mustache", ".py");
+        this.apiTemplateFiles.put("model.mustache", ".py");
+        this.apiTemplateFiles.put("token.mustache", ".py");
+        this.apiTemplateFiles.put("util.mustache", ".py");
+
+        // Assign package prefix for imports
+        additionalProperties.put(PACKAGE_NAME_PREFIX, "api.server");
 
         // Get module name and assign it
         if(!additionalProperties.containsKey("moduleName"))
