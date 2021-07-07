@@ -32,7 +32,13 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     public PythonRestServerCodegen(){
         super();
 
+        apiTemplateFiles.clear();
+        modelTemplateFiles.clear();
+
         LOGGER.info("Start PythonRestServerCodegen");
+
+        apiTemplateFiles.put("newController.mustache", ".py");
+        modelTemplateFiles.put("model.mustache", ".py");
     }
 
     /**
