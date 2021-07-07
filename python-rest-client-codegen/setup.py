@@ -1,8 +1,25 @@
 import os
+import fnmatch
 import subprocess
 from shutil import rmtree, copy
 from setuptools import setup
 from setuptools.command.sdist import sdist
+
+
+def findFileWithPattern(pattern, path):
+    result = []
+    for root, dirs, files in os.walk(path):
+        for name in files:
+            if fnmatch.fnmatch(name, pattern):
+                result.append(os.path.join(root, name))
+    return result
+
+
+def findJar():
+    jars = findFileWithPattern("*.jar", "target")
+    for jar in jars:
+        if not jar.endswith("tests.jar"):
+            return jar
 
 
 class CustomSdist(sdist):
@@ -11,15 +28,15 @@ class CustomSdist(sdist):
     def run(self):
         if os.path.exists("python_rest_client_codegen"):
             rmtree("python_rest_client_codegen")
-        # subprocess.check_call(["mvn", "clean", "package"], shell=True)
+        subprocess.check_call(["mvn", "clean", "package"], shell=True)
         os.mkdir("python_rest_client_codegen")
         os.mkdir("python_rest_client_codegen/jar")
-        copy("target/python-rest-client-codegen-0.jar", "python_rest_client_codegen/jar/python-rest-client-codegen.jar")
+        copy(findJar(), "python_rest_client_codegen/jar/python-rest-client-codegen.jar")
         with open('python_rest_client_codegen/__init__.py', 'w'): pass
         with open('python_rest_client_codegen/jar/__init__.py', 'w'): pass
         sdist.run(self)
-        # if os.path.exists("python_rest_client_codegen"):
-        #     rmtree("python_rest_client_codegen")
+        if os.path.exists("python_rest_client_codegen"):
+            rmtree("python_rest_client_codegen")
 
 
 # Branch naming is like bugfix/LDS-1234-bug-title
