@@ -62,14 +62,7 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
     :rtype: {{#returnType}}{{.}}{{/returnType}}{{^returnType}}None{{/returnType}}
     """
 
-    # Get user token
-    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
 
-    # Check for roles and capabilities
-    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
-
-    # Decode token
-    decoded_token = decode_jwt(user_token)
 
     {{#allParams}}
         {{^isContainer}}
