@@ -103,7 +103,6 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         supportingFiles.add(new SupportingFile("openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
 
         this.removeSupportingFile("__main__.mustache");
-        this.removeSupportingFile("openapi.mustache");
     }
 
     private static String packageToPath(String pkg) {
