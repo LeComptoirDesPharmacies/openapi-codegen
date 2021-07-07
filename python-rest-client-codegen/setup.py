@@ -28,7 +28,7 @@ class CustomSdist(sdist):
     def run(self):
         if os.path.exists("python_rest_client_codegen"):
             rmtree("python_rest_client_codegen")
-        subprocess.check_call(["mvn", "clean", "package"], shell=True)
+        subprocess.check_call(["mvn", "clean", "package"])
         os.mkdir("python_rest_client_codegen")
         os.mkdir("python_rest_client_codegen/jar")
         copy(findJar(), "python_rest_client_codegen/jar/python-rest-client-codegen.jar")
