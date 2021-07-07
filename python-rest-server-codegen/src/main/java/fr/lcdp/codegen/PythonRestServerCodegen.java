@@ -37,8 +37,8 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
         LOGGER.info("Start PythonRestServerCodegen");
 
-        apiTemplateFiles.put("newController.mustache", ".py");
-        modelTemplateFiles.put("model.mustache", ".py");
+        apiTemplateFiles.put("newController.mustache", "controller.py");
+        modelTemplateFiles.put("newModel.mustache", "model.py");
     }
 
     /**
