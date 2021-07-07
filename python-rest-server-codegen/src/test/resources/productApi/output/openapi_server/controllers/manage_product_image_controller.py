@@ -4,7 +4,6 @@ import six
 from api.server.gen.openapi_server import util
 from api.server.product.controllers import manage_product_image_controller_impl;
 from api.server.gen.utils.token import create_context_from_request
-import api.server.gen.utils.context as Context
 
 
 

@@ -1,6 +1,7 @@
 import jwt
 import os
 from werkzeug.exceptions import Unauthorized, Forbidden
+import api.server.gen.utils.context as Context
 
 # Authentication constants
 PUBLIC_KEY_ENV_VAR = 'LCDP_RSA_PUBLIC_KEY'
