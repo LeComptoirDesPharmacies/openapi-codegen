@@ -11,7 +11,7 @@ from {{packageNamePrefix}}.gen.{{modelPackage}}.base_model_ import Model
         {{/pyImports}}
     {{/model}}
 {{/models}}
-from {{packageName}} import util
+from {{packageNamePrefix}}.gen.{{packageName}} import util
 
 {{#models}}
     {{#model}}

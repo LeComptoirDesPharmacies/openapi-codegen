@@ -97,22 +97,10 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     @Override
     public void processOpts() {
 
-        // We remove the default controller.mustache and security_controller_ that is used
-        this.apiTemplateFiles.remove("controller.mustache");
-
         super.processOpts();
 
         // Remove API test templates
         apiTestTemplateFiles.clear();
-
-        // Add new custom templates
-        this.apiTemplateFiles.put("__main__.mustache", ".py");
-        this.apiTemplateFiles.put("api_resolver.mustache", ".py");
-        this.apiTemplateFiles.put("controller.mustache", ".py");
-        this.apiTemplateFiles.put("encoder.mustache", ".py");
-        this.apiTemplateFiles.put("model.mustache", ".py");
-        this.apiTemplateFiles.put("token.mustache", ".py");
-        this.apiTemplateFiles.put("util.mustache", ".py");
 
         // Assign package prefix for imports
         additionalProperties.put(PACKAGE_NAME_PREFIX, "api.server");
