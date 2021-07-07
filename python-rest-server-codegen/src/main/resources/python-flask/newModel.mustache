@@ -14,11 +14,6 @@ from {{packageNamePrefix}}.gen.{{modelPackage}}.base_model_ import Model
 {{/model}}
 {{/models}}
 from {{packageNamePrefix}}.gen.{{packageName}} import util
-
-{{#imports}}
-{{{import}}}  # noqa: E501
-{{/imports}}
-
 {{#models}}
 {{#model}}
 class {{classname}}(Model):
