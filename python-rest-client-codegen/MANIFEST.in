@@ -1,1 +1,2 @@
-recursive-include target *.jar
+recursive-include python_rest_client_codegen *.jar
+
