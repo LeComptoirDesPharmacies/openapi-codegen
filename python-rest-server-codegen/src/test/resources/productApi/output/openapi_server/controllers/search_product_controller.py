@@ -7,7 +7,7 @@ from api.server.gen.openapi_server.models.product_status import ProductStatus  #
 from api.server.gen.openapi_server.models.rest_error import RestError  # noqa: E501
 from api.server.gen.openapi_server import util
 from api.server.product.controllers import search_product_controller_impl;
-from api.server.gen.utils.token import create_context_from_request
+from api.server.gen.utils.context import create_context_from_request
 
 
 
