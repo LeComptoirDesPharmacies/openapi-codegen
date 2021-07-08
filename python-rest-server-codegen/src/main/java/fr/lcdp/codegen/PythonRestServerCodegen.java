@@ -93,6 +93,9 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     }
 
     protected void addSupportingFiles() {
+
+        supportingFiles.add(new SupportingFile("new_openapi.mustache", packagePath(),getModuleName() + ".yaml"));
+
         supportingFiles.add(new SupportingFile("token.mustache", "", "utils" + File.separator + "token.py"));
         supportingFiles.add(new SupportingFile("context.mustache", "", "utils" + File.separator + "context.py"));
 
@@ -100,7 +103,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         supportingFiles.add(new SupportingFile("new_util.mustache", packagePath(), "util.py"));
         supportingFiles.add(new SupportingFile("new_security_controller_.mustache", packagePath() + File.separatorChar + packageToPath(controllerPackage), "security_controller_.py"));
         supportingFiles.add(new SupportingFile("new_base_model_.mustache", packagePath() + File.separatorChar + packageToPath(modelPackage), "base_model_.py"));
-        supportingFiles.add(new SupportingFile("openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
+        supportingFiles.add(new SupportingFile("new_openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
     }
 
     private static String packageToPath(String pkg) {
