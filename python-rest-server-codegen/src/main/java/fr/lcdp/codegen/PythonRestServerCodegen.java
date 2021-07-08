@@ -92,8 +92,8 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         return (String) additionalProperties.get(PACKAGE_NAME_PREFIX);
     }
 
+    @Override
     protected void addSupportingFiles() {
-        super.addSupportingFiles();
         supportingFiles.add(new SupportingFile("context.mustache", "", "utils" + File.separator + "context.py"));
         supportingFiles.add(new SupportingFile("new_encoder.mustache", packagePath(), "encoder.py"));
         supportingFiles.add(new SupportingFile("new_util.mustache", packagePath(), "util.py"));

@@ -1,6 +1,6 @@
 import connexion
 from werkzeug.exceptions import Unauthorized
-from api.server.gen.utils.token import decode_jwt, validate_roles_and_capabilities
+from api.server.utils.token import decode_jwt, validate_roles_and_capabilities
 
 
 def info_from_bearerAuth(token):

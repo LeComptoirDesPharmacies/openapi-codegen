@@ -1,6 +1,6 @@
 import connexion
 from werkzeug.exceptions import Unauthorized
-from {{packageNamePrefix}}.gen.utils.token import decode_jwt, validate_roles_and_capabilities
+from {{packageNamePrefix}}.utils.token import decode_jwt, validate_roles_and_capabilities
 
 {{#authMethods}}
 {{#isBasicBearer}}
