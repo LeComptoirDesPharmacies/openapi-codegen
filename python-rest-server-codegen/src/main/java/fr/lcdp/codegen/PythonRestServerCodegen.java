@@ -99,6 +99,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         supportingFiles.add(new SupportingFile("new_util.mustache", packagePath(), "util.py"));
         supportingFiles.add(new SupportingFile("new_security_controller_.mustache", packagePath() + File.separatorChar + packageToPath(controllerPackage), "security_controller_.py"));
         supportingFiles.add(new SupportingFile("new_base_model_.mustache", packagePath() + File.separatorChar + packageToPath(modelPackage), "base_model_.py"));
+        supportingFiles.add(new SupportingFile("openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
     }
 
     private static String packageToPath(String pkg) {
@@ -123,8 +124,6 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         // Get module name and assign it
         if(!additionalProperties.containsKey("moduleName"))
             additionalProperties.put("moduleName", getModuleName());
-
-        supportingFiles.add(new SupportingFile("openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
 
         // Remove useless files
         this.removeSupportingFile("__main__.mustache");

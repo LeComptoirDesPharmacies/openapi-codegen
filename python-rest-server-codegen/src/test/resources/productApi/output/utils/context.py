@@ -1,5 +1,11 @@
 from api.server.utils.token import get_token_from_request
 
+def create_context_from_request(request_token):
+    # Get decoded token from request
+    decoded_token = get_token_from_request(request_token)
+    # Return context according token
+    return Context(decoded_token['id'], decoded_token['role'], decoded_token['capabilities'])
+
 class Context:
 
     def __init__(self, client_id, role, capabilities):
@@ -15,9 +21,3 @@ class Context:
 
     def get_capabilities(self):
         return self.capabilities
-
-    def create_context_from_request(request_token):
-        # Get decoded token from request
-        decoded_token = get_token_from_request(request_token)
-        # Return context according token
-        return Context(decoded_token['id'], decoded_token['role'], decoded_token['capabilities'])
