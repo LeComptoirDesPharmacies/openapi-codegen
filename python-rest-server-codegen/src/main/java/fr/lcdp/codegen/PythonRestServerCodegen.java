@@ -34,7 +34,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
         apiTemplateFiles.clear();
         modelTemplateFiles.clear();
-        supportingFiles.clear();
+        //supportingFiles.clear();
 
         LOGGER.info("Start PythonRestServerCodegen");
 
