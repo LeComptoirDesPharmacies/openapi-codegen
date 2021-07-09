@@ -5,7 +5,7 @@ import six
 {{/imports}}
 from {{packageNamePrefix}}.gen.{{packageName}} import util
 from {{packageNamePrefix}}.{{moduleName}}.controllers import {{classFilename}}_impl;
-from {{packageNamePrefix}}.gen.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
+from {{packageNamePrefix}}.gen.utils.context import create_context_from_request
 
 {{#operations}}
 {{#operation}}
@@ -62,14 +62,12 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
     :rtype: {{#returnType}}{{.}}{{/returnType}}{{^returnType}}None{{/returnType}}
     """
 
-    # Get user token
-    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
-
-    # Check for roles and capabilities
-    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
-
-    # Decode token
-    decoded_token = decode_jwt(user_token)
+    {{#authMethods}}
+        {{#isBasicBearer}}
+    # Get decoded token from request and Store in context
+    context = create_context_from_request(connexion.request.headers.get('Authorization'))
+        {{/isBasicBearer}}
+    {{/authMethods}}
 
     {{#allParams}}
         {{^isContainer}}
@@ -122,7 +120,20 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
             {{/items}}
         {{/isMap}}
     {{/allParams}}
-    return {{classFilename}}_impl.{{operationId}}(decoded_token{{#allParams}}{{#-first}}, {{/-first}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
+
+    {{#authMethods}}
+        {{#isBasicBearer}}
+    return {{classFilename}}_impl.{{operationId}}(context{{#allParams}}{{#-first}}, {{/-first}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
+        {{/isBasicBearer}}
+        {{^isBasicBearer}}
+    return {{classFilename}}_impl.{{operationId}}({{#allParams}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
+        {{/isBasicBearer}}
+    {{/authMethods}}
+
+    {{^authMethods}}
+    return {{classFilename}}_impl.{{operationId}}({{#allParams}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
+    {{/authMethods}}
+
 
 {{/operation}}
 {{/operations}}

@@ -265,6 +265,18 @@ paths:
         - UNPAID
         - LITIGATION
       x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_metadata_controller
+  /products/testFreeAccess:
+    get:
+      operationId: test_free_access
+      responses:
+        200:
+          description: Success
+        403:
+          description: Access denied
+      summary: Test generation without bearer
+      tags:
+      - SearchProduct
+      x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_controller
   /products/types:
     get:
       operationId: get_product_types

@@ -31,6 +31,19 @@ tags:
     description: "Search products proscription"
 paths:
 
+
+  /products/testFreeAccess:
+    get:
+      tags:
+        - "SearchProduct"
+      summary: "Test generation without bearer"
+      operationId: "testFreeAccess"
+      responses:
+        200:
+          description: "Success"
+        403:
+          description: "Access denied"
+
   # Product
   /products/{productId}:
     get:

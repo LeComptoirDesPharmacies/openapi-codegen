@@ -7,7 +7,7 @@ from api.server.gen.openapi_server.models.rest_error import RestError  # noqa: E
 from api.server.gen.openapi_server.models.update_vidal_package_parameters import UpdateVidalPackageParameters  # noqa: E501
 from api.server.gen.openapi_server import util
 from api.server.product.controllers import manage_product_controller_impl;
-from api.server.gen.utils.token import decode_jwt, get_token_from_request, validate_roles_and_capabilities
+from api.server.gen.utils.context import create_context_from_request
 
 
 
@@ -23,18 +23,15 @@ def create_product(product_creation_or_update_parameters):  # noqa: E501
     :rtype: Product
     """
 
-    # Get user token
-    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
-
-    # Check for roles and capabilities
-    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
-
-    # Decode token
-    decoded_token = decode_jwt(user_token)
+    # Get decoded token from request and Store in context
+    context = create_context_from_request(connexion.request.headers.get('Authorization'))
 
     if connexion.request.is_json:
         product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(connexion.request.get_json())  # noqa: E501
-    return manage_product_controller_impl.create_product(decoded_token, product_creation_or_update_parameters)
+
+    return manage_product_controller_impl.create_product(context, product_creation_or_update_parameters)
+
+
 
 
 
@@ -52,18 +49,15 @@ def set_product_vidal_package(product_id, update_vidal_package_parameters=None):
     :rtype: None
     """
 
-    # Get user token
-    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
-
-    # Check for roles and capabilities
-    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
-
-    # Decode token
-    decoded_token = decode_jwt(user_token)
+    # Get decoded token from request and Store in context
+    context = create_context_from_request(connexion.request.headers.get('Authorization'))
 
     if connexion.request.is_json:
         update_vidal_package_parameters = UpdateVidalPackageParameters.from_dict(connexion.request.get_json())  # noqa: E501
-    return manage_product_controller_impl.set_product_vidal_package(decoded_token, product_id, update_vidal_package_parameters)
+
+    return manage_product_controller_impl.set_product_vidal_package(context, product_id, update_vidal_package_parameters)
+
+
 
 
 
@@ -81,16 +75,13 @@ def update_product(product_id, product_creation_or_update_parameters):  # noqa: 
     :rtype: Product
     """
 
-    # Get user token
-    user_token = get_token_from_request(connexion.request.headers.get('Authorization'))
-
-    # Check for roles and capabilities
-    validate_roles_and_capabilities(user_token, connexion.request.endpoint)
-
-    # Decode token
-    decoded_token = decode_jwt(user_token)
+    # Get decoded token from request and Store in context
+    context = create_context_from_request(connexion.request.headers.get('Authorization'))
 
     if connexion.request.is_json:
         product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(connexion.request.get_json())  # noqa: E501
-    return manage_product_controller_impl.update_product(decoded_token, product_id, product_creation_or_update_parameters)
+
+    return manage_product_controller_impl.update_product(context, product_id, product_creation_or_update_parameters)
+
+
 
