@@ -79,3 +79,4 @@ jsconfig.json
 python-rest-client-codegen/.eggs
 python-rest-server-codegen/.eggs
 python-rest-server-codegen/python_rest_server_codegen.egg-info
+python-rest-client-codegen/python_rest_client_codegen.egg-info
