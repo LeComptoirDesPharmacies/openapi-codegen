@@ -3,7 +3,7 @@ import six
 
 from api.server.gen.openapi_server import util
 from api.server.product.controllers import manage_product_image_controller_impl;
-from api.server.gen.utils.context import create_context_from_request
+from api.server.gen.openapi_server.context import create_context_from_request
 
 
 

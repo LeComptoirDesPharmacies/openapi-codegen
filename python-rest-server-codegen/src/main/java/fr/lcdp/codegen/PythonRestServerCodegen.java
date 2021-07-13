@@ -94,12 +94,12 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
     @Override
     protected void addSupportingFiles() {
-        supportingFiles.add(new SupportingFile("context.mustache", "", "utils" + File.separator + "context.py"));
+        supportingFiles.add(new SupportingFile("context.mustache", packagePath(), "context.py"));
         supportingFiles.add(new SupportingFile("new_encoder.mustache", packagePath(), "encoder.py"));
         supportingFiles.add(new SupportingFile("new_util.mustache", packagePath(), "util.py"));
         supportingFiles.add(new SupportingFile("new_security_controller_.mustache", packagePath() + File.separatorChar + packageToPath(controllerPackage), "security_controller_.py"));
         supportingFiles.add(new SupportingFile("new_base_model_.mustache", packagePath() + File.separatorChar + packageToPath(modelPackage), "base_model_.py"));
-        supportingFiles.add(new SupportingFile("openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
+        supportingFiles.add(new SupportingFile("new_openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
     }
 
     private static String packageToPath(String pkg) {
@@ -126,6 +126,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
             additionalProperties.put("moduleName", getModuleName());
 
         // Remove useless files
+        this.removeSupportingFile("openapi.mustache");
         this.removeSupportingFile("__main__.mustache");
         this.removeSupportingFile("__init__model.mustache");
         this.removeSupportingFile("dockerignore.mustache");
