@@ -1,7 +1,7 @@
 import re
 from setuptools import setup
 
-TOP_LEVEL_PACKAGE_NAME = "python_opanpi_generator_cli"
+TOP_LEVEL_PACKAGE_NAME = "python_openapi_generator_cli"
 
 # Branch naming is like bugfix/LDS-1234-bug-title
 def format_branch_name(name):
