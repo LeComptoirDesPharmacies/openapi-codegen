@@ -4,7 +4,6 @@
     <groupId>fr.lcdp</groupId>
     <artifactId>python-rest-client-codegen</artifactId>
     <packaging>jar</packaging>
-    <name>python-rest-client-codegen</name>
     <version>0</version>
 
     <properties>
@@ -16,6 +15,7 @@
     </properties>
 
     <build>
+        <finalName>python-rest-client-codegen</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

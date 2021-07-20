@@ -1,13 +1,13 @@
 import connexion
 import six
 
-from api.server.gen.openapi_server.models.product import Product  # noqa: E501
-from api.server.gen.openapi_server.models.product_creation_or_update_parameters import ProductCreationOrUpdateParameters  # noqa: E501
-from api.server.gen.openapi_server.models.rest_error import RestError  # noqa: E501
-from api.server.gen.openapi_server.models.update_vidal_package_parameters import UpdateVidalPackageParameters  # noqa: E501
-from api.server.gen.openapi_server import util
-from api.server.product.controllers import manage_product_controller_impl;
-from api.server.gen.openapi_server.context import create_context_from_request
+from openapi_server.models.product import Product  # noqa: E501
+from openapi_server.models.product_creation_or_update_parameters import ProductCreationOrUpdateParameters  # noqa: E501
+from openapi_server.models.rest_error import RestError  # noqa: E501
+from openapi_server.models.update_vidal_package_parameters import UpdateVidalPackageParameters  # noqa: E501
+from openapi_server import util
+from openapi_server.context import create_context
+import impl;
 
 
 
@@ -22,15 +22,12 @@ def create_product(product_creation_or_update_parameters):  # noqa: E501
 
     :rtype: Product
     """
-
-    # Get decoded token from request and Store in context
-    context = create_context_from_request(connexion.request.headers.get('Authorization'))
+    context = create_context()
 
     if connexion.request.is_json:
         product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(connexion.request.get_json())  # noqa: E501
 
-    return manage_product_controller_impl.create_product(context, product_creation_or_update_parameters)
-
+    return impl.manage_product_controller.create_product(context, product_creation_or_update_parameters)
 
 
 
@@ -48,15 +45,12 @@ def set_product_vidal_package(product_id, update_vidal_package_parameters=None):
 
     :rtype: None
     """
-
-    # Get decoded token from request and Store in context
-    context = create_context_from_request(connexion.request.headers.get('Authorization'))
+    context = create_context()
 
     if connexion.request.is_json:
         update_vidal_package_parameters = UpdateVidalPackageParameters.from_dict(connexion.request.get_json())  # noqa: E501
 
-    return manage_product_controller_impl.set_product_vidal_package(context, product_id, update_vidal_package_parameters)
-
+    return impl.manage_product_controller.set_product_vidal_package(context, product_id, update_vidal_package_parameters)
 
 
 
@@ -74,14 +68,11 @@ def update_product(product_id, product_creation_or_update_parameters):  # noqa: 
 
     :rtype: Product
     """
-
-    # Get decoded token from request and Store in context
-    context = create_context_from_request(connexion.request.headers.get('Authorization'))
+    context = create_context()
 
     if connexion.request.is_json:
         product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(connexion.request.get_json())  # noqa: E501
 
-    return manage_product_controller_impl.update_product(context, product_id, product_creation_or_update_parameters)
-
+    return impl.manage_product_controller.update_product(context, product_id, product_creation_or_update_parameters)
 
 

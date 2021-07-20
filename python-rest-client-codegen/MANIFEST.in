@@ -1,1 +1,3 @@
-recursive-include python_rest_client_codegen *.jar
+graft src
+include jar/__init__.py
+exclude jar/*.jar

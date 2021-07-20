@@ -3,9 +3,9 @@ import six
 
 {{#imports}}{{import}}  # noqa: E501
 {{/imports}}
-from {{packageNamePrefix}}.gen.{{packageName}} import util
-from {{packageNamePrefix}}.{{moduleName}}.controllers import {{classFilename}}_impl;
-from {{packageNamePrefix}}.gen.{{packageName}}.context import create_context_from_request
+from {{packageName}} import util
+from {{packageName}}.context import create_context
+import {{packageNameImpl}};
 
 {{#operations}}
 {{#operation}}
@@ -61,13 +61,7 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
 
     :rtype: {{#returnType}}{{.}}{{/returnType}}{{^returnType}}None{{/returnType}}
     """
-
-    {{#authMethods}}
-        {{#isBasicBearer}}
-    # Get decoded token from request and Store in context
-    context = create_context_from_request(connexion.request.headers.get('Authorization'))
-        {{/isBasicBearer}}
-    {{/authMethods}}
+    context = create_context()
 
     {{#allParams}}
         {{^isContainer}}
@@ -121,18 +115,7 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
         {{/isMap}}
     {{/allParams}}
 
-    {{#authMethods}}
-        {{#isBasicBearer}}
-    return {{classFilename}}_impl.{{operationId}}(context{{#allParams}}{{#-first}}, {{/-first}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
-        {{/isBasicBearer}}
-        {{^isBasicBearer}}
-    return {{classFilename}}_impl.{{operationId}}({{#allParams}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
-        {{/isBasicBearer}}
-    {{/authMethods}}
-
-    {{^authMethods}}
-    return {{classFilename}}_impl.{{operationId}}({{#allParams}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
-    {{/authMethods}}
+    return {{packageNameImpl}}.{{classFilename}}.{{operationId}}(context{{#allParams}}{{#-first}}, {{/-first}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}})
 
 
 {{/operation}}

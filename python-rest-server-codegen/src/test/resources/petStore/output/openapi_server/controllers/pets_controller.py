@@ -1,11 +1,11 @@
 import connexion
 import six
 
-from api.server.gen.openapi_server.models.error import Error  # noqa: E501
-from api.server.gen.openapi_server.models.pet import Pet  # noqa: E501
-from api.server.gen.openapi_server import util
-from api.server.petstore.controllers import pets_controller_impl;
-from api.server.gen.openapi_server.context import create_context_from_request
+from openapi_server.models.error import Error  # noqa: E501
+from openapi_server.models.pet import Pet  # noqa: E501
+from openapi_server import util
+from openapi_server.context import create_context
+import impl;
 
 
 
@@ -18,11 +18,10 @@ def create_pets():  # noqa: E501
 
     :rtype: None
     """
+    context = create_context()
 
 
-
-
-    return pets_controller_impl.create_pets()
+    return impl.pets_controller.create_pets(context)
 
 
 
@@ -38,11 +37,10 @@ def list_pets(limit=None):  # noqa: E501
 
     :rtype: List[Pet]
     """
+    context = create_context()
 
 
-
-
-    return pets_controller_impl.list_pets(limit)
+    return impl.pets_controller.list_pets(context, limit)
 
 
 
@@ -58,10 +56,9 @@ def show_pet_by_id(pet_id):  # noqa: E501
 
     :rtype: Pet
     """
+    context = create_context()
 
 
-
-
-    return pets_controller_impl.show_pet_by_id(pet_id)
+    return impl.pets_controller.show_pet_by_id(context, pet_id)
 
 

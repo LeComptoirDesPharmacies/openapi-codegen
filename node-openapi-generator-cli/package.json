@@ -1,5 +1,5 @@
 {
-  "name": "@lcdp/openapi-custom-generator-cli",
+  "name": "@lcdp/node-openapi-generator-cli",
   "version": "1.0.8",
   "description": "A npm package wrapper for https://github.com/OpenAPITools/openapi-generator",
   "keywords": [
@@ -17,7 +17,7 @@
     "rest"
   ],
   "bin": {
-    "openapi-custom-generator": "./bin/openapi-custom-generator"
+    "node-openapi-generator": "./bin/node-openapi-generator"
   },
   "author": "Le Comptoir Des Pharmacies",
   "repository": {
@@ -26,7 +26,7 @@
   },
   "license": "Apache-2.0",
   "files": [
-    "bin/openapi-custom-generator",
+    "bin/node-openapi-generator",
     "README.md"
   ],
   "devDependencies": {},

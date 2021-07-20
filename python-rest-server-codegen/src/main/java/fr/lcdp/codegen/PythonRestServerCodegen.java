@@ -24,7 +24,12 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PythonRestServerCodegen.class);
 
-    public static final String PACKAGE_NAME_PREFIX = "packageNamePrefix";
+    public static final String PACKAGE_NAME_IMPL = "packageNameImpl";
+
+    public static final String API_DOC_PATH= "apiDocPath";
+    public static final String MODEL_DOC_PATH= "modelDocPath";
+
+    public static final String TEST_PACKAGE = "testPackage";
 
     /**
      * Constructor
@@ -32,15 +37,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     public PythonRestServerCodegen(){
         super();
 
-        apiTemplateFiles.clear();
-        modelTemplateFiles.clear();
-        supportingFiles.clear();
-
         LOGGER.info("Start PythonRestServerCodegen");
-
-        apiTemplateFiles.put("newController.mustache", ".py");
-        modelTemplateFiles.put("newModel.mustache", ".py");
-
     }
 
     /**
@@ -74,18 +71,21 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     }
 
 
-    public String getPackageNamePrefix(){
-        return (String) additionalProperties.get(PACKAGE_NAME_PREFIX);
+    public String getPackageNameImpl(){
+        return (String) additionalProperties.get(PACKAGE_NAME_IMPL);
     }
 
     @Override
     protected void addSupportingFiles() {
-        supportingFiles.add(new SupportingFile("context.mustache", packagePath(), "context.py"));
-        supportingFiles.add(new SupportingFile("new_encoder.mustache", packagePath(), "encoder.py"));
-        supportingFiles.add(new SupportingFile("new_util.mustache", packagePath(), "util.py"));
-        supportingFiles.add(new SupportingFile("new_security_controller_.mustache", packagePath() + File.separatorChar + packageToPath(controllerPackage), "security_controller_.py"));
-        supportingFiles.add(new SupportingFile("new_base_model_.mustache", packagePath() + File.separatorChar + packageToPath(modelPackage), "base_model_.py"));
-        supportingFiles.add(new SupportingFile("new_openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
+        supportingFiles.add(new SupportingFile("python-rest-server/context.mustache", packagePath(), "context.py"));
+        supportingFiles.add(new SupportingFile("python-rest-server/api_resolver.mustache", packagePath(), "api_resolver.py"));
+        supportingFiles.add(new SupportingFile("python-rest-server/token.mustache", packagePath(), "token.py"));
+
+        this.removeSupportingFile("security_controller_.mustache");
+        supportingFiles.add(new SupportingFile("python-rest-server/security_controller_.mustache", packagePath() + File.separatorChar + packageToPath(controllerPackage), "security_controller_.py"));
+
+        this.removeSupportingFile("openapi.mustache");
+        supportingFiles.add(new SupportingFile("openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
     }
 
     private static String packageToPath(String pkg) {
@@ -98,23 +98,10 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
     @Override
     public void processOpts() {
-
         super.processOpts();
 
-        // Remove API test templates
-        apiTestTemplateFiles.clear();
-
-        // Assign package prefix for imports
-        additionalProperties.put(PACKAGE_NAME_PREFIX, "api.server");
-
-        // Get module name and assign it
-        if(!additionalProperties.containsKey("moduleName"))
-            additionalProperties.put("moduleName", getModuleName());
-
-        // Remove useless files
-        this.removeSupportingFile("openapi.mustache");
+       // Remove useless files
         this.removeSupportingFile("__main__.mustache");
-        this.removeSupportingFile("__init__model.mustache");
         this.removeSupportingFile("dockerignore.mustache");
         this.removeSupportingFile("gitignore.mustache");
         this.removeSupportingFile("Dockerfile.mustache");
@@ -126,6 +113,37 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         this.removeSupportingFile("gitlab-ci.mustache");
         this.removeSupportingFile("tox.mustache");
         this.removeSupportingFile("travis.mustache");
+
+        // Remove API test templates
+        apiTestTemplateFiles.clear();
+
+        // Modify controller mustache
+        apiTemplateFiles.remove("controller.mustache");
+        apiTemplateFiles.put("python-rest-server/controller.mustache", ".py");
+
+        // Assign package prefix for imports
+        if (!this.additionalProperties.containsKey(PACKAGE_NAME_IMPL)) {
+            this.additionalProperties.put(PACKAGE_NAME_IMPL, "impl");
+        }
+
+        // Doc package
+        if (!this.additionalProperties.containsKey(API_DOC_PATH)) {
+            this.additionalProperties.put(API_DOC_PATH, "docs/");
+        }
+        if (!this.additionalProperties.containsKey(MODEL_DOC_PATH)) {
+            this.additionalProperties.put(MODEL_DOC_PATH, "docs/");
+        }
+
+        // Test package
+        if (!this.additionalProperties.containsKey(TEST_PACKAGE)) {
+            this.additionalProperties.put(TEST_PACKAGE, "tests");
+        }
+        this.testPackage = this.additionalProperties.get(TEST_PACKAGE).toString();
+
+        // Get module name and assign it
+        if(!additionalProperties.containsKey("moduleName"))
+            additionalProperties.put("moduleName", getModuleName());
+
     }
 
     private void removeSupportingFile(String templateName)
@@ -133,5 +151,15 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         supportingFiles.removeIf(supportingFile -> {
             return supportingFile.templateFile.equals(templateName);
         });
+    }
+
+    @Override
+    public String apiDocFileFolder() {
+        return outputFolder + File.separator + this.additionalProperties.get(API_DOC_PATH);
+    }
+
+    @Override
+    public String modelDocFileFolder() {
+        return outputFolder + File.separator + this.additionalProperties.get(MODEL_DOC_PATH);
     }
 }

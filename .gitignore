@@ -75,8 +75,12 @@ npm-debug.log
 .vscode
 jsconfig.json
 
-# Python generated files
-python-rest-client-codegen/.eggs
-python-rest-server-codegen/.eggs
-python-rest-server-codegen/python_rest_server_codegen.egg-info
-python-rest-client-codegen/python_rest_client_codegen.egg-info
+### Python template
+# Compiled class file
+*.pyc
+
+# Package Files #
+*.eggs
+*.egg
+*.egg-info
+*.whl

@@ -1,13 +1,13 @@
 import connexion
 import six
 
-from api.server.gen.openapi_server.models.paginated_products import PaginatedProducts  # noqa: E501
-from api.server.gen.openapi_server.models.product import Product  # noqa: E501
-from api.server.gen.openapi_server.models.product_status import ProductStatus  # noqa: E501
-from api.server.gen.openapi_server.models.rest_error import RestError  # noqa: E501
-from api.server.gen.openapi_server import util
-from api.server.product.controllers import search_product_controller_impl;
-from api.server.gen.openapi_server.context import create_context_from_request
+from openapi_server.models.paginated_products import PaginatedProducts  # noqa: E501
+from openapi_server.models.product import Product  # noqa: E501
+from openapi_server.models.product_status import ProductStatus  # noqa: E501
+from openapi_server.models.rest_error import RestError  # noqa: E501
+from openapi_server import util
+from openapi_server.context import create_context
+import impl;
 
 
 
@@ -22,13 +22,10 @@ def get_product(product_id):  # noqa: E501
 
     :rtype: Product
     """
-
-    # Get decoded token from request and Store in context
-    context = create_context_from_request(connexion.request.headers.get('Authorization'))
+    context = create_context()
 
 
-    return search_product_controller_impl.get_product(context, product_id)
-
+    return impl.search_product_controller.get_product(context, product_id)
 
 
 
@@ -60,13 +57,10 @@ def get_products(q=None, vidal_package_eq=None, st_eq=None, pt_eq=None, spt_eq=N
 
     :rtype: PaginatedProducts
     """
-
-    # Get decoded token from request and Store in context
-    context = create_context_from_request(connexion.request.headers.get('Authorization'))
+    context = create_context()
 
 
-    return search_product_controller_impl.get_products(context, q, vidal_package_eq, st_eq, pt_eq, spt_eq, lab_eq, s_waiting_sale_offer_count_gte, order_by, p, pp)
-
+    return impl.search_product_controller.get_products(context, q, vidal_package_eq, st_eq, pt_eq, spt_eq, lab_eq, s_waiting_sale_offer_count_gte, order_by, p, pp)
 
 
 
@@ -80,10 +74,9 @@ def test_free_access():  # noqa: E501
 
     :rtype: None
     """
+    context = create_context()
 
 
-
-
-    return search_product_controller_impl.test_free_access()
+    return impl.search_product_controller.test_free_access(context)
 
 

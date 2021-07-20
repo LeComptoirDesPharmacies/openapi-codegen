@@ -1,6 +1,6 @@
 import connexion
 from werkzeug.exceptions import Unauthorized
-from {{packageNamePrefix}}.utils.token import decode_jwt, validate_roles_and_capabilities
+from {{packageName}}.token import decode_jwt, validate_roles_and_capabilities
 
 {{#authMethods}}
 {{#isBasicBearer}}
@@ -8,7 +8,7 @@ from {{packageNamePrefix}}.utils.token import decode_jwt, validate_roles_and_cap
 def info_from_bearerAuth(token):
 
     # Check for roles and capabilities
-    validate_roles_and_capabilities(connexion.request.headers.get('Authorization'), connexion.request.endpoint)
+    validate_roles_and_capabilities(token, connexion.request.endpoint)
 
     try:
         # Return decoded token
@@ -19,5 +19,3 @@ def info_from_bearerAuth(token):
 
 {{/isBasicBearer}}
 {{/authMethods}}
-
-

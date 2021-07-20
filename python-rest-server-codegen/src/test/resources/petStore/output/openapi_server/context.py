@@ -1,20 +1,35 @@
-from api.server.utils.token import get_token_from_request
+import connexion
 
-def create_context_from_request(request_token):
+def create_context():
     # Get decoded token from request
-    decoded_token = get_token_from_request(request_token)
+    token_info = connexion.context['token_info']
+
+    security_context = None
+    if token_info:
+        security_context = SecurityContext(
+            token_info.get('id', None),
+            token_info.get('role', None),
+            token_info.get('capabilities', None)
+        )
+
     # Return context according token
-    return Context(decoded_token['id'], decoded_token['role'], decoded_token['capabilities'])
+    return Context(security_context)
 
 class Context:
+    def __init__(self, security_context):
+        self.security_context = security_context
 
-    def __init__(self, client_id, role, capabilities):
-        self.client_id = client_id
+    def get_security_context(self):
+        return self.security_context
+
+class SecurityContext:
+    def __init__(self, id, role, capabilities):
+        self.id = id
         self.role = role
         self.capabilities = capabilities
 
-    def get_client_id(self):
-        return self.client_id
+    def get_id(self):
+        return self.id
 
     def get_role(self):
         return self.role

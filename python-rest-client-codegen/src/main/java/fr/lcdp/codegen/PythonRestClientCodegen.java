@@ -3,7 +3,13 @@ package fr.lcdp.codegen;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.PythonClientCodegen;
 
+import java.io.File;
+
 public class PythonRestClientCodegen extends PythonClientCodegen {
+
+    public static final String API_DOC_PATH= "apiDocPath";
+    public static final String MODEL_DOC_PATH= "modelDocPath";
+
     /**
      * Constructor
      */
@@ -40,21 +46,32 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         return "Generates a python-lcdp-client.";
     }
 
+    public void preProcessOpts() {
+        // Doc package
+        if (!this.additionalProperties.containsKey(API_DOC_PATH)) {
+            this.additionalProperties.put(API_DOC_PATH, "/docs");
+        }
+        this.apiDocPath = this.additionalProperties.get(API_DOC_PATH).toString();
+
+        if (!this.additionalProperties.containsKey(MODEL_DOC_PATH)) {
+            this.additionalProperties.put(MODEL_DOC_PATH, "/docs");
+        }
+        this.modelDocPath = this.additionalProperties.get(MODEL_DOC_PATH).toString();
+    }
+
     @Override
     public void processOpts() {
+        this.preProcessOpts();
+
         super.processOpts();
+
         // Remove API test templates
         this.modelTemplateFiles.clear();
         this.modelTestTemplateFiles.clear();
         // remove unused files
-        this.removeSupportingFile("model.mustache");
-        this.removeSupportingFile("model_test.mustache");
-        this.removeSupportingFile("__init__model.mustache");
-        this.removeSupportingFile("gitignore.mustache");
-        this.removeSupportingFile("git_push.sh.mustache");
         this.removeSupportingFile("gitlab-ci.mustache");
-        this.removeSupportingFile("tox.mustache");
-        this.removeSupportingFile("travis.mustache");
+
+        this.removeSupportingFile("README_onlypackage.mustache");
         // Change api_client.mustache file
         this.removeSupportingFile("api_client.mustache");
         this.supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", packagePath(), "api_client.py"));
@@ -70,6 +87,12 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         // Change configuration.mustache
         this.removeSupportingFile("configuration.mustache");
         this.supportingFiles.add(new SupportingFile("lcdp/configuration.mustache", packagePath(), "configuration.py"));
+
+        // Fix init.py
+        this.removeSupportingFile("__init__model.mustache");
+        supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
+        this.removeSupportingFile("__init__api.mustache");
+        supportingFiles.add(new SupportingFile("__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
     }
 
     private void removeSupportingFile(String templateName)
@@ -77,5 +100,9 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         supportingFiles.removeIf(supportingFile -> {
             return supportingFile.templateFile.equals(templateName);
         });
+    }
+
+    private static String packageToPath(String pkg) {
+        return pkg.replace(".", File.separator);
     }
 }

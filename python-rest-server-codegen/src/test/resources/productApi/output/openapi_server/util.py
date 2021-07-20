@@ -2,7 +2,7 @@ import datetime
 
 import six
 import typing
-from api.server.gen.openapi_server import typing_utils
+from openapi_server import typing_utils
 
 
 def _deserialize(data, klass):

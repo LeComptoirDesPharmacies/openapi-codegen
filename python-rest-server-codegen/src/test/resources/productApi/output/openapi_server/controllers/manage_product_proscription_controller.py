@@ -1,12 +1,12 @@
 import connexion
 import six
 
-from api.server.gen.openapi_server.models.product_proscription import ProductProscription  # noqa: E501
-from api.server.gen.openapi_server.models.product_proscription_creation_parameters import ProductProscriptionCreationParameters  # noqa: E501
-from api.server.gen.openapi_server.models.rest_error import RestError  # noqa: E501
-from api.server.gen.openapi_server import util
-from api.server.product.controllers import manage_product_proscription_controller_impl;
-from api.server.gen.openapi_server.context import create_context_from_request
+from openapi_server.models.product_proscription import ProductProscription  # noqa: E501
+from openapi_server.models.product_proscription_creation_parameters import ProductProscriptionCreationParameters  # noqa: E501
+from openapi_server.models.rest_error import RestError  # noqa: E501
+from openapi_server import util
+from openapi_server.context import create_context
+import impl;
 
 
 
@@ -23,15 +23,12 @@ def create_product_proscription(product_id, product_proscription_creation_parame
 
     :rtype: ProductProscription
     """
-
-    # Get decoded token from request and Store in context
-    context = create_context_from_request(connexion.request.headers.get('Authorization'))
+    context = create_context()
 
     if connexion.request.is_json:
         product_proscription_creation_parameters = ProductProscriptionCreationParameters.from_dict(connexion.request.get_json())  # noqa: E501
 
-    return manage_product_proscription_controller_impl.create_product_proscription(context, product_id, product_proscription_creation_parameters)
-
+    return impl.manage_product_proscription_controller.create_product_proscription(context, product_id, product_proscription_creation_parameters)
 
 
 
@@ -49,12 +46,9 @@ def delete_product_proscription(product_id, proscription_id):  # noqa: E501
 
     :rtype: None
     """
-
-    # Get decoded token from request and Store in context
-    context = create_context_from_request(connexion.request.headers.get('Authorization'))
+    context = create_context()
 
 
-    return manage_product_proscription_controller_impl.delete_product_proscription(context, product_id, proscription_id)
-
+    return impl.manage_product_proscription_controller.delete_product_proscription(context, product_id, proscription_id)
 
 

@@ -32,20 +32,27 @@ pipelines:
           name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
           script:
             # build and deploy npm
-            - cd openapi-custom-generator-cli
+            - cd node-openapi-generator-cli
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
             - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
             - npm publish
+      - step:
+          name: Build & Deploy the OPENAPI CUSTOM CODEGEN to PyPI Artifactory repo
+          script:
+            # build and deploy PyPi python-openapi-generator-cli
+            - cd python-openapi-generator-cli
+            - python3 setup.py sdist bdist_wheel
+            - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
       - step:
           name: Build & Deploy the Python Rest Client And Server Codegen to PyPI Artifactory repo
           script:
             # build and deploy PyPi python-rest-client-codegen
             - cd python-rest-client-codegen
-            - python3 setup.py sdist
+            - python3 setup.py sdist bdist_wheel
             - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
             # build and deploy PyPi python-rest-server-codegen
             - cd ../python-rest-server-codegen
-            - python3 setup.py sdist
+            - python3 setup.py sdist bdist_wheel
             - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
   branches:
     '{develop,feature/*}':
@@ -74,20 +81,27 @@ pipelines:
           name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
           script:
             # build and deploy npm
-            - cd openapi-custom-generator-cli
+            - cd node-openapi-generator-cli
             - printf "//`node -p \"require('url').parse(process.env.NPM_REGISTRY_URL || 'https://registry.npmjs.org').host\"`/:_authToken=${NPM_TOKEN}\nregistry=${NPM_REGISTRY_URL:-https://registry.npmjs.org}\n" >> ~/.npmrc
             - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
             - npm publish
+      - step:
+          name: Build & Deploy the OPENAPI CUSTOM CODEGEN to PyPI Artifactory repo
+          script:
+            # build and deploy PyPi python-rest-client-codegen
+            - cd python-openapi-generator-cli
+            - python3 setup.py sdist bdist_wheel
+            - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
       - step:
           name: Build & Deploy the Python Rest Client And Server Codegen to PyPI Artifactory repo
           script:
             # build and deploy PyPi python-rest-client-codegen
             - cd python-rest-client-codegen
-            - python3 setup.py sdist
+            - python3 setup.py sdist bdist_wheel
             - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
             # build and deploy PyPi python-rest-server-codegen
             - cd ../python-rest-server-codegen
-            - python3 setup.py sdist
+            - python3 setup.py sdist bdist_wheel
             - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
   custom:
     perform-release:
@@ -104,7 +118,7 @@ pipelines:
             - cd react-rest-client-codegen
             - npm version --allow-same-version ${NEW_VERSION}
             - cd ..
-            - cd openapi-custom-generator-cli
+            - cd node-openapi-generator-cli
             - npm version --allow-same-version ${NEW_VERSION}
             # Commit change of version
             - cd ..
@@ -123,7 +137,7 @@ pipelines:
             - cd react-rest-client-codegen
             - npm version patch
             - cd ..
-            - cd openapi-custom-generator-cli
+            - cd node-openapi-generator-cli
             - npm version patch
             # Commit change of version
             - cd ..

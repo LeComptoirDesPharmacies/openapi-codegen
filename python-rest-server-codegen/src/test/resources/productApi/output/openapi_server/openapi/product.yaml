@@ -175,7 +175,7 @@ paths:
         - HOLLIDAYS
         - UNPAID
         - LITIGATION
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_controller
+      x-openapi-router-controller: openapi_server.controllers.search_product_controller
     post:
       description: |
         Required parameters for creation of vidal synchronized product :
@@ -229,7 +229,7 @@ paths:
         - HOLLIDAYS
         - UNPAID
         - LITIGATION
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.manage_product_controller
+      x-openapi-router-controller: openapi_server.controllers.manage_product_controller
   /products/secondary-types:
     get:
       operationId: get_product_secondary_types
@@ -264,7 +264,7 @@ paths:
         - HOLLIDAYS
         - UNPAID
         - LITIGATION
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_metadata_controller
+      x-openapi-router-controller: openapi_server.controllers.search_product_metadata_controller
   /products/testFreeAccess:
     get:
       operationId: test_free_access
@@ -276,7 +276,7 @@ paths:
       summary: Test generation without bearer
       tags:
       - SearchProduct
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_controller
+      x-openapi-router-controller: openapi_server.controllers.search_product_controller
   /products/types:
     get:
       operationId: get_product_types
@@ -311,7 +311,7 @@ paths:
         - HOLLIDAYS
         - UNPAID
         - LITIGATION
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_metadata_controller
+      x-openapi-router-controller: openapi_server.controllers.search_product_metadata_controller
   /products/{productId}:
     get:
       operationId: get_product
@@ -356,7 +356,7 @@ paths:
         - HOLLIDAYS
         - UNPAID
         - LITIGATION
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_controller
+      x-openapi-router-controller: openapi_server.controllers.search_product_controller
     patch:
       description: |
         Administrator can update every fields (override allowed)
@@ -416,7 +416,7 @@ paths:
         - HOLLIDAYS
         - UNPAID
         - LITIGATION
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.manage_product_controller
+      x-openapi-router-controller: openapi_server.controllers.manage_product_controller
   /products/{productId}/images:
     get:
       operationId: get_product_images
@@ -458,7 +458,7 @@ paths:
         roles:
         - ADMINISTRATOR
         - LABORATORY
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_image_controller
+      x-openapi-router-controller: openapi_server.controllers.search_product_image_controller
     post:
       operationId: create_product_image
       parameters:
@@ -496,7 +496,7 @@ paths:
         roles:
         - ADMINISTRATOR
         - LABORATORY
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.manage_product_image_controller
+      x-openapi-router-controller: openapi_server.controllers.manage_product_image_controller
   /products/{productId}/images/{imageId}:
     delete:
       operationId: delete_product_image
@@ -537,7 +537,7 @@ paths:
         roles:
         - ADMINISTRATOR
         - LABORATORY
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.manage_product_image_controller
+      x-openapi-router-controller: openapi_server.controllers.manage_product_image_controller
     get:
       operationId: get_product_image
       parameters:
@@ -585,7 +585,7 @@ paths:
         roles:
         - ADMINISTRATOR
         - LABORATORY
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_image_controller
+      x-openapi-router-controller: openapi_server.controllers.search_product_image_controller
   /products/{productId}/proscriptions:
     get:
       operationId: get_product_proscriptions
@@ -657,7 +657,7 @@ paths:
       x-restrict:
         roles:
         - ADMINISTRATOR
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.search_product_proscription_controller
+      x-openapi-router-controller: openapi_server.controllers.search_product_proscription_controller
     post:
       description: |
         **! WARNING !** this method can change the status of one or more sales-offers
@@ -704,7 +704,7 @@ paths:
       x-restrict:
         roles:
         - ADMINISTRATOR
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.manage_product_proscription_controller
+      x-openapi-router-controller: openapi_server.controllers.manage_product_proscription_controller
   /products/{productId}/proscriptions/{proscriptionId}:
     delete:
       operationId: delete_product_proscription
@@ -748,7 +748,7 @@ paths:
       x-restrict:
         roles:
         - ADMINISTRATOR
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.manage_product_proscription_controller
+      x-openapi-router-controller: openapi_server.controllers.manage_product_proscription_controller
   /products/{productId}/vidal-package:
     put:
       operationId: set_product_vidal_package
@@ -794,7 +794,7 @@ paths:
         - HOLLIDAYS
         - UNPAID
         - LITIGATION
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.manage_product_controller
+      x-openapi-router-controller: openapi_server.controllers.manage_product_controller
 components:
   parameters:
     ProductIdParameter:
@@ -1416,4 +1416,4 @@ components:
       bearerFormat: JWT
       scheme: bearer
       type: http
-      x-bearerInfoFunc: api.server.gen.openapi_server.controllers.security_controller_.info_from_bearerAuth
+      x-bearerInfoFunc: openapi_server.controllers.security_controller_.info_from_bearerAuth

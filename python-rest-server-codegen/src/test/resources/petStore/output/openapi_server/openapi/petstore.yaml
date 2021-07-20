@@ -43,7 +43,7 @@ paths:
       summary: List all pets
       tags:
       - pets
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.pets_controller
+      x-openapi-router-controller: openapi_server.controllers.pets_controller
     post:
       operationId: create_pets
       responses:
@@ -58,7 +58,7 @@ paths:
       summary: Create a pet
       tags:
       - pets
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.pets_controller
+      x-openapi-router-controller: openapi_server.controllers.pets_controller
   /pets/{petId}:
     get:
       operationId: show_pet_by_id
@@ -87,7 +87,7 @@ paths:
       summary: Info for a specific pet
       tags:
       - pets
-      x-openapi-router-controller: api.server.gen.openapi_server.controllers.pets_controller
+      x-openapi-router-controller: openapi_server.controllers.pets_controller
 components:
   schemas:
     Pet:
