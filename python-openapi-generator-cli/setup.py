@@ -1,6 +1,8 @@
 import re
 from setuptools import setup
 
+TOP_LEVEL_PACKAGE_NAME = "python_opanpi_generator_cli"
+
 # Branch naming is like bugfix/LDS-1234-bug-title
 def format_branch_name(name):
   # If branch has name like "bugfix/issue-1234-bug-title", take only "1234" part
@@ -27,8 +29,8 @@ setup(
     "branch_formatter": format_branch_name,
   },
   setup_requires=['lcdp-setuptools-git-versioning>=1.3.7'],
-  packages=['python-openapi-generator-cli'],
-  package_dir={'python-openapi-generator-cli': 'codegen'},
+  packages=[TOP_LEVEL_PACKAGE_NAME],
+  package_dir={TOP_LEVEL_PACKAGE_NAME: 'codegen'},
   license='Apache-2.0',
   description='Python rest client codegen for Le Comptoir Des Pharmacies',
   long_description='Python rest client codegen for Le Comptoir Des Pharmacies',
