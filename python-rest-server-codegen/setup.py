@@ -10,7 +10,7 @@ class CustomBuild(build_py):
   def run(self):
     subprocess.check_call(["mvn", "clean", "package", "-DskipTests"])
     for file in glob.glob("target/*.jar"):
-      shutil.copy(file, "jar")
+      shutil.copy(file, "python_target")
     build_py.run(self)
 
 
@@ -42,11 +42,10 @@ setup(
   setup_requires=['setuptools-git-versioning'],
   packages=['python_rest_server_codegen'],
   package_data={
-    # If any package contains *.txt or *.rst files, include them:
+    # If any package contains *.jar files, include them:
     'python_rest_server_codegen': ['*.jar'],
   },
-  # As we use 'target' which is non existent until build, we can not provide source distribution
-  package_dir={'python_rest_server_codegen': 'jar'},
+  package_dir={'python_rest_server_codegen': 'python_target'},
   license='Apache-2.0',
   description='Python rest server codegen for Le Comptoir Des Pharmacies',
   long_description='Python rest server codegen for Le Comptoir Des Pharmacies',

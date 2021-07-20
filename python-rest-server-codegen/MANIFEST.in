@@ -1,0 +1,3 @@
+graft src
+include jar/__init__.py
+exclude jar/*.jar

@@ -10,7 +10,7 @@ class CustomBuild(build_py):
   def run(self):
     subprocess.check_call(["mvn", "clean", "package"])
     for file in glob.glob("target/*.jar"):
-      shutil.copy(file, "jar")
+      shutil.copy(file, "python_target")
     build_py.run(self)
 
 # Branch naming is like bugfix/LDS-1234-bug-title
@@ -41,11 +41,10 @@ setup(
   setup_requires=['setuptools-git-versioning'],
   packages=['python_rest_client_codegen'],
   package_data = {
-          # If any package contains *.txt or *.rst files, include them:
-          'python_rest_client_codegen': ['*.jar'],
+    # If any package contains *.jar, include them:
+    'python_rest_client_codegen': ['*.jar'],
   },
-  # As we use 'target' which is non existent until build, we can not provide source distribution
-  package_dir={'python_rest_client_codegen': 'jar'},
+  package_dir={'python_rest_client_codegen': 'python_target'},
   license='Apache-2.0',
   description='Python rest client codegen for Le Comptoir Des Pharmacies',
   long_description='Python rest client codegen for Le Comptoir Des Pharmacies',
