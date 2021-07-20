@@ -26,15 +26,15 @@ def get_api_path(api_filename):
 
 
 def get_codegen_cli_path():
-  return pkg_resources.path(python_openapi_generator_cli, "openapi-generator.jar")
+  return pkg_resources.path(openapi_generator_cli, "openapi-generator.jar")
 
 
 def get_client_codegen_path():
-  return pkg_resources.path(python_openapi_generator_cli, "python-rest-client-codegen.jar")
+  return pkg_resources.path(python_rest_client_codegen, CLIENT_CODEGEN_NAME+".jar")
 
 
 def get_server_codegen_path():
-  return pkg_resources.path(python_rest_server_codegen, "python-rest-server-codegen.jar")
+  return pkg_resources.path(python_rest_server_codegen, SERVER_CODEGEN_NAME+".jar")
 
 
 def generate_provider(api_spec_file_name, out_dir):
@@ -54,7 +54,6 @@ def generate_provider(api_spec_file_name, out_dir):
 def generate_consumer(api_spec_file_name, out_dir):
   with get_api_path(api_spec_file_name) as api_spec_file_path:
     api_name = get_api_name_from_spec_file_path(api_spec_file_path)
-    api_client_package_name = api_name + "_api_client"
 
     api_spec_file_abs_path = os.path.join(CURRENT_DIR, "..", api_spec_file_path)
 
@@ -114,7 +113,7 @@ def execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_sp
                          "--package-name", package_name,
                          "--model-package", api_name + '.models',
                          "--api-package", api_name + '.controllers',  # api-package is used by client codegen
-                         #"--additional-properties=controllerPackage=" + api_name + '.controllers',
+
                          # controllerPackage is used by server codegen
                          "--additional-properties=" + ",".join(additional_properties)
                          ])
