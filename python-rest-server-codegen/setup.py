@@ -2,6 +2,7 @@ import subprocess
 import re
 import glob
 import shutil
+import os
 from setuptools import setup
 from setuptools.command.build_py import build_py
 
@@ -40,7 +41,7 @@ def format_branch_name(name):
 
 
 setup(
-  name=TOP_LEVEL_PACKAGE_NAME,
+  name="python-rest-server-codegen",
   version_config={
     "dirty_template": "{tag}.{branch}{ccount}",
     "dev_template": "{tag}.{branch}{ccount}",

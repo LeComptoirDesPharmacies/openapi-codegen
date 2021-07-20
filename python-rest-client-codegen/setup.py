@@ -40,7 +40,7 @@ def format_branch_name(name):
 
 
 setup(
-  name=TOP_LEVEL_PACKAGE_NAME,
+  name="python-rest-client-codegen",
   version_config={
     "dirty_template": "{tag}.{branch}{ccount}",
     "dev_template": "{tag}.{branch}{ccount}",
