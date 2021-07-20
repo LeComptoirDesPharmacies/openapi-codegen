@@ -2,6 +2,7 @@ import subprocess
 import re
 import glob
 import shutil
+import os
 from setuptools import setup
 from setuptools.command.build_py import build_py
 
