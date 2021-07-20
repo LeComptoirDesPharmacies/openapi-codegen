@@ -5,13 +5,20 @@ import shutil
 from setuptools import setup
 from setuptools.command.build_py import build_py
 
+TOP_LEVEL_PACKAGE_NAME = "python_rest_client_codegen"
 
 class CustomBuild(build_py):
   def run(self):
+    # Build target jar
     subprocess.check_call(["mvn", "clean", "package"])
-    for file in glob.glob("target/*.jar"):
-      shutil.copy(file, "python_target")
+
+    # Run classic build that will convert ghost_package to toplevel
     build_py.run(self)
+
+    # Find toplevel and add files in it
+    toplevel_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME)
+    for file in glob.glob("target/*.jar"):
+      shutil.copy(file, toplevel_package)
 
 # Branch naming is like bugfix/LDS-1234-bug-title
 def format_branch_name(name):
@@ -32,19 +39,19 @@ def format_branch_name(name):
 
 
 setup(
-  name='python_rest_client_codegen',
+  name=TOP_LEVEL_PACKAGE_NAME,
   version_config={
     "dirty_template": "{tag}.{branch}{ccount}",
     "dev_template": "{tag}.{branch}{ccount}",
     "branch_formatter": format_branch_name,
   },
   setup_requires=['setuptools-git-versioning'],
-  packages=['python_rest_client_codegen'],
+  packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data = {
     # If any package contains *.jar, include them:
-    'python_rest_client_codegen': ['*.jar'],
+    TOP_LEVEL_PACKAGE_NAME: ['*.jar'],
   },
-  package_dir={'python_rest_client_codegen': 'python_target'},
+  package_dir={TOP_LEVEL_PACKAGE_NAME: 'ghost_package'},
   license='Apache-2.0',
   description='Python rest client codegen for Le Comptoir Des Pharmacies',
   long_description='Python rest client codegen for Le Comptoir Des Pharmacies',

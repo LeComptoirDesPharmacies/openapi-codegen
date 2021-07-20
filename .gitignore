@@ -85,9 +85,3 @@ jsconfig.json
 *.egg-info
 *.whl
 
-
-# Ignore temp files
-python-rest-client-codegen/python_target/*
-!python-rest-client-codegen/python_target/__init__.py
-python-rest-server-codegen/python_target/*
-!python-rest-server-codegen/python_target/__init__.py

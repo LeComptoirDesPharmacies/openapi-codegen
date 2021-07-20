@@ -1,11 +1,5 @@
-import os
-import fnmatch
-import subprocess
 import re
-from shutil import rmtree, copy
 from setuptools import setup
-from setuptools.command.sdist import sdist
-
 
 # Branch naming is like bugfix/LDS-1234-bug-title
 def format_branch_name(name):
