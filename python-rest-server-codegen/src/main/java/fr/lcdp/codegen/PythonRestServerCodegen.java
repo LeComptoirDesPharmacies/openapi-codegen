@@ -80,6 +80,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         supportingFiles.add(new SupportingFile("python-rest-server/context.mustache", packagePath(), "context.py"));
         supportingFiles.add(new SupportingFile("python-rest-server/api_resolver.mustache", packagePath(), "api_resolver.py"));
         supportingFiles.add(new SupportingFile("python-rest-server/token.mustache", packagePath(), "token.py"));
+        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", packagePath(), "health.py"));
 
         this.removeSupportingFile("security_controller_.mustache");
         supportingFiles.add(new SupportingFile("python-rest-server/security_controller_.mustache", packagePath() + File.separatorChar + packageToPath(controllerPackage), "security_controller_.py"));
