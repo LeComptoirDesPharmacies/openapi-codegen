@@ -5,7 +5,7 @@ from openapi_server.models.paginated_product_proscriptions import PaginatedProdu
 from openapi_server.models.rest_error import RestError  # noqa: E501
 from openapi_server import util
 from openapi_server.context import create_context
-import impl;
+from impl import search_product_proscription_controller
 
 
 
@@ -29,6 +29,6 @@ def get_product_proscriptions(product_id, order_by=None, p=None, pp=None):  # no
     context = create_context()
 
 
-    return impl.search_product_proscription_controller.get_product_proscriptions(context, product_id, order_by, p, pp)
+    return search_product_proscription_controller.get_product_proscriptions(context, product_id, order_by, p, pp)
 
 

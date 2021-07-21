@@ -7,7 +7,7 @@ from openapi_server.models.rest_error import RestError  # noqa: E501
 from openapi_server.models.update_vidal_package_parameters import UpdateVidalPackageParameters  # noqa: E501
 from openapi_server import util
 from openapi_server.context import create_context
-import impl;
+from impl import manage_product_controller
 
 
 
@@ -27,7 +27,7 @@ def create_product(product_creation_or_update_parameters):  # noqa: E501
     if connexion.request.is_json:
         product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(connexion.request.get_json())  # noqa: E501
 
-    return impl.manage_product_controller.create_product(context, product_creation_or_update_parameters)
+    return manage_product_controller.create_product(context, product_creation_or_update_parameters)
 
 
 
@@ -50,7 +50,7 @@ def set_product_vidal_package(product_id, update_vidal_package_parameters=None):
     if connexion.request.is_json:
         update_vidal_package_parameters = UpdateVidalPackageParameters.from_dict(connexion.request.get_json())  # noqa: E501
 
-    return impl.manage_product_controller.set_product_vidal_package(context, product_id, update_vidal_package_parameters)
+    return manage_product_controller.set_product_vidal_package(context, product_id, update_vidal_package_parameters)
 
 
 
@@ -73,6 +73,6 @@ def update_product(product_id, product_creation_or_update_parameters):  # noqa: 
     if connexion.request.is_json:
         product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(connexion.request.get_json())  # noqa: E501
 
-    return impl.manage_product_controller.update_product(context, product_id, product_creation_or_update_parameters)
+    return manage_product_controller.update_product(context, product_id, product_creation_or_update_parameters)
 
 

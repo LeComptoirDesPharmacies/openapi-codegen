@@ -3,7 +3,7 @@ import six
 
 from openapi_server import util
 from openapi_server.context import create_context
-import impl;
+from impl import manage_product_image_controller
 
 
 
@@ -22,7 +22,7 @@ def create_product_image(product_id, images=None):  # noqa: E501
     context = create_context()
 
 
-    return impl.manage_product_image_controller.create_product_image(context, product_id, images)
+    return manage_product_image_controller.create_product_image(context, product_id, images)
 
 
 
@@ -43,6 +43,6 @@ def delete_product_image(product_id, image_id):  # noqa: E501
     context = create_context()
 
 
-    return impl.manage_product_image_controller.delete_product_image(context, product_id, image_id)
+    return manage_product_image_controller.delete_product_image(context, product_id, image_id)
 
 

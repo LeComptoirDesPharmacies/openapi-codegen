@@ -6,7 +6,7 @@ from openapi_server.models.product_type import ProductType  # noqa: E501
 from openapi_server.models.rest_error import RestError  # noqa: E501
 from openapi_server import util
 from openapi_server.context import create_context
-import impl;
+from impl import search_product_metadata_controller
 
 
 
@@ -22,7 +22,7 @@ def get_product_secondary_types():  # noqa: E501
     context = create_context()
 
 
-    return impl.search_product_metadata_controller.get_product_secondary_types(context)
+    return search_product_metadata_controller.get_product_secondary_types(context)
 
 
 
@@ -39,6 +39,6 @@ def get_product_types():  # noqa: E501
     context = create_context()
 
 
-    return impl.search_product_metadata_controller.get_product_types(context)
+    return search_product_metadata_controller.get_product_types(context)
 
 

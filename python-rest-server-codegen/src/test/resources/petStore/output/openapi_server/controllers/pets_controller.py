@@ -5,7 +5,7 @@ from openapi_server.models.error import Error  # noqa: E501
 from openapi_server.models.pet import Pet  # noqa: E501
 from openapi_server import util
 from openapi_server.context import create_context
-import impl;
+from impl import pets_controller
 
 
 
@@ -21,7 +21,7 @@ def create_pets():  # noqa: E501
     context = create_context()
 
 
-    return impl.pets_controller.create_pets(context)
+    return pets_controller.create_pets(context)
 
 
 
@@ -40,7 +40,7 @@ def list_pets(limit=None):  # noqa: E501
     context = create_context()
 
 
-    return impl.pets_controller.list_pets(context, limit)
+    return pets_controller.list_pets(context, limit)
 
 
 
@@ -59,6 +59,6 @@ def show_pet_by_id(pet_id):  # noqa: E501
     context = create_context()
 
 
-    return impl.pets_controller.show_pet_by_id(context, pet_id)
+    return pets_controller.show_pet_by_id(context, pet_id)
 
 
