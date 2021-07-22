@@ -48,6 +48,7 @@ setup(
     "branch_formatter": format_branch_name,
   },
   install_requires=[
+    'connexion >= 2.0.2',
     'connexion[swagger-ui] >= 2.6.0; python_version>="3.6"',
     # 2.3 is the last version that supports python 3.4-3.5
     'connexion[swagger-ui] <= 2.3.0; python_version=="3.5" or python_version=="3.4"',
