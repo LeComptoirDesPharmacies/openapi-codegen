@@ -1,6 +1,6 @@
 import org.junit.Assert;
 import org.openapitools.codegen.ClientOptInput;
-import org.openapitools.codegen.MockDefaultGenerator;
+import org.openapitools.codegen.DefaultGenerator;
 import org.junit.Test;
 import org.openapitools.codegen.config.CodegenConfigurator;
 import java.io.File;
@@ -21,15 +21,13 @@ public class PythonRestClientCodegenTest {
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("python")
+                .setGeneratorName("python-rest-client-codegen")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/simpleCode/input/openapi.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
-        MockDefaultGenerator generator = new MockDefaultGenerator();
+        DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.opts(clientOptInput).generate();
-
-        GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/test/resources/simpleCode/output");
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
@@ -43,16 +41,14 @@ public class PythonRestClientCodegenTest {
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("python")
+                .setGeneratorName("python-rest-client-codegen")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/petStore/input/petstore.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
-        MockDefaultGenerator generator = new MockDefaultGenerator();
+        DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.opts(clientOptInput).generate();
-
-        GeneratorUtils.writeGeneratedFiles(generator);
-
+        
         Path expectedContent = Paths.get("src/test/resources/petStore/output");
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
 
