@@ -13,6 +13,28 @@ import java.util.Map;
 
 public class PythonRestClientCodegenTest {
     @Test
+    public void generateOneOfWithDiscriminator() throws IOException
+    {
+        File tempDirectory = Files.createTempDirectory("test").toFile();
+        Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hideGenerationTimestamp", true);
+        final CodegenConfigurator configurator = new CodegenConfigurator()
+                .setGeneratorName("python-rest-client-codegen")
+                .setAdditionalProperties(properties)
+                .setInputSpec("src/test/resources/oneOfWithDiscriminator/input/openapi.yaml")
+                .setOutputDir(outputPath.toString().replace("\\", "/"));
+        DefaultGenerator generator = new DefaultGenerator();
+        final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.opts(clientOptInput).generate();
+
+        Path expectedContent = Paths.get("src/test/resources/oneOfWithDiscriminator/output");
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+    }
+
+
+    @Test
     public void generateSimpleCode() throws IOException
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();
