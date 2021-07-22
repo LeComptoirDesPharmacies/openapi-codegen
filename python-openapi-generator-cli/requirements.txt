@@ -1,4 +1,0 @@
-python-openapi-generator-cli-jar==5.2.0
-python-rest-server-codegen
-python-rest-client-codegen
-lcdp-api

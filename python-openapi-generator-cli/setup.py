@@ -28,6 +28,12 @@ setup(
     "dev_template": "{tag}.{branch}{ccount}",
     "branch_formatter": format_branch_name,
   },
+  install_requires=[
+    "python-openapi-generator-cli-jar==5.2.0",
+    "python-rest-server-codegen",
+    "python-rest-client-codegen",
+    "lcdp-api",
+  ],
   setup_requires=['lcdp-setuptools-git-versioning>=1.3.7'],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data={TOP_LEVEL_PACKAGE_NAME: ["*.jar"]},
