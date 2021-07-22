@@ -3,7 +3,7 @@ import os
 import lcdp_api
 import python_rest_server_codegen
 import python_rest_client_codegen
-import openapi_generator_cli
+from pathlib import Path
 
 try:
   import importlib.resources as pkg_resources
@@ -27,7 +27,7 @@ def get_api_path(api_filename):
 
 
 def get_codegen_cli_path():
-  return pkg_resources.path(openapi_generator_cli, OPENAPI_GENERATOR_NAME+".jar")
+  return Path(os.path.join(CURRENT_DIR, "openapi-generator.jar"))
 
 
 def get_client_codegen_path():

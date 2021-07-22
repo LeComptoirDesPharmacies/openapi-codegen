@@ -1,11 +1,15 @@
 package fr.lcdp.codegen;
 
 import org.openapitools.codegen.*;
-import org.openapitools.codegen.languages.PythonClientCodegen;
+import org.openapitools.codegen.languages.PythonLegacyClientCodegen;
 
 import java.io.File;
 
-public class PythonRestClientCodegen extends PythonClientCodegen {
+/**
+ * Important note : You should use org.openapitools.codegen.languages.PythonClientCodegen
+ * when #6569 will be merged again in python codegen. (See : https://github.com/OpenAPITools/openapi-generator/issues/9993#issuecomment-884802472)
+ */
+public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
     public static final String API_DOC_PATH= "apiDocPath";
     public static final String MODEL_DOC_PATH= "modelDocPath";
@@ -78,11 +82,10 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         this.removeSupportingFile("__init__model.mustache");
         supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
 
-        this.removeSupportingFile("__init__models.mustache");
         this.removeSupportingFile("__init__model.mustache");
         this.supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
-        this.removeSupportingFile("__init__apis.mustache");
-        this.supportingFiles.add(new SupportingFile("__init__apis.mustache", packageToPath(this.apiPackage), "__init__.py"));
+        this.removeSupportingFile("__init__api.mustache");
+        this.supportingFiles.add(new SupportingFile("__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
     }
 
     private void removeSupportingFile(String templateName)

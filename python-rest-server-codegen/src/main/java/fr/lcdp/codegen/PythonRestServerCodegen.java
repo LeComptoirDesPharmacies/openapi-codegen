@@ -150,7 +150,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     private void removeSupportingFile(String templateName)
     {
         supportingFiles.removeIf(supportingFile -> {
-            return supportingFile.templateFile.equals(templateName);
+            return supportingFile.getTemplateFile().equals(templateName);
         });
     }
 

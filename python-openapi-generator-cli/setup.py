@@ -30,6 +30,7 @@ setup(
   },
   setup_requires=['lcdp-setuptools-git-versioning>=1.3.7'],
   packages=[TOP_LEVEL_PACKAGE_NAME],
+  package_data={TOP_LEVEL_PACKAGE_NAME: ["*.jar"]},
   package_dir={TOP_LEVEL_PACKAGE_NAME: 'codegen'},
   license='Apache-2.0',
   description='Python rest client codegen for Le Comptoir Des Pharmacies',

@@ -48,7 +48,7 @@ public class PythonRestClientCodegenTest {
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.opts(clientOptInput).generate();
-        
+
         Path expectedContent = Paths.get("src/test/resources/petStore/output");
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
 
