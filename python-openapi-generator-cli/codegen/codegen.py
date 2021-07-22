@@ -27,7 +27,7 @@ def get_api_path(api_filename):
 
 
 def get_codegen_cli_path():
-  return Path(os.path.join(CURRENT_DIR, "openapi-generator.jar"))
+  return Path(os.path.join(CURRENT_DIR, OPENAPI_GENERATOR_NAME+".jar"))
 
 
 def get_client_codegen_path():
