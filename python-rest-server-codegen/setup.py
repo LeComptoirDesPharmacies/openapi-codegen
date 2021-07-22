@@ -59,7 +59,7 @@ setup(
     'swagger-ui-bundle >= 0.0.2',
     'python_dateutil >= 2.6.0',
     'Flask == 1.1.2',
-    'pyjwt==1.7.1"',
+    'pyjwt==1.4.2',
   ],
   setup_requires=['setuptools-git-versioning'],
   packages=[TOP_LEVEL_PACKAGE_NAME],
