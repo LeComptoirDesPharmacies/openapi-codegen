@@ -11,14 +11,15 @@ import java.io.File;
  */
 public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
-    public static final String API_DOC_PATH= "apiDocPath";
-    public static final String MODEL_DOC_PATH= "modelDocPath";
+    private String configPackage;
 
     /**
      * Constructor
      */
     public PythonRestClientCodegen(){
         super();
+        this.apiPackage = "clients";
+        this.configPackage = "configuration";
     }
     /**
      * Configures the type of generator.
@@ -50,40 +51,30 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
         return "Generates a python-lcdp-client.";
     }
 
-    public void preProcessOpts() {
-        // Doc package
-        if (!this.additionalProperties.containsKey(API_DOC_PATH)) {
-            this.additionalProperties.put(API_DOC_PATH, "/docs");
-        }
-        this.apiDocPath = this.additionalProperties.get(API_DOC_PATH).toString();
-
-        if (!this.additionalProperties.containsKey(MODEL_DOC_PATH)) {
-            this.additionalProperties.put(MODEL_DOC_PATH, "/docs");
-        }
-        this.modelDocPath = this.additionalProperties.get(MODEL_DOC_PATH).toString();
-    }
-
     @Override
     public void processOpts() {
-        this.preProcessOpts();
 
         super.processOpts();
 
         // remove unused files
         this.removeSupportingFile("gitlab-ci.mustache");
-
         this.removeSupportingFile("README_onlypackage.mustache");
+        this.removeSupportingFile("tox.mustache");
+        this.removeSupportingFile("git_push.sh.mustache");
+        this.removeSupportingFile("gitignore.mustache");
+        this.removeSupportingFile("travis.mustache");
+        this.removeSupportingFile("gitlab-ci.mustache");
+        this.removeSupportingFile("model_doc.mustache");
+        this.removeSupportingFile("api_doc.mustache");
 
         // Change configuration.mustache
         this.removeSupportingFile("configuration.mustache");
+        this.supportingFiles.add(new SupportingFile("configuration.mustache", this.packagePath() + File.separatorChar + this.configPackage, "configuration.py"));
         this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", packagePath(), "configuration_builder.py"));
 
         // Fix init.py
         this.removeSupportingFile("__init__model.mustache");
         supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
-
-        this.removeSupportingFile("__init__model.mustache");
-        this.supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
         this.removeSupportingFile("__init__api.mustache");
         this.supportingFiles.add(new SupportingFile("__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
     }
