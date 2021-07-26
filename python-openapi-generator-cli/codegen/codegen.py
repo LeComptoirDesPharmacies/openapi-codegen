@@ -94,7 +94,7 @@ def execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_sp
                             package_name_impl, api_name):
   additional_properties = [
     "controllerPackage=" + api_name + '.controllers',
-    "packageNameImpl=" + package_name_impl + "." + api_name,
+    "packageNameImpl=" + package_name_impl + "." + api_name + ".controllers",
     "testPackage=" + api_name + '.tests',
     "apiDocPath=" + api_name + '/docs',
     "modelDocPath=" + api_name + '/docs',
