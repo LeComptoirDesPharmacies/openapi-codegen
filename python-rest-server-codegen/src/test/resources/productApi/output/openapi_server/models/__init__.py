@@ -6,7 +6,6 @@ from __future__ import absolute_import
 from openapi_server.models.barcodes import Barcodes
 from openapi_server.models.http_link import HttpLink
 from openapi_server.models.image import Image
-from openapi_server.models.image_creation_parameters import ImageCreationParameters
 from openapi_server.models.image_versions import ImageVersions
 from openapi_server.models.laboratory_link import LaboratoryLink
 from openapi_server.models.laboratory_link_all_of import LaboratoryLinkAllOf

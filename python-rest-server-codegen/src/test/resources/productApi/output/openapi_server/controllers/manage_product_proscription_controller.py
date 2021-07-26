@@ -11,20 +11,21 @@ from impl import manage_product_proscription_controller
 
 
 
-def create_product_proscription(product_id, product_proscription_creation_parameters=None):  # noqa: E501
+def create_product_proscription(product_id, body=None):  # noqa: E501
     """Create a product proscription
 
     **! WARNING !** this method can change the status of one or more sales-offers  # noqa: E501
 
     :param product_id: The id of the product concerned by the request
     :type product_id: int
-    :param product_proscription_creation_parameters: 
-    :type product_proscription_creation_parameters: dict | bytes
+    :param body: 
+    :type body: dict | bytes
 
     :rtype: ProductProscription
     """
     context = create_context()
 
+    product_proscription_creation_parameters = body
     if connexion.request.is_json:
         product_proscription_creation_parameters = ProductProscriptionCreationParameters.from_dict(connexion.request.get_json())  # noqa: E501
 

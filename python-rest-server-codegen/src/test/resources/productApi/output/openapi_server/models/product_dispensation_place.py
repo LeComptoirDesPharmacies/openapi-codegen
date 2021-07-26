@@ -20,7 +20,6 @@ class ProductDispensationPlace(Model):
     """
     PHARMACY = "PHARMACY"
     HOSPITAL = "HOSPITAL"
-
     def __init__(self):  # noqa: E501
         """ProductDispensationPlace - a model defined in OpenAPI
 

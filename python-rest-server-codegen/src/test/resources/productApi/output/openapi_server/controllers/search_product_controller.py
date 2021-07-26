@@ -41,11 +41,13 @@ def get_products(q=None, vidal_package_eq=None, st_eq=None, pt_eq=None, spt_eq=N
     :param vidal_package_eq: Vidal package equal this one
     :type vidal_package_eq: int
     :param st_eq: Filter on status to include in the search (can be given multiple time which result in a OR condition)
+    :type st_eq: list | bytes
     :param pt_eq: Product type to search on
     :type pt_eq: str
     :param spt_eq: Secondary product type to search on
     :type spt_eq: str
     :param lab_eq: Laboratory to search on (can be given multiple time which result in a OR condition)
+    :type lab_eq: List[int]
     :param s_waiting_sale_offer_count_gte: Waiting sale offers count greater than or equal
     :type s_waiting_sale_offer_count_gte: int
     :param order_by: Sort by
@@ -58,6 +60,9 @@ def get_products(q=None, vidal_package_eq=None, st_eq=None, pt_eq=None, spt_eq=N
     :rtype: PaginatedProducts
     """
     context = create_context()
+
+    if connexion.request.is_json:
+        st_eq = [ProductStatus.from_dict(d) for d in connexion.request.get_json()]  # noqa: E501
 
 
     return search_product_controller.get_products(context, q, vidal_package_eq, st_eq, pt_eq, spt_eq, lab_eq, s_waiting_sale_offer_count_gte, order_by, p, pp)

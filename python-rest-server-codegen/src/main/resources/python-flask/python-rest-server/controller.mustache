@@ -12,27 +12,27 @@ from {{packageNameImpl}} import {{classFilename}}
 
 
 
-def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{^-last}}, {{/-last}}{{/allParams}}):  # noqa: E501
+def {{operationId}}({{#allParams}}{{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}{{^required}}=None{{/required}}{{^-last}}, {{/-last}}{{/allParams}}):  # noqa: E501
     """{{#summary}}{{.}}{{/summary}}{{^summary}}{{operationId}}{{/summary}}
 
     {{#notes}}{{.}}{{/notes}} # noqa: E501
 
     {{#allParams}}
-    :param {{paramName}}: {{description}}
+    :param {{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}: {{description}}
         {{^isContainer}}
             {{#isPrimitiveType}}
-    :type {{paramName}}: {{>param_type}}
+    :type {{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}: {{>param_type}}
             {{/isPrimitiveType}}
             {{#isUuid}}
-    :type {{paramName}}: {{>param_type}}
+    :type {{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}: {{>param_type}}
             {{/isUuid}}
             {{^isPrimitiveType}}
                 {{#isFile}}
-    :type {{paramName}}: werkzeug.datastructures.FileStorage
+    :type {{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}: werkzeug.datastructures.FileStorage
                 {{/isFile}}
                 {{^isFile}}
                     {{^isUuid}}
-    :type {{paramName}}: dict | bytes
+    :type {{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}: dict | bytes
                     {{/isUuid}}
                 {{/isFile}}
             {{/isPrimitiveType}}
@@ -40,20 +40,20 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
         {{#isArray}}
             {{#items}}
                 {{#isPrimitiveType}}
-    :type {{paramName}}: List[{{>param_type}}]
+    :type {{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}: List[{{>param_type}}]
                 {{/isPrimitiveType}}
                 {{^isPrimitiveType}}
-    :type {{paramName}}: list | bytes
+    :type {{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}: list | bytes
                 {{/isPrimitiveType}}
             {{/items}}
         {{/isArray}}
         {{#isMap}}
             {{#items}}
                 {{#isPrimitiveType}}
-    :type {{paramName}}: Dict[str, {{>param_type}}]
+    :type {{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}: Dict[str, {{>param_type}}]
                 {{/isPrimitiveType}}
                 {{^isPrimitiveType}}
-    :type {{paramName}}: dict | bytes
+    :type {{^isBodyParam}}{{paramName}}{{/isBodyParam}}{{#isBodyParam}}body{{/isBodyParam}}: dict | bytes
                 {{/isPrimitiveType}}
             {{/items}}
         {{/isMap}}
@@ -64,6 +64,9 @@ def {{operationId}}({{#allParams}}{{paramName}}{{^required}}=None{{/required}}{{
     context = create_context()
 
     {{#allParams}}
+        {{#isBodyParam}}
+    {{paramName}} = body
+        {{/isBodyParam}}
         {{^isContainer}}
             {{#isDate}}
     {{paramName}} = util.deserialize_date({{paramName}})
