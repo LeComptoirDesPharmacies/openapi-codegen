@@ -21,25 +21,17 @@ import time
 import openapi_client
 from openapi_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://lecomptoirdespharmacies.fr/v1
-# See configuration.py for a list of all supported configuration parameters.
-configuration = openapi_client.Configuration(
-    host = "https://lecomptoirdespharmacies.fr/v1"
-)
 
+# Create an instance of the API class
+api_instance = openapi_client.AuthApi()
+credential = openapi_client.Credential() # Credential | Credentials to use in order to create the session
 
-# Enter a context with an instance of the API client
-with openapi_client.ApiClient() as api_client:
-    # Create an instance of the API class
-    api_instance = openapi_client.AuthApi(api_client)
-    credential = openapi_client.Credential() # Credential | Credentials to use in order to create the session
-
-    try:
-        # Create a new session
-        api_response = api_instance.login(credential)
-        pprint(api_response)
-    except ApiException as e:
-        print("Exception when calling AuthApi->login: %s\n" % e)
+try:
+    # Create a new session
+    api_response = api_instance.login(credential)
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling AuthApi->login: %s\n" % e)
 ```
 
 ### Parameters
@@ -82,25 +74,17 @@ import time
 import openapi_client
 from openapi_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://lecomptoirdespharmacies.fr/v1
-# See configuration.py for a list of all supported configuration parameters.
-configuration = openapi_client.Configuration(
-    host = "https://lecomptoirdespharmacies.fr/v1"
-)
 
-
-# Enter a context with an instance of the API client
-with openapi_client.ApiClient() as api_client:
-    # Create an instance of the API class
-    api_instance = openapi_client.AuthApi(api_client)
-    session_id = 56 # int | Session id to delete
+# Create an instance of the API class
+api_instance = openapi_client.AuthApi()
+session_id = 56 # int | Session id to delete
 authorization = 'authorization_example' # str |  (optional)
 
-    try:
-        # Delete an existing session
-        api_instance.logout(session_id, authorization=authorization)
-    except ApiException as e:
-        print("Exception when calling AuthApi->logout: %s\n" % e)
+try:
+    # Delete an existing session
+    api_instance.logout(session_id, authorization=authorization)
+except ApiException as e:
+    print("Exception when calling AuthApi->logout: %s\n" % e)
 ```
 
 ### Parameters
