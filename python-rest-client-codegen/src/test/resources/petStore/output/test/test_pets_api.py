@@ -15,7 +15,7 @@ from __future__ import absolute_import
 import unittest
 
 import openapi_client
-from openapi_client.clients.pets_api import PetsApi  # noqa: E501
+from openapi_client.api.pets_api import PetsApi  # noqa: E501
 from openapi_client.rest import ApiException
 
 
@@ -23,7 +23,7 @@ class TestPetsApi(unittest.TestCase):
     """PetsApi unit test stubs"""
 
     def setUp(self):
-        self.api = openapi_client.clients.pets_api.PetsApi()  # noqa: E501
+        self.api = openapi_client.api.pets_api.PetsApi()  # noqa: E501
 
     def tearDown(self):
         pass

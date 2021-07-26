@@ -21,7 +21,7 @@ paths:
           type: integer
         style: form
       responses:
-        "200":
+        200:
           content:
             application/json:
               schema:
@@ -47,7 +47,7 @@ paths:
     post:
       operationId: create_pets
       responses:
-        "201":
+        201:
           description: Null response
         default:
           content:
@@ -72,7 +72,7 @@ paths:
           type: string
         style: simple
       responses:
-        "200":
+        200:
           content:
             application/json:
               schema:
@@ -98,18 +98,14 @@ components:
       properties:
         id:
           format: int64
-          title: id
           type: integer
         name:
-          title: name
           type: string
         tag:
-          title: tag
           type: string
       required:
       - id
       - name
-      title: Pet
       type: object
     Pets:
       items:
@@ -119,13 +115,10 @@ components:
       properties:
         code:
           format: int32
-          title: code
           type: integer
         message:
-          title: message
           type: string
       required:
       - code
       - message
-      title: Error
       type: object

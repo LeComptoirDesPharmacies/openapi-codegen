@@ -16,7 +16,6 @@ def create_product_image(product_id, images=None):  # noqa: E501
     :param product_id: The id of the product concerned by the request
     :type product_id: int
     :param images: File to upload related to image type (Max 10 Mo)
-    :type images: List[str]
 
     :rtype: None
     """

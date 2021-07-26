@@ -22,6 +22,7 @@ class ProductStatus(Model):
     WAITING_FOR_VALIDATION = "WAITING_FOR_VALIDATION"
     ARCHIVED = "ARCHIVED"
     UNIT_PRICE_UPDATED = "UNIT_PRICE_UPDATED"
+
     def __init__(self):  # noqa: E501
         """ProductStatus - a model defined in OpenAPI
 

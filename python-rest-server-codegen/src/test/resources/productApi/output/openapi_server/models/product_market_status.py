@@ -24,6 +24,7 @@ class ProductMarketStatus(Model):
     NEW = "NEW"
     DELETED_ONEYEAR = "DELETED_ONEYEAR"
     PHARMACO_ONEYEAR = "PHARMACO_ONEYEAR"
+
     def __init__(self):  # noqa: E501
         """ProductMarketStatus - a model defined in OpenAPI
 

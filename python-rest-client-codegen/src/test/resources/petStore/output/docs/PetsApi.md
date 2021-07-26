@@ -22,23 +22,15 @@ import time
 import openapi_client
 from openapi_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://petstore.swagger.io/v1
-# See configuration.py for a list of all supported configuration parameters.
-configuration = openapi_client.Configuration(
-    host = "http://petstore.swagger.io/v1"
-)
 
+# Create an instance of the API class
+api_instance = openapi_client.PetsApi()
 
-# Enter a context with an instance of the API client
-with openapi_client.ApiClient() as api_client:
-    # Create an instance of the API class
-    api_instance = openapi_client.PetsApi(api_client)
-    
-    try:
-        # Create a pet
-        api_instance.create_pets()
-    except ApiException as e:
-        print("Exception when calling PetsApi->create_pets: %s\n" % e)
+try:
+    # Create a pet
+    api_instance.create_pets()
+except ApiException as e:
+    print("Exception when calling PetsApi->create_pets: %s\n" % e)
 ```
 
 ### Parameters
@@ -78,25 +70,17 @@ import time
 import openapi_client
 from openapi_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://petstore.swagger.io/v1
-# See configuration.py for a list of all supported configuration parameters.
-configuration = openapi_client.Configuration(
-    host = "http://petstore.swagger.io/v1"
-)
 
+# Create an instance of the API class
+api_instance = openapi_client.PetsApi()
+limit = 56 # int | How many items to return at one time (max 100) (optional)
 
-# Enter a context with an instance of the API client
-with openapi_client.ApiClient() as api_client:
-    # Create an instance of the API class
-    api_instance = openapi_client.PetsApi(api_client)
-    limit = 56 # int | How many items to return at one time (max 100) (optional)
-
-    try:
-        # List all pets
-        api_response = api_instance.list_pets(limit=limit)
-        pprint(api_response)
-    except ApiException as e:
-        print("Exception when calling PetsApi->list_pets: %s\n" % e)
+try:
+    # List all pets
+    api_response = api_instance.list_pets(limit=limit)
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling PetsApi->list_pets: %s\n" % e)
 ```
 
 ### Parameters
@@ -139,25 +123,17 @@ import time
 import openapi_client
 from openapi_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://petstore.swagger.io/v1
-# See configuration.py for a list of all supported configuration parameters.
-configuration = openapi_client.Configuration(
-    host = "http://petstore.swagger.io/v1"
-)
 
+# Create an instance of the API class
+api_instance = openapi_client.PetsApi()
+pet_id = 'pet_id_example' # str | The id of the pet to retrieve
 
-# Enter a context with an instance of the API client
-with openapi_client.ApiClient() as api_client:
-    # Create an instance of the API class
-    api_instance = openapi_client.PetsApi(api_client)
-    pet_id = 'pet_id_example' # str | The id of the pet to retrieve
-
-    try:
-        # Info for a specific pet
-        api_response = api_instance.show_pet_by_id(pet_id)
-        pprint(api_response)
-    except ApiException as e:
-        print("Exception when calling PetsApi->show_pet_by_id: %s\n" % e)
+try:
+    # Info for a specific pet
+    api_response = api_instance.show_pet_by_id(pet_id)
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling PetsApi->show_pet_by_id: %s\n" % e)
 ```
 
 ### Parameters
