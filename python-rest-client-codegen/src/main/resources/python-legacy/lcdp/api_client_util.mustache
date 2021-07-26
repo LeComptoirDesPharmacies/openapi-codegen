@@ -1,0 +1,44 @@
+from api.consume.gen.api_client import ApiClient
+from api.consume.gen.configuration import Configuration, ConfigurationBuilder
+from api.consume.gen.user.controllers import manage_password_api, manage_user_alert_api, manage_user_api,\
+manage_user_bank_account_api, manage_user_document_api, manage_user_favorite_laboratory_store_api,\
+manage_user_restriction_api, manage_user_role_api, manage_user_rule_api, manage_user_social_networks_api,\
+manage_user_transport_api, search_user_api, search_user_alert_api, search_user_document_api,\
+search_user_favorite_laboratory_store_api, search_user_feature_api, search_user_restriction_api,\
+search_user_rule_api, search_user_social_networks_api, search_user_transport_api
+
+api_conf_builder = ConfigurationBuilder()
+user_api_conf = api_conf_builder.build_configuration_from_upstream()
+client = ApiClient(user_api_conf)
+manage_password_api = manage_password_api.ManagePasswordApi(client)
+manage_user_alert_api = manage_user_alert_api.ManageUserAlertApi(client)
+manage_user_api = manage_user_api.ManageUserApi(client)
+manage_user_bank_account_api = manage_user_bank_account_api.ManageUserBankAccountApi(client)
+manage_user_document_api = manage_user_document_api.ManageUserDocumentApi(client)
+manage_user_favorite_laboratory_store_api = manage_user_favorite_laboratory_store_api.ManageUserFavoriteLaboratoryStoreApi(client)
+manage_user_restriction_api = manage_user_restriction_api.ManageUserRestrictionApi(client)
+manage_user_role_api = manage_user_role_api.ManageUserRoleApi(client)
+manage_user_rule_api = manage_user_rule_api.ManageUserRuleApi(client)
+manage_user_social_networks_api = manage_user_social_networks_api.ManageUserSocialNetworksApi(client)
+manage_user_transport_api = manage_user_transport_api.ManageUserTransportApi(client)
+search_user_api = search_user_api.SearchUserApi(client)
+search_user_alert_api = search_user_alert_api.SearchUserAlertApi(client)
+search_user_document_api = search_user_document_api.SearchUserDocumentApi(client)
+search_user_favorite_laboratory_store_api = search_user_favorite_laboratory_store_api.SearchUserFavoriteLaboratoryStoreApi(client)
+search_user_feature_api = search_user_feature_api.SearchUserFeatureApi(client)
+search_user_restriction_api = search_user_restriction_api.SearchUserRestrictionApi(client)
+search_user_rule_api = search_user_rule_api.SearchUserRuleApi(client)
+search_user_social_networks_api = search_user_social_networks_api.SearchUserSocialNetworksApi(client)
+search_user_transport_api = search_user_transport_api.SearchUserTransportApi(client)
+
+
+def create_bearer_auth_setting(value):
+conf = Configuration()
+conf.access_token = value
+return conf.auth_settings()['bearerAuth']
+
+
+def create_api_key_auth_setting(value):
+conf = Configuration()
+conf.api_key['x-recaptcha-token'] = value
+return conf.auth_settings()['bearerAuth']
