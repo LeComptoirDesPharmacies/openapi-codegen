@@ -1,6 +1,6 @@
 from api.consume.gen.pets.configuration import Configuration
 from api.consume.gen.pets.configuration_builder import ConfigurationBuilder
-from api.consume.gen.api_client import ApiClient
+from api.consume.gen.pets.api_client import ApiClient
 from api.consume.gen.pets.controllers.pets_api import PetsApi
 
 

@@ -17,7 +17,7 @@ import re  # noqa: F401
 # python 2 and python 3 compatibility library
 import six
 
-from api.consume.gen.api_client import ApiClient
+from api.consume.gen.pets.api_client import ApiClient
 from api.consume.gen.exceptions import (  # noqa: F401
     ApiTypeError,
     ApiValueError
