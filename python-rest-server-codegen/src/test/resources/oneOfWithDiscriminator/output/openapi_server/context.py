@@ -9,7 +9,7 @@ def create_context():
         security_context = SecurityContext(
             token_info.get('id', None),
             token_info.get('role', None),
-            token_info.get('capabilities', None)
+            token_info.get('capabilities', None),
             token_info.get('token', None)
         )
 
