@@ -1,4 +1,5 @@
-from openapi_client.configuration import Configuration, ConfigurationBuilder
+from openapi_client.configuration import Configuration
+from openapi_client.configuration_builder import ConfigurationBuilder
 from openapi_client.api_client import ApiClient
 from openapi_client.openapi_client.api.auth_api import AuthApi
 

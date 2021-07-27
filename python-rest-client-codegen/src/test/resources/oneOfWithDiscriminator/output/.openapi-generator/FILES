@@ -5,9 +5,10 @@ README.md
 api/__init__.py
 api/consume/__init__.py
 api/consume/gen/__init__.py
-api/consume/gen/api_client.py
+api/consume/gen/auth/api_client.py
 api/consume/gen/auth/auth_api_client.py
 api/consume/gen/auth/configuration.py
+api/consume/gen/auth/configuration_builder.py
 api/consume/gen/auth/controllers/__init__.py
 api/consume/gen/auth/controllers/auth_api.py
 api/consume/gen/auth/models/__init__.py
@@ -17,7 +18,6 @@ api/consume/gen/auth/models/login_credential.py
 api/consume/gen/auth/models/login_credential_all_of.py
 api/consume/gen/auth/models/refresh_session_credential.py
 api/consume/gen/auth/models/refresh_session_credential_all_of.py
-api/consume/gen/configuration_builder.py
 api/consume/gen/exceptions.py
 api/consume/gen/rest.py
 docs/AnyAuthenticationCredential.md

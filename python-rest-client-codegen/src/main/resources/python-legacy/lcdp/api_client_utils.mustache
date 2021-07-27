@@ -1,4 +1,5 @@
-from {{packageName}}{{#apiPackageParent}}.{{apiPackageParent}}{{/apiPackageParent}}.configuration import Configuration, ConfigurationBuilder
+from {{packageName}}{{#apiPackageParent}}.{{apiPackageParent}}{{/apiPackageParent}}.configuration import Configuration
+from {{packageName}}{{#apiPackageParent}}.{{apiPackageParent}}{{/apiPackageParent}}.configuration_builder import ConfigurationBuilder
 from {{packageName}}.api_client import ApiClient
 {{#apiInfo}}{{#apis}}from {{packageName}}.{{apiPackage}}.{{classVarName}} import {{classname}}
 {{/apis}}{{/apiInfo}}

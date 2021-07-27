@@ -89,14 +89,14 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
         this.removeSupportingFile("README_onlypackage.mustache");
 
-        // Change configuration.mustache
+        // move configuration.mustache and add configuration builder
         this.removeSupportingFile("configuration.mustache");
         this.supportingFiles.add(new SupportingFile("configuration.mustache", packageToPath(getApiPackageParent(this.apiPackage)), "configuration.py"));
-        this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", packagePath(), "configuration_builder.py"));
+        this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", packageToPath(getApiPackageParent(this.apiPackage)), "configuration_builder.py"));
 
-        // Fix init.py
-        this.removeSupportingFile("__init__model.mustache");
-        supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
+        // Move api_client to be specific to each package
+        this.removeSupportingFile("api_client.mustache");
+        this.supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", packageToPath(getApiPackageParent(this.apiPackage)), "api_client.py"));
 
         // api client utils
         String apiClientUtilsFileName;
@@ -107,10 +107,13 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
         }
         supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", packageToPath(getApiPackageParent(this.apiPackage)), apiClientUtilsFileName));
 
+        // Fix init.py
         this.removeSupportingFile("__init__model.mustache");
-        this.supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
+        this.supportingFiles.add(new SupportingFile("lcdp/__init__.mustache", packageToPath(this.modelPackage), "__init__.py"));
         this.removeSupportingFile("__init__api.mustache");
-        this.supportingFiles.add(new SupportingFile("__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
+        this.supportingFiles.add(new SupportingFile("lcdp/__init__.mustache", packageToPath(this.apiPackage), "__init__.py"));
+        this.removeSupportingFile("__init__package.mustache");
+        this.supportingFiles.add(new SupportingFile("lcdp/__init__.mustache", this.packagePath(), "__init__.py"));
     }
 
     private void removeSupportingFile(String templateName)
