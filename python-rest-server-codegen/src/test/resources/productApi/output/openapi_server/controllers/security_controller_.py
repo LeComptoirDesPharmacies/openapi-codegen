@@ -10,7 +10,7 @@ def info_from_bearerAuth(token):
 
     try:
         # Return decoded token
-        return decode_jwt(token)
+        return {'decoded_token': decode_jwt(token), 'token': token}
     except Exception as ex:
         raise Unauthorized(str(ex))
 

@@ -10,6 +10,7 @@ def create_context():
             token_info.get('id', None),
             token_info.get('role', None),
             token_info.get('capabilities', None)
+            token_info.get('token', None)
         )
 
     # Return context according token
@@ -23,10 +24,11 @@ class Context:
         return self.security_context
 
 class SecurityContext:
-    def __init__(self, id, role, capabilities):
+    def __init__(self, id, role, capabilities, token):
         self.id = id
         self.role = role
         self.capabilities = capabilities
+        self.token = token
 
     def get_id(self):
         return self.id
@@ -36,3 +38,6 @@ class SecurityContext:
 
     def get_capabilities(self):
         return self.capabilities
+
+    def get_token(self):
+        return self.token
