@@ -22,6 +22,9 @@ public class PythonRestClientCodegenTest {
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("python-rest-client-codegen")
+                .setApiPackage("auth.controllers")
+                .setModelPackage("auth.models")
+                .setPackageName("auth")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/oneOfWithDiscriminator/input/openapi.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
@@ -64,6 +67,9 @@ public class PythonRestClientCodegenTest {
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("python-rest-client-codegen")
+                .setApiPackage("pets.controllers")
+                .setModelPackage("pets.models")
+                .setPackageName("pets")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/petStore/input/petstore.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));

@@ -14,5 +14,5 @@
 from __future__ import absolute_import
 
 # import models into model package
-from openapi_client.models.error import Error
-from openapi_client.models.pet import Pet
+from pets.pets.models.error import Error
+from pets.pets.models.pet import Pet

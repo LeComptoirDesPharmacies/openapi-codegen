@@ -61,6 +61,8 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
             this.additionalProperties.put(MODEL_DOC_PATH, "/docs");
         }
         this.modelDocPath = this.additionalProperties.get(MODEL_DOC_PATH).toString();
+        this.additionalProperties.put("apiPackageParent",
+                getApiPackageParent((String)this.additionalProperties.get("apiPackage")));
     }
 
     @Override
@@ -76,6 +78,7 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
         // Change configuration.mustache
         this.removeSupportingFile("configuration.mustache");
+        this.supportingFiles.add(new SupportingFile("configuration.mustache", packageToPath(getApiPackageParent(this.apiPackage)), "configuration.py"));
         this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", packagePath(), "configuration_builder.py"));
 
         // Fix init.py
@@ -97,5 +100,9 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
     private static String packageToPath(String pkg) {
         return pkg.replace(".", File.separator);
+    }
+
+    private static String getApiPackageParent(String pkg) {
+        return pkg.substring(0, pkg.lastIndexOf("."));
     }
 }
