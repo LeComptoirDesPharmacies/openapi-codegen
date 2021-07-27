@@ -14,9 +14,9 @@ from __future__ import absolute_import
 
 import unittest
 
-import pets
+import api.consume.gen
 from pets.controllers.pets_api import PetsApi  # noqa: E501
-from pets.rest import ApiException
+from api.consume.gen.rest import ApiException
 
 
 class TestPetsApi(unittest.TestCase):

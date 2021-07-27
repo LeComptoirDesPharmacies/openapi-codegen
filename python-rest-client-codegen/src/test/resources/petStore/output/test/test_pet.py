@@ -15,9 +15,9 @@ from __future__ import absolute_import
 import unittest
 import datetime
 
-import pets
-from pets.pets.models.pet import Pet  # noqa: E501
-from pets.rest import ApiException
+import api.consume.gen
+from api.consume.gen.pets.models.pet import Pet  # noqa: E501
+from api.consume.gen.rest import ApiException
 
 class TestPet(unittest.TestCase):
     """Pet unit test stubs"""
@@ -33,7 +33,7 @@ class TestPet(unittest.TestCase):
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = pets.models.pet.Pet()  # noqa: E501
+        # model = api.consume.gen.models.pet.Pet()  # noqa: E501
         if include_optional :
             return Pet(
                 id = 56, 

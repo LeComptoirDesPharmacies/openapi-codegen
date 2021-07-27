@@ -1,0 +1,21 @@
+from openapi_client.configuration import Configuration, ConfigurationBuilder
+from openapi_client.api_client import ApiClient
+from openapi_client.openapi_client.api.auth_api import AuthApi
+
+
+api_conf_builder = ConfigurationBuilder()
+api_conf = api_conf_builder.build_configuration_from_upstream()
+client = ApiClient(api_conf)
+
+auth_api = AuthApi(client)
+
+
+def create_api_key_auth_setting(value):
+    conf = Configuration()
+    conf.api_key['x-recaptcha-token'] = value
+    return conf.auth_settings()['apiKeyAuth']
+
+def create_bearer_auth_setting(value):
+    conf = Configuration()
+    conf.access_token = value
+    return conf.auth_settings()['bearerAuth']

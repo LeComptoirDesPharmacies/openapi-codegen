@@ -92,7 +92,18 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Authorization
 
- All endpoints do not require authorization.
+
+## apiKeyAuth
+
+- **Type**: API key
+- **API key parameter name**: x-recaptcha-token
+- **Location**: HTTP header
+
+
+## bearerAuth
+
+- **Type**: Bearer authentication (JWT)
+
 
 ## Author
 

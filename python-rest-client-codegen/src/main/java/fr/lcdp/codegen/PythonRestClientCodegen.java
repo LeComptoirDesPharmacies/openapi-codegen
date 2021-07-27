@@ -4,6 +4,7 @@ import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.PythonLegacyClientCodegen;
 
 import java.io.File;
+import java.util.Objects;
 
 /**
  * Important note : You should use org.openapitools.codegen.languages.PythonClientCodegen
@@ -13,6 +14,8 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
     public static final String API_DOC_PATH= "apiDocPath";
     public static final String MODEL_DOC_PATH= "modelDocPath";
+    public static final String API_PARENT_PATH= "apiPackageParent";
+    protected String apiPackageParent = null;
 
     /**
      * Constructor
@@ -40,6 +43,14 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
         return "python-rest-client-codegen";
     }
 
+    public String getApiPackageParent() {
+        return apiPackageParent;
+    }
+
+    public void setApiPackageParent(String apiPackageParent) {
+        this.apiPackageParent = apiPackageParent;
+    }
+
     /**
      * Returns human-friendly help for the generator.  Provide the consumer with help
      * tips, parameters here
@@ -61,8 +72,10 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
             this.additionalProperties.put(MODEL_DOC_PATH, "/docs");
         }
         this.modelDocPath = this.additionalProperties.get(MODEL_DOC_PATH).toString();
-        this.additionalProperties.put("apiPackageParent",
-                getApiPackageParent((String)this.additionalProperties.get("apiPackage")));
+        if (this.additionalProperties.containsKey("apiPackage")) {
+            this.setApiPackageParent(getApiPackageParent((String)this.additionalProperties.get("apiPackage")));
+            this.additionalProperties.put(API_PARENT_PATH, getApiPackageParent((String)this.additionalProperties.get("apiPackage")));
+        }
     }
 
     @Override
@@ -84,6 +97,15 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
         // Fix init.py
         this.removeSupportingFile("__init__model.mustache");
         supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
+
+        // api client utils
+        String apiClientUtilsFileName;
+        if (Objects.isNull(this.apiPackageParent)) {
+            apiClientUtilsFileName = "api_client_utils.py";
+        } else {
+            apiClientUtilsFileName = this.apiPackageParent + "_api_client.py";
+        }
+        supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", packageToPath(getApiPackageParent(this.apiPackage)), apiClientUtilsFileName));
 
         this.removeSupportingFile("__init__model.mustache");
         this.supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));

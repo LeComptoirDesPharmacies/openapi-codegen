@@ -15,9 +15,9 @@ from __future__ import absolute_import
 
 import unittest
 
-import auth
+import api.consume.gen
 from auth.controllers.auth_api import AuthApi  # noqa: E501
-from auth.rest import ApiException
+from api.consume.gen.rest import ApiException
 
 
 class TestAuthApi(unittest.TestCase):

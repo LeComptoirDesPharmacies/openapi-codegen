@@ -9,6 +9,7 @@ openapi_client/__init__.py
 openapi_client/api/__init__.py
 openapi_client/api/auth_api.py
 openapi_client/api_client.py
+openapi_client/api_client_utils.py
 openapi_client/configuration.py
 openapi_client/configuration_builder.py
 openapi_client/exceptions.py

@@ -24,7 +24,7 @@ public class PythonRestClientCodegenTest {
                 .setGeneratorName("python-rest-client-codegen")
                 .setApiPackage("auth.controllers")
                 .setModelPackage("auth.models")
-                .setPackageName("auth")
+                .setPackageName("api.consume.gen")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/oneOfWithDiscriminator/input/openapi.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
@@ -69,7 +69,7 @@ public class PythonRestClientCodegenTest {
                 .setGeneratorName("python-rest-client-codegen")
                 .setApiPackage("pets.controllers")
                 .setModelPackage("pets.models")
-                .setPackageName("pets")
+                .setPackageName("api.consume.gen")
                 .setAdditionalProperties(properties)
                 .setInputSpec("src/test/resources/petStore/input/petstore.yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));

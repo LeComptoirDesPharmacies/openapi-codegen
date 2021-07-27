@@ -56,6 +56,9 @@ paths:
       summary: "Delete an existing session"
       description: ""
       operationId: "logout"
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
       parameters:
       - in: "header"
         name: "authorization"
@@ -85,3 +88,12 @@ components:
         password:
           type: "string"
           description: "User password"
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-recaptcha-token

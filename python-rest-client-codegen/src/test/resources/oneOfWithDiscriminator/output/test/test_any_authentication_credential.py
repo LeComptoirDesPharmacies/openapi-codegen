@@ -16,9 +16,9 @@ from __future__ import absolute_import
 import unittest
 import datetime
 
-import auth
-from auth.auth.models.any_authentication_credential import AnyAuthenticationCredential  # noqa: E501
-from auth.rest import ApiException
+import api.consume.gen
+from api.consume.gen.auth.models.any_authentication_credential import AnyAuthenticationCredential  # noqa: E501
+from api.consume.gen.rest import ApiException
 
 class TestAnyAuthenticationCredential(unittest.TestCase):
     """AnyAuthenticationCredential unit test stubs"""
