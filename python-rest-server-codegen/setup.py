@@ -30,7 +30,7 @@ setup(
   install_requires=[
     # TODO: replace with the real connexion when the PR will be merge
     # PR : https://github.com/zalando/connexion/pull/1408
-    'lcdp-connexion >= 2.9.1',
+    'lcdp-connexion',
     'python_dateutil >= 2.6.0',
     'Flask == 1.1.2',
     'pyjwt==1.4.2',
