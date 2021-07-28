@@ -66,6 +66,11 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
     @Override
     protected void addSupportingFiles() {
+
+        // Fix model to_dict
+        this.modelTemplateFiles.remove("model.mustache");
+        this.modelTemplateFiles.put("python-rest-server/model.mustache", ".py");
+
         supportingFiles.add(new SupportingFile("python-rest-server/context.mustache", packagePath(), "context.py"));
         supportingFiles.add(new SupportingFile("python-rest-server/api_resolver.mustache", packagePath(), "api_resolver.py"));
         supportingFiles.add(new SupportingFile("python-rest-server/token.mustache", packagePath(), "token.py"));
