@@ -4,6 +4,7 @@
 README.md
 api/__init__.py
 api/consume/__init__.py
+api/consume/gen/__init__.py
 api/consume/gen/exceptions.py
 api/consume/gen/pets/api_client.py
 api/consume/gen/pets/configuration.py

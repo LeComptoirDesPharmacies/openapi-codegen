@@ -121,6 +121,7 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
         this.removeSupportingFile("__init__api.mustache");
         this.supportingFiles.add(new SupportingFile("lcdp/__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
         this.removeSupportingFile("__init__package.mustache");
+        this.supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
     }
 
     private void removeSupportingFile(String templateName)

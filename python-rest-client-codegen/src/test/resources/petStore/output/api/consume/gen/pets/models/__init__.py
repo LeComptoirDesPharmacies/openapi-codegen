@@ -14,5 +14,5 @@
 from __future__ import absolute_import
 
 # import models into model package
-from api.consume.gen.api.consume.gen.pets.models.error import Error
-from api.consume.gen.api.consume.gen.pets.models.pet import Pet
+from api.consume.gen.pets.models.error import Error
+from api.consume.gen.pets.models.pet import Pet

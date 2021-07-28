@@ -15,9 +15,9 @@
 from __future__ import absolute_import
 
 # import models into model package
-from api.consume.gen.api.consume.gen.auth.models.any_authentication_credential import AnyAuthenticationCredential
-from api.consume.gen.api.consume.gen.auth.models.authentication_credential import AuthenticationCredential
-from api.consume.gen.api.consume.gen.auth.models.login_credential import LoginCredential
-from api.consume.gen.api.consume.gen.auth.models.login_credential_all_of import LoginCredentialAllOf
-from api.consume.gen.api.consume.gen.auth.models.refresh_session_credential import RefreshSessionCredential
-from api.consume.gen.api.consume.gen.auth.models.refresh_session_credential_all_of import RefreshSessionCredentialAllOf
+from api.consume.gen.auth.models.any_authentication_credential import AnyAuthenticationCredential
+from api.consume.gen.auth.models.authentication_credential import AuthenticationCredential
+from api.consume.gen.auth.models.login_credential import LoginCredential
+from api.consume.gen.auth.models.login_credential_all_of import LoginCredentialAllOf
+from api.consume.gen.auth.models.refresh_session_credential import RefreshSessionCredential
+from api.consume.gen.auth.models.refresh_session_credential_all_of import RefreshSessionCredentialAllOf

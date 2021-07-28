@@ -5,6 +5,7 @@ README.md
 docs/AuthApi.md
 docs/Credential.md
 git_push.sh
+openapi_client/__init__.py
 openapi_client/api/__init__.py
 openapi_client/api/auth_api.py
 openapi_client/api_client.py

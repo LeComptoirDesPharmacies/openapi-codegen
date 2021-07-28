@@ -15,4 +15,4 @@
 from __future__ import absolute_import
 
 # import models into model package
-from openapi_client.openapi_client.models.credential import Credential
+from openapi_client.models.credential import Credential

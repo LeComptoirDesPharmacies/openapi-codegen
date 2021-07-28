@@ -4,6 +4,7 @@
 README.md
 api/__init__.py
 api/consume/__init__.py
+api/consume/gen/__init__.py
 api/consume/gen/auth/api_client.py
 api/consume/gen/auth/auth_api_client.py
 api/consume/gen/auth/configuration.py
