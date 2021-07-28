@@ -10,17 +10,9 @@ pipelines:
       - step:
           caches:
             - maven
-          name: Test versionning
-          script:
-            # build and deploy jar
-            - git tag --sort=-version:refname --merged
-      - step:
-          caches:
-            - maven
           name: Build & Deploy the LCDP CODEGEN to Maven
           script:
             # build and deploy jar
-            - git tag --sort=-version:refname --merged
             - mvn deploy -f java-play-feign-client-codegen/pom.xml
             - mvn deploy -f java-play-rest-server-codegen/pom.xml
             - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
@@ -62,6 +54,13 @@ pipelines:
             - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
   branches:
     '{develop,feature/*}':
+      - step:
+          caches:
+            - maven
+          name: Test versionning
+          script:
+            # build and deploy jar
+            - git tag --sort=-version:refname --merged
       - step:
           caches:
             - maven
