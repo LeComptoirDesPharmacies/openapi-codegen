@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import six
 
-from api.consume.gen.configuration import Configuration
+from api.consume.gen.pets.configuration import Configuration
 
 
 class Error(object):

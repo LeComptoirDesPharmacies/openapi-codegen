@@ -19,7 +19,7 @@ import pprint
 import re  # noqa: F401
 import six
 
-from api.consume.gen.configuration import Configuration
+from api.consume.gen.auth.configuration import Configuration
 
 
 class LoginCredentialAllOf(object):

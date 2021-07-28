@@ -57,13 +57,6 @@ pipelines:
       - step:
           caches:
             - maven
-          name: Test versionning
-          script:
-            # build and deploy jar
-            - git tag --sort=-version:refname --merged
-      - step:
-          caches:
-            - maven
           name: Build & Deploy the LCDP CODEGEN to Maven
           script:
             # build and deploy jar

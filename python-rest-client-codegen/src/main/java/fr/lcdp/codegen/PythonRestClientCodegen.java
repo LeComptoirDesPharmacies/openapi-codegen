@@ -102,6 +102,10 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
         this.apiTemplateFiles.remove("api.mustache");
         this.apiTemplateFiles.put("lcdp/api.mustache", ".py");
 
+        // Fix model imports
+        this.modelTemplateFiles.remove("model.mustache");
+        this.modelTemplateFiles.put("lcdp/model.mustache", ".py");
+
         // api client utils
         String apiClientUtilsFileName;
         if (Objects.isNull(this.apiPackageParent)) {
@@ -113,11 +117,10 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
         // Fix init.py
         this.removeSupportingFile("__init__model.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/__init__.mustache", packageToPath(this.modelPackage), "__init__.py"));
+        this.supportingFiles.add(new SupportingFile("lcdp/__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
         this.removeSupportingFile("__init__api.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/__init__.mustache", packageToPath(this.apiPackage), "__init__.py"));
+        this.supportingFiles.add(new SupportingFile("lcdp/__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
         this.removeSupportingFile("__init__package.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/__init__.mustache", this.packagePath(), "__init__.py"));
     }
 
     private void removeSupportingFile(String templateName)
