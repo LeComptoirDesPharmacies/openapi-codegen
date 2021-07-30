@@ -14,8 +14,6 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
     public static final String API_DOC_PATH= "apiDocPath";
     public static final String MODEL_DOC_PATH= "modelDocPath";
-    public static final String API_PARENT_PATH= "apiPackageParent";
-    protected String apiPackageParent = null;
 
     /**
      * Constructor
@@ -43,14 +41,6 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
         return "python-rest-client-codegen";
     }
 
-    public String getApiPackageParent() {
-        return apiPackageParent;
-    }
-
-    public void setApiPackageParent(String apiPackageParent) {
-        this.apiPackageParent = apiPackageParent;
-    }
-
     /**
      * Returns human-friendly help for the generator.  Provide the consumer with help
      * tips, parameters here
@@ -72,10 +62,6 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
             this.additionalProperties.put(MODEL_DOC_PATH, "/docs");
         }
         this.modelDocPath = this.additionalProperties.get(MODEL_DOC_PATH).toString();
-        if (this.additionalProperties.containsKey("apiPackage")) {
-            this.setApiPackageParent(getApiPackageParent((String)this.additionalProperties.get("apiPackage")));
-            this.additionalProperties.put(API_PARENT_PATH, getApiPackageParent((String)this.additionalProperties.get("apiPackage")));
-        }
     }
 
     @Override
@@ -91,37 +77,20 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
         // move configuration.mustache and add configuration builder
         this.removeSupportingFile("configuration.mustache");
-        this.supportingFiles.add(new SupportingFile("configuration.mustache", packageToPath(getApiPackageParent(this.apiPackage)), "configuration.py"));
-        this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", packageToPath(getApiPackageParent(this.apiPackage)), "configuration_builder.py"));
-
-        // Move api_client to be specific to each package
-        this.removeSupportingFile("api_client.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", packageToPath(getApiPackageParent(this.apiPackage)), "api_client.py"));
-
-        // Fix api imports
-        this.apiTemplateFiles.remove("api.mustache");
-        this.apiTemplateFiles.put("lcdp/api.mustache", ".py");
-
-        // Fix model imports
-        this.modelTemplateFiles.remove("model.mustache");
-        this.modelTemplateFiles.put("lcdp/model.mustache", ".py");
+        this.supportingFiles.add(new SupportingFile("configuration.mustache", this.packagePath(), "configuration.py"));
+        this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", this.packagePath(), "configuration_builder.py"));
 
         // api client utils
-        String apiClientUtilsFileName;
-        if (Objects.isNull(this.apiPackageParent)) {
-            apiClientUtilsFileName = "api_client_utils.py";
-        } else {
-            apiClientUtilsFileName = this.apiPackageParent + "_api_client.py";
-        }
-        supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", packageToPath(getApiPackageParent(this.apiPackage)), apiClientUtilsFileName));
+        supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
 
         // Fix init.py
         this.removeSupportingFile("__init__model.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
+        supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
         this.removeSupportingFile("__init__api.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
-        this.removeSupportingFile("__init__package.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
+        this.supportingFiles.add(new SupportingFile("__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
+
+        // Hotfix :
+        this.additionalProperties.put("apiPackage", this.apiPackage);
     }
 
     private void removeSupportingFile(String templateName)
@@ -133,9 +102,5 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
     private static String packageToPath(String pkg) {
         return pkg.replace(".", File.separator);
-    }
-
-    private static String getApiPackageParent(String pkg) {
-        return pkg.substring(0, pkg.lastIndexOf("."));
     }
 }
