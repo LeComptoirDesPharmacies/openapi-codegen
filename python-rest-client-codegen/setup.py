@@ -24,10 +24,9 @@ class CustomBuild(build_py):
 setup(
   name="python-rest-client-codegen",
   version_config={
-    "dirty_template": "{tag}.dev{ccount}",
-    "dev_template": "{tag}.dev{ccount}"
+    "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
-  setup_requires=['setuptools-git-versioning'],
+  setup_requires=['setuptools-git-versioning==1.4.0'],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data = {
     # If any package contains *.jar, include them:

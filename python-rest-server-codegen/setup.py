@@ -24,8 +24,7 @@ class CustomBuild(build_py):
 setup(
   name="python-rest-server-codegen",
   version_config={
-    "dirty_template": "{tag}.dev{ccount}",
-    "dev_template": "{tag}.dev{ccount}"
+    "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
   install_requires=[
     # TODO: replace with the real connexion when the PR will be merge
@@ -35,7 +34,7 @@ setup(
     'Flask == 1.1.2',
     'pyjwt==1.4.2',
   ],
-  setup_requires=['setuptools-git-versioning'],
+  setup_requires=['setuptools-git-versioning==1.4.0'],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data={
     # If any package contains *.jar files, include them:
