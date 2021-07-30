@@ -30,6 +30,7 @@ public class PythonRestClientCodegenTest {
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
         generator.opts(clientOptInput).generate();
 
         Path expectedContent = Paths.get("src/test/resources/oneOfWithDiscriminator/output");
@@ -52,6 +53,7 @@ public class PythonRestClientCodegenTest {
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
         generator.opts(clientOptInput).generate();
 
         Path expectedContent = Paths.get("src/test/resources/simpleCode/output");
@@ -75,6 +77,7 @@ public class PythonRestClientCodegenTest {
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
         generator.opts(clientOptInput).generate();
 
         Path expectedContent = Paths.get("src/test/resources/petStore/output");
