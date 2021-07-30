@@ -23,6 +23,7 @@ def forward_auth(headers):
         return create_auth_settings('{{name}}', token)
     {{/isBasicBearer}}{{/isBasic}}
     {{/authMethods}}
+    return None
 
 def create_auth_settings(scheme, value):
     {{#authMethods}}
