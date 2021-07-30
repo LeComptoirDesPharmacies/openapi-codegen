@@ -112,7 +112,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         // Remove API test templates
         apiTestTemplateFiles.clear();
 
-        // Modify controller mustache
+        // Modify controller mustache to fix 'body' naming problem (See : https://github.com/OpenAPITools/openapi-generator/issues/1666)
         apiTemplateFiles.remove("controller.mustache");
         apiTemplateFiles.put("python-rest-server/controller.mustache", ".py");
 

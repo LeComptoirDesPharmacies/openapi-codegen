@@ -84,6 +84,8 @@ pipelines:
       - step:
           name: Build & Deploy the OPENAPI CUSTOM CODEGEN to PyPI Artifactory repo
           script:
+            - git pull --unshallow
+            - git tag --sort=-version:refname --merged
             # build and deploy PyPi python-rest-client-codegen
             - cd python-openapi-generator-cli
             - python3 setup.py sdist bdist_wheel
@@ -91,8 +93,6 @@ pipelines:
       - step:
           name: Build & Deploy the Python Rest Client And Server Codegen to PyPI Artifactory repo
           script:
-            # setuptools need tags to create version number
-            - git fetch --tags
             # build and deploy PyPi python-rest-client-codegen
             - cd python-rest-client-codegen
             - python3 setup.py sdist bdist_wheel
