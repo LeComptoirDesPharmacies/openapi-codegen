@@ -89,32 +89,54 @@ def get_client_codegen_jar_path():
   return os.path.join(python_rest_client_codegen_path, "jar",
                       "python-rest-client-codegen.jar")
 
+def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
+                              api_spec_file_path, outdir,
+                              package_name, api_name):
+  """
+    Provider is generated above leaf
+  """
+  properties = [
+    "--package-name", package_name,
+     "--model-package", api_name + '.models',
+     "--api-package", api_name + '.controllers',  # api-package is used by client codegen
+  ]
 
-def execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_spec_file_path, outdir, package_name,
-                            package_name_impl, api_name):
   additional_properties = [
     "controllerPackage=" + api_name + '.controllers',
     "packageNameImpl=" + package_name_impl + "." + api_name + ".controllers",
     "testPackage=" + api_name + '.tests',
     "apiDocPath=" + api_name + '/docs',
     "modelDocPath=" + api_name + '/docs',
+  ]
+
+  execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_spec_file_path, outdir, properties,
+                          additional_properties)
+
+def execute_consumer_codegen(openapi_codegen_java_classpath, codegen_name,
+                              api_spec_file_path, outdir,
+                              package_name, api_name, package_name_impl):
+  """
+    Consumer is generated in leaf
+  """
+  properties = [
+    "--package-name", package_name + '.' + api_name,
+     "--model-package", 'models',
+     "--api-package", 'controllers',
+  ]
+
+  additional_properties = [
     "generateSourceCodeOnly=true", # Used on client generation to not build setup.py, etc...
   ]
 
-  print(" ".join(["java", "-cp", openapi_codegen_java_classpath, OPENAPI_CODEGEN_CLASS, "generate", "-g",
-                         codegen_name, "-i", api_spec_file_path, "-o", outdir,
-                         "--package-name", package_name,
-                         "--model-package", api_name + '.models',
-                         "--api-package", api_name + '.controllers',  # api-package is used by client codegen
-                         # controllerPackage is used by server codegen
-                         "--additional-properties=" + ",".join(additional_properties)
-                         ]))
-  subprocess.check_call(["java", "-cp", openapi_codegen_java_classpath, OPENAPI_CODEGEN_CLASS, "generate", "-g",
-                         codegen_name, "-i", api_spec_file_path, "-o", outdir,
-                         "--package-name", package_name,
-                         "--model-package", api_name + '.models',
-                         "--api-package", api_name + '.controllers',  # api-package is used by client codegen
+  execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_spec_file_path, outdir, properties,
+                            additional_properties)
 
+
+def execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_spec_file_path, outdir, properties,
+                            additional_properties):
+  subprocess.check_call(["java", "-cp", openapi_codegen_java_classpath, OPENAPI_CODEGEN_CLASS, "generate", "-g",
+                         codegen_name, "-i", api_spec_file_path, "-o", outdir] +
+                         properties +
                          # controllerPackage is used by server codegen
-                         "--additional-properties=" + ",".join(additional_properties)
+                         ["--additional-properties=" + ",".join(additional_properties)
                          ])
