@@ -9,6 +9,7 @@ setup(
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
   install_requires=[
+    "importlib-resources==5.2.1; python_version < '3.9'",
     "python-openapi-generator-cli-jar==5.2.0",
     "python-rest-server-codegen",
     "python-rest-client-codegen",
