@@ -21,7 +21,7 @@ class Context:
         self.headers = headers
 
     def get_http_request_header(self):
-        return headers
+        return self.headers
 
     def get_security_context(self):
         return self.security_context
