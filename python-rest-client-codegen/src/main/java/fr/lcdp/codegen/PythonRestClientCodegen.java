@@ -1,5 +1,6 @@
 package fr.lcdp.codegen;
 
+import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.PythonLegacyClientCodegen;
 
@@ -102,5 +103,17 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
     private static String packageToPath(String pkg) {
         return pkg.replace(".", File.separator);
+    }
+
+    @Override
+    public String toRegularExpression(String pattern) {
+        pattern = super.toRegularExpression(pattern);
+
+        if (StringUtils.isEmpty(pattern)) {
+            return pattern;
+        } else {
+            // Default method to not replace '"' with '\"' which is required for ECMA 262 -> Python
+            return pattern.replaceAll("\"", "\\\\\"");
+        }
     }
 }

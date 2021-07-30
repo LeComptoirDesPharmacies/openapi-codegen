@@ -48,7 +48,7 @@ def generate_provider(api_spec_file_name, out_dir):
     with get_server_codegen_path() as server_codegen_jar_path, get_codegen_cli_path() as cli_jar_path:
       openapi_codegen_java_classpath = compute_codegen_java_classpath(cli_jar_path, server_codegen_jar_path)
 
-      execute_codegen_command(openapi_codegen_java_classpath, SERVER_CODEGEN_NAME, api_spec_file_abs_path,
+      execute_provider_codegen(openapi_codegen_java_classpath, SERVER_CODEGEN_NAME, api_spec_file_abs_path,
                               out_dir, "api.provide.gen", "api.provide.impl", api_name)
 
 
@@ -62,8 +62,8 @@ def generate_consumer(api_spec_file_name, out_dir):
     with get_client_codegen_path() as client_codegen_jar_path, get_codegen_cli_path() as cli_jar_path:
       openapi_codegen_java_classpath = compute_codegen_java_classpath(cli_jar_path, client_codegen_jar_path)
 
-      execute_codegen_command(openapi_codegen_java_classpath, CLIENT_CODEGEN_NAME, api_spec_file_abs_path,
-                              out_dir, "api.consume.gen", "api.consume.impl", api_name)
+      execute_consumer_codegen(openapi_codegen_java_classpath, CLIENT_CODEGEN_NAME, api_spec_file_abs_path,
+                              out_dir, "api.consume.gen", api_name)
 
 
 def get_api_name_from_spec_file_path(api_spec_file_path):
@@ -91,7 +91,7 @@ def get_client_codegen_jar_path():
 
 def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
                               api_spec_file_path, outdir,
-                              package_name, api_name):
+                              package_name, package_name_impl, api_name):
   """
     Provider is generated above leaf
   """
@@ -114,7 +114,7 @@ def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
 
 def execute_consumer_codegen(openapi_codegen_java_classpath, codegen_name,
                               api_spec_file_path, outdir,
-                              package_name, api_name, package_name_impl):
+                              package_name, api_name):
   """
     Consumer is generated in leaf
   """

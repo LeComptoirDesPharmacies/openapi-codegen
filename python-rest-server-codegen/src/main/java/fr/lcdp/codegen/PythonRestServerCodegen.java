@@ -1,6 +1,7 @@
 package fr.lcdp.codegen;
 
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.PythonFlaskConnexionServerCodegen;
@@ -156,5 +157,17 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     @Override
     public String modelDocFileFolder() {
         return outputFolder + File.separator + this.additionalProperties.get(MODEL_DOC_PATH);
+    }
+
+    @Override
+    public String toRegularExpression(String pattern) {
+        pattern = super.toRegularExpression(pattern);
+
+        if (StringUtils.isEmpty(pattern)) {
+            return pattern;
+        } else {
+            // Default method to not replace '"' with '\"' which is required for ECMA 262 -> Python
+            return pattern.replaceAll("\"", "\\\\\"");
+        }
     }
 }

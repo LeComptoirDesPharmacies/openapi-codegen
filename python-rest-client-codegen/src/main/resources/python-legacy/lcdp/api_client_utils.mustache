@@ -1,7 +1,7 @@
-from {{packageName}}{{#apiPackageParent}}.{{apiPackageParent}}{{/apiPackageParent}}.configuration import Configuration
-from {{packageName}}{{#apiPackageParent}}.{{apiPackageParent}}{{/apiPackageParent}}.configuration_builder import ConfigurationBuilder
-from {{packageName}}{{#apiPackageParent}}.{{apiPackageParent}}{{/apiPackageParent}}.api_client import ApiClient
-{{#apiInfo}}{{#apis}}from {{packageName}}.{{apiPackage}}.{{classVarName}} import {{classname}}
+from {{packageName}}.configuration import Configuration
+from {{packageName}}.configuration_builder import ConfigurationBuilder
+from {{packageName}}.api_client import ApiClient
+{{#apiInfo}}{{#apis}}from {{apiPackage}}.{{classVarName}} import {{classname}}
 {{/apis}}{{/apiInfo}}
 
 api_conf_builder = ConfigurationBuilder()
@@ -11,15 +11,27 @@ client = ApiClient(api_conf)
 {{#apiInfo}}{{#apis}}{{classVarName}} = {{classname}}(client)
 {{/apis}}{{/apiInfo}}
 
-def get_auth_settings(scheme, value):
+def forward_auth(headers):
+    {{#authMethods}}
+    {{#isApiKey}}
+    if '{{keyParamName}}' in headers:
+      return create_auth_settings('{{name}}', headers.get('{{keyParamName}}'))
+    {{/isApiKey}}
+    {{#isBasic}}{{#isBasicBearer}}
+    if 'Authorization' in headers:
+        bearer, _, token = headers.get('Authorization').partition(' ')
+        return create_auth_settings('{{name}}', token)
+    {{/isBasicBearer}}{{/isBasic}}
+    {{/authMethods}}
+
+def create_auth_settings(scheme, value):
     {{#authMethods}}
     {{#isApiKey}}
     if '{{name}}' == scheme:
-    conf = Configuration()
-    conf.api_key['{{keyParamName}}'] = value
-    return conf.auth_settings()['{{name}}']
+      conf = Configuration()
+      conf.api_key['{{keyParamName}}'] = value
+      return conf.auth_settings()['{{name}}']
     {{/isApiKey}}
-
     {{#isBasic}}{{#isBasicBearer}}
     if '{{name}}' == scheme:
         conf = Configuration()
