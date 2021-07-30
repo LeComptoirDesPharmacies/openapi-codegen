@@ -3,15 +3,10 @@ from setuptools import setup
 
 TOP_LEVEL_PACKAGE_NAME = "python_openapi_generator_cli"
 
-# Branch naming is like bugfix/LDS-1234-bug-title
-def format_branch_name(name):
-  return name
-
 setup(
   name='python-openapi-generator-cli',
   version_config={
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
-    "branch_formatter": format_branch_name,
   },
   install_requires=[
     "python-openapi-generator-cli-jar==5.2.0",
