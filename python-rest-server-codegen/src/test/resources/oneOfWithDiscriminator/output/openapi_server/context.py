@@ -20,7 +20,7 @@ class Context:
         self.security_context = security_context
         self.headers = headers
 
-    def get_http_request_header():
+    def get_http_request_header(self):
         return headers
 
     def get_security_context(self):
