@@ -26,8 +26,8 @@ from six.moves.urllib.parse import quote
 
 from api.consume.gen.pets.configuration import Configuration
 import api.consume.gen.pets.models
-from api.consume.gen import rest
-from api.consume.gen.exceptions import ApiValueError, ApiException
+from api.consume.gen.pets import rest
+from api.consume.gen.pets.exceptions import ApiValueError, ApiException
 
 
 class ApiClient(object):

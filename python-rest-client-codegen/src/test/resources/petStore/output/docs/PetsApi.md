@@ -1,4 +1,4 @@
-# api.consume.gen.PetsApi
+# api.consume.gen.pets.PetsApi
 
 All URIs are relative to *http://petstore.swagger.io/v1*
 
@@ -19,20 +19,20 @@ Create a pet
 ```python
 from __future__ import print_function
 import time
-import api.consume.gen
-from api.consume.gen.rest import ApiException
+import api.consume.gen.pets
+from api.consume.gen.pets.rest import ApiException
 from pprint import pprint
 # Defining the host is optional and defaults to http://petstore.swagger.io/v1
 # See configuration.py for a list of all supported configuration parameters.
-configuration = api.consume.gen.Configuration(
+configuration = api.consume.gen.pets.Configuration(
     host = "http://petstore.swagger.io/v1"
 )
 
 
 # Enter a context with an instance of the API client
-with api.consume.gen.ApiClient() as api_client:
+with api.consume.gen.pets.ApiClient() as api_client:
     # Create an instance of the API class
-    api_instance = api.consume.gen.PetsApi(api_client)
+    api_instance = api.consume.gen.pets.PetsApi(api_client)
     
     try:
         # Create a pet
@@ -75,20 +75,20 @@ List all pets
 ```python
 from __future__ import print_function
 import time
-import api.consume.gen
-from api.consume.gen.rest import ApiException
+import api.consume.gen.pets
+from api.consume.gen.pets.rest import ApiException
 from pprint import pprint
 # Defining the host is optional and defaults to http://petstore.swagger.io/v1
 # See configuration.py for a list of all supported configuration parameters.
-configuration = api.consume.gen.Configuration(
+configuration = api.consume.gen.pets.Configuration(
     host = "http://petstore.swagger.io/v1"
 )
 
 
 # Enter a context with an instance of the API client
-with api.consume.gen.ApiClient() as api_client:
+with api.consume.gen.pets.ApiClient() as api_client:
     # Create an instance of the API class
-    api_instance = api.consume.gen.PetsApi(api_client)
+    api_instance = api.consume.gen.pets.PetsApi(api_client)
     limit = 56 # int | How many items to return at one time (max 100) (optional)
 
     try:
@@ -136,20 +136,20 @@ Info for a specific pet
 ```python
 from __future__ import print_function
 import time
-import api.consume.gen
-from api.consume.gen.rest import ApiException
+import api.consume.gen.pets
+from api.consume.gen.pets.rest import ApiException
 from pprint import pprint
 # Defining the host is optional and defaults to http://petstore.swagger.io/v1
 # See configuration.py for a list of all supported configuration parameters.
-configuration = api.consume.gen.Configuration(
+configuration = api.consume.gen.pets.Configuration(
     host = "http://petstore.swagger.io/v1"
 )
 
 
 # Enter a context with an instance of the API client
-with api.consume.gen.ApiClient() as api_client:
+with api.consume.gen.pets.ApiClient() as api_client:
     # Create an instance of the API class
-    api_instance = api.consume.gen.PetsApi(api_client)
+    api_instance = api.consume.gen.pets.PetsApi(api_client)
     pet_id = 'pet_id_example' # str | The id of the pet to retrieve
 
     try:

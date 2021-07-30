@@ -21,7 +21,7 @@ import urllib3
 
 import six
 from six.moves import http_client as httplib
-from api.consume.gen.exceptions import ApiValueError
+from api.consume.gen.auth.exceptions import ApiValueError
 
 
 JSON_SCHEMA_VALIDATION_KEYWORDS = {
@@ -136,7 +136,7 @@ class Configuration(object):
         self.logger = {}
         """Logging Settings
         """
-        self.logger["package_logger"] = logging.getLogger("api.consume.gen")
+        self.logger["package_logger"] = logging.getLogger("api.consume.gen.auth")
         self.logger["urllib3_logger"] = logging.getLogger("urllib3")
         self.logger_format = '%(asctime)s %(levelname)s %(message)s'
         """Log format

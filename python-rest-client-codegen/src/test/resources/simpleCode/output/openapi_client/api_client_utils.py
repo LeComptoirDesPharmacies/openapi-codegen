@@ -11,12 +11,18 @@ client = ApiClient(api_conf)
 auth_api = AuthApi(client)
 
 
-def create_api_key_auth_setting(value):
+def get_auth_settings(scheme, value):
+    if 'apiKeyAuth' == scheme:
     conf = Configuration()
     conf.api_key['x-recaptcha-token'] = value
     return conf.auth_settings()['apiKeyAuth']
 
-def create_bearer_auth_setting(value):
-    conf = Configuration()
-    conf.access_token = value
-    return conf.auth_settings()['bearerAuth']
+    
+
+    
+    if 'bearerAuth' == scheme:
+        conf = Configuration()
+        conf.access_token = value
+        return conf.auth_settings()['bearerAuth']
+    
+    return None

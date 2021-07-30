@@ -16,9 +16,9 @@ from __future__ import absolute_import
 import unittest
 import datetime
 
-import api.consume.gen
+import api.consume.gen.auth
 from api.consume.gen.auth.models.login_credential_all_of import LoginCredentialAllOf  # noqa: E501
-from api.consume.gen.rest import ApiException
+from api.consume.gen.auth.rest import ApiException
 
 class TestLoginCredentialAllOf(unittest.TestCase):
     """LoginCredentialAllOf unit test stubs"""
@@ -34,7 +34,7 @@ class TestLoginCredentialAllOf(unittest.TestCase):
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = api.consume.gen.models.login_credential_all_of.LoginCredentialAllOf()  # noqa: E501
+        # model = api.consume.gen.auth.models.login_credential_all_of.LoginCredentialAllOf()  # noqa: E501
         if include_optional :
             return LoginCredentialAllOf(
                 login = '', 

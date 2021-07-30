@@ -18,9 +18,11 @@ from __future__ import absolute_import
 __version__ = "1.0.0"
 
 # import apis into sdk package
-from openapi_client.openapi_client.api.auth_api import AuthApi
+from openapi_client.api.auth_api import AuthApi
 
-# import ApiClient Exceptions
+# import ApiClient
+from openapi_client.api_client import ApiClient
+from openapi_client.configuration import Configuration
 from openapi_client.exceptions import OpenApiException
 from openapi_client.exceptions import ApiTypeError
 from openapi_client.exceptions import ApiValueError

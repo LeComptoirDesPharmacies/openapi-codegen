@@ -27,8 +27,8 @@ from six.moves.urllib.parse import quote
 
 from api.consume.gen.auth.configuration import Configuration
 import api.consume.gen.auth.models
-from api.consume.gen import rest
-from api.consume.gen.exceptions import ApiValueError, ApiException
+from api.consume.gen.auth import rest
+from api.consume.gen.auth.exceptions import ApiValueError, ApiException
 
 
 class ApiClient(object):

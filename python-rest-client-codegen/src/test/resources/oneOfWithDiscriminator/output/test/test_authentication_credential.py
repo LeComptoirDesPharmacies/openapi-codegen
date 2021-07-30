@@ -16,9 +16,9 @@ from __future__ import absolute_import
 import unittest
 import datetime
 
-import api.consume.gen
+import api.consume.gen.auth
 from api.consume.gen.auth.models.authentication_credential import AuthenticationCredential  # noqa: E501
-from api.consume.gen.rest import ApiException
+from api.consume.gen.auth.rest import ApiException
 
 class TestAuthenticationCredential(unittest.TestCase):
     """AuthenticationCredential unit test stubs"""
@@ -34,7 +34,7 @@ class TestAuthenticationCredential(unittest.TestCase):
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = api.consume.gen.models.authentication_credential.AuthenticationCredential()  # noqa: E501
+        # model = api.consume.gen.auth.models.authentication_credential.AuthenticationCredential()  # noqa: E501
         if include_optional :
             return AuthenticationCredential(
                 grant_type = 'refresh_token'

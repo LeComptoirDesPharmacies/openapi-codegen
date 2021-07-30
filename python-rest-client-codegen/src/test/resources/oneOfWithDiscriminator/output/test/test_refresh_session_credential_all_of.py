@@ -16,9 +16,9 @@ from __future__ import absolute_import
 import unittest
 import datetime
 
-import api.consume.gen
+import api.consume.gen.auth
 from api.consume.gen.auth.models.refresh_session_credential_all_of import RefreshSessionCredentialAllOf  # noqa: E501
-from api.consume.gen.rest import ApiException
+from api.consume.gen.auth.rest import ApiException
 
 class TestRefreshSessionCredentialAllOf(unittest.TestCase):
     """RefreshSessionCredentialAllOf unit test stubs"""
@@ -34,7 +34,7 @@ class TestRefreshSessionCredentialAllOf(unittest.TestCase):
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = api.consume.gen.models.refresh_session_credential_all_of.RefreshSessionCredentialAllOf()  # noqa: E501
+        # model = api.consume.gen.auth.models.refresh_session_credential_all_of.RefreshSessionCredentialAllOf()  # noqa: E501
         if include_optional :
             return RefreshSessionCredentialAllOf(
                 refresh_token = ''

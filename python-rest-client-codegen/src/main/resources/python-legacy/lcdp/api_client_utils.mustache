@@ -11,20 +11,20 @@ client = ApiClient(api_conf)
 {{#apiInfo}}{{#apis}}{{classVarName}} = {{classname}}(client)
 {{/apis}}{{/apiInfo}}
 
-{{#authMethods}}
+def get_auth_settings(scheme, value):
+    {{#authMethods}}
     {{#isApiKey}}
-def create_api_key_auth_setting(value):
+    if '{{name}}' == scheme:
     conf = Configuration()
     conf.api_key['{{keyParamName}}'] = value
     return conf.auth_settings()['{{name}}']
-
     {{/isApiKey}}
-    {{#isBasic}}
-        {{#isBasicBearer}}
-def create_bearer_auth_setting(value):
-    conf = Configuration()
-    conf.access_token = value
-    return conf.auth_settings()['{{name}}']
-        {{/isBasicBearer}}
-    {{/isBasic}}
-{{/authMethods}}
+
+    {{#isBasic}}{{#isBasicBearer}}
+    if '{{name}}' == scheme:
+        conf = Configuration()
+        conf.access_token = value
+        return conf.auth_settings()['{{name}}']
+    {{/isBasicBearer}}{{/isBasic}}
+    {{/authMethods}}
+    return None

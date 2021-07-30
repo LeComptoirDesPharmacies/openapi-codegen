@@ -79,7 +79,7 @@ class AuthenticationCredential(object):
             raise ValueError("Invalid value for `grant_type`, must not be `None`")  # noqa: E501
         if (self.local_vars_configuration.client_side_validation and
                 grant_type is not None and not re.search(r'^(password|refresh_token)$', grant_type)):  # noqa: E501
-            raise ValueError(r"Invalid value for `grant_type`, must be a follow pattern or equal to indicated pattern")  # noqa: E501
+            raise ValueError(r"Invalid value for `grant_type`, must be a follow pattern or equal to `/^(password|refresh_token)$/`")  # noqa: E501
 
         self._grant_type = grant_type
 

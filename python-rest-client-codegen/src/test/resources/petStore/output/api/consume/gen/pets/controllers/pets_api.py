@@ -18,7 +18,7 @@ import re  # noqa: F401
 import six
 
 from api.consume.gen.pets.api_client import ApiClient
-from api.consume.gen.exceptions import (  # noqa: F401
+from api.consume.gen.pets.exceptions import (  # noqa: F401
     ApiTypeError,
     ApiValueError
 )

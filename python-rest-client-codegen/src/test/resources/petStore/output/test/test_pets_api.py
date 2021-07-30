@@ -14,16 +14,16 @@ from __future__ import absolute_import
 
 import unittest
 
-import api.consume.gen
-from pets.controllers.pets_api import PetsApi  # noqa: E501
-from api.consume.gen.rest import ApiException
+import api.consume.gen.pets
+from api.consume.gen.pets.controllers.pets_api import PetsApi  # noqa: E501
+from api.consume.gen.pets.rest import ApiException
 
 
 class TestPetsApi(unittest.TestCase):
     """PetsApi unit test stubs"""
 
     def setUp(self):
-        self.api = pets.controllers.pets_api.PetsApi()  # noqa: E501
+        self.api = api.consume.gen.pets.controllers.pets_api.PetsApi()  # noqa: E501
 
     def tearDown(self):
         pass
