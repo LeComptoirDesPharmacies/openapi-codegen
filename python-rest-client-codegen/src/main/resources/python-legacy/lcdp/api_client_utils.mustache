@@ -12,7 +12,7 @@ client = ApiClient(api_conf)
 {{/apis}}{{/apiInfo}}
 
 uris = { {{#apiInfo}}{{#apis}}{{#operations}}{{#operation}}
-    {{classname}}.{{operationId}}: {'uri': '{{{path}}}', 'method': '{{httpMethod}}'}{{^-last}}, {{/-last}}{{/operation}}{{/operations}}{{/apis}}{{/apiInfo}}
+    {{classname}}.{{operationId}}: {'uri': '{{{path}}}', 'method': '{{httpMethod}}'}{{^-last}}, {{/-last}}{{/operation}}{{/operations}}{{^-last}}, {{/-last}}{{/apis}}{{/apiInfo}}
 }
 
 def forward_auth(headers):
