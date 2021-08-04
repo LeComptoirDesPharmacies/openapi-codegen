@@ -2,6 +2,7 @@ from {{packageName}}.configuration import Configuration
 from {{packageName}}.configuration_builder import ConfigurationBuilder
 from {{packageName}}.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
+from six.moves.urllib.parse import quote
 {{#apiInfo}}{{#apis}}from {{apiPackage}}.{{classVarName}} import {{classname}}
 {{/apis}}{{/apiInfo}}
 
