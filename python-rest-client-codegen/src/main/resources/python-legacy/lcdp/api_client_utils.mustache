@@ -1,6 +1,7 @@
 from {{packageName}}.configuration import Configuration
 from {{packageName}}.configuration_builder import ConfigurationBuilder
 from {{packageName}}.api_client import ApiClient
+from six.moves.urllib.parse import urlencode
 {{#apiInfo}}{{#apis}}from {{apiPackage}}.{{classVarName}} import {{classname}}
 {{/apis}}{{/apiInfo}}
 
@@ -46,10 +47,12 @@ def create_auth_settings(scheme, value):
     {{/authMethods}}
     return None
 
-def generate_url(_host, resource_path, path_params, api_client=None, collection_formats=None):
+def generate_url(_host, resource_path, path_params, query_params, api_client=None, collection_formats=None):
     if not api_client:
         api_client = client
     config = api_client.configuration
+
+    url = ''
 
     # path parameters
     if path_params:
@@ -64,7 +67,16 @@ def generate_url(_host, resource_path, path_params, api_client=None, collection_
             )
     # request url
     if _host is None:
-        return api_client.configuration.host + resource_path
+        url = api_client.configuration.host + resource_path
     else:
         # use server/host defined in path or operation instead
-        return _host + resource_path
+        url = _host + resource_path
+
+    # query parameters
+    if query_params:
+        query_params = self.sanitize_for_serialization(query_params)
+        query_params = self.parameters_to_tuples(query_params,
+                                                 collection_formats)
+        url += '?' + urlencode(query_params)
+
+    return url
