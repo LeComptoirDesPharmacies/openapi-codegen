@@ -34,7 +34,6 @@ Temporary Items
 .idea
 *.iml
 out
-gen
 ### Java template
 # Compiled class file
 *.class
@@ -74,3 +73,14 @@ stats.json
 npm-debug.log
 .vscode
 jsconfig.json
+
+### Python template
+# Compiled class file
+*.pyc
+
+# Package Files #
+*.eggs
+*.egg
+*.egg-info
+*.whl
+

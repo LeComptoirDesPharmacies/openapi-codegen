@@ -1,9 +1,21 @@
 package fr.lcdp.codegen;
 
+import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.*;
-import org.openapitools.codegen.languages.PythonClientCodegen;
+import org.openapitools.codegen.languages.PythonLegacyClientCodegen;
 
-public class PythonRestClientCodegen extends PythonClientCodegen {
+import java.io.File;
+import java.util.Objects;
+
+/**
+ * Important note : You should use org.openapitools.codegen.languages.PythonClientCodegen
+ * when #6569 will be merged again in python codegen. (See : https://github.com/OpenAPITools/openapi-generator/issues/9993#issuecomment-884802472)
+ */
+public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
+
+    public static final String API_DOC_PATH= "apiDocPath";
+    public static final String MODEL_DOC_PATH= "modelDocPath";
+
     /**
      * Constructor
      */
@@ -40,42 +52,68 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         return "Generates a python-lcdp-client.";
     }
 
+    public void preProcessOpts() {
+        // Doc package
+        if (!this.additionalProperties.containsKey(API_DOC_PATH)) {
+            this.additionalProperties.put(API_DOC_PATH, "/docs");
+        }
+        this.apiDocPath = this.additionalProperties.get(API_DOC_PATH).toString();
+
+        if (!this.additionalProperties.containsKey(MODEL_DOC_PATH)) {
+            this.additionalProperties.put(MODEL_DOC_PATH, "/docs");
+        }
+        this.modelDocPath = this.additionalProperties.get(MODEL_DOC_PATH).toString();
+    }
+
     @Override
     public void processOpts() {
+        this.preProcessOpts();
+
         super.processOpts();
-        // Remove API test templates
-        this.modelTemplateFiles.clear();
-        this.modelTestTemplateFiles.clear();
+
         // remove unused files
-        this.removeSupportingFile("model.mustache");
-        this.removeSupportingFile("model_test.mustache");
-        this.removeSupportingFile("__init__model.mustache");
-        this.removeSupportingFile("gitignore.mustache");
-        this.removeSupportingFile("git_push.sh.mustache");
         this.removeSupportingFile("gitlab-ci.mustache");
-        this.removeSupportingFile("tox.mustache");
-        this.removeSupportingFile("travis.mustache");
-        // Change api_client.mustache file
-        this.removeSupportingFile("api_client.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", packagePath(), "api_client.py"));
-        // Change rest.mustache file
-        this.removeSupportingFile("rest.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/rest.mustache", packagePath(), "rest.py"));
-        //Change api file
-        this.apiTemplateFiles.remove("api.mustache");
-        this.apiTemplateFiles.put("lcdp/api.mustache", ".py");
-        // Change __init__package.mustache file
-        this.removeSupportingFile("__init__package.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
-        // Change configuration.mustache
+
+        this.removeSupportingFile("README_onlypackage.mustache");
+
+        // move configuration.mustache and add configuration builder
         this.removeSupportingFile("configuration.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/configuration.mustache", packagePath(), "configuration.py"));
+        this.supportingFiles.add(new SupportingFile("configuration.mustache", this.packagePath(), "configuration.py"));
+        this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", this.packagePath(), "configuration_builder.py"));
+
+        // api client utils
+        supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
+
+        // Fix init.py
+        this.removeSupportingFile("__init__model.mustache");
+        supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
+        this.removeSupportingFile("__init__api.mustache");
+        this.supportingFiles.add(new SupportingFile("__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
+
+        // Hotfix :
+        this.additionalProperties.put("apiPackage", this.apiPackage);
     }
 
     private void removeSupportingFile(String templateName)
     {
         supportingFiles.removeIf(supportingFile -> {
-            return supportingFile.templateFile.equals(templateName);
+            return supportingFile.getTemplateFile().equals(templateName);
         });
+    }
+
+    private static String packageToPath(String pkg) {
+        return pkg.replace(".", File.separator);
+    }
+
+    @Override
+    public String toRegularExpression(String pattern) {
+        pattern = super.toRegularExpression(pattern);
+
+        if (StringUtils.isEmpty(pattern)) {
+            return pattern;
+        } else {
+            // Default method to not replace '"' with '\"' which is required for ECMA 262 -> Python
+            return pattern.replaceAll("\"", "\\\\\"");
+        }
     }
 }
