@@ -2,15 +2,17 @@ from openapi_client.configuration import Configuration
 from openapi_client.configuration_builder import ConfigurationBuilder
 from openapi_client.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
+from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
 from openapi_client.api.auth_api import AuthApi
 
 
 
 class CustomApiClient(ApiClient):
-    
-    AUTHAPI_LOGIN_URI = {'uri': '/session', 'method': 'POST'}, 
-    AUTHAPI_LOGOUT_URI = {'uri': '/session/{sessionId}', 'method': 'DELETE'}
+    SERVICE_NAME = 'LCDP REST API'
+    # AuthApi
+    LOGIN_URI = {'uri': '/session', 'method': 'POST'}, 
+    LOGOUT_URI = {'uri': '/session/{sessionId}', 'method': 'DELETE'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)
@@ -40,7 +42,11 @@ class CustomApiClient(ApiClient):
         
         return None
 
-    def generate_url(self, _host, resource_path, path_params, query_params, collection_formats=None):
+    def build_url(self, request, resource_path, path_params, query_params, collection_formats=None):
+        host = self._get_host(request)
+        return self._generate_url(host, resource_path, path_params, query_params, collection_formats)
+
+    def _generate_url(self, _host, resource_path, path_params, query_params, collection_formats=None):
 
         formatted_query_params = ''
 
@@ -68,6 +74,17 @@ class CustomApiClient(ApiClient):
         else:
             # use server/host defined in path or operation instead
             return _host + resource_path + formatted_query_params
+
+    def _get_host(self, request):
+        hostname = request.host
+        scheme = "https" if request.is_secure else "http"
+
+        # Service mesh
+        if hostname == "localhost":
+            hostname = self.SERVICE_NAME
+            scheme = 'http'
+        return urlunsplit((scheme, hostname))
+
 
 api_conf_builder = ConfigurationBuilder()
 api_conf = api_conf_builder.build_configuration_from_upstream()

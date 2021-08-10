@@ -2,14 +2,16 @@ from {{packageName}}.configuration import Configuration
 from {{packageName}}.configuration_builder import ConfigurationBuilder
 from {{packageName}}.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
+from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
 {{#apiInfo}}{{#apis}}from {{apiPackage}}.{{classVarName}} import {{classname}}
 {{/apis}}{{/apiInfo}}
 
 
 class CustomApiClient(ApiClient):
-    {{#apiInfo}}{{#apis}}{{#operations}}{{#operation}}
-    {{#lambda.uppercase}}{{classname}}_{{operationId}}_URI{{/lambda.uppercase}} = {'uri': '{{{path}}}', 'method': '{{httpMethod}}'}{{^-last}}, {{/-last}}{{/operation}}{{/operations}}{{^-last}}, {{/-last}}{{/apis}}{{/apiInfo}}
+    SERVICE_NAME = '{{appName}}'
+    {{#apiInfo}}{{#apis}}# {{classname}}{{#operations}}{{#operation}}
+    {{#lambda.uppercase}}{{operationId}}_URI{{/lambda.uppercase}} = {'uri': '{{{path}}}', 'method': '{{httpMethod}}'}{{^-last}}, {{/-last}}{{/operation}}{{/operations}}{{^-last}}, {{/-last}}{{/apis}}{{/apiInfo}}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)
@@ -45,7 +47,11 @@ class CustomApiClient(ApiClient):
         {{/authMethods}}
         return None
 
-    def generate_url(self, _host, resource_path, path_params, query_params, collection_formats=None):
+    def build_url(self, request, resource_path, path_params, query_params, collection_formats=None):
+        host = self._get_host(request)
+        return self._generate_url(host, resource_path, path_params, query_params, collection_formats)
+
+    def _generate_url(self, _host, resource_path, path_params, query_params, collection_formats=None):
 
         formatted_query_params = ''
 
@@ -73,6 +79,17 @@ class CustomApiClient(ApiClient):
         else:
             # use server/host defined in path or operation instead
             return _host + resource_path + formatted_query_params
+
+    def _get_host(self, request):
+        hostname = request.host
+        scheme = "https" if request.is_secure else "http"
+
+        # Service mesh
+        if hostname == "localhost":
+            hostname = self.SERVICE_NAME
+            scheme = 'http'
+        return urlunsplit((scheme, hostname))
+
 
 api_conf_builder = ConfigurationBuilder()
 api_conf = api_conf_builder.build_configuration_from_upstream()
