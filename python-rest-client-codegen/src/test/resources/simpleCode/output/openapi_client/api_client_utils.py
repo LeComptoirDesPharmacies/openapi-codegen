@@ -11,6 +11,7 @@ from openapi_client.api.auth_api import AuthApi
 class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
     # AuthApi
+    
     LOGIN_URI = {'uri': '/session', 'method': 'POST'}, 
     LOGOUT_URI = {'uri': '/session/{sessionId}', 'method': 'DELETE'}
 
@@ -44,7 +45,7 @@ class CustomApiClient(ApiClient):
 
     def build_url(self, request, resource_path, path_params, query_params, collection_formats=None):
         host = self._get_host(request)
-        return self._generate_url(host, resource_path.uri, path_params, query_params, collection_formats)
+        return self._generate_url(host, resource_path['uri'], path_params, query_params, collection_formats)
 
     def _generate_url(self, _host, resource_path, path_params, query_params, collection_formats=None):
 
@@ -83,7 +84,7 @@ class CustomApiClient(ApiClient):
         if hostname == "localhost":
             hostname = self.SERVICE_NAME
             scheme = 'http'
-        return urlunsplit((scheme, hostname))
+        return urlunsplit((scheme, hostname, '', '', ''))
 
 
 api_conf_builder = ConfigurationBuilder()
