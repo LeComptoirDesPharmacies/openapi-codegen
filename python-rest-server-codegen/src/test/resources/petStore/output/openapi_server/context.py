@@ -13,15 +13,15 @@ def create_context():
         )
 
     # Return context according token
-    return Context(security_context, connexion.request.headers)
+    return Context(security_context, connexion.request)
 
 class Context:
-    def __init__(self, security_context, headers):
+    def __init__(self, security_context, request):
         self.security_context = security_context
-        self.headers = headers
+        self.request = request
 
-    def get_http_request_header(self):
-        return self.headers
+    def get_http_request(self):
+        return self.request
 
     def get_security_context(self):
         return self.security_context
