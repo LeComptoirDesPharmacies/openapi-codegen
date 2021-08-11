@@ -10,8 +10,8 @@ from api.consume.gen.auth.controllers.auth_api import AuthApi
 
 class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
-    # AuthApi
     
+    # AuthApi
     LOGIN_URI = {'uri': '/token', 'method': 'POST'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):

@@ -10,9 +10,9 @@ from openapi_client.api.auth_api import AuthApi
 
 class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
-    # AuthApi
     
-    LOGIN_URI = {'uri': '/session', 'method': 'POST'}, 
+    # AuthApi
+    LOGIN_URI = {'uri': '/session', 'method': 'POST'}
     LOGOUT_URI = {'uri': '/session/{sessionId}', 'method': 'DELETE'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):

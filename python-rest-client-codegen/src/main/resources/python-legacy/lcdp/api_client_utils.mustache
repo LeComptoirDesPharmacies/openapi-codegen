@@ -10,9 +10,9 @@ from six.moves.urllib.parse import quote
 
 class CustomApiClient(ApiClient):
     SERVICE_NAME = '{{appName}}'
-    {{#apiInfo}}{{#apis}}# {{classname}}
-    {{#operations}}{{#operation}}
-    {{#lambda.uppercase}}{{operationId}}_URI{{/lambda.uppercase}} = {'uri': '{{{path}}}', 'method': '{{httpMethod}}'}{{^-last}}, {{/-last}}{{/operation}}{{/operations}}{{/apis}}{{/apiInfo}}
+    {{#apiInfo}}{{#apis}}
+    # {{classname}}{{#operations}}{{#operation}}
+    {{#lambda.uppercase}}{{operationId}}_URI{{/lambda.uppercase}} = {'uri': '{{{path}}}', 'method': '{{httpMethod}}'}{{/operation}}{{/operations}}{{/apis}}{{/apiInfo}}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)
