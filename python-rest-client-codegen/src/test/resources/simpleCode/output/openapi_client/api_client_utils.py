@@ -44,7 +44,7 @@ class CustomApiClient(ApiClient):
 
     def build_url(self, request, resource_path, path_params, query_params, collection_formats=None):
         host = self._get_host(request)
-        return self._generate_url(host, resource_path, path_params, query_params, collection_formats)
+        return self._generate_url(host, resource_path.uri, path_params, query_params, collection_formats)
 
     def _generate_url(self, _host, resource_path, path_params, query_params, collection_formats=None):
 
