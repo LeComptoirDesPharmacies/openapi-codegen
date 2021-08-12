@@ -6,8 +6,9 @@ def create_context():
 
     security_context = None
     if token_info:
+        str_id = token_info.get('id', None)
         security_context = SecurityContext(
-            token_info.get('id', None),
+            int(str_id) if str_id else str_id,
             token_info.get('role', None),
             token_info.get('capabilities', None)
         )
