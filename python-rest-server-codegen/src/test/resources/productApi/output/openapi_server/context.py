@@ -6,22 +6,23 @@ def create_context():
 
     security_context = None
     if token_info:
+        str_id = token_info.get('id', None)
         security_context = SecurityContext(
-            token_info.get('id', None),
+            int(str_id) if str_id else str_id,
             token_info.get('role', None),
             token_info.get('capabilities', None)
         )
 
     # Return context according token
-    return Context(security_context, connexion.request.headers)
+    return Context(security_context, connexion.request)
 
 class Context:
-    def __init__(self, security_context, headers):
+    def __init__(self, security_context, request):
         self.security_context = security_context
-        self.headers = headers
+        self.request = request
 
-    def get_http_request_header(self):
-        return self.headers
+    def get_http_request(self):
+        return self.request
 
     def get_security_context(self):
         return self.security_context
