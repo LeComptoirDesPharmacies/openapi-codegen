@@ -253,63 +253,75 @@ export class {{classname}} extends BaseAPI {
         {{/isListContainer}}
         {{/formParams}}
         {{/hasFormParams}}
-        const response = await this.request({
-            path: `{{{path}}}`{{#pathParams}}.replace(`{${"{{baseName}}"}}`, encodeURIComponent(String(requestParameters.{{paramName}}))){{/pathParams}},
-            method: '{{httpMethod}}',
-            headers: headerParameters,
-            query: queryParameters,
-            {{#hasBodyParam}}
-            {{#bodyParam}}
-            {{#isContainer}}
-            body: requestParameters.{{paramName}}{{#isListContainer}}{{#items}}{{^isPrimitiveType}}.map({{datatype}}ToJSON){{/isPrimitiveType}}{{/items}}{{/isListContainer}},
-            {{/isContainer}}
-            {{^isContainer}}
-            {{^isPrimitiveType}}
-            body: {{dataType}}ToJSON(requestParameters.{{paramName}}),
-            {{/isPrimitiveType}}
-            {{#isPrimitiveType}}
-            body: requestParameters.{{paramName}} as any,
-            {{/isPrimitiveType}}
-            {{/isContainer}}
-            {{/bodyParam}}
-            {{/hasBodyParam}}
-            {{#hasFormParams}}
-            body: formParams,
-            {{/hasFormParams}}
-        });
+        try {
+            const response = await this.request({
+                path: `{{{path}}}`{{#pathParams}}.replace(`{${"{{baseName}}"}}`, encodeURIComponent(String(requestParameters.{{paramName}}))){{/pathParams}},
+                method: '{{httpMethod}}',
+                headers: headerParameters,
+                query: queryParameters,
+                {{#hasBodyParam}}
+                {{#bodyParam}}
+                {{#isContainer}}
+                body: requestParameters.{{paramName}}{{#isListContainer}}{{#items}}{{^isPrimitiveType}}.map({{datatype}}ToJSON){{/isPrimitiveType}}{{/items}}{{/isListContainer}},
+                {{/isContainer}}
+                {{^isContainer}}
+                {{^isPrimitiveType}}
+                body: {{dataType}}ToJSON(requestParameters.{{paramName}}),
+                {{/isPrimitiveType}}
+                {{#isPrimitiveType}}
+                body: requestParameters.{{paramName}} as any,
+                {{/isPrimitiveType}}
+                {{/isContainer}}
+                {{/bodyParam}}
+                {{/hasBodyParam}}
+                {{#hasFormParams}}
+                body: formParams,
+                {{/hasFormParams}}
+            });
 
-        {{#returnType}}
-        const contentType = response.headers.get("content-type");
-        if (contentType && contentType.indexOf("application/json") !== -1) {
-            {{#returnTypeIsPrimitive}}
-            {{#isMapContainer}}
-            return new JSONApiResponse<any>(response);
-            {{/isMapContainer}}
-            {{#isListContainer}}
-            return new JSONApiResponse<any>(response);
-            {{/isListContainer}}
-            {{#returnSimpleType}}
-            return new TextApiResponse(response) as any;
-            {{/returnSimpleType}}
-            {{/returnTypeIsPrimitive}}
-            {{^returnTypeIsPrimitive}}
-            {{#isListContainer}}
-            return new JSONApiResponse(response, (jsonValue) => jsonValue.map({{returnBaseType}}FromJSON));
-            {{/isListContainer}}
-            {{^isListContainer}}
-            return new JSONApiResponse(response, (jsonValue) => {{returnBaseType}}FromJSON(jsonValue));
-            {{/isListContainer}}
-            {{/returnTypeIsPrimitive}}
-        } else if (contentType && contentType.indexOf("text/plain") !== -1){
-            return new TextApiResponse(response) as any;
-        } else {
-            // TODO : Better handling of others application types
-            return new BlobWithMetaApiResponse(response);
-        };
-        {{/returnType}}
-        {{^returnType}}
-        return new VoidApiResponse(response);
-        {{/returnType}}
+            {{#returnType}}
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                {{#returnTypeIsPrimitive}}
+                {{#isMapContainer}}
+                return new JSONApiResponse<any>(response);
+                {{/isMapContainer}}
+                {{#isListContainer}}
+                return new JSONApiResponse<any>(response);
+                {{/isListContainer}}
+                {{#returnSimpleType}}
+                return new TextApiResponse(response) as any;
+                {{/returnSimpleType}}
+                {{/returnTypeIsPrimitive}}
+                {{^returnTypeIsPrimitive}}
+                {{#isListContainer}}
+                return new JSONApiResponse(response, (jsonValue) => jsonValue.map({{returnBaseType}}FromJSON));
+                {{/isListContainer}}
+                {{^isListContainer}}
+                return new JSONApiResponse(response, (jsonValue) => {{returnBaseType}}FromJSON(jsonValue));
+                {{/isListContainer}}
+                {{/returnTypeIsPrimitive}}
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new BlobWithMetaApiResponse(response);
+            }
+            {{/returnType}}
+            {{^returnType}}
+            return new VoidApiResponse(response);
+            {{/returnType}}
+        } catch (response) {
+            await response.text().then(err => {
+                try {
+                    throw new JSONApiResponse(response, JSON.parse(err));
+                } catch (e) {
+                    // If response body is not a valid JSON String
+                    // Build a custom error object from HTTP code/message
+                    throw new TextApiResponse(response);
+                }
+            });
+        }
     }
 
     /**
@@ -333,13 +345,17 @@ export class {{classname}} extends BaseAPI {
     {{/useSingleRequestParameter}}
     {{#useSingleRequestParameter}}
     async {{nickname}}({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request{{/allParams.0}}): Promise<{{#returnType}}{{{returnType}}}{{^isResponseFile}} | BlobWithMeta{{/isResponseFile}}{{/returnType}}{{^returnType}}void{{/returnType}}> {
-        {{#returnType}}
-        const response = await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
-        return await response.value();
-        {{/returnType}}
-        {{^returnType}}
-        await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
-        {{/returnType}}
+        try {
+            {{#returnType}}
+            const response = await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
+            return await response.value();
+            {{/returnType}}
+            {{^returnType}}
+            await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
+            {{/returnType}}
+        } catch (response) {
+            return await response.value();
+        }
     }
     {{/useSingleRequestParameter}}
 

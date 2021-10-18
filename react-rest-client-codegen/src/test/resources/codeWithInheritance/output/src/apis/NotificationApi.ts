@@ -59,30 +59,46 @@ export class NotificationApi extends BaseAPI {
             headerParameters['authorization'] = String(requestParameters.authorization);
         }
 
-        const response = await this.request({
-            path: `/notification`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        });
+        try {
+            const response = await this.request({
+                path: `/notification`,
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            });
 
-        const contentType = response.headers.get("content-type");
-        if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
-        } else if (contentType && contentType.indexOf("text/plain") !== -1){
-            return new TextApiResponse(response) as any;
-        } else {
-            // TODO : Better handling of others application types
-            return new BlobWithMetaApiResponse(response);
-        };
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                return new JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new BlobWithMetaApiResponse(response);
+            }
+        } catch (response) {
+            await response.text().then(err => {
+                try {
+                    throw new JSONApiResponse(response, JSON.parse(err));
+                } catch (e) {
+                    // If response body is not a valid JSON String
+                    // Build a custom error object from HTTP code/message
+                    throw new TextApiResponse(response);
+                }
+            });
+        }
     }
 
     /**
      * Request all notifications
      */
     async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending> | BlobWithMeta> {
-        const response = await this.getNotificationsRaw(requestParameters);
-        return await response.value();
+        try {
+            const response = await this.getNotificationsRaw(requestParameters);
+            return await response.value();
+        } catch (response) {
+            return await response.value();
+        }
     }
 
 }

@@ -49,21 +49,37 @@ export class PetsApi extends BaseAPI {
 
         const headerParameters: HTTPHeaders = {};
 
-        const response = await this.request({
-            path: `/pets`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        });
+        try {
+            const response = await this.request({
+                path: `/pets`,
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+            });
 
-        return new VoidApiResponse(response);
+            return new VoidApiResponse(response);
+        } catch (response) {
+            await response.text().then(err => {
+                try {
+                    throw new JSONApiResponse(response, JSON.parse(err));
+                } catch (e) {
+                    // If response body is not a valid JSON String
+                    // Build a custom error object from HTTP code/message
+                    throw new TextApiResponse(response);
+                }
+            });
+        }
     }
 
     /**
      * Create a pet
      */
     async createPets(): Promise<void> {
-        await this.createPetsRaw();
+        try {
+            await this.createPetsRaw();
+        } catch (response) {
+            return await response.value();
+        }
     }
 
     /**
@@ -78,30 +94,46 @@ export class PetsApi extends BaseAPI {
 
         const headerParameters: HTTPHeaders = {};
 
-        const response = await this.request({
-            path: `/pets`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        });
+        try {
+            const response = await this.request({
+                path: `/pets`,
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            });
 
-        const contentType = response.headers.get("content-type");
-        if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
-        } else if (contentType && contentType.indexOf("text/plain") !== -1){
-            return new TextApiResponse(response) as any;
-        } else {
-            // TODO : Better handling of others application types
-            return new BlobWithMetaApiResponse(response);
-        };
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                return new JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new BlobWithMetaApiResponse(response);
+            }
+        } catch (response) {
+            await response.text().then(err => {
+                try {
+                    throw new JSONApiResponse(response, JSON.parse(err));
+                } catch (e) {
+                    // If response body is not a valid JSON String
+                    // Build a custom error object from HTTP code/message
+                    throw new TextApiResponse(response);
+                }
+            });
+        }
     }
 
     /**
      * List all pets
      */
     async listPets(requestParameters: ListPetsRequest): Promise<Array<Pet> | BlobWithMeta> {
-        const response = await this.listPetsRaw(requestParameters);
-        return await response.value();
+        try {
+            const response = await this.listPetsRaw(requestParameters);
+            return await response.value();
+        } catch (response) {
+            return await response.value();
+        }
     }
 
     /**
@@ -116,30 +148,46 @@ export class PetsApi extends BaseAPI {
 
         const headerParameters: HTTPHeaders = {};
 
-        const response = await this.request({
-            path: `/pets/{petId}`.replace(`{${"petId"}}`, encodeURIComponent(String(requestParameters.petId))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        });
+        try {
+            const response = await this.request({
+                path: `/pets/{petId}`.replace(`{${"petId"}}`, encodeURIComponent(String(requestParameters.petId))),
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            });
 
-        const contentType = response.headers.get("content-type");
-        if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
-        } else if (contentType && contentType.indexOf("text/plain") !== -1){
-            return new TextApiResponse(response) as any;
-        } else {
-            // TODO : Better handling of others application types
-            return new BlobWithMetaApiResponse(response);
-        };
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                return new JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new BlobWithMetaApiResponse(response);
+            }
+        } catch (response) {
+            await response.text().then(err => {
+                try {
+                    throw new JSONApiResponse(response, JSON.parse(err));
+                } catch (e) {
+                    // If response body is not a valid JSON String
+                    // Build a custom error object from HTTP code/message
+                    throw new TextApiResponse(response);
+                }
+            });
+        }
     }
 
     /**
      * Info for a specific pet
      */
     async showPetById(requestParameters: ShowPetByIdRequest): Promise<Pet | BlobWithMeta> {
-        const response = await this.showPetByIdRaw(requestParameters);
-        return await response.value();
+        try {
+            const response = await this.showPetByIdRaw(requestParameters);
+            return await response.value();
+        } catch (response) {
+            return await response.value();
+        }
     }
 
 }
