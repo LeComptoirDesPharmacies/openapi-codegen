@@ -338,17 +338,13 @@ export class {{classname}} extends BaseAPI {
     {{/useSingleRequestParameter}}
     {{#useSingleRequestParameter}}
     async {{nickname}}({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request{{/allParams.0}}): Promise<{{#returnType}}{{{returnType}}}{{^isResponseFile}} | BlobWithMeta{{/isResponseFile}}{{/returnType}}{{^returnType}}void{{/returnType}}> {
-        try {
-            {{#returnType}}
-            const response = await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
-            return await response.value();
-            {{/returnType}}
-            {{^returnType}}
-            await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
-            {{/returnType}}
-        } catch (response) {
-            return response;
-        }
+        {{#returnType}}
+        const response = await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
+        return await response.value();
+        {{/returnType}}
+        {{^returnType}}
+        await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
+        {{/returnType}}
     }
     {{/useSingleRequestParameter}}
 

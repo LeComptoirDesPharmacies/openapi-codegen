@@ -84,12 +84,8 @@ export class AuthApi extends BaseAPI {
      * Create a new session
      */
     async login(requestParameters: LoginRequest): Promise<string | BlobWithMeta> {
-        try {
-            const response = await this.loginRaw(requestParameters);
-            return await response.value();
-        } catch (response) {
-            return response;
-        }
+        const response = await this.loginRaw(requestParameters);
+        return await response.value();
     }
 
     /**
@@ -127,11 +123,7 @@ export class AuthApi extends BaseAPI {
      * Delete an existing session
      */
     async logout(requestParameters: LogoutRequest): Promise<void> {
-        try {
-            await this.logoutRaw(requestParameters);
-        } catch (response) {
-            return response;
-        }
+        await this.logoutRaw(requestParameters);
     }
 
 }

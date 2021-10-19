@@ -86,12 +86,8 @@ export class NotificationApi extends BaseAPI {
      * Request all notifications
      */
     async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending> | BlobWithMeta> {
-        try {
-            const response = await this.getNotificationsRaw(requestParameters);
-            return await response.value();
-        } catch (response) {
-            return response;
-        }
+        const response = await this.getNotificationsRaw(requestParameters);
+        return await response.value();
     }
 
 }

@@ -68,11 +68,7 @@ export class PetsApi extends BaseAPI {
      * Create a pet
      */
     async createPets(): Promise<void> {
-        try {
-            await this.createPetsRaw();
-        } catch (response) {
-            return response;
-        }
+        await this.createPetsRaw();
     }
 
     /**
@@ -114,12 +110,8 @@ export class PetsApi extends BaseAPI {
      * List all pets
      */
     async listPets(requestParameters: ListPetsRequest): Promise<Array<Pet> | BlobWithMeta> {
-        try {
-            const response = await this.listPetsRaw(requestParameters);
-            return await response.value();
-        } catch (response) {
-            return response;
-        }
+        const response = await this.listPetsRaw(requestParameters);
+        return await response.value();
     }
 
     /**
@@ -161,12 +153,8 @@ export class PetsApi extends BaseAPI {
      * Info for a specific pet
      */
     async showPetById(requestParameters: ShowPetByIdRequest): Promise<Pet | BlobWithMeta> {
-        try {
-            const response = await this.showPetByIdRaw(requestParameters);
-            return await response.value();
-        } catch (response) {
-            return response;
-        }
+        const response = await this.showPetByIdRaw(requestParameters);
+        return await response.value();
     }
 
 }
