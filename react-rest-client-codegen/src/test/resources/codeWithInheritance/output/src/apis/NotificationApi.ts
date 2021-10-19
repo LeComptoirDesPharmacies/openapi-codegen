@@ -77,15 +77,18 @@ export class NotificationApi extends BaseAPI {
                 return new BlobWithMetaApiResponse(response);
             }
         } catch (response) {
-            await response.text().then(err => {
-                try {
-                    throw new JSONApiResponse(response, JSON.parse(err));
-                } catch (e) {
-                    // If response body is not a valid JSON String
-                    // Build a custom error object from HTTP code/message
-                    throw new TextApiResponse(response);
-                }
-            });
+            console.debug(response);
+            const contentType = response?.headers?.get("content-type");
+            if(!contentType){
+                throw response;
+            } else if (contentType && contentType.indexOf("application/json") !== -1) {
+                throw new JSONApiResponse(response, (jsonValue) => JSON.parse(jsonValue));
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                throw new TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                throw new BlobWithMetaApiResponse(response);
+            }
         }
     }
 
