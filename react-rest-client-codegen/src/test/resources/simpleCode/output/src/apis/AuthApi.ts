@@ -76,17 +76,7 @@ export class AuthApi extends BaseAPI {
             }
         } catch (response) {
             console.debug(response);
-            const contentType = response?.headers?.get("content-type");
-            if(!contentType){
-                throw response;
-            } else if (contentType && contentType.indexOf("application/json") !== -1) {
-                throw new JSONApiResponse(response, (jsonValue) => JSON.parse(jsonValue));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                throw new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                throw new BlobWithMetaApiResponse(response);
-            }
+            throw response;
         }
     }
 
@@ -98,7 +88,7 @@ export class AuthApi extends BaseAPI {
             const response = await this.loginRaw(requestParameters);
             return await response.value();
         } catch (response) {
-            return await response.value();
+            return response;
         }
     }
 
@@ -129,7 +119,7 @@ export class AuthApi extends BaseAPI {
             return new VoidApiResponse(response);
         } catch (response) {
             console.debug(response);
-            throw new VoidApiResponse(response);
+            throw response;
         }
     }
 
@@ -140,7 +130,7 @@ export class AuthApi extends BaseAPI {
         try {
             await this.logoutRaw(requestParameters);
         } catch (response) {
-            return await response.value();
+            return response;
         }
     }
 

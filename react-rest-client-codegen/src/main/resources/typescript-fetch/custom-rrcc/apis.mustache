@@ -313,22 +313,7 @@ export class {{classname}} extends BaseAPI {
             {{/returnType}}
         } catch (response) {
             console.debug(response);
-        {{#returnType}}
-            const contentType = response?.headers?.get("content-type");
-            if(!contentType){
-                throw response;
-            } else if (contentType && contentType.indexOf("application/json") !== -1) {
-                throw new JSONApiResponse(response, (jsonValue) => JSON.parse(jsonValue));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                throw new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                throw new BlobWithMetaApiResponse(response);
-            }
-        {{/returnType}}
-        {{^returnType}}
-            throw new VoidApiResponse(response);
-        {{/returnType}}
+            throw response;
         }
     }
 
@@ -362,7 +347,7 @@ export class {{classname}} extends BaseAPI {
             await this.{{nickname}}Raw({{#allParams.0}}requestParameters{{/allParams.0}});
             {{/returnType}}
         } catch (response) {
-            return await response.value();
+            return response;
         }
     }
     {{/useSingleRequestParameter}}
