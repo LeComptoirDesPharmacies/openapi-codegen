@@ -56,23 +56,28 @@ export class AuthApi extends BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
-        const response = await this.request({
-            path: `/session`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CredentialToJSON(requestParameters.credential),
-        });
+        try {
+            const response = await this.request({
+                path: `/session`,
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: CredentialToJSON(requestParameters.credential),
+            });
 
-        const contentType = response.headers.get("content-type");
-        if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new TextApiResponse(response) as any;
-        } else if (contentType && contentType.indexOf("text/plain") !== -1){
-            return new TextApiResponse(response) as any;
-        } else {
-            // TODO : Better handling of others application types
-            return new BlobWithMetaApiResponse(response);
-        };
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                return new TextApiResponse(response) as any;
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new BlobWithMetaApiResponse(response);
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**
@@ -99,14 +104,19 @@ export class AuthApi extends BaseAPI {
             headerParameters['authorization'] = String(requestParameters.authorization);
         }
 
-        const response = await this.request({
-            path: `/session/{sessionId}`.replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters.sessionId))),
-            method: 'DELETE',
-            headers: headerParameters,
-            query: queryParameters,
-        });
+        try {
+            const response = await this.request({
+                path: `/session/{sessionId}`.replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters.sessionId))),
+                method: 'DELETE',
+                headers: headerParameters,
+                query: queryParameters,
+            });
 
-        return new VoidApiResponse(response);
+            return new VoidApiResponse(response);
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

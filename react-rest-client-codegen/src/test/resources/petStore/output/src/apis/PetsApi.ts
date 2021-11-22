@@ -49,14 +49,19 @@ export class PetsApi extends BaseAPI {
 
         const headerParameters: HTTPHeaders = {};
 
-        const response = await this.request({
-            path: `/pets`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        });
+        try {
+            const response = await this.request({
+                path: `/pets`,
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+            });
 
-        return new VoidApiResponse(response);
+            return new VoidApiResponse(response);
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**
@@ -78,22 +83,27 @@ export class PetsApi extends BaseAPI {
 
         const headerParameters: HTTPHeaders = {};
 
-        const response = await this.request({
-            path: `/pets`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        });
+        try {
+            const response = await this.request({
+                path: `/pets`,
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            });
 
-        const contentType = response.headers.get("content-type");
-        if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
-        } else if (contentType && contentType.indexOf("text/plain") !== -1){
-            return new TextApiResponse(response) as any;
-        } else {
-            // TODO : Better handling of others application types
-            return new BlobWithMetaApiResponse(response);
-        };
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                return new JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new BlobWithMetaApiResponse(response);
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**
@@ -116,22 +126,27 @@ export class PetsApi extends BaseAPI {
 
         const headerParameters: HTTPHeaders = {};
 
-        const response = await this.request({
-            path: `/pets/{petId}`.replace(`{${"petId"}}`, encodeURIComponent(String(requestParameters.petId))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        });
+        try {
+            const response = await this.request({
+                path: `/pets/{petId}`.replace(`{${"petId"}}`, encodeURIComponent(String(requestParameters.petId))),
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            });
 
-        const contentType = response.headers.get("content-type");
-        if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
-        } else if (contentType && contentType.indexOf("text/plain") !== -1){
-            return new TextApiResponse(response) as any;
-        } else {
-            // TODO : Better handling of others application types
-            return new BlobWithMetaApiResponse(response);
-        };
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                return new JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new BlobWithMetaApiResponse(response);
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

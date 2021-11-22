@@ -59,22 +59,27 @@ export class NotificationApi extends BaseAPI {
             headerParameters['authorization'] = String(requestParameters.authorization);
         }
 
-        const response = await this.request({
-            path: `/notification`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        });
+        try {
+            const response = await this.request({
+                path: `/notification`,
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            });
 
-        const contentType = response.headers.get("content-type");
-        if (contentType && contentType.indexOf("application/json") !== -1) {
-            return new JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
-        } else if (contentType && contentType.indexOf("text/plain") !== -1){
-            return new TextApiResponse(response) as any;
-        } else {
-            // TODO : Better handling of others application types
-            return new BlobWithMetaApiResponse(response);
-        };
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                return new JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new BlobWithMetaApiResponse(response);
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**
