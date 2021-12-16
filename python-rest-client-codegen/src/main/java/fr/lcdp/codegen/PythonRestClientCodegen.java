@@ -78,7 +78,7 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
         // move configuration.mustache and add configuration builder
         this.removeSupportingFile("configuration.mustache");
-        this.supportingFiles.add(new SupportingFile("configuration.mustache", this.packagePath(), "configuration.py"));
+        this.supportingFiles.add(new SupportingFile("lcdp/configuration.mustache", this.packagePath(), "configuration.py"));
         this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", this.packagePath(), "configuration_builder.py"));
 
         // api client utils
