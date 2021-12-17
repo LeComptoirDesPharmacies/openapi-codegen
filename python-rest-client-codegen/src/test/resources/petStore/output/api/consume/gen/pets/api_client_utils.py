@@ -69,11 +69,11 @@ class CustomApiClient(ApiClient):
         return urlunsplit((scheme, hostname, '', '', ''))
 
 
-def create_api_client(api_cls, configurations=None, client_settings=None):
+
+    def create_pets_api(configurations=None, client_settings=None):
     """
         Create client with configuration
 
-        :param api_cls: Api Class to instance
         :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
         :param client_settings: Dict of desired api client settings see ApiClient class
 
@@ -88,4 +88,5 @@ def create_api_client(api_cls, configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return api_cls(CustomApiClient(configuration=conf, **custom_client_settings))
+    return PetsApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
