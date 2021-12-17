@@ -88,7 +88,7 @@ class CustomApiClient(ApiClient):
 
 
 
-    def create_auth_api(configurations=None, client_settings=None):
+def create_auth_api(configurations=None, client_settings=None):
     """
         Create client with configuration
 
