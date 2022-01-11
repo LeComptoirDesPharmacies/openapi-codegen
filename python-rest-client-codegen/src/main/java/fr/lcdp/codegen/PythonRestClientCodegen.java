@@ -2,16 +2,11 @@ package fr.lcdp.codegen;
 
 import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.*;
-import org.openapitools.codegen.languages.PythonLegacyClientCodegen;
+import org.openapitools.codegen.languages.PythonClientCodegen;
 
 import java.io.File;
-import java.util.Objects;
 
-/**
- * Important note : You should use org.openapitools.codegen.languages.PythonClientCodegen
- * when #6569 will be merged again in python codegen. (See : https://github.com/OpenAPITools/openapi-generator/issues/9993#issuecomment-884802472)
- */
-public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
+public class PythonRestClientCodegen extends PythonClientCodegen {
 
     public static final String API_DOC_PATH= "apiDocPath";
     public static final String MODEL_DOC_PATH= "modelDocPath";
@@ -76,22 +71,17 @@ public class PythonRestClientCodegen extends PythonLegacyClientCodegen {
 
         this.removeSupportingFile("README_onlypackage.mustache");
 
+        this.apiTemplateFiles.remove("api.mustache");
+        this.apiTemplateFiles.put("lcdp/api.mustache", ".py");
+
+        this.removeSupportingFile("api_client.mustache");
+        this.supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", this.packagePath(), "api_client.py"));
+
         // move configuration.mustache and add configuration builder
-        this.removeSupportingFile("configuration.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/configuration.mustache", this.packagePath(), "configuration.py"));
         this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", this.packagePath(), "configuration_builder.py"));
 
         // api client utils
         supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
-
-        // Fix init.py
-        this.removeSupportingFile("__init__model.mustache");
-        supportingFiles.add(new SupportingFile("__init__model.mustache", packageToPath(this.modelPackage), "__init__.py"));
-        this.removeSupportingFile("__init__api.mustache");
-        this.supportingFiles.add(new SupportingFile("__init__api.mustache", packageToPath(this.apiPackage), "__init__.py"));
-
-        // Hotfix :
-        this.additionalProperties.put("apiPackage", this.apiPackage);
     }
 
     private void removeSupportingFile(String templateName)

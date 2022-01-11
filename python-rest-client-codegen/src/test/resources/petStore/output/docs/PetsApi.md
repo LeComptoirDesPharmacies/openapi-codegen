@@ -16,11 +16,12 @@ Create a pet
 
 ### Example
 
+
 ```python
-from __future__ import print_function
 import time
 import api.consume.gen.pets
-from api.consume.gen.pets.rest import ApiException
+from controllers import pets_api
+from api.consume.gen.pets.model.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to http://petstore.swagger.io/v1
 # See configuration.py for a list of all supported configuration parameters.
@@ -32,14 +33,16 @@ configuration = api.consume.gen.pets.Configuration(
 # Enter a context with an instance of the API client
 with api.consume.gen.pets.ApiClient() as api_client:
     # Create an instance of the API class
-    api_instance = api.consume.gen.pets.PetsApi(api_client)
-    
+    api_instance = pets_api.PetsApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
     try:
         # Create a pet
         api_instance.create_pets()
-    except ApiException as e:
+    except api.consume.gen.pets.ApiException as e:
         print("Exception when calling PetsApi->create_pets: %s\n" % e)
 ```
+
 
 ### Parameters
 This endpoint does not need any parameter.
@@ -57,7 +60,9 @@ No authorization required
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+
 ### HTTP response details
+
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Null response |  -  |
@@ -66,17 +71,19 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_pets**
-> list[Pet] list_pets(limit=limit)
+> Pets list_pets()
 
 List all pets
 
 ### Example
 
+
 ```python
-from __future__ import print_function
 import time
 import api.consume.gen.pets
-from api.consume.gen.pets.rest import ApiException
+from controllers import pets_api
+from api.consume.gen.pets.model.pets import Pets
+from api.consume.gen.pets.model.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to http://petstore.swagger.io/v1
 # See configuration.py for a list of all supported configuration parameters.
@@ -88,26 +95,29 @@ configuration = api.consume.gen.pets.Configuration(
 # Enter a context with an instance of the API client
 with api.consume.gen.pets.ApiClient() as api_client:
     # Create an instance of the API class
-    api_instance = api.consume.gen.pets.PetsApi(api_client)
-    limit = 56 # int | How many items to return at one time (max 100) (optional)
+    api_instance = pets_api.PetsApi(api_client)
+    limit = 1 # int | How many items to return at one time (max 100) (optional)
 
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # List all pets
         api_response = api_instance.list_pets(limit=limit)
         pprint(api_response)
-    except ApiException as e:
+    except api.consume.gen.pets.ApiException as e:
         print("Exception when calling PetsApi->list_pets: %s\n" % e)
 ```
+
 
 ### Parameters
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**| How many items to return at one time (max 100) | [optional] 
+ **limit** | **int**| How many items to return at one time (max 100) | [optional]
 
 ### Return type
 
-[**list[Pet]**](Pet.md)
+[**Pets**](Pets.md)
 
 ### Authorization
 
@@ -118,7 +128,9 @@ No authorization required
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+
 ### HTTP response details
+
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | A paged array of pets |  * x-next - A link to the next page of responses <br>  |
@@ -133,11 +145,13 @@ Info for a specific pet
 
 ### Example
 
+
 ```python
-from __future__ import print_function
 import time
 import api.consume.gen.pets
-from api.consume.gen.pets.rest import ApiException
+from controllers import pets_api
+from api.consume.gen.pets.model.pet import Pet
+from api.consume.gen.pets.model.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to http://petstore.swagger.io/v1
 # See configuration.py for a list of all supported configuration parameters.
@@ -149,22 +163,24 @@ configuration = api.consume.gen.pets.Configuration(
 # Enter a context with an instance of the API client
 with api.consume.gen.pets.ApiClient() as api_client:
     # Create an instance of the API class
-    api_instance = api.consume.gen.pets.PetsApi(api_client)
-    pet_id = 'pet_id_example' # str | The id of the pet to retrieve
+    api_instance = pets_api.PetsApi(api_client)
+    pet_id = "petId_example" # str | The id of the pet to retrieve
 
+    # example passing only required values which don't have defaults set
     try:
         # Info for a specific pet
         api_response = api_instance.show_pet_by_id(pet_id)
         pprint(api_response)
-    except ApiException as e:
+    except api.consume.gen.pets.ApiException as e:
         print("Exception when calling PetsApi->show_pet_by_id: %s\n" % e)
 ```
+
 
 ### Parameters
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **pet_id** | **str**| The id of the pet to retrieve | 
+ **pet_id** | **str**| The id of the pet to retrieve |
 
 ### Return type
 
@@ -179,7 +195,9 @@ No authorization required
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+
 ### HTTP response details
+
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Expected response to a valid request |  -  |

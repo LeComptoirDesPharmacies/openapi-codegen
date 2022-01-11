@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     LCDP REST API
 
@@ -11,14 +9,16 @@
 """
 
 
-from __future__ import absolute_import
-
+import sys
 import unittest
-import datetime
 
 import api.consume.gen.auth
-from api.consume.gen.auth.models.refresh_session_credential import RefreshSessionCredential  # noqa: E501
-from api.consume.gen.auth.rest import ApiException
+from api.consume.gen.auth.model.authentication_credential import AuthenticationCredential
+from api.consume.gen.auth.model.refresh_session_credential_all_of import RefreshSessionCredentialAllOf
+globals()['AuthenticationCredential'] = AuthenticationCredential
+globals()['RefreshSessionCredentialAllOf'] = RefreshSessionCredentialAllOf
+from api.consume.gen.auth.model.refresh_session_credential import RefreshSessionCredential
+
 
 class TestRefreshSessionCredential(unittest.TestCase):
     """RefreshSessionCredential unit test stubs"""
@@ -31,8 +31,10 @@ class TestRefreshSessionCredential(unittest.TestCase):
 
     def testRefreshSessionCredential(self):
         """Test RefreshSessionCredential"""
-        # inst_req_only = self.make_instance(include_optional=False)
-        # inst_req_and_optional = self.make_instance(include_optional=True)
+        # FIXME: construct object with mandatory attributes with example values
+        # model = RefreshSessionCredential()  # noqa: E501
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

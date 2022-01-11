@@ -1,5 +1,3 @@
-# coding: utf-8
-
 # flake8: noqa
 
 """
@@ -13,27 +11,18 @@
 """
 
 
-from __future__ import absolute_import
-
 __version__ = "1.0.0"
-
-# import apis into sdk package
-from api.consume.gen.auth.controllers.auth_api import AuthApi
 
 # import ApiClient
 from api.consume.gen.auth.api_client import ApiClient
+
+# import Configuration
 from api.consume.gen.auth.configuration import Configuration
+
+# import exceptions
 from api.consume.gen.auth.exceptions import OpenApiException
+from api.consume.gen.auth.exceptions import ApiAttributeError
 from api.consume.gen.auth.exceptions import ApiTypeError
 from api.consume.gen.auth.exceptions import ApiValueError
 from api.consume.gen.auth.exceptions import ApiKeyError
-from api.consume.gen.auth.exceptions import ApiAttributeError
 from api.consume.gen.auth.exceptions import ApiException
-# import models into sdk package
-from api.consume.gen.auth.models.any_authentication_credential import AnyAuthenticationCredential
-from api.consume.gen.auth.models.authentication_credential import AuthenticationCredential
-from api.consume.gen.auth.models.login_credential import LoginCredential
-from api.consume.gen.auth.models.login_credential_all_of import LoginCredentialAllOf
-from api.consume.gen.auth.models.refresh_session_credential import RefreshSessionCredential
-from api.consume.gen.auth.models.refresh_session_credential_all_of import RefreshSessionCredentialAllOf
-

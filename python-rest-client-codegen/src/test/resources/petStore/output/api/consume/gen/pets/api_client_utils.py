@@ -4,7 +4,7 @@ from api.consume.gen.pets.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
-from api.consume.gen.pets.controllers.pets_api import PetsApi
+from controllers.pets_api import PetsApi
 
 
 

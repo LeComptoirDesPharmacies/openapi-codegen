@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Swagger Petstore
 
@@ -10,14 +8,12 @@
 """
 
 
-from __future__ import absolute_import
-
+import sys
 import unittest
-import datetime
 
 import api.consume.gen.pets
-from api.consume.gen.pets.models.pet import Pet  # noqa: E501
-from api.consume.gen.pets.rest import ApiException
+from api.consume.gen.pets.model.pet import Pet
+
 
 class TestPet(unittest.TestCase):
     """Pet unit test stubs"""
@@ -28,28 +24,12 @@ class TestPet(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional):
-        """Test Pet
-            include_option is a boolean, when False only required
-            params are included, when True both required and
-            optional params are included """
-        # model = api.consume.gen.pets.models.pet.Pet()  # noqa: E501
-        if include_optional :
-            return Pet(
-                id = 56, 
-                name = '', 
-                tag = ''
-            )
-        else :
-            return Pet(
-                id = 56,
-                name = '',
-        )
-
     def testPet(self):
         """Test Pet"""
-        inst_req_only = self.make_instance(include_optional=False)
-        inst_req_and_optional = self.make_instance(include_optional=True)
+        # FIXME: construct object with mandatory attributes with example values
+        # model = Pet()  # noqa: E501
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

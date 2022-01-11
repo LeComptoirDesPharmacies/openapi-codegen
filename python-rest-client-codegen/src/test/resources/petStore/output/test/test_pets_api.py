@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Swagger Petstore
 
@@ -10,20 +8,17 @@
 """
 
 
-from __future__ import absolute_import
-
 import unittest
 
 import api.consume.gen.pets
-from api.consume.gen.pets.controllers.pets_api import PetsApi  # noqa: E501
-from api.consume.gen.pets.rest import ApiException
+from controllers.pets_api import PetsApi  # noqa: E501
 
 
 class TestPetsApi(unittest.TestCase):
     """PetsApi unit test stubs"""
 
     def setUp(self):
-        self.api = api.consume.gen.pets.controllers.pets_api.PetsApi()  # noqa: E501
+        self.api = PetsApi()  # noqa: E501
 
     def tearDown(self):
         pass
