@@ -108,3 +108,4 @@ def create_auth_api(configurations=None, client_settings=None):
 
     return AuthApi(CustomApiClient(configuration=conf, **custom_client_settings))
 
+

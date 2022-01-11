@@ -90,3 +90,4 @@ def create_pets_api(configurations=None, client_settings=None):
 
     return PetsApi(CustomApiClient(configuration=conf, **custom_client_settings))
 
+
