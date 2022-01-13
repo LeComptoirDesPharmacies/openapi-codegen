@@ -32,7 +32,7 @@ class CustomApiClient(ApiClient):
     def create_auth_settings(self, scheme, value):
         if 'apiKeyAuth' == scheme:
           conf = Configuration()
-          conf.api_key['x-recaptcha-token'] = value
+          conf.api_key['apiKeyAuth'] = value
           return conf.auth_settings()['apiKeyAuth']
         
         

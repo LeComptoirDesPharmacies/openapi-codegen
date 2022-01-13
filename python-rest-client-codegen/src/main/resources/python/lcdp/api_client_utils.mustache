@@ -36,7 +36,7 @@ class CustomApiClient(ApiClient):
         {{#isApiKey}}
         if '{{name}}' == scheme:
           conf = Configuration()
-          conf.api_key['{{keyParamName}}'] = value
+          conf.api_key['{{name}}'] = value
           return conf.auth_settings()['{{name}}']
         {{/isApiKey}}
         {{#isBasic}}{{#isBasicBearer}}
