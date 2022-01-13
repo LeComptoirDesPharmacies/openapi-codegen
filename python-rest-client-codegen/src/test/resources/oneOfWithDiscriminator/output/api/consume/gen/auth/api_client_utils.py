@@ -4,7 +4,7 @@ from api.consume.gen.auth.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
-from controllers.auth_api import AuthApi
+from api.consume.gen.auth.auth_api import AuthApi
 
 
 
