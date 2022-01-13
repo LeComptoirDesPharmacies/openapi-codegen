@@ -4,7 +4,7 @@ from openapi_client.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
-from openapi_client.auth_api import AuthApi
+from openapi_client.openapi_client.api.auth_api import AuthApi
 
 
 
