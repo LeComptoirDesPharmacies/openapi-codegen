@@ -92,8 +92,15 @@ components:
           format: int64
         name:
           type: string
+        gender:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Gender"
         tag:
           type: string
+    Gender:
+      type: string
+      enum: ["MALE", "FEMALE"]
     Pets:
       type: array
       items:

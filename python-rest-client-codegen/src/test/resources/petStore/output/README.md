@@ -87,6 +87,7 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [Error](/docsError.md)
+ - [Gender](/docsGender.md)
  - [Pet](/docsPet.md)
  - [Pets](/docsPets.md)
 

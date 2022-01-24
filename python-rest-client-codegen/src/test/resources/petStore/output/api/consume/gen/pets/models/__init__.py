@@ -10,5 +10,6 @@
 # sys.setrecursionlimit(n)
 
 from api.consume.gen.pets.model.error import Error
+from api.consume.gen.pets.model.gender import Gender
 from api.consume.gen.pets.model.pet import Pet
 from api.consume.gen.pets.model.pets import Pets

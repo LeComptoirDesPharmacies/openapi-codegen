@@ -83,6 +83,7 @@ class Pet(ModelNormal):
         return {
             'id': (int,),  # noqa: E501
             'name': (str,),  # noqa: E501
+            'gender': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'tag': (str,),  # noqa: E501
         }
 
@@ -94,6 +95,7 @@ class Pet(ModelNormal):
     attribute_map = {
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
+        'gender': 'gender',  # noqa: E501
         'tag': 'tag',  # noqa: E501
     }
 
@@ -142,6 +144,7 @@ class Pet(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            gender (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             tag (str): [optional]  # noqa: E501
         """
 
@@ -230,6 +233,7 @@ class Pet(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            gender (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             tag (str): [optional]  # noqa: E501
         """
 
