@@ -10,6 +10,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Map;
+
+import static org.openapitools.codegen.utils.OnceLogger.once;
 
 public class PythonRestClientCodegen extends PythonClientCodegen {
 
@@ -98,79 +101,77 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         });
     }
 
-    /**
-     * Return a string representation of the Python types for the specified OAS schema.
-     * Primitive types in the OAS specification are implemented in Python using the corresponding
-     * Python primitive types.
-     * Composed types (e.g. allAll, oneOf, anyOf) are represented in Python using list of types.
-     * <p>
-     * The caller should set the prefix and suffix arguments to empty string, except when
-     * getTypeString invokes itself recursively. A non-empty prefix/suffix may be specified
-     * to wrap the return value in a python dict, list or tuple.
-     * <p>
-     * Examples:
-     * - "bool, date, float"  The data must be a bool, date or float.
-     * - "[bool, date]"       The data must be an array, and the array items must be a bool or date.
-     *
-     * @param p                    The OAS schema.
-     * @param prefix               prepended to the returned value.
-     * @param suffix               appended to the returned value.
-     * @param referencedModelNames a list of models that are being referenced while generating the types,
-     *                             may be used to generate imports.
-     * @return a comma-separated string representation of the Python types
-     */
-    private String getTypeString(Schema p, String prefix, String suffix, List<String> referencedModelNames) {
-        String fullSuffix = suffix;
-        if (")".equals(suffix)) {
-            fullSuffix = "," + suffix;
+    @Override
+    public Schema unaliasSchema(Schema schema, Map<String, String> usedImportMappings) {
+        Map<String, Schema> allSchemas = ModelUtils.getSchemas(openAPI);
+        if (allSchemas == null || allSchemas.isEmpty()) {
+            // skip the warning as the spec can have no model defined
+            //LOGGER.warn("allSchemas cannot be null/empty in unaliasSchema. Returned 'schema'");
+            return schema;
         }
-        if (StringUtils.isNotEmpty(p.get$ref())) {
-            // The input schema is a reference. If the resolved schema is
-            // a composed schema, convert the name to a Python class.
-            Schema unaliasedSchema = unaliasSchema(p, importMapping);
-            if (unaliasedSchema.get$ref() != null) {
-                String modelName = toModelName(ModelUtils.getSimpleRef(p.get$ref()));
-                if (referencedModelNames != null) {
-                    referencedModelNames.add(modelName);
+
+        if (schema != null && StringUtils.isNotEmpty(schema.get$ref())) {
+            String simpleRef = ModelUtils.getSimpleRef(schema.get$ref());
+            if (usedImportMappings.containsKey(simpleRef)) {
+                LOGGER.debug("Schema unaliasing of {} omitted because aliased class is to be mapped to {}", simpleRef, usedImportMappings.get(simpleRef));
+                return schema;
+            }
+            Schema ref = allSchemas.get(simpleRef);
+            if (ref == null) {
+                once(LOGGER).warn("{} is not defined", schema.get$ref());
+                return schema;
+            } else if (ref.getEnum() != null && !ref.getEnum().isEmpty()) {
+                // top-level enum class
+                return schema;
+            } else if (ModelUtils.isArraySchema(ref)) {
+                if (ModelUtils.isGenerateAliasAsModel(ref)) {
+                    return schema; // generate a model extending array
+                } else {
+                    return unaliasSchema(allSchemas.get(ModelUtils.getSimpleRef(schema.get$ref())),
+                            usedImportMappings);
                 }
-                return prefix + modelName + fullSuffix;
-            }
-        }
-        if (isAnyTypeSchema(p)) {
-            return prefix + "bool, date, datetime, dict, float, int, list, str, none_type" + suffix;
-        }
-        // Resolve $ref because ModelUtils.isXYZ methods do not automatically resolve references.
-        if (ModelUtils.isNullable(ModelUtils.getReferencedSchema(this.openAPI, p))) {
-            fullSuffix = ", none_type" + suffix;
-        }
-        if (isFreeFormObject(p) && getAdditionalProperties(p) == null) {
-            return prefix + "bool, date, datetime, dict, float, int, list, str" + fullSuffix;
-        } else if (ModelUtils.isNumberSchema(p)) {
-            return prefix + "int, float" + fullSuffix;
-        } else if ((ModelUtils.isMapSchema(p) || "object".equals(p.getType())) && getAdditionalProperties(p) != null) {
-            Schema inner = getAdditionalProperties(p);
-            return prefix + "{str: " + getTypeString(inner, "(", ")", referencedModelNames) + "}" + fullSuffix;
-        } else if (ModelUtils.isArraySchema(p)) {
-            ArraySchema ap = (ArraySchema) p;
-            Schema inner = ap.getItems();
-            if (inner == null) {
-                // In OAS 3.0.x, the array "items" attribute is required.
-                // In OAS >= 3.1, the array "items" attribute is optional such that the OAS
-                // specification is aligned with the JSON schema specification.
-                // When "items" is not specified, the elements of the array may be anything at all.
-                // In that case, the return value should be:
-                //    "[bool, date, datetime, dict, float, int, list, str, none_type]"
-                // Using recursion to wrap the allowed python types in an array.
-                Schema anyType = new Schema(); // A Schema without any attribute represents 'any type'.
-                return getTypeString(anyType, "[", "]", referencedModelNames);
+            } else if (ModelUtils.isComposedSchema(ref)) {
+                return schema;
+            } else if (ModelUtils.isMapSchema(ref)) {
+                if (ref.getProperties() != null && !ref.getProperties().isEmpty()) // has at least one property
+                    return schema; // treat it as model
+                else {
+                    if (ModelUtils.isGenerateAliasAsModel(ref)) {
+                        return schema; // generate a model extending map
+                    } else {
+                        // treat it as a typical map
+                        return unaliasSchema(allSchemas.get(ModelUtils.getSimpleRef(schema.get$ref())),
+                                usedImportMappings);
+                    }
+                }
+            } else if (ModelUtils.isObjectSchema(ref)) { // model
+                if (ref.getProperties() != null && !ref.getProperties().isEmpty()) { // has at least one property
+                    return schema;
+                } else {
+                    // free form object (type: object)
+                    if (ModelUtils.hasValidation(ref)) {
+                        return schema;
+                    } else if (getAllOfDescendants(simpleRef, openAPI).size() > 0) {
+                        return schema;
+                    }
+                    return unaliasSchema(allSchemas.get(ModelUtils.getSimpleRef(schema.get$ref())),
+                            usedImportMappings);
+                }
+            } else if (ModelUtils.hasValidation(ref)) {
+                // non object non array non map schemas that have validations
+                // are returned so we can generate those schemas as models
+                // we do this to:
+                // - preserve the validations in that model class in python
+                // - use those validations when we use this schema in composed oneOf schemas
+                return schema;
+            } else if (Boolean.TRUE.equals(ref.getNullable()) && ref.getEnum() == null) {
+                // non enum primitive with nullable True
+                // we make these models so instances of this will be subclasses of this model
+                return schema;
             } else {
-                return prefix + getTypeString(inner, "[", "]", referencedModelNames) + fullSuffix;
+                return unaliasSchema(allSchemas.get(ModelUtils.getSimpleRef(schema.get$ref())), usedImportMappings);
             }
         }
-        if (ModelUtils.isFileSchema(p)) {
-            return prefix + "file_type" + fullSuffix;
-        }
-        String baseType = getSchemaType(p);
-        return prefix + baseType + fullSuffix;
+        return schema;
     }
 }
