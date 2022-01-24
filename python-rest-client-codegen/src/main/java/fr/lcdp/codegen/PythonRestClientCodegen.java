@@ -1,9 +1,15 @@
 package fr.lcdp.codegen;
 
+import io.swagger.v3.oas.models.media.ArraySchema;
+import io.swagger.v3.oas.models.media.Schema;
+import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.PythonClientCodegen;
+import org.openapitools.codegen.utils.ModelUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.List;
 
 public class PythonRestClientCodegen extends PythonClientCodegen {
 
@@ -90,5 +96,81 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         supportingFiles.removeIf(supportingFile -> {
             return supportingFile.getTemplateFile().equals(templateName);
         });
+    }
+
+    /**
+     * Return a string representation of the Python types for the specified OAS schema.
+     * Primitive types in the OAS specification are implemented in Python using the corresponding
+     * Python primitive types.
+     * Composed types (e.g. allAll, oneOf, anyOf) are represented in Python using list of types.
+     * <p>
+     * The caller should set the prefix and suffix arguments to empty string, except when
+     * getTypeString invokes itself recursively. A non-empty prefix/suffix may be specified
+     * to wrap the return value in a python dict, list or tuple.
+     * <p>
+     * Examples:
+     * - "bool, date, float"  The data must be a bool, date or float.
+     * - "[bool, date]"       The data must be an array, and the array items must be a bool or date.
+     *
+     * @param p                    The OAS schema.
+     * @param prefix               prepended to the returned value.
+     * @param suffix               appended to the returned value.
+     * @param referencedModelNames a list of models that are being referenced while generating the types,
+     *                             may be used to generate imports.
+     * @return a comma-separated string representation of the Python types
+     */
+    private String getTypeString(Schema p, String prefix, String suffix, List<String> referencedModelNames) {
+        String fullSuffix = suffix;
+        if (")".equals(suffix)) {
+            fullSuffix = "," + suffix;
+        }
+        if (StringUtils.isNotEmpty(p.get$ref())) {
+            // The input schema is a reference. If the resolved schema is
+            // a composed schema, convert the name to a Python class.
+            Schema unaliasedSchema = unaliasSchema(p, importMapping);
+            if (unaliasedSchema.get$ref() != null) {
+                String modelName = toModelName(ModelUtils.getSimpleRef(p.get$ref()));
+                if (referencedModelNames != null) {
+                    referencedModelNames.add(modelName);
+                }
+                return prefix + modelName + fullSuffix;
+            }
+        }
+        if (isAnyTypeSchema(p)) {
+            return prefix + "bool, date, datetime, dict, float, int, list, str, none_type" + suffix;
+        }
+        // Resolve $ref because ModelUtils.isXYZ methods do not automatically resolve references.
+        if (ModelUtils.isNullable(ModelUtils.getReferencedSchema(this.openAPI, p))) {
+            fullSuffix = ", none_type" + suffix;
+        }
+        if (isFreeFormObject(p) && getAdditionalProperties(p) == null) {
+            return prefix + "bool, date, datetime, dict, float, int, list, str" + fullSuffix;
+        } else if (ModelUtils.isNumberSchema(p)) {
+            return prefix + "int, float" + fullSuffix;
+        } else if ((ModelUtils.isMapSchema(p) || "object".equals(p.getType())) && getAdditionalProperties(p) != null) {
+            Schema inner = getAdditionalProperties(p);
+            return prefix + "{str: " + getTypeString(inner, "(", ")", referencedModelNames) + "}" + fullSuffix;
+        } else if (ModelUtils.isArraySchema(p)) {
+            ArraySchema ap = (ArraySchema) p;
+            Schema inner = ap.getItems();
+            if (inner == null) {
+                // In OAS 3.0.x, the array "items" attribute is required.
+                // In OAS >= 3.1, the array "items" attribute is optional such that the OAS
+                // specification is aligned with the JSON schema specification.
+                // When "items" is not specified, the elements of the array may be anything at all.
+                // In that case, the return value should be:
+                //    "[bool, date, datetime, dict, float, int, list, str, none_type]"
+                // Using recursion to wrap the allowed python types in an array.
+                Schema anyType = new Schema(); // A Schema without any attribute represents 'any type'.
+                return getTypeString(anyType, "[", "]", referencedModelNames);
+            } else {
+                return prefix + getTypeString(inner, "[", "]", referencedModelNames) + fullSuffix;
+            }
+        }
+        if (ModelUtils.isFileSchema(p)) {
+            return prefix + "file_type" + fullSuffix;
+        }
+        String baseType = getSchemaType(p);
+        return prefix + baseType + fullSuffix;
     }
 }
