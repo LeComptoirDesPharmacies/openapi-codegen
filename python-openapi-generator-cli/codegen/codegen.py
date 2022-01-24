@@ -18,7 +18,7 @@ CURRENT_DIR = os.path.dirname(os.path.realpath(__file__))
 # Codegen command constants
 OPENAPI_CODEGEN_CLASS = "org.openapitools.codegen.languages.OpenAPIGenerator"
 
-OPENAPI_GENERATOR_NAME = "openapi-generator"
+OPENAPI_GENERATOR_NAME = "openapi-generator-cli"
 CLIENT_CODEGEN_NAME = "python-rest-client-codegen"
 SERVER_CODEGEN_NAME = "python-rest-server-codegen"
 
