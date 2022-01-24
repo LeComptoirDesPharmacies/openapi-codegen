@@ -114,63 +114,60 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         }
     }
 
+    private boolean isValidPythonVarOrClassName(String name) {
+        return name.matches("^[_a-zA-Z][_a-zA-Z0-9]*$");
+    }
+
+    /**
+     * Convert OAS Property object to Codegen Property object
+     * We have a custom version of this method to always set allowableValues.enumVars on all enum variables
+     * Together with unaliasSchema this sets primitive types with validations as models
+     * This method is used by fromResponse
+     *
+     * @param name name of the property
+     * @param p    OAS property object
+     * @return Codegen Property object
+     */
     @Override
-    protected void updateModelForComposedSchema(CodegenModel m, Schema schema, Map<String, Schema> allDefinitions) {
-        final ComposedSchema composed = (ComposedSchema) schema;
-
-        // TODO revise the logic below to set discriminator, xml attributes
-        if (composed.getAllOf() != null) {
-            int modelImplCnt = 0; // only one inline object allowed in a ComposedModel
-            int modelDiscriminators = 0; // only one discriminator allowed in a ComposedModel
-            for (Schema innerSchema : composed.getAllOf()) { // TODO need to work with anyOf, oneOf as well
-                if (m.discriminator == null && innerSchema.getDiscriminator() != null) {
-                    LOGGER.debug("discriminator is set to null (not correctly set earlier): {}", m.name);
-                    m.setDiscriminator(createDiscriminator(m.name, innerSchema, this.openAPI));
-                    if (!this.getLegacyDiscriminatorBehavior()) {
-                        m.addDiscriminatorMappedModelsImports();
-                    }
-                    modelDiscriminators++;
-                }
-
-                if (innerSchema.getXml() != null) {
-                    m.xmlPrefix = innerSchema.getXml().getPrefix();
-                    m.xmlNamespace = innerSchema.getXml().getNamespace();
-                    m.xmlName = innerSchema.getXml().getName();
-                }
-                if (modelDiscriminators > 1) {
-                    LOGGER.error("Allof composed schema is inheriting >1 discriminator. Only use one discriminator: {}", composed);
-                }
-
-                if (modelImplCnt++ > 1) {
-                    LOGGER.warn("More than one inline schema specified in allOf:. Only the first one is recognized. All others are ignored.");
-                    break; // only one schema with discriminator allowed in allOf
-                }
-            }
+    public CodegenProperty fromProperty(String name, Schema p) {
+        CodegenProperty cp = super.fromProperty(name, p);
+        if (cp.isAnyType && cp.isNullable) {
+            cp.isNullable = false;
         }
+        if (cp.isNullable && cp.complexType == null) {
+            cp.setIsNull(true);
+            cp.isNullable = false;
+            cp.setHasMultipleTypes(true);
+        }
+        postProcessPattern(cp.pattern, cp.vendorExtensions);
+        // if we have a property that has a difficult name, either:
+        // 1. name is reserved, like class int float
+        // 2. name is invalid in python like '3rd' or 'Content-Type'
+        // set cp.nameInSnakeCase to a value so we can tell that we are in this use case
+        // we handle this in the schema templates
+        // templates use its presence to handle these badly named variables / keys
+        if ((isReservedWord(name) || !isValidPythonVarOrClassName(name)) && !name.equals(cp.name)) {
+            cp.nameInSnakeCase = cp.name;
+        } else {
+            cp.nameInSnakeCase = null;
+        }
+        if (cp.isEnum) {
+            updateCodegenPropertyEnum(cp);
+        }
+        Schema unaliasedSchema = unaliasSchema(p, importMapping);
+        if (cp.isPrimitiveType && unaliasedSchema.get$ref() != null) {
+            cp.complexType = cp.dataType;
+        }
+        setAdditionalPropsAndItemsVarNames(cp);
+        return cp;
+    }
 
-        CodegenComposedSchemas cs = m.getComposedSchemas();
-        if (cs != null) {
-            if (cs.getAllOf() != null && !cs.getAllOf().isEmpty()) {
-                for (CodegenProperty cp: cs.getAllOf()) {
-                    if (cp.complexType != null) {
-                        addImport(m, cp.complexType);
-                    }
-                }
-            }
-            if (cs.getOneOf() != null && !cs.getOneOf().isEmpty()) {
-                for (CodegenProperty cp: cs.getOneOf()) {
-                    if (cp.complexType != null) {
-                        addImport(m, cp.complexType);
-                    }
-                }
-            }
-            if (cs.getAnyOf() != null && !cs.getAnyOf().isEmpty()) {
-                for (CodegenProperty cp: cs.getAnyOf()) {
-                    if (cp.complexType != null) {
-                        addImport(m, cp.complexType);
-                    }
-                }
-            }
+    private void setAdditionalPropsAndItemsVarNames(IJsonSchemaValidationProperties item) {
+        if (item.getAdditionalProperties() != null) {
+            item.getAdditionalProperties().setBaseName("_additional_properties");
+        }
+        if (item.getItems() != null) {
+            item.getItems().setBaseName("_items");
         }
     }
 
