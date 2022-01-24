@@ -16,7 +16,7 @@ except ImportError:
 CURRENT_DIR = os.path.dirname(os.path.realpath(__file__))
 
 # Codegen command constants
-OPENAPI_CODEGEN_CLASS = "org.openapitools.codegen.OpenAPIGenerator"
+OPENAPI_CODEGEN_CLASS = "org.openapitools.codegen.languages.OpenAPIGenerator"
 
 OPENAPI_GENERATOR_NAME = "openapi-generator"
 CLIENT_CODEGEN_NAME = "python-rest-client-codegen"
