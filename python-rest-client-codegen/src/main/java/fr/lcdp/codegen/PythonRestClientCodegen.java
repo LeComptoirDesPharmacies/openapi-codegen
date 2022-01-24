@@ -2,6 +2,7 @@ package fr.lcdp.codegen;
 
 import io.swagger.v3.oas.models.media.ArraySchema;
 import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.parameters.RequestBody;
 import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.PythonClientCodegen;
@@ -10,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Set;
 
 public class PythonRestClientCodegen extends PythonClientCodegen {
 
@@ -98,16 +100,32 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         });
     }
 
-    /**
-     * checks if the data should be classified as "string" in enum
-     * e.g. double in C# needs to be double-quoted (e.g. "2.8") by treating it as a string
-     * In the future, we may rename this function to "isEnumString"
+    /***
+     * We have a custom version of this method to produce links to models when they are
+     * primitive type (not map, not array, not object) and include validations or are enums
      *
-     * @param dataType data type
-     * @return true if it's a enum string
+     * @param body requesst body
+     * @param imports import collection
+     * @param bodyParameterName body parameter name
+     * @return the resultant CodegenParameter
      */
     @Override
-    public boolean isDataTypeString(String dataType) {
-        return "str".equals(dataType);
+    public CodegenParameter fromRequestBody(RequestBody body, Set<String> imports, String bodyParameterName) {
+        CodegenParameter cp = super.fromRequestBody(body, imports, bodyParameterName);
+        cp.baseName = "body";
+        Schema schema = ModelUtils.getSchemaFromRequestBody(body);
+        if (schema.get$ref() == null) {
+            return cp;
+        }
+        Schema unaliasedSchema = unaliasSchema(schema, importMapping);
+        CodegenProperty unaliasedProp = fromProperty("body", unaliasedSchema);
+        Boolean dataTypeMismatch = !cp.dataType.equals(unaliasedProp.dataType);
+        Boolean baseTypeMismatch = !cp.baseType.equals(unaliasedProp.complexType) && unaliasedProp.complexType != null;
+        if (dataTypeMismatch || baseTypeMismatch) {
+            cp.dataType = unaliasedProp.dataType;
+            cp.baseType = unaliasedProp.complexType;
+        }
+        return cp;
     }
+
 }
