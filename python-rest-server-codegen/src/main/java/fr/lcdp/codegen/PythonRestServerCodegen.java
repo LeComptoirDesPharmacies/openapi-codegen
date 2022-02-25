@@ -1,7 +1,9 @@
 package fr.lcdp.codegen;
 
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.openapitools.codegen.CodegenSecurity;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.PythonFlaskConnexionServerCodegen;
@@ -9,6 +11,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
@@ -20,6 +25,8 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     public static final String MODEL_DOC_PATH= "modelDocPath";
 
     public static final String TEST_PACKAGE = "testPackage";
+
+    private static final String LCDP_API_KEY_NAME = "apiKeyAuth";
 
     /**
      * Constructor
@@ -169,5 +176,14 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
             // Default method to not replace '"' with '\"' which is required for ECMA 262 -> Python
             return pattern.replaceAll("\"", "\\\\\"");
         }
+    }
+
+    @Override
+    public List<CodegenSecurity> fromSecurity(Map<String, SecurityScheme> securitySchemeMap) {
+        List<CodegenSecurity> securities = super.fromSecurity(securitySchemeMap);
+
+        return securities.stream()
+                .filter(security -> !security.name.equals(LCDP_API_KEY_NAME))
+                .collect(Collectors.toList());
     }
 }

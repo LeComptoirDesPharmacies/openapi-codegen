@@ -1,11 +1,17 @@
 package fr.lcdp.codegen;
 
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.SpringCodegen;
 
 import java.io.File;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class SpringCloudRestServerCodegen extends SpringCodegen {
+
+  private static final String LCDP_API_KEY_NAME = "apiKeyAuth";
 
   /**
    * Configures the type of generator.
@@ -92,6 +98,15 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
     // Exception
     this.supportingFiles.add(new SupportingFile("custom-scrsc/exception/restException.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "exception").replace(".", File.separator), "RestException.java"));
     this.supportingFiles.add(new SupportingFile("custom-scrsc/exception/errorController.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "exception").replace(".", File.separator), "ErrorController.java"));
+  }
+
+  @Override
+  public List<CodegenSecurity> fromSecurity(Map<String, SecurityScheme> securitySchemeMap) {
+    List<CodegenSecurity> securities = super.fromSecurity(securitySchemeMap);
+
+    return securities.stream()
+            .filter(security -> !security.name.equals(LCDP_API_KEY_NAME))
+            .collect(Collectors.toList());
   }
 
 }
