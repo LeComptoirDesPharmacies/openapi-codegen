@@ -36,6 +36,8 @@
           "bearerAuth" : [ ]
         }, {
           "captchaApiKey" : [ ]
+        }, {
+          "apiKeyAuth" : [ ]
         } ],
         "summary" : "Contact form",
         "tags" : [ "ManageRfi" ],

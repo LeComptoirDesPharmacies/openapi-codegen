@@ -17,7 +17,7 @@ import java.util.Map;
 
 @RunWith(Parameterized.class)
 public class PythonRestServerCodegenTest {
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
                 {"src/test/resources/apiKey", "openapi"},
