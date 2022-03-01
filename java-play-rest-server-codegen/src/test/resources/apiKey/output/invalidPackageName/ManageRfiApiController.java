@@ -68,11 +68,11 @@ public class ManageRfiApiController extends Controller {
 
 
     
+    @be.objectify.deadbolt.java.actions.SubjectPresent
     @fr.lcdp.deadbolt.java.actions.ApiKey(
         keyLocation = "header",
         keyName = "x-recaptcha-token"
     )
-    @be.objectify.deadbolt.java.actions.SubjectPresent
     @BodyParser.Of(CustomBodyParser.class)
     public Result createRfi(Http.Request request) throws IOException {
         try {

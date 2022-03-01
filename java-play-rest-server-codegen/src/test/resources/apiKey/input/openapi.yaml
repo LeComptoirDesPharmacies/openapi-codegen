@@ -23,7 +23,8 @@ paths:
       operationId: "createRfi"
       security:
         - bearerAuth: []
-        - ApiKeyAuth: []
+        - captchaApiKey: []
+        - apiKeyAuth: []
       responses:
         204:
           description: "Message sent"
@@ -38,7 +39,11 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-    ApiKeyAuth:
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+    captchaApiKey:
       type: apiKey
       in: header
       name: x-recaptcha-token

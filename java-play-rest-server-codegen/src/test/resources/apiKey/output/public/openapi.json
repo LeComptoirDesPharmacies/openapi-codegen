@@ -35,7 +35,9 @@
         "security" : [ {
           "bearerAuth" : [ ]
         }, {
-          "ApiKeyAuth" : [ ]
+          "captchaApiKey" : [ ]
+        }, {
+          "apiKeyAuth" : [ ]
         } ],
         "summary" : "Contact form",
         "tags" : [ "ManageRfi" ],
@@ -51,7 +53,12 @@
         "scheme" : "bearer",
         "type" : "http"
       },
-      "ApiKeyAuth" : {
+      "apiKeyAuth" : {
+        "in" : "header",
+        "name" : "x-api-key",
+        "type" : "apiKey"
+      },
+      "captchaApiKey" : {
         "in" : "header",
         "name" : "x-recaptcha-token",
         "type" : "apiKey"
