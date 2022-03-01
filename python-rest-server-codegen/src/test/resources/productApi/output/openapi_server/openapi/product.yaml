@@ -1081,11 +1081,13 @@ components:
       - NEW
       - DELETED_ONEYEAR
       - PHARMACO_ONEYEAR
+      title: ProductMarketStatus
       type: string
     ProductDispensationPlace:
       enum:
       - PHARMACY
       - HOSPITAL
+      title: ProductDispensationPlace
       type: string
     Image:
       example:
@@ -1150,6 +1152,7 @@ components:
               - You should be from role 'ADMINISTRATOR' to update it.
           format: int64
           nullable: true
+          title: vidalPackageId
           type: integer
         isAutomaticVidalSyncEnabled:
           description: |
@@ -1161,71 +1164,90 @@ components:
             Restrictions :
               - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,
                 you can just set it from true to true to trigger a (single) vidal synchronization.
+          title: isAutomaticVidalSyncEnabled
           type: boolean
         barcodes:
           $ref: '#/components/schemas/Barcodes'
         name:
+          title: name
           type: string
         shortName:
           nullable: true
+          title: shortName
           type: string
         dci:
           nullable: true
+          title: dci
           type: string
         unitWeight:
           description: Weight of a single unit in grams
           minimum: 1
           nullable: true
+          title: unitWeight
           type: number
         unitPrice:
           description: Public price of the product
           nullable: true
+          title: unitPrice
           type: number
         manufacturerPrice:
           description: Manufacturer price of the product
           nullable: true
+          title: manufacturerPrice
           type: number
         typeId:
           description: Product Type Identifier
           nullable: true
+          title: typeId
           type: string
         secondaryTypeId:
           description: Product Secondary Type Identifier
           nullable: true
+          title: secondaryTypeId
           type: string
         refundRate:
           nullable: true
+          title: refundRate
           type: string
         laboratoryId:
           description: Laboratory ID
           format: int64
           nullable: true
+          title: laboratoryId
           type: integer
         vatId:
           description: VAT identifier
           nullable: true
+          title: vatId
           type: string
         narcoticPrescription:
           nullable: true
+          title: narcoticPrescription
           type: boolean
         storageType:
           nullable: true
+          title: storageType
           type: string
         marketStatus:
           allOf:
           - $ref: '#/components/schemas/ProductMarketStatus'
           nullable: true
+          title: marketStatus
         status:
           $ref: '#/components/schemas/ProductStatus'
         dispensationPlace:
           allOf:
           - $ref: '#/components/schemas/ProductDispensationPlace'
           nullable: true
+          title: dispensationPlace
         isOtc:
+          title: isOtc
           type: boolean
         isDrugInSport:
           nullable: true
+          title: isDrugInSport
           type: boolean
+      title: ProductCreationOrUpdateParameters
       type: object
     ImageCreationParameters:
       properties:
@@ -1244,7 +1266,9 @@ components:
         vidalPackageId:
           description: Vidal package to set
           format: int64
+          title: vidalPackageId
           type: integer
+      title: UpdateVidalPackageParameters
       type: object
     ProductProscriptionCreationParameters:
       example:
@@ -1252,16 +1276,20 @@ components:
       properties:
         batch:
           description: The batch value
+          title: batch
           type: string
+      title: ProductProscriptionCreationParameters
       type: object
     VidalPackageLink:
       allOf:
       - $ref: '#/components/schemas/HttpLink'
       - $ref: '#/components/schemas/VidalPackageLink_allOf'
+      title: VidalPackageLink
     LaboratoryLink:
       allOf:
       - $ref: '#/components/schemas/HttpLink'
       - $ref: '#/components/schemas/LaboratoryLink_allOf'
+      title: LaboratoryLink
     RestError:
       properties:
         code:
@@ -1340,6 +1368,7 @@ components:
           $ref: '#/components/schemas/PagingMetadata'
       required:
       - metadata
+      title: PaginatedObject
       type: object
     PagingMetadata:
       description: All information about current and available pages
@@ -1375,13 +1404,17 @@ components:
       properties:
         id:
           description: Vat Id
+          title: id
           type: string
         name:
           description: Vat name
+          title: name
           type: string
         value:
           description: Vat value
+          title: value
           type: number
+      title: Vat
       type: object
     HttpLink:
       description: A base type of objects representing links to resources.
@@ -1448,35 +1481,44 @@ components:
         records:
           items:
             $ref: '#/components/schemas/ProductProscription'
+          title: records
           type: array
       required:
       - records
+      title: PaginatedProductProscriptions_allOf
       type: object
     PaginatedProducts_allOf:
       properties:
         records:
           items:
             $ref: '#/components/schemas/Product'
+          title: records
           type: array
       required:
       - records
+      title: PaginatedProducts_allOf
       type: object
     VidalPackageLink_allOf:
       properties:
         id:
           description: Identifier of the vidal package
           format: int64
+          title: id
           type: integer
+      title: VidalPackageLink_allOf
       type: object
     LaboratoryLink_allOf:
       properties:
         id:
           description: Identifier of the laboratory
           format: int64
+          title: id
           type: integer
         name:
           description: Name of the laboratory
+          title: name
           type: string
+      title: LaboratoryLink_allOf
       type: object
   securitySchemes:
     bearerAuth:

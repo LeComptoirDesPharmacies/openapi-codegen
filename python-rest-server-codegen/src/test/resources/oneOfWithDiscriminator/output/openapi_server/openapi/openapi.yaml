@@ -47,39 +47,49 @@ components:
       oneOf:
       - $ref: '#/components/schemas/LoginCredential'
       - $ref: '#/components/schemas/RefreshSessionCredential'
+      title: AnyAuthenticationCredential
     AuthenticationCredential:
       properties:
         grantType:
           description: Action allowed by the request
           pattern: ^(password|refresh_token)$
+          title: grantType
           type: string
       required:
       - grantType
+      title: AuthenticationCredential
       type: object
     LoginCredential:
       allOf:
       - $ref: '#/components/schemas/AuthenticationCredential'
       - $ref: '#/components/schemas/LoginCredential_allOf'
+      title: LoginCredential
     RefreshSessionCredential:
       allOf:
       - $ref: '#/components/schemas/AuthenticationCredential'
       - $ref: '#/components/schemas/RefreshSessionCredential_allOf'
+      title: RefreshSessionCredential
     LoginCredential_allOf:
       properties:
         login:
           description: User e-mail
+          title: login
           type: string
         password:
           description: User password
+          title: password
           type: string
       required:
       - login
       - password
+      title: LoginCredential_allOf
       type: object
     RefreshSessionCredential_allOf:
       properties:
         refreshToken:
+          title: refreshToken
           type: string
       required:
       - refreshToken
+      title: RefreshSessionCredential_allOf
       type: object
