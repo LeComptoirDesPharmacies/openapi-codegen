@@ -1,0 +1,254 @@
+from gen.client.configuration import Configuration
+from gen.client.configuration_builder import ConfigurationBuilder
+from gen.client.api_client import ApiClient
+from six.moves.urllib.parse import urlencode
+from six.moves.urllib.parse import urlunsplit
+from six.moves.urllib.parse import quote
+from gen.client.controllers.manage_product_api import ManageProductApi
+from gen.client.controllers.manage_product_image_api import ManageProductImageApi
+from gen.client.controllers.manage_product_proscription_api import ManageProductProscriptionApi
+from gen.client.controllers.search_product_api import SearchProductApi
+from gen.client.controllers.search_product_image_api import SearchProductImageApi
+from gen.client.controllers.search_product_metadata_api import SearchProductMetadataApi
+from gen.client.controllers.search_product_proscription_api import SearchProductProscriptionApi
+
+
+
+class CustomApiClient(ApiClient):
+    SERVICE_NAME = 'lcdp-monolith-service'
+    
+    # ManageProductApi
+    CREATE_PRODUCT_URI = {'uri': '/products', 'method': 'POST'}
+    SET_PRODUCT_VIDAL_PACKAGE_URI = {'uri': '/products/{productId}/vidal-package', 'method': 'PUT'}
+    UPDATE_PRODUCT_URI = {'uri': '/products/{productId}', 'method': 'PATCH'}
+    # ManageProductImageApi
+    CREATE_PRODUCT_IMAGE_URI = {'uri': '/products/{productId}/images', 'method': 'POST'}
+    DELETE_PRODUCT_IMAGE_URI = {'uri': '/products/{productId}/images/{imageId}', 'method': 'DELETE'}
+    # ManageProductProscriptionApi
+    CREATE_PRODUCT_PROSCRIPTION_URI = {'uri': '/products/{productId}/proscriptions', 'method': 'POST'}
+    DELETE_PRODUCT_PROSCRIPTION_URI = {'uri': '/products/{productId}/proscriptions/{proscriptionId}', 'method': 'DELETE'}
+    # SearchProductApi
+    GET_PRODUCT_URI = {'uri': '/products/{productId}', 'method': 'GET'}
+    GET_PRODUCTS_URI = {'uri': '/products', 'method': 'GET'}
+    TEST_FREE_ACCESS_URI = {'uri': '/products/testFreeAccess', 'method': 'GET'}
+    # SearchProductImageApi
+    GET_PRODUCT_IMAGE_URI = {'uri': '/products/{productId}/images/{imageId}', 'method': 'GET'}
+    GET_PRODUCT_IMAGES_URI = {'uri': '/products/{productId}/images', 'method': 'GET'}
+    # SearchProductMetadataApi
+    GET_PRODUCT_SECONDARY_TYPES_URI = {'uri': '/products/secondary-types', 'method': 'GET'}
+    GET_PRODUCT_TYPES_URI = {'uri': '/products/types', 'method': 'GET'}
+    # SearchProductProscriptionApi
+    GET_PRODUCT_PROSCRIPTIONS_URI = {'uri': '/products/{productId}/proscriptions', 'method': 'GET'}
+
+    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
+        super().__init__(configuration, header_name, header_value, cookie, pool_threads)
+
+    def forward_auth(self, headers):
+        
+        if 'Authorization' in headers:
+            bearer, _, token = headers.get('Authorization').partition(' ')
+            return self.create_auth_settings('bearerAuth', token)
+        
+        return None
+
+    def create_auth_settings(self, scheme, value):
+        
+        if 'bearerAuth' == scheme:
+            conf = Configuration()
+            conf.access_token = value
+            return conf.auth_settings()['bearerAuth']
+        
+        return None
+
+    def build_url(self, request, resource_path, path_params, query_params, collection_formats=None):
+        host = self._get_host(request)
+        return self._generate_url(host, resource_path['uri'], path_params, query_params, collection_formats)
+
+    def _generate_url(self, _host, resource_path, path_params, query_params, collection_formats=None):
+
+        formatted_query_params = ''
+
+        # path parameters
+        if path_params:
+            path_params = self.sanitize_for_serialization(path_params)
+            path_params = self.parameters_to_tuples(path_params, collection_formats)
+            for k, v in path_params:
+                # specified safe chars, encode everything
+                resource_path = resource_path.replace(
+                    '{%s}' % k,
+                    quote(str(v), safe=self.configuration.safe_chars_for_path_param)
+                )
+
+        # query parameters
+        if query_params:
+            query_params = self.sanitize_for_serialization(query_params)
+            query_params = self.parameters_to_tuples(query_params,
+                                                     collection_formats)
+            formatted_query_params = '?' + urlencode(query_params)
+
+        # request url
+        if _host is None:
+            return self.configuration.host + resource_path + formatted_query_params
+        else:
+            # use server/host defined in path or operation instead
+            return _host + resource_path + formatted_query_params
+
+    def _get_host(self, request):
+        hostname = request.host
+        scheme = "https" if request.is_secure else "http"
+
+        # Service mesh
+        if hostname == "localhost":
+            hostname = self.SERVICE_NAME
+            scheme = 'http'
+        return urlunsplit((scheme, hostname, '', '', ''))
+
+
+
+def create_manage_product_api(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return ManageProductApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
+
+def create_manage_product_image_api(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return ManageProductImageApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
+
+def create_manage_product_proscription_api(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return ManageProductProscriptionApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
+
+def create_search_product_api(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return SearchProductApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
+
+def create_search_product_image_api(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return SearchProductImageApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
+
+def create_search_product_metadata_api(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return SearchProductMetadataApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
+
+def create_search_product_proscription_api(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return SearchProductProscriptionApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
+
