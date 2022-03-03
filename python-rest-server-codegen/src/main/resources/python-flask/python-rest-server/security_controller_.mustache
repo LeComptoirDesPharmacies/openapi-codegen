@@ -1,5 +1,5 @@
 import connexion
-from werkzeug.exceptions import Unauthorized
+from werkzeug.exceptions import Unauthorized, NotImplemented
 from {{packageName}}.token import decode_jwt, validate_roles_and_capabilities
 
 {{#authMethods}}
@@ -19,8 +19,7 @@ def info_from_bearerAuth(token):
 
 {{/isBasicBearer}}
 {{#isApiKey}}
-
-    def info_from_{{name}}(api_key, required_scopes):
+def info_from_{{name}}(api_key, required_scopes):
     """
     Check and retrieve authentication information from api_key.
     Returned value will be passed in 'token_info' parameter of your operation function, if there is one.
@@ -33,7 +32,19 @@ def info_from_bearerAuth(token):
     :return: Information attached to provided api_key or None if api_key is invalid or does not allow access to called API
     :rtype: dict | None
     """
-    return {'uid': 'user_id'}
+    return resole_api_key_auth('{{name}}', api_key, required_scopes)
 
+{{^-last}}
+def resole_api_key_auth(name, api_key, required_scopes):
+    if name == 'apiKeyAuth':
+        # Do magic
+        raise NotImplemented()
+    elif name == 'apiKeyCaptcha':
+        # Do magic
+        raise NotImplemented()
+
+    raise NotImplemented()
+{{/-last}}
 {{/isApiKey}}
+
 {{/authMethods}}
