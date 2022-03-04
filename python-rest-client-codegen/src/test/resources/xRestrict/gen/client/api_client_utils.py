@@ -20,12 +20,13 @@ class CustomApiClient(ApiClient):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)
 
     def forward_auth(self, headers):
+        auth_headers = []
         
         if 'Authorization' in headers:
             bearer, _, token = headers.get('Authorization').partition(' ')
-            return self.create_auth_settings('bearerAuth', token)
+            auth_headers.append(self.create_auth_settings('bearerAuth', token))
         
-        return None
+        return auth_headers
 
     def create_auth_settings(self, scheme, value):
         

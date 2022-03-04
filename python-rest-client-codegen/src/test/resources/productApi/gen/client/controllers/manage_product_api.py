@@ -250,7 +250,7 @@ class ManageProductApi(object):
             _host_index (int/None): specifies the index of the server
                 that we want to use.
                 Default is read from the configuration.
-            _request_auth (dict): set to override the auth_settings for an a single
+            _request_auths (list): set to override the auth_settings for an a single
                 request; this effectively ignores the authentication
                 in the spec for a single request.
                 Default is None
@@ -285,7 +285,7 @@ class ManageProductApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['_request_auth'] = kwargs.get('_request_auth', None)
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
         kwargs['product_creation_or_update_parameters'] = \
             product_creation_or_update_parameters
         return self.create_product_endpoint.call_with_http_info(**kwargs)
@@ -333,7 +333,7 @@ class ManageProductApi(object):
             _host_index (int/None): specifies the index of the server
                 that we want to use.
                 Default is read from the configuration.
-            _request_auth (dict): set to override the auth_settings for an a single
+            _request_auths (list): set to override the auth_settings for an a single
                 request; this effectively ignores the authentication
                 in the spec for a single request.
                 Default is None
@@ -368,7 +368,7 @@ class ManageProductApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['_request_auth'] = kwargs.get('_request_auth', None)
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
         kwargs['product_id'] = \
             product_id
         return self.set_product_vidal_package_endpoint.call_with_http_info(**kwargs)
@@ -418,7 +418,7 @@ class ManageProductApi(object):
             _host_index (int/None): specifies the index of the server
                 that we want to use.
                 Default is read from the configuration.
-            _request_auth (dict): set to override the auth_settings for an a single
+            _request_auths (list): set to override the auth_settings for an a single
                 request; this effectively ignores the authentication
                 in the spec for a single request.
                 Default is None
@@ -453,7 +453,7 @@ class ManageProductApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['_request_auth'] = kwargs.get('_request_auth', None)
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
         kwargs['product_id'] = \
             product_id
         kwargs['product_creation_or_update_parameters'] = \
