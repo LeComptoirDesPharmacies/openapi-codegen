@@ -4,7 +4,7 @@ from {{packageName}}.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
-{{#apiInfo}}{{#apis}}from {{apiPackage}}.{{classVarName}} import {{classname}}
+{{#apiInfo}}{{#apis}}from {{packageName}}.{{apiPackage}}.{{classVarName}} import {{classname}}
 {{/apis}}{{/apiInfo}}
 
 
@@ -36,7 +36,7 @@ class CustomApiClient(ApiClient):
         {{#isApiKey}}
         if '{{name}}' == scheme:
           conf = Configuration()
-          conf.api_key['{{keyParamName}}'] = value
+          conf.api_key['{{name}}'] = value
           return conf.auth_settings()['{{name}}']
         {{/isApiKey}}
         {{#isBasic}}{{#isBasicBearer}}
@@ -92,7 +92,25 @@ class CustomApiClient(ApiClient):
         return urlunsplit((scheme, hostname, '', '', ''))
 
 
-api_conf_builder = ConfigurationBuilder()
-api_conf = api_conf_builder.build_configuration_from_upstream()
-{{#apiInfo}}{{#apis}}{{classVarName}} = {{classname}}(CustomApiClient(api_conf))
+{{#apiInfo}}{{#apis}}
+def create_{{classVarName}}(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return {{classname}}(CustomApiClient(configuration=conf, **custom_client_settings))
+
 {{/apis}}{{/apiInfo}}

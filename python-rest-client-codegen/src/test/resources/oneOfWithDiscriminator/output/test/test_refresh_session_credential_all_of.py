@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     LCDP REST API
 
@@ -11,14 +9,12 @@
 """
 
 
-from __future__ import absolute_import
-
+import sys
 import unittest
-import datetime
 
 import api.consume.gen.auth
-from api.consume.gen.auth.models.refresh_session_credential_all_of import RefreshSessionCredentialAllOf  # noqa: E501
-from api.consume.gen.auth.rest import ApiException
+from api.consume.gen.auth.model.refresh_session_credential_all_of import RefreshSessionCredentialAllOf
+
 
 class TestRefreshSessionCredentialAllOf(unittest.TestCase):
     """RefreshSessionCredentialAllOf unit test stubs"""
@@ -29,25 +25,12 @@ class TestRefreshSessionCredentialAllOf(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional):
-        """Test RefreshSessionCredentialAllOf
-            include_option is a boolean, when False only required
-            params are included, when True both required and
-            optional params are included """
-        # model = api.consume.gen.auth.models.refresh_session_credential_all_of.RefreshSessionCredentialAllOf()  # noqa: E501
-        if include_optional :
-            return RefreshSessionCredentialAllOf(
-                refresh_token = ''
-            )
-        else :
-            return RefreshSessionCredentialAllOf(
-                refresh_token = '',
-        )
-
     def testRefreshSessionCredentialAllOf(self):
         """Test RefreshSessionCredentialAllOf"""
-        inst_req_only = self.make_instance(include_optional=False)
-        inst_req_and_optional = self.make_instance(include_optional=True)
+        # FIXME: construct object with mandatory attributes with example values
+        # model = RefreshSessionCredentialAllOf()  # noqa: E501
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

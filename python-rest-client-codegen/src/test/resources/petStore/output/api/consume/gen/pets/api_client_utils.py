@@ -69,6 +69,25 @@ class CustomApiClient(ApiClient):
         return urlunsplit((scheme, hostname, '', '', ''))
 
 
-api_conf_builder = ConfigurationBuilder()
-api_conf = api_conf_builder.build_configuration_from_upstream()
-pets_api = PetsApi(CustomApiClient(api_conf))
+
+def create_pets_api(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return PetsApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
+

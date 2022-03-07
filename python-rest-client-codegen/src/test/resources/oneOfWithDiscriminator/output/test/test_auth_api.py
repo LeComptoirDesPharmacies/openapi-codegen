@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     LCDP REST API
 
@@ -11,20 +9,17 @@
 """
 
 
-from __future__ import absolute_import
-
 import unittest
 
 import api.consume.gen.auth
-from api.consume.gen.auth.controllers.auth_api import AuthApi  # noqa: E501
-from api.consume.gen.auth.rest import ApiException
+from controllers.auth_api import AuthApi  # noqa: E501
 
 
 class TestAuthApi(unittest.TestCase):
     """AuthApi unit test stubs"""
 
     def setUp(self):
-        self.api = api.consume.gen.auth.controllers.auth_api.AuthApi()  # noqa: E501
+        self.api = AuthApi()  # noqa: E501
 
     def tearDown(self):
         pass

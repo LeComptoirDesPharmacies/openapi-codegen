@@ -1,5 +1,3 @@
-# coding: utf-8
-
 # flake8: noqa
 
 """
@@ -12,23 +10,18 @@
 """
 
 
-from __future__ import absolute_import
-
 __version__ = "1.0.0"
-
-# import apis into sdk package
-from api.consume.gen.pets.controllers.pets_api import PetsApi
 
 # import ApiClient
 from api.consume.gen.pets.api_client import ApiClient
+
+# import Configuration
 from api.consume.gen.pets.configuration import Configuration
+
+# import exceptions
 from api.consume.gen.pets.exceptions import OpenApiException
+from api.consume.gen.pets.exceptions import ApiAttributeError
 from api.consume.gen.pets.exceptions import ApiTypeError
 from api.consume.gen.pets.exceptions import ApiValueError
 from api.consume.gen.pets.exceptions import ApiKeyError
-from api.consume.gen.pets.exceptions import ApiAttributeError
 from api.consume.gen.pets.exceptions import ApiException
-# import models into sdk package
-from api.consume.gen.pets.models.error import Error
-from api.consume.gen.pets.models.pet import Pet
-

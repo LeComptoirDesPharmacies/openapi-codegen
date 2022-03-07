@@ -4,7 +4,7 @@ from openapi_client.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
-from openapi_client.api.auth_api import AuthApi
+from openapi_client.openapi_client.api.auth_api import AuthApi
 
 
 
@@ -32,7 +32,7 @@ class CustomApiClient(ApiClient):
     def create_auth_settings(self, scheme, value):
         if 'apiKeyAuth' == scheme:
           conf = Configuration()
-          conf.api_key['x-recaptcha-token'] = value
+          conf.api_key['apiKeyAuth'] = value
           return conf.auth_settings()['apiKeyAuth']
         
         
@@ -87,6 +87,25 @@ class CustomApiClient(ApiClient):
         return urlunsplit((scheme, hostname, '', '', ''))
 
 
-api_conf_builder = ConfigurationBuilder()
-api_conf = api_conf_builder.build_configuration_from_upstream()
-auth_api = AuthApi(CustomApiClient(api_conf))
+
+def create_auth_api(configurations=None, client_settings=None):
+    """
+        Create client with configuration
+
+        :param configurations: Dict of desired configuration see ConfigurationBuilder and Configuration class
+        :param client_settings: Dict of desired api client settings see ApiClient class
+
+        :return: Configured api client
+    """
+    if configurations:
+        conf = ConfigurationBuilder(**configurations).build_configuration_from_upstream()
+    else:
+        conf = ConfigurationBuilder().build_configuration_from_upstream()
+
+    custom_client_settings = {}
+    if client_settings:
+        custom_client_settings=client_settings
+
+    return AuthApi(CustomApiClient(configuration=conf, **custom_client_settings))
+
+

@@ -54,7 +54,7 @@ pipelines:
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
   branches:
-    '{develop,feature/*}':
+    '{develop,feature/*,bugfix/*,hotfix/*}':
       - parallel:
         - step:
             caches:

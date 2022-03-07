@@ -20,7 +20,7 @@ class ConfigurationBuilder:
         :param base_path: Base path of the client
         :param host: Host of the client
         :param service_name: Client service name
-        :param isSecured:
+        :param is_secured:
 
         :Example:
         """
@@ -29,7 +29,9 @@ class ConfigurationBuilder:
                  service_name="lcdp-monolith-service",
                  base_path="api/v1",
                  host="localhost",
-                 isSecured=False):
+                 is_secured=False,
+                 access_token=None,
+                 **kwargs):
         """Constructor
         """
         self.base_path = base_path
@@ -41,16 +43,22 @@ class ConfigurationBuilder:
         self.service_name = service_name
         """Upstream env var name
         """
-        self.isSecured = isSecured
+        self.is_secured = is_secured
         """ Is host url http or https
         """
+        self.access_token = access_token
+        """access token for OAuth/Bearer
+        """
+
+        self.kwargs = kwargs
 
     def build_configuration_from_upstream(self):
         """Build an api configuration from path
         :return: build configuration
         """
-        configuration = Configuration()
+        configuration = Configuration(**self.kwargs)
         configuration.host = self.get_host_from_upstream_and_path()
+        configuration.access_token = self.access_token
         return configuration
 
     def get_host_from_upstream_and_path(self):
@@ -62,7 +70,7 @@ class ConfigurationBuilder:
 
         port_in_url = "" if not port else ":{}".format(port)
 
-        protocol = "https" if self.isSecured else "http"
+        protocol = "https" if self.is_secured else "http"
 
         host_url = "{}://{}{}/{}".format(protocol, self.host, port_in_url, self.base_path)
 
