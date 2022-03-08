@@ -177,13 +177,4 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
             return pattern.replaceAll("\"", "\\\\\"");
         }
     }
-
-    @Override
-    public List<CodegenSecurity> fromSecurity(Map<String, SecurityScheme> securitySchemeMap) {
-        List<CodegenSecurity> securities = super.fromSecurity(securitySchemeMap);
-
-        return securities.stream()
-                .filter(security -> !security.name.equals(LCDP_API_KEY_NAME))
-                .collect(Collectors.toList());
-    }
 }

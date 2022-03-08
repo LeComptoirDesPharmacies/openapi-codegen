@@ -7,6 +7,7 @@ import org.junit.Test;
 import org.openapitools.codegen.config.CodegenConfigurator;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -20,10 +21,18 @@ public class PythonRestServerCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
-                {"src/test/resources/apiKey", "openapi"},
-                {"src/test/resources/oneOfWithDiscriminator", "openapi"},
-                {"src/test/resources/productApi", "product"},
-                {"src/test/resources/petStore", "petstore"},
+                {"test/resources/petStore", "petstore"},
+                {"test/resources/codeWithInheritance", "openapi"},
+                {"test/resources/enumPathParam", "openapi"},
+                {"test/resources/simpleCode", "openapi"},
+                {"test/resources/apiKey", "openapi"},
+                {"test/resources/arrayOfReferencedEnum", "openapi"},
+                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
+                {"test/resources/nullableRef", "openapi"},
+                {"test/resources/oneOfWithDiscriminator", "openapi"},
+                {"test/resources/orderedTags", "openapi"},
+                {"test/resources/xRestrict", "openapi"},
+                {"test/resources/productApi", "product"},
         });
     }
 
@@ -42,17 +51,26 @@ public class PythonRestServerCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+
+        Path inputPath = FileSystems.getDefault().getPath(".")
+                .toAbsolutePath()
+                .getParent()
+                .getParent()
+                .toAbsolutePath();
+
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("python-rest-server-codegen")
                 .setAdditionalProperties(properties)
-                .setInputSpec(this.filePath+"/input/"+this.yamlName+".yaml")
+                .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
+
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
         generator.opts(clientOptInput).generate();
 
-        Path expectedContent = Paths.get(this.filePath+"/output");
+        Path expectedContent = Paths.get("src/"+this.filePath);
+        Files.createDirectories(expectedContent);
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
 }

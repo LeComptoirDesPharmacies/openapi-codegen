@@ -10,6 +10,7 @@ import org.apache.commons.io.DirectoryWalker;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -24,12 +25,18 @@ public class SpringCloudRestServerCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
-                {"src/test/resources/apiKey", "openapi"},
-                {"src/test/resources/oneOfWithDiscriminator", "openapi"},
-                {"src/test/resources/codeWithInheritance", "openapi"},
-                {"src/test/resources/petStore", "petstore"},
-                {"src/test/resources/simpleCode", "openapi"},
-                {"src/test/resources/enumPathParam", "openapi"},
+                {"test/resources/petStore", "petstore"},
+                {"test/resources/codeWithInheritance", "openapi"},
+                {"test/resources/enumPathParam", "openapi"},
+                {"test/resources/simpleCode", "openapi"},
+                {"test/resources/apiKey", "openapi"},
+                {"test/resources/arrayOfReferencedEnum", "openapi"},
+                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
+                {"test/resources/nullableRef", "openapi"},
+                {"test/resources/oneOfWithDiscriminator", "openapi"},
+                {"test/resources/orderedTags", "openapi"},
+                {"test/resources/xRestrict", "openapi"},
+                {"test/resources/productApi", "product"},
         });
     }
 
@@ -48,12 +55,18 @@ public class SpringCloudRestServerCodegenTest {
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
 
+        Path inputPath = FileSystems.getDefault().getPath(".")
+                .toAbsolutePath()
+                .getParent()
+                .getParent()
+                .toAbsolutePath();
+
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("spring-cloud-rest-server")
                 .setAdditionalProperties(properties)
-                .setInputSpec(this.filePath+"/input/"+this.yamlName+".yaml")
+                .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
         MockDefaultGenerator generator = new MockDefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
@@ -61,7 +74,8 @@ public class SpringCloudRestServerCodegenTest {
 
         GeneratorUtils.writeGeneratedFiles(generator);
 
-        Path expectedContent = Paths.get(this.filePath+"/output");
+        Path expectedContent = Paths.get("src/"+this.filePath);
+        Files.createDirectories(expectedContent);
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
 }
