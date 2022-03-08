@@ -27,9 +27,7 @@ setup(
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
   install_requires=[
-    # TODO: replace with the real connexion when the PR will be merge
-    # PR : https://github.com/zalando/connexion/pull/1408
-    'lcdp-connexion',
+    'connexion==2.12.0',
     'python_dateutil >= 2.6.0',
     'Flask == 1.1.2',
     'pyjwt==1.4.2',
