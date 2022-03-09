@@ -1,0 +1,128 @@
+package org.openapitools.model;
+
+import java.util.Objects;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import org.openapitools.jackson.nullable.JsonNullable;
+import javax.validation.Valid;
+import javax.validation.constraints.*;
+
+/**
+ * Barcodes
+ */
+
+public class Barcodes {
+  @JsonProperty("cip")
+  private JsonNullable<String> cip = JsonNullable.undefined();
+
+  @JsonProperty("cip13")
+  private JsonNullable<String> cip13 = JsonNullable.undefined();
+
+  @JsonProperty("ean")
+  private JsonNullable<String> ean = JsonNullable.undefined();
+
+  public Barcodes cip(String cip) {
+    this.cip = JsonNullable.of(cip);
+    return this;
+  }
+
+  /**
+   * Get cip
+   * @return cip
+  */
+  @ApiModelProperty(value = "")
+
+
+  public JsonNullable<String> getCip() {
+    return cip;
+  }
+
+  public void setCip(JsonNullable<String> cip) {
+    this.cip = cip;
+  }
+
+  public Barcodes cip13(String cip13) {
+    this.cip13 = JsonNullable.of(cip13);
+    return this;
+  }
+
+  /**
+   * Get cip13
+   * @return cip13
+  */
+  @ApiModelProperty(value = "")
+
+
+  public JsonNullable<String> getCip13() {
+    return cip13;
+  }
+
+  public void setCip13(JsonNullable<String> cip13) {
+    this.cip13 = cip13;
+  }
+
+  public Barcodes ean(String ean) {
+    this.ean = JsonNullable.of(ean);
+    return this;
+  }
+
+  /**
+   * Get ean
+   * @return ean
+  */
+  @ApiModelProperty(value = "")
+
+
+  public JsonNullable<String> getEan() {
+    return ean;
+  }
+
+  public void setEan(JsonNullable<String> ean) {
+    this.ean = ean;
+  }
+
+
+  @Override
+  public boolean equals(java.lang.Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Barcodes barcodes = (Barcodes) o;
+    return Objects.equals(this.cip, barcodes.cip) &&
+        Objects.equals(this.cip13, barcodes.cip13) &&
+        Objects.equals(this.ean, barcodes.ean);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(cip, cip13, ean);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class Barcodes {\n");
+    
+    sb.append("    cip: ").append(toIndentedString(cip)).append("\n");
+    sb.append("    cip13: ").append(toIndentedString(cip13)).append("\n");
+    sb.append("    ean: ").append(toIndentedString(ean)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(java.lang.Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
+}

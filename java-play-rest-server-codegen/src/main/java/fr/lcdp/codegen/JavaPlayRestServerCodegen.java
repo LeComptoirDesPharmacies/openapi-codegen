@@ -6,7 +6,6 @@ import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.io.FilenameUtils;
-import org.apache.commons.lang3.ArrayUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.features.BeanValidationFeatures;
@@ -17,7 +16,6 @@ import org.slf4j.LoggerFactory;
 import static org.openapitools.codegen.utils.OnceLogger.once;
 import static org.openapitools.codegen.utils.StringUtils.camelize;
 
-import java.nio.file.Paths;
 import java.util.*;
 import java.io.File;
 import java.util.concurrent.ConcurrentHashMap;
@@ -49,6 +47,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   protected boolean wrapCalls = false;
   protected boolean useSwaggerUI = true;
   protected List<String> additionalControllerTypeAnnotations = new ArrayList<>();
+
+  private static final String LCDP_API_KEY_NAME = "apiKeyAuth";
 
   /**
    * Configures the type of generator.
@@ -450,6 +450,15 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
   public void setAdditionalControllerTypeAnnotations(List<String> additionalControllerTypeAnnotations) {
       this.additionalControllerTypeAnnotations = additionalControllerTypeAnnotations;
+  }
+
+  @Override
+  public List<CodegenSecurity> fromSecurity(Map<String, SecurityScheme> securitySchemeMap) {
+    List<CodegenSecurity> securities = super.fromSecurity(securitySchemeMap);
+
+    return securities.stream()
+            .filter(security -> !security.name.equals(LCDP_API_KEY_NAME))
+            .collect(Collectors.toList());
   }
 
   @Override
