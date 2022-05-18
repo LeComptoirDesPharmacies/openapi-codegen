@@ -1,6 +1,6 @@
 import subprocess
 import os
-import lcdp_api
+import lcdp_api.rest
 import python_rest_server_codegen
 import python_rest_client_codegen
 import openapi_generator_cli
@@ -24,7 +24,7 @@ SERVER_CODEGEN_NAME = "python-rest-server-codegen"
 
 
 def get_api_path(api_filename):
-  return pkg_resources.path(lcdp_api, api_filename)
+  return pkg_resources.path(lcdp_api.rest, api_filename)
 
 
 def get_codegen_cli_path():
