@@ -29,7 +29,7 @@ setup(
   install_requires=[
     'connexion==2.12.0',
     'python_dateutil >= 2.6.0',
-    'Flask == 1.1.2',
+    'Flask == 2.1.2',
     'pyjwt==1.4.2',
   ],
   setup_requires=['setuptools-git-versioning==1.4.0'],
