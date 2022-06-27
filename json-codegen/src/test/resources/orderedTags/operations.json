@@ -1,0 +1,4 @@
+{
+    "getUser": { "method": "GET", "pathname": "/users/{userId}" },
+    "getUserFeatures": { "method": "GET", "pathname": "/users/features" }
+}

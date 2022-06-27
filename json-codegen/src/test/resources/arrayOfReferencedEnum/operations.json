@@ -1,0 +1,4 @@
+{
+    "getSaleOffers": { "method": "GET", "pathname": "/sale-offers" },
+    "getSaleOffersByStatus": { "method": "GET", "pathname": "/sale-offers/{saleOfferStatus}" }
+}

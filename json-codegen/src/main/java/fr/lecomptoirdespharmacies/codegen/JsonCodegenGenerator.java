@@ -2,16 +2,16 @@ package fr.lecomptoirdespharmacies.codegen;
 
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.model.*;
-import io.swagger.models.properties.*;
 
 import java.util.*;
 import java.io.File;
 
-public class JsoncodegenGenerator extends DefaultCodegen implements CodegenConfig {
+public class JsonCodegenGenerator extends DefaultCodegen implements CodegenConfig {
 
   // source folder where to write the files
   protected String sourceFolder = "src";
-  protected String apiVersion = "1.0.0";
+
+  protected String apiVersion = "0";
 
   /**
    * Configures the type of generator.
@@ -30,7 +30,7 @@ public class JsoncodegenGenerator extends DefaultCodegen implements CodegenConfi
    * @return the friendly name for the generator
    */
   public String getName() {
-    return "JsonCodegen";
+    return "json-codegen";
   }
 
   /**
@@ -67,7 +67,7 @@ public class JsoncodegenGenerator extends DefaultCodegen implements CodegenConfi
     return "Generates a JsonCodegen client library.";
   }
 
-  public JsoncodegenGenerator() {
+  public JsonCodegenGenerator() {
     super();
 
     // set the output folder here

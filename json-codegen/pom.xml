@@ -1,11 +1,11 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>org.openapitools</groupId>
-    <artifactId>JsonCodegen-openapi-generator</artifactId>
+    <groupId>fr.lcdp</groupId>
+    <artifactId>json-codegen</artifactId>
     <packaging>jar</packaging>
-    <name>JsonCodegen-openapi-generator</name>
-    <version>1.0.0</version>
+    <name>json-codegen</name>
+    <version>0</version>
     <build>
         <plugins>
             <plugin>
@@ -54,11 +54,11 @@
                     <execution>
                         <goals>
                             <goal>jar</goal>
-                            <goal>test-jar</goal>
                         </goals>
                     </execution>
                 </executions>
                 <configuration>
+                    <finalName>json-codegen</finalName>
                 </configuration>
             </plugin>
 

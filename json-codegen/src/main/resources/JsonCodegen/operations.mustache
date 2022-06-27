@@ -3,7 +3,10 @@
 {{#apis}}
 {{#operations}}
 {{#operation}}
-    "{{#lambda.camelcase}}{{operationId}}{{/lambda.camelcase}}": { "method": "{{httpMethod}}", "pathname": "{{{path}}}" }{{^-last}},{{/-last}}{{/operation}}{{/operations}}{{^-last}},{{/-last}}
+    "{{#lambda.camelcase}}{{operationId}}{{/lambda.camelcase}}": { "method": "{{httpMethod}}", "pathname": "{{{path}}}" }{{^-last}},
+{{/-last}}{{/operation}}{{/operations}}{{^-last}},
+{{/-last}}
 {{/apis}}
+
 }
 {{/apiInfo}}
