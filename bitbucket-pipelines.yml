@@ -36,6 +36,15 @@ pipelines:
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
               - npm publish
         - step:
+            name: Build & Deploy the LCDP JSON CODEGEN to NPM
+            script:
+              # build and deploy npm
+              - cd json-codegen
+              - mvn package
+              - create-npmrc
+              - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - npm publish
+        - step:
             name: Build & Deploy the OPENAPI CUSTOM CODEGEN to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-openapi-generator-cli

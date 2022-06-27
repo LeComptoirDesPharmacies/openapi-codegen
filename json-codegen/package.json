@@ -1,0 +1,7 @@
+{
+  "name": "@lcdp/json-codegen",
+  "version": "1.0,0",
+  "files": [
+    "target/json-codegen.jar"
+  ]
+}
