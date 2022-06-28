@@ -85,6 +85,15 @@ pipelines:
               - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
               - npm publish
         - step:
+            name: Build & Deploy the LCDP JSON CODEGEN to NPM
+            script:
+              # build and deploy npm
+              - cd json-codegen
+              - mvn package
+              - create-npmrc
+              - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
+              - npm publish
+        - step:
             name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
             script:
               # build and deploy npm
