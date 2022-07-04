@@ -64,7 +64,7 @@ public class JsonCodegen extends DefaultCodegen implements CodegenConfig {
    * @return A string value for the help message
    */
   public String getHelp() {
-    return "Generates a JsonCodegen client library.";
+    return "Generates a JSON client library.";
   }
 
   public JsonCodegen() {
