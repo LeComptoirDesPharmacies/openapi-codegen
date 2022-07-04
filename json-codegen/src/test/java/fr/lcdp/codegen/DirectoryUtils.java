@@ -1,4 +1,4 @@
-package fr.lecomptoirdespharmacies.codegen;
+package fr.lcdp.codegen;
 
 import org.apache.commons.io.FileUtils;
 

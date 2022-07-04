@@ -1,4 +1,4 @@
-package fr.lecomptoirdespharmacies.codegen;
+package fr.lcdp.codegen;
 
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.model.*;
@@ -6,7 +6,7 @@ import org.openapitools.codegen.model.*;
 import java.util.*;
 import java.io.File;
 
-public class JsonCodegenGenerator extends DefaultCodegen implements CodegenConfig {
+public class JsonCodegen extends DefaultCodegen implements CodegenConfig {
 
   // source folder where to write the files
   protected String sourceFolder = "src";
@@ -67,7 +67,7 @@ public class JsonCodegenGenerator extends DefaultCodegen implements CodegenConfi
     return "Generates a JsonCodegen client library.";
   }
 
-  public JsonCodegenGenerator() {
+  public JsonCodegen() {
     super();
 
     // set the output folder here
