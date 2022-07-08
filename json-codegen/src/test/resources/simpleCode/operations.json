@@ -1,0 +1,4 @@
+{
+    "login": { "method": "POST", "pathname": "/session" },
+    "logout": { "method": "DELETE", "pathname": "/session/{sessionId}" }
+}

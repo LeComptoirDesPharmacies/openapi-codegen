@@ -1,0 +1,3 @@
+{
+    "login": { "method": "POST", "pathname": "/token" }
+}

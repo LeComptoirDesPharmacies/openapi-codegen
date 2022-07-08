@@ -1,0 +1,5 @@
+{
+    "deleteRoute": { "method": "DELETE", "pathname": "/route" },
+    "getRoute": { "method": "GET", "pathname": "/route" },
+    "postRoute": { "method": "POST", "pathname": "/route" }
+}

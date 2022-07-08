@@ -1,0 +1,3 @@
+{
+    "createRfi": { "method": "POST", "pathname": "/rfis" }
+}
