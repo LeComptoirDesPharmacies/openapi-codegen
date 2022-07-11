@@ -136,6 +136,9 @@ pipelines:
             - cd ..
             - cd node-openapi-generator-cli
             - npm version --allow-same-version ${NEW_VERSION}
+            - cd ..
+            - cd json-codegen
+            - npm version --allow-same-version ${NEW_VERSION}
             # Commit change of version
             - cd ..
             - git add .
@@ -154,6 +157,9 @@ pipelines:
             - npm version patch
             - cd ..
             - cd node-openapi-generator-cli
+            - npm version patch
+            - cd ..
+            - cd json-codegen
             - npm version patch
             # Commit change of version
             - cd ..
