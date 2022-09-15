@@ -34,7 +34,6 @@ import java.util.Optional;
 
 @Validated
 @Api(value = "ManageProductProscription", description = "the ManageProductProscription API")
-@RequestMapping("${openapi.lcdpMonolithService.base-path:/api/v1}")
 public interface ManageProductProscriptionApi {
 
     /**
