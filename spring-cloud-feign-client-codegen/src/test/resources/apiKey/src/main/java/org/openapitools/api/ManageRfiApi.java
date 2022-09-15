@@ -31,7 +31,6 @@ import java.util.Optional;
 
 @Validated
 @Api(value = "ManageRfi", description = "the ManageRfi API")
-@RequestMapping("${openapi.lCDPREST.base-path:/api/v1}")
 public interface ManageRfiApi {
 
     /**
