@@ -35,7 +35,6 @@ import java.util.Optional;
 
 @Validated
 @Api(value = "SearchProduct", description = "the SearchProduct API")
-@RequestMapping("${openapi.lcdpMonolithService.base-path:/api/v1}")
 public interface SearchProductApi {
 
     /**

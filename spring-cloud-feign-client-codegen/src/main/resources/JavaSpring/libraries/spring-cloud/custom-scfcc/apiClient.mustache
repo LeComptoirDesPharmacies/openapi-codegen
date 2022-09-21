@@ -4,7 +4,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import {{configPackage}}.ClientConfiguration;
 
 {{=<% %>=}}
-@FeignClient(name="<%appName%>", contextId="<%baseName%>", url="${upstream.<%appName%>}", configuration = ClientConfiguration.class)
+@FeignClient(name="<%appName%>", contextId="<%baseName%>", url="${upstream.<%appName%>}", configuration = ClientConfiguration.class, path = "<%contextPath%>")
 <%={{ }}=%>
 public interface {{classname}}Client extends {{classname}} {
 }

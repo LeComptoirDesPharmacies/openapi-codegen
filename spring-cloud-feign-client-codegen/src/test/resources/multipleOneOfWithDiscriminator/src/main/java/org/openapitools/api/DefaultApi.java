@@ -32,7 +32,6 @@ import java.util.Optional;
 
 @Validated
 @Api(value = "Default", description = "the Default API")
-@RequestMapping("${openapi.title.base-path:}")
 public interface DefaultApi {
 
     /**

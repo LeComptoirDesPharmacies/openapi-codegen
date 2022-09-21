@@ -31,7 +31,6 @@ import java.util.Optional;
 
 @Validated
 @Api(value = "Auth", description = "the Auth API")
-@RequestMapping("${openapi.lCDPREST.base-path:/v1}")
 public interface AuthApi {
 
     /**

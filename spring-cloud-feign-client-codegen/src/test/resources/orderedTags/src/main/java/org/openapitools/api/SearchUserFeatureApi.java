@@ -31,7 +31,6 @@ import java.util.Optional;
 
 @Validated
 @Api(value = "SearchUserFeature", description = "the SearchUserFeature API")
-@RequestMapping("${openapi.lCDPREST.base-path:/v1}")
 public interface SearchUserFeatureApi {
 
     /**
