@@ -60,14 +60,34 @@ class CustomApiClient(ApiClient):
             return _host + resource_path + formatted_query_params
 
     def _get_host(self, request):
-        hostname = request.host
-        scheme = "https" if request.is_secure else "http"
+        hostname = "localhost"
+        scheme = "http"
+        port = None
+        if request:
+            hostname = request.headers.get("X-Forwarded-Host", request.host)
+            scheme = request.headers.get("X-Forwarded-Proto", request.scheme)
+            port = request.headers.get("X-Forwarded-Port", None)
+
+            host_and_port = hostname.split(":", 1)
+            if len(host_and_port) == 2:
+                hostname = host_and_port[0]
+                port = host_and_port[1]
 
         # Service mesh
         if hostname == "localhost":
             hostname = self.SERVICE_NAME
-            scheme = 'http'
-        return urlunsplit((scheme, hostname, '', '', ''))
+            scheme = ""
+            port = None
+
+        if (scheme == "http" and port == "80") \
+            or (scheme == "https" and port == "443"):
+            port = None
+
+        netloc = hostname
+        if port:
+            netloc = netloc + ":" + port
+
+        return urlunsplit((scheme, netloc, '', '', ''))
 
 
 
