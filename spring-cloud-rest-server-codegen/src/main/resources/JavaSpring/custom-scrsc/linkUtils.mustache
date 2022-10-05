@@ -20,6 +20,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.Optional;
 
 @Component
 public class LinkUtils implements EmbeddedValueResolverAware {
@@ -50,27 +51,37 @@ public class LinkUtils implements EmbeddedValueResolverAware {
 
         // Compute hostname
         HttpServletRequest servletRequest = request.getNativeRequest(HttpServletRequest.class);
-        String hostname = servletRequest.getServerName();
-        String scheme = servletRequest.getScheme();
-        int port = servletRequest.getServerPort();
+        String hostname = "localhost";
+        String scheme = "http";
+        String port = null;
+        if (Objects.nonNull(request)) {
+            hostname = Optional.ofNullable(servletRequest.getHeader("X-Forwarded-Host")).orElse(servletRequest.getServerName());
+            scheme = Optional.ofNullable(servletRequest.getHeader("X-Forwarded-Proto")).orElse(servletRequest.getScheme());
+            port = Optional.ofNullable(servletRequest.getHeader("X-Forwarded-Port")).orElse(Integer.toString(servletRequest.getServerPort()));
+
+            String[] hostAndPort = hostname.split(":", 2);
+            if (hostAndPort.length == 2)
+            {
+                hostname = hostAndPort[0];
+                port = hostAndPort[1];
+            }
+        }
+
         if (Objects.equals(hostname, "localhost")) // Service mesh
         {
-            if (api.isAnnotationPresent(FeignClient.class))
-            {
-                // We are linking an external resource. We should set the associated service name as hostname
-                hostname = resolver.resolveStringValue(AnnotationUtils.findAnnotation(api, FeignClient.class).name());
-            }
-            else
-            {
-                // We are linking an internal resource. We should set our service name as hostname
-                hostname = currentServiceName;
-            }
-            scheme = "http";
+            hostname = currentServiceName;
+            scheme = null;
+            port = null;
+        }
+
+        if ((Objects.equals(scheme, "http") && Objects.equals(port, "80")) || (Objects.equals(scheme, "https") && Objects.equals(port, "443"))) {
+            port = null;
         }
 
         String uri = UriComponentsBuilder.newInstance()
                 .scheme(scheme)
                 .host(hostname)
+                .port(port)
                 .path(urlPrefix+urlTemplate)
                 .queryParams(queryParams)
                 .buildAndExpand(variables).toUriString();
