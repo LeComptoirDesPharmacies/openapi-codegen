@@ -1,6 +1,6 @@
 {
   "name": "@lcdp/node-openapi-generator-cli",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "description": "A npm package wrapper for https://github.com/OpenAPITools/openapi-generator",
   "keywords": [
     "openapi",
