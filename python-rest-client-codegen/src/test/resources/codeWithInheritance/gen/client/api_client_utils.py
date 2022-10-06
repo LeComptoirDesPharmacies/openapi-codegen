@@ -73,9 +73,9 @@ class CustomApiClient(ApiClient):
         scheme = "http"
         port = None
         if request:
-             hostname = self.__get_first_proxy_value(request, "X-Forwarded-Host", request.host)
-             scheme = self.__get_first_proxy_value(request, "X-Forwarded-Proto", request.scheme)
-             port = self.__get_first_proxy_value(request, "X-Forwarded-Port", None)
+            hostname = self.__get_first_proxy_value(request, "X-Forwarded-Host", request.host)
+            scheme = self.__get_first_proxy_value(request, "X-Forwarded-Proto", request.scheme)
+            port = self.__get_first_proxy_value(request, "X-Forwarded-Port", None)
 
             host_and_port = hostname.split(":", 1)
             if len(host_and_port) == 2:

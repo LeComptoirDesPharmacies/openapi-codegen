@@ -61,7 +61,7 @@ class CustomApiClient(ApiClient):
     def __get_first_proxy_value(self, request, header_name, default_value):
         value = request.headers.get(header_name, None)
         if value:
-             # Note: the header can contains multiple values if we get through multiple proxy, only take the first one (See : https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/x-forwarded-headers.html#x-forwarded-for)
+            # Note: the header can contains multiple values if we get through multiple proxy, only take the first one (See : https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/x-forwarded-headers.html#x-forwarded-for)
             value = header.split(",")[0]
 
         if not value:
