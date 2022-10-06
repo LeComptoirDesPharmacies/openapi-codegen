@@ -13,9 +13,9 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
     
     # SearchUserApi
-    GET_USER_URI = {'uri': '/users/{userId}', 'method': 'GET'}
+    GET_USER_URI = {'uri': '/v1/users/{userId}', 'method': 'GET'}
     # SearchUserFeatureApi
-    GET_USER_FEATURES_URI = {'uri': '/users/features', 'method': 'GET'}
+    GET_USER_FEATURES_URI = {'uri': '/v1/users/features', 'method': 'GET'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)

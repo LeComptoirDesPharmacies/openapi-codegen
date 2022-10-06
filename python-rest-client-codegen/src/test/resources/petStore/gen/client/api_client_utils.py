@@ -12,9 +12,9 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'Swagger Petstore'
     
     # PetsApi
-    CREATE_PETS_URI = {'uri': '/pets', 'method': 'POST'}
-    LIST_PETS_URI = {'uri': '/pets', 'method': 'GET'}
-    SHOW_PET_BY_ID_URI = {'uri': '/pets/{petId}', 'method': 'GET'}
+    CREATE_PETS_URI = {'uri': '/v1/pets', 'method': 'POST'}
+    LIST_PETS_URI = {'uri': '/v1/pets', 'method': 'GET'}
+    SHOW_PET_BY_ID_URI = {'uri': '/v1/pets/{petId}', 'method': 'GET'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)

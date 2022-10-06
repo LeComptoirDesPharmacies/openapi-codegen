@@ -12,7 +12,7 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
     
     # NotificationApi
-    GET_NOTIFICATIONS_URI = {'uri': '/notification', 'method': 'GET'}
+    GET_NOTIFICATIONS_URI = {'uri': '/v1/notification', 'method': 'GET'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)
