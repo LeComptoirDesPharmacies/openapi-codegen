@@ -12,8 +12,8 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
     
     # AuthApi
-    LOGIN_URI = {'uri': '/session', 'method': 'POST'}
-    LOGOUT_URI = {'uri': '/session/{sessionId}', 'method': 'DELETE'}
+    LOGIN_URI = {'uri': '/v1/session', 'method': 'POST'}
+    LOGOUT_URI = {'uri': '/v1/session/{sessionId}', 'method': 'DELETE'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)

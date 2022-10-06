@@ -18,27 +18,27 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'lcdp-monolith-service'
     
     # ManageProductApi
-    CREATE_PRODUCT_URI = {'uri': '/products', 'method': 'POST'}
-    SET_PRODUCT_VIDAL_PACKAGE_URI = {'uri': '/products/{productId}/vidal-package', 'method': 'PUT'}
-    UPDATE_PRODUCT_URI = {'uri': '/products/{productId}', 'method': 'PATCH'}
+    CREATE_PRODUCT_URI = {'uri': '/api/v1/products', 'method': 'POST'}
+    SET_PRODUCT_VIDAL_PACKAGE_URI = {'uri': '/api/v1/products/{productId}/vidal-package', 'method': 'PUT'}
+    UPDATE_PRODUCT_URI = {'uri': '/api/v1/products/{productId}', 'method': 'PATCH'}
     # ManageProductImageApi
-    CREATE_PRODUCT_IMAGE_URI = {'uri': '/products/{productId}/images', 'method': 'POST'}
-    DELETE_PRODUCT_IMAGE_URI = {'uri': '/products/{productId}/images/{imageId}', 'method': 'DELETE'}
+    CREATE_PRODUCT_IMAGE_URI = {'uri': '/api/v1/products/{productId}/images', 'method': 'POST'}
+    DELETE_PRODUCT_IMAGE_URI = {'uri': '/api/v1/products/{productId}/images/{imageId}', 'method': 'DELETE'}
     # ManageProductProscriptionApi
-    CREATE_PRODUCT_PROSCRIPTION_URI = {'uri': '/products/{productId}/proscriptions', 'method': 'POST'}
-    DELETE_PRODUCT_PROSCRIPTION_URI = {'uri': '/products/{productId}/proscriptions/{proscriptionId}', 'method': 'DELETE'}
+    CREATE_PRODUCT_PROSCRIPTION_URI = {'uri': '/api/v1/products/{productId}/proscriptions', 'method': 'POST'}
+    DELETE_PRODUCT_PROSCRIPTION_URI = {'uri': '/api/v1/products/{productId}/proscriptions/{proscriptionId}', 'method': 'DELETE'}
     # SearchProductApi
-    GET_PRODUCT_URI = {'uri': '/products/{productId}', 'method': 'GET'}
-    GET_PRODUCTS_URI = {'uri': '/products', 'method': 'GET'}
-    TEST_FREE_ACCESS_URI = {'uri': '/products/testFreeAccess', 'method': 'GET'}
+    GET_PRODUCT_URI = {'uri': '/api/v1/products/{productId}', 'method': 'GET'}
+    GET_PRODUCTS_URI = {'uri': '/api/v1/products', 'method': 'GET'}
+    TEST_FREE_ACCESS_URI = {'uri': '/api/v1/products/testFreeAccess', 'method': 'GET'}
     # SearchProductImageApi
-    GET_PRODUCT_IMAGE_URI = {'uri': '/products/{productId}/images/{imageId}', 'method': 'GET'}
-    GET_PRODUCT_IMAGES_URI = {'uri': '/products/{productId}/images', 'method': 'GET'}
+    GET_PRODUCT_IMAGE_URI = {'uri': '/api/v1/products/{productId}/images/{imageId}', 'method': 'GET'}
+    GET_PRODUCT_IMAGES_URI = {'uri': '/api/v1/products/{productId}/images', 'method': 'GET'}
     # SearchProductMetadataApi
-    GET_PRODUCT_SECONDARY_TYPES_URI = {'uri': '/products/secondary-types', 'method': 'GET'}
-    GET_PRODUCT_TYPES_URI = {'uri': '/products/types', 'method': 'GET'}
+    GET_PRODUCT_SECONDARY_TYPES_URI = {'uri': '/api/v1/products/secondary-types', 'method': 'GET'}
+    GET_PRODUCT_TYPES_URI = {'uri': '/api/v1/products/types', 'method': 'GET'}
     # SearchProductProscriptionApi
-    GET_PRODUCT_PROSCRIPTIONS_URI = {'uri': '/products/{productId}/proscriptions', 'method': 'GET'}
+    GET_PRODUCT_PROSCRIPTIONS_URI = {'uri': '/api/v1/products/{productId}/proscriptions', 'method': 'GET'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)

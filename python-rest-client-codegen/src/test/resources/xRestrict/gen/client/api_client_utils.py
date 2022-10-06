@@ -12,9 +12,9 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
     
     # AuthApi
-    DELETE_ROUTE_URI = {'uri': '/route', 'method': 'DELETE'}
-    GET_ROUTE_URI = {'uri': '/route', 'method': 'GET'}
-    POST_ROUTE_URI = {'uri': '/route', 'method': 'POST'}
+    DELETE_ROUTE_URI = {'uri': '/v1/route', 'method': 'DELETE'}
+    GET_ROUTE_URI = {'uri': '/v1/route', 'method': 'GET'}
+    POST_ROUTE_URI = {'uri': '/v1/route', 'method': 'POST'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)

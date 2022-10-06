@@ -12,7 +12,7 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
     
     # AuthApi
-    LOGIN_URI = {'uri': '/token', 'method': 'POST'}
+    LOGIN_URI = {'uri': '/v1/token', 'method': 'POST'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
         super().__init__(configuration, header_name, header_value, cookie, pool_threads)
