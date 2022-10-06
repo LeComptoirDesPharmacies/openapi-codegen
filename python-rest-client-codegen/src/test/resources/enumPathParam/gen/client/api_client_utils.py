@@ -57,14 +57,25 @@ class CustomApiClient(ApiClient):
             # use server/host defined in path or operation instead
             return _host + resource_path + formatted_query_params
 
+    def __get_first_proxy_value(self, request, header_name, default_value):
+        value = request.headers.get("X-Forwarded-Host", None)
+        if value:
+            # Note: the header can contains multiple values if we get through multiple proxy, only take the first one (See : https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/x-forwarded-headers.html#x-forwarded-for)
+            value = header.split(",")[0]
+
+        if not value:
+            value = default_value
+
+        return value
+
     def _get_host(self, request):
         hostname = "localhost"
         scheme = "http"
         port = None
         if request:
-            hostname = request.headers.get("X-Forwarded-Host", request.host)
-            scheme = request.headers.get("X-Forwarded-Proto", request.scheme)
-            port = request.headers.get("X-Forwarded-Port", None)
+            hostname = self.__get_first_proxy_value(request, "X-Forwarded-Host", request.host)
+            scheme = self.__get_first_proxy_value(request, "X-Forwarded-Proto", request.scheme)
+            port = self.__get_first_proxy_value(request, "X-Forwarded-Port", None)
 
             host_and_port = hostname.split(":", 1)
             if len(host_and_port) == 2:
