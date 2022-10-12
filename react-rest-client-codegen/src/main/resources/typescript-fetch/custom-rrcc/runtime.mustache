@@ -130,7 +130,7 @@ export interface ConfigurationParameters {
     accessToken?: string | ((name?: string, scopes?: string[]) => string); // parameter for oauth2 security
     headers?: HTTPHeaders; //header params we want to use on every request
     credentials?: RequestCredentials; //value for the credentials param we want to use on each request
-    referrerPolicy?: ReferrerPolicy; //value for the referrerpolicy param we want to use on each request
+    referrerPolicy?: ReferrerPolicy; //value for the referrerPolicy param we want to use on each request
 }
 
 export class Configuration {
@@ -180,12 +180,12 @@ export class Configuration {
         return this.configuration.headers;
     }
 
-    get credentials(): RequestCredentials | "omit" {
-        return this.configuration.credentials;
+    get credentials(): RequestCredentials | undefined {
+        return this.configuration.credentials ?? "omit";
     }
 
-    get referrerPolicy(): ReferrerPolicy | "origin" {
-        return this.configuration.referrerPolicy;
+    get referrerPolicy(): ReferrerPolicy | undefined {
+        return this.configuration.referrerPolicy ?? "origin";
     }
 }
 
