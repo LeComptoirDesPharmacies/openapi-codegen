@@ -13,7 +13,7 @@
  */
 
 
-export const BASE_PATH = "https://lecomptoirdespharmacies.fr/api/v1".replace(/\/+$/, "");
+export const BASE_PATH = "/api/v1";
 
 const isBlob = (value: any) => typeof Blob !== 'undefined' && value instanceof Blob;
 

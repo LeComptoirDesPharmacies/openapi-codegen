@@ -2,7 +2,7 @@
 /* eslint-disable */
 {{>licenseInfo}}
 
-export const BASE_PATH = "{{{basePath}}}".replace(/\/+$/, "");
+export const BASE_PATH = "{{{contextPath}}}";
 
 const isBlob = (value: any) => typeof Blob !== 'undefined' && value instanceof Blob;
 

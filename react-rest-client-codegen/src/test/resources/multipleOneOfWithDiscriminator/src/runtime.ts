@@ -13,7 +13,7 @@
  */
 
 
-export const BASE_PATH = "http://localhost".replace(/\/+$/, "");
+export const BASE_PATH = "";
 
 const isBlob = (value: any) => typeof Blob !== 'undefined' && value instanceof Blob;
 
