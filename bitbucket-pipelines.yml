@@ -4,9 +4,34 @@ image:
     access-key: $AWS_STAGING_ACCESS_KEY_ID
     secret-key: $AWS_STAGING_SECRET_ACCESS_KEY
 
+definitions:
+  services:
+    docker:
+      memory: 1024
+  steps:
+    - step: &prepare-versions
+        name: Prepare versions folder
+        script:
+          - mkdir versions
+          - touch versions/.keep
+        artifacts:
+          - versions/*
+    - step: &notify-versions
+        name: Notify hookdeck about new version
+        script:
+          - export VERSIONS=`jq -s 'reduce .[] as $item ({}; . * $item)' versions/*`
+          - >-
+            curl
+            -X POST
+            -H "Authorization: Basic ${HOOKDECK_SECRET}"
+            -H "Content-Type: application/json"
+            -d "$VERSIONS"
+            https://events.hookdeck.com/e/src_V5JZAVPECU64
+
 pipelines:
   tags:
     '*':
+      - step: *prepare-versions
       - parallel:
         - step:
             caches:
@@ -26,7 +51,10 @@ pipelines:
               - mvn package
               - create-npmrc
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
               - npm publish
+            artifacts:
+              - versions/*
         - step:
             name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
             script:
@@ -58,12 +86,26 @@ pipelines:
               - cd python-rest-client-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+              - >-
+                jq -n --arg version `python3 setup.py --version` '{ "pypiCodegenVersion": $version }' > ../versions/pypi.json
               # build and deploy PyPi python-rest-server-codegen
               - cd ../python-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+            artifacts:
+              - versions/*
+        - step:
+            name: Add branch name to artefacts
+            script:
+              - >-
+                jq -n --arg branch ${BITBUCKET_BRANCH#*/} '{ "branch": $branch }' > versions/branch.json
+            artifacts:
+              - versions/*
+      - step: *notify-versions
+
   branches:
     '{develop,feature/*,bugfix/*,hotfix/*}':
+      - step: *prepare-versions
       - parallel:
         - step:
             caches:
@@ -83,7 +125,10 @@ pipelines:
               - mvn package
               - create-npmrc
               - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
+              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
               - npm publish
+            artifacts:
+              - versions/*
         - step:
             name: Build & Deploy the LCDP JSON CODEGEN to NPM
             script:
@@ -115,10 +160,22 @@ pipelines:
               - cd python-rest-client-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
+              - >-
+                jq -n --arg version `python3 setup.py --version` '{ "pypiCodegenVersion": $version }' > ../versions/pypi.json
               # build and deploy PyPi python-rest-server-codegen
               - cd ../python-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
+            artifacts:
+              - versions/*
+        - step:
+            name: Add branch name to artefacts
+            script:
+              - >-
+                jq -n --arg branch ${BITBUCKET_BRANCH#*/} '{ "branch": $branch }' > versions/branch.json
+            artifacts:
+              - versions/*
+      - step: *notify-versions
   custom:
     perform-release:
       - step:
@@ -172,7 +229,3 @@ pipelines:
             - git push
             # Delete release branch
             - git push origin --delete ${BITBUCKET_BRANCH}
-definitions:
-  services:
-    docker:
-      memory: 1024
