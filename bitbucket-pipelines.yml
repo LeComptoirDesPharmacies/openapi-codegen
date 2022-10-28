@@ -13,7 +13,8 @@ definitions:
         name: Prepare versions folder
         script:
           - mkdir versions
-          - touch versions/.keep
+          - >-
+            jq -n --arg branch ${BITBUCKET_BRANCH#*/} '{ "branch": $branch }' > versions/branch.json
         artifacts:
           - versions/*
     - step: &notify-versions
@@ -166,13 +167,6 @@ pipelines:
               - cd ../python-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
-            artifacts:
-              - versions/*
-        - step:
-            name: Add branch name to artefacts
-            script:
-              - >-
-                jq -n --arg branch ${BITBUCKET_BRANCH#*/} '{ "branch": $branch }' > versions/branch.json
             artifacts:
               - versions/*
       - step: *notify-versions
