@@ -98,7 +98,7 @@ pipelines:
             name: Add branch name to artefacts
             script:
               - >-
-                jq -n --arg branch ${BITBUCKET_BRANCH#*/} '{ "branch": $branch }' > versions/branch.json
+                echo '{ "branch": "main" }' > versions/branch.json
             artifacts:
               - versions/*
       - step: *notify-versions
