@@ -71,6 +71,7 @@ pipelines:
               - mvn package
               - create-npmrc
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "jsonCodegenVersion")' ./package.json > ../versions/json.json
               - npm publish
         - step:
             name: Build & Deploy the OPENAPI CUSTOM CODEGEN to PyPI Artifactory repo
@@ -137,6 +138,7 @@ pipelines:
               - mvn package
               - create-npmrc
               - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
+              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "jsonCodegenVersion")' ./package.json > ../versions/json.json
               - npm publish
         - step:
             name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
