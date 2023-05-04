@@ -169,6 +169,7 @@ paths:
             type: array
             items:
               $ref: "#/components/schemas/ProductStatus"
+            default: ["VALIDATED","WAITING_FOR_VALIDATION"]
         - in: query
           name: "pt[eq]"
           description: "Product type to search on"

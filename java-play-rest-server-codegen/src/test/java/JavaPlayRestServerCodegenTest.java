@@ -34,6 +34,7 @@ public class JavaPlayRestServerCodegenTest {
                 {"test/resources/nullableRef", "openapi"},
                 {"test/resources/orderedTags", "openapi"},
                 {"test/resources/xRestrict", "openapi"},
+                {"test/resources/productApi", "product"},
         });
     }
 
@@ -51,6 +52,7 @@ public class JavaPlayRestServerCodegenTest {
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
+
 
         Path inputPath = FileSystems.getDefault().getPath(".")
                 .toAbsolutePath()

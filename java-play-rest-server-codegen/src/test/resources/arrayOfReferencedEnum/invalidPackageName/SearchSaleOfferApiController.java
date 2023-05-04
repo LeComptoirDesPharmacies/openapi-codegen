@@ -82,6 +82,16 @@ public class SearchSaleOfferApiController extends Controller {
                     stEq.add(SaleOfferStatus.fromValue(curParam));
                 }
             }
+            if(stEq.isEmtpy()){
+                String[] defaultValues = new ArrayList<>();
+                if(!defaultValues.isEmpty()){
+                    for (String curParam : defaultValues) {
+                        if (!curParam.isEmpty()) {
+                            stEq.add(SaleOfferStatus.fromValue(curParam));
+                        }
+                    }
+                }
+            }
             
         } catch (Exception e)
         {

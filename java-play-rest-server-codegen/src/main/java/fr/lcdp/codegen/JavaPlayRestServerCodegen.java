@@ -1,15 +1,19 @@
 package fr.lcdp.codegen;
 
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.features.BeanValidationFeatures;
 import org.openapitools.codegen.meta.features.DocumentationFeature;
+import org.openapitools.codegen.utils.ModelUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,6 +28,7 @@ import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements BeanValidationFeatures {
 
@@ -710,5 +715,20 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     }
 
     return objs;
+  }
+
+  @Override
+  public String toDefaultValue(Schema schema) {
+    schema = ModelUtils.getReferencedSchema(this.openAPI, schema);
+    Object defaultValue = schema.getDefault();
+    if (ModelUtils.isArraySchema(schema)) {
+      ArrayNode array = (ArrayNode) defaultValue;
+      if(Objects.nonNull(array)) {
+        return String.format("{%s}",StreamSupport.stream(array.spliterator(), false)
+                .map(JsonNode::toString)
+                .collect(Collectors.joining(",")));
+      }
+    }
+    return super.toDefaultValue(schema);
   }
 }

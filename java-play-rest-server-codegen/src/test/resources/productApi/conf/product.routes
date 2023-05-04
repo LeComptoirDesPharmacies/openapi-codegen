@@ -1,0 +1,42 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+# ~~~~
+
+GET     /api                        invalidPackageName.ApiDocController.api
+
+
+#Functions for SearchProductMetadata API
+GET     /api/v1/products/types                     invalidPackageName.SearchProductMetadataApiController.getProductTypes(request: Request)
+GET     /api/v1/products/secondary-types                     invalidPackageName.SearchProductMetadataApiController.getProductSecondaryTypes(request: Request)
+
+#Functions for SearchProduct API
+GET     /api/v1/products                     invalidPackageName.SearchProductApiController.getProducts(request: Request)
+GET     /api/v1/products/testFreeAccess                     invalidPackageName.SearchProductApiController.testFreeAccess(request: Request)
+GET     /api/v1/products/:productId                     invalidPackageName.SearchProductApiController.getProduct(request: Request, productId:Long)
+
+#Functions for ManageProduct API
+POST     /api/v1/products                     invalidPackageName.ManageProductApiController.createProduct(request: Request)
+PATCH     /api/v1/products/:productId                     invalidPackageName.ManageProductApiController.updateProduct(request: Request, productId:Long)
+PUT     /api/v1/products/:productId/vidal-package                     invalidPackageName.ManageProductApiController.setProductVidalPackage(request: Request, productId:Long)
+
+#Functions for SearchProductImage API
+GET     /api/v1/products/:productId/images                     invalidPackageName.SearchProductImageApiController.getProductImages(request: Request, productId:Long)
+GET     /api/v1/products/:productId/images/:imageId                     invalidPackageName.SearchProductImageApiController.getProductImage(request: Request, productId:Long, imageId:Long)
+
+#Functions for ManageProductImage API
+POST     /api/v1/products/:productId/images                     invalidPackageName.ManageProductImageApiController.createProductImage(request: Request, productId:Long)
+DELETE     /api/v1/products/:productId/images/:imageId                     invalidPackageName.ManageProductImageApiController.deleteProductImage(request: Request, productId:Long, imageId:Long)
+
+#Functions for ManageProductProscription API
+POST     /api/v1/products/:productId/proscriptions                     invalidPackageName.ManageProductProscriptionApiController.createProductProscription(request: Request, productId:Long)
+DELETE     /api/v1/products/:productId/proscriptions/:proscriptionId                     invalidPackageName.ManageProductProscriptionApiController.deleteProductProscription(request: Request, productId:Long, proscriptionId:Long)
+
+#Functions for SearchProductProscription API
+GET     /api/v1/products/:productId/proscriptions                     invalidPackageName.SearchProductProscriptionApiController.getProductProscriptions(request: Request, productId:Long)
+
+# Map static resources from the /public folder to the /assets URL path
+GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)
+GET           /assets/css/*file                              invalidPackageName.Assets.css(path="/lcdp-css", file: Asset)
+GET           /assets/js/*file                               invalidPackageName.Assets.js(path="/lcdp-js", file: Asset)
+GET           /assets/img/*file                              invalidPackageName.Assets.img(path="/img", file: Asset)
+GET           /assets/doc/*file                              invalidPackageName.Assets.doc(path="/doc", file: Asset)

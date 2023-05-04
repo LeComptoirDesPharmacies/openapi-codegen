@@ -190,6 +190,18 @@ public class {{classname}}Controller extends Controller {
                     {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
                 }
             }
+            {{#defaultValue}}
+            if({{paramName}}.isEmtpy()){
+                String[] defaultValues = {{{.}}};
+                if(!defaultValues.isEmpty()){
+                    for (String curParam : defaultValues) {
+                        if (!curParam.isEmpty()) {
+                            {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
+                        }
+                    }
+                }
+            }
+            {{/defaultValue}}
             {{/collectionFormat}}
             {{^collectionFormat}}
             String value{{paramName}} = request.getQueryString("{{baseName}}");
