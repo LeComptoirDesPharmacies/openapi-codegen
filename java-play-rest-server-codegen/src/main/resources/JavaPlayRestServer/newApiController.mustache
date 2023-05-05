@@ -191,8 +191,8 @@ public class {{classname}}Controller extends Controller {
                 }
             }
             {{#defaultValue}}
-            if({{paramName}}.isEmtpy()){
-                String[] defaultValues = {{{.}}};
+            if({{paramName}}.isEmpty()){
+                List<String> defaultValues = {{{.}}};
                 if(!defaultValues.isEmpty()){
                     for (String curParam : defaultValues) {
                         if (!curParam.isEmpty()) {

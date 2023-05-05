@@ -145,8 +145,8 @@ public class SearchProductApiController extends Controller {
                     stEq.add(ProductStatus.fromValue(curParam));
                 }
             }
-            if(stEq.isEmtpy()){
-                String[] defaultValues = {"VALIDATED","WAITING_FOR_VALIDATION"};
+            if(stEq.isEmpty()){
+                List<String> defaultValues = List.of("VALIDATED","WAITING_FOR_VALIDATION");
                 if(!defaultValues.isEmpty()){
                     for (String curParam : defaultValues) {
                         if (!curParam.isEmpty()) {
@@ -176,8 +176,8 @@ public class SearchProductApiController extends Controller {
                     labEq.add(Long.parseLong(curParam));
                 }
             }
-            if(labEq.isEmtpy()){
-                String[] defaultValues = new ArrayList<>();
+            if(labEq.isEmpty()){
+                List<String> defaultValues = new ArrayList<>();
                 if(!defaultValues.isEmpty()){
                     for (String curParam : defaultValues) {
                         if (!curParam.isEmpty()) {

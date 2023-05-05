@@ -724,7 +724,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     if (ModelUtils.isArraySchema(schema)) {
       ArrayNode array = (ArrayNode) defaultValue;
       if(Objects.nonNull(array)) {
-        return String.format("{%s}",StreamSupport.stream(array.spliterator(), false)
+        return String.format("List.of(%s)",StreamSupport.stream(array.spliterator(), false)
                 .map(JsonNode::toString)
                 .collect(Collectors.joining(",")));
       }
