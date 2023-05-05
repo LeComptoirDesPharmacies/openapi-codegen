@@ -157,7 +157,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **str**| Any field in the product contains &#39;q&#39; | [optional]
  **vidal_package_eq** | **int**| Vidal package equal this one | [optional]
- **st_eq** | [**[ProductStatus]**](ProductStatus.md)| Filter on status to include in the search (can be given multiple time which result in a OR condition) | [optional]
+ **st_eq** | [**[ProductStatus]**](ProductStatus.md)| Filter on status to include in the search (can be given multiple time which result in a OR condition) | [optional] if omitted the server will use the default value of ["VALIDATED","WAITING_FOR_VALIDATION"]
  **pt_eq** | **str**| Product type to search on | [optional]
  **spt_eq** | **str**| Secondary product type to search on | [optional]
  **lab_eq** | **[int]**| Laboratory to search on (can be given multiple time which result in a OR condition) | [optional]
