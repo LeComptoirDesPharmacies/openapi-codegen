@@ -58,6 +58,9 @@ paths:
         name: st[eq]
         required: false
         schema:
+          default:
+          - VALIDATED
+          - WAITING_FOR_VALIDATION
           items:
             $ref: '#/components/schemas/ProductStatus'
           type: array

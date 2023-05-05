@@ -128,8 +128,8 @@ with gen.client.ApiClient(configuration) as api_client:
     q = "q_example" # str | Any field in the product contains 'q' (optional)
     vidal_package_eq = 1 # int | Vidal package equal this one (optional)
     st_eq = [
-        ProductStatus("VALIDATED"),
-    ] # [ProductStatus] | Filter on status to include in the search (can be given multiple time which result in a OR condition) (optional)
+        ProductStatus("["VALIDATED","WAITING_FOR_VALIDATION"]"),
+    ] # [ProductStatus] | Filter on status to include in the search (can be given multiple time which result in a OR condition) (optional) if omitted the server will use the default value of ["VALIDATED","WAITING_FOR_VALIDATION"]
     pt_eq = "pt[eq]_example" # str | Product type to search on (optional)
     spt_eq = "spt[eq]_example" # str | Secondary product type to search on (optional)
     lab_eq = [
