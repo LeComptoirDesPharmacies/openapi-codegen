@@ -36,6 +36,7 @@ import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @actions.ForwardHeader
 
 public class AuthApiController extends Controller {
@@ -83,13 +84,14 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<Void> obj = imp.deleteRoute(request);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     
@@ -108,13 +110,14 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<String> obj = imp.getRoute(request);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     
@@ -135,13 +138,14 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<String> obj = imp.postRoute(request);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     private Result buildResult(JavaResponse response)

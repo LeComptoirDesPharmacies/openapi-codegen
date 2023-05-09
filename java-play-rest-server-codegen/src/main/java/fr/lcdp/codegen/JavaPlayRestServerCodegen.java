@@ -10,6 +10,10 @@ import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.features.BeanValidationFeatures;
 import org.openapitools.codegen.meta.features.DocumentationFeature;
+import org.openapitools.codegen.model.ModelMap;
+import org.openapitools.codegen.model.ModelsMap;
+import org.openapitools.codegen.model.OperationMap;
+import org.openapitools.codegen.model.OperationsMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -39,13 +43,18 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   public static final String HANDLE_EXCEPTIONS = "handleExceptions";
   public static final String WRAP_CALLS = "wrapCalls";
   public static final String USE_SWAGGER_UI = "useSwaggerUI";
+  public static final String SUPPORT_ASYNC = "supportAsync";
+  public static final String X_JWKS_URL = "x-jwksUrl";
+  public static final String X_TOKEN_INTROSPECT_URL = "x-tokenIntrospectUrl";
   public static final String ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS = "additionalControllerTypeAnnotations";
+
   protected boolean controllerOnly = false;
   protected boolean useInterfaces = true;
   protected boolean useBeanValidation = false;
   protected boolean handleExceptions = false;
   protected boolean wrapCalls = false;
   protected boolean useSwaggerUI = true;
+  protected boolean supportAsync = false;
   protected List<String> additionalControllerTypeAnnotations = new ArrayList<>();
 
   private static final String LCDP_API_KEY_NAME = "apiKeyAuth";
@@ -96,7 +105,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
     additionalProperties.put("java8", true);
     additionalProperties.put(DATE_LIBRARY, "java8");
-    additionalProperties.put("jackson", "true");
+    additionalProperties.put("JACKSON", "true");
     additionalProperties.put("dateLibrary", "java8");
 
     //Custom options for this generator
@@ -106,6 +115,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     cliOptions.add(createBooleanCliWithDefault(HANDLE_EXCEPTIONS, "Add a 'throw exception' to each controller function. Add also a custom error handler where you can put your custom logic", handleExceptions));
     cliOptions.add(createBooleanCliWithDefault(WRAP_CALLS, "Add a wrapper to each controller function to handle things like metrics, response modification, etc..", wrapCalls));
     cliOptions.add(createBooleanCliWithDefault(USE_SWAGGER_UI, "Add a route to /api which show your documentation in swagger-ui. Will also import needed dependencies", useSwaggerUI));
+    cliOptions.add(createBooleanCliWithDefault(SUPPORT_ASYNC, "Support Async operations", supportAsync));
     cliOptions.add(CliOption.newString(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, "Additional annotations for controller type(class level annotations)"));
 
     // May be removed in the future
@@ -158,6 +168,11 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
       this.setUseSwaggerUI(convertPropertyToBoolean(USE_SWAGGER_UI));
     }
     writePropertyBack(USE_SWAGGER_UI, useSwaggerUI);
+
+    if (additionalProperties.containsKey(SUPPORT_ASYNC)) {
+      this.setSupportAsync(convertPropertyToBoolean(SUPPORT_ASYNC));
+    }
+    writePropertyBack(SUPPORT_ASYNC, supportAsync);
 
     /**
      * Add our flags
@@ -226,6 +241,8 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     supportingFiles.add(new SupportingFile("openapiUtils.mustache",
             "openapitools",
             "OpenAPIUtils.java"));
+    supportingFiles.add(new SupportingFile("securityApiUtils.mustache", "openapitools", "SecurityAPIUtils.java"));
+
     //App/Controllers
     supportingFiles.add(new SupportingFile("openapi.mustache",
             publicFolder,
@@ -448,45 +465,37 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     this.useSwaggerUI = useSwaggerUI;
   }
 
+  public void setSupportAsync(boolean supportAsync) {
+    this.supportAsync = supportAsync;
+  }
+
   public void setAdditionalControllerTypeAnnotations(List<String> additionalControllerTypeAnnotations) {
       this.additionalControllerTypeAnnotations = additionalControllerTypeAnnotations;
   }
 
   @Override
-  public List<CodegenSecurity> fromSecurity(Map<String, SecurityScheme> securitySchemeMap) {
-    List<CodegenSecurity> securities = super.fromSecurity(securitySchemeMap);
-
-    return securities.stream()
-            .filter(security -> !security.name.equals(LCDP_API_KEY_NAME))
-            .collect(Collectors.toList());
-  }
-
-  @Override
-  public Map<String, Object> postProcessOperationsWithModels(Map<String, Object> objs, List<Object> allModels) {
+  public OperationsMap postProcessOperationsWithModels(OperationsMap objs, List<ModelMap> allModels) {
     super.postProcessOperationsWithModels(objs, allModels);
 
     if (!this.additionalControllerTypeAnnotations.isEmpty()) {
       objs.put(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, this.additionalControllerTypeAnnotations);
     }
 
-    Map<String, Object> operations = (Map<String, Object>) objs.get("operations");
-
-    // TODO: 5.0: Remove the camelCased vendorExtension below and ensure templates use the newer property naming.
-    once(LOGGER).warn("4.3.0 has deprecated the use of vendor extensions which don't follow lower-kebab casing standards with x- prefix.");
+    OperationMap operations = objs.getOperations();
 
     if (operations != null) {
-      List<CodegenOperation> ops = (List<CodegenOperation>) operations.get("operation");
+      List<CodegenOperation> ops = operations.getOperation();
       for (CodegenOperation operation : ops) {
 
         for (CodegenParameter param : operation.allParams) {
           if (param.isFormParam && param.isFile) {
-            param.dataType = "Http.MultipartFormData.FilePart";
+            param.dataType = "Http.MultipartFormData.FilePart<TemporaryFile>";
           }
         }
 
         for (CodegenParameter param : operation.formParams) {
           if (param.isFile) {
-            param.dataType = "Http.MultipartFormData.FilePart";
+            param.dataType = "Http.MultipartFormData.FilePart<TemporaryFile>";
           }
         }
 
@@ -500,11 +509,9 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
         if (operation.returnType != null) {
           if (operation.returnType.equals("Boolean")) {
-            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "true");  // TODO: 5.0 Remove
             operation.vendorExtensions.put("x-missing-return-info-if-needed", "true");
           }
           if (operation.returnType.equals("BigDecimal")) {
-            operation.vendorExtensions.put("missingReturnInfoIfNeeded", "1.0");  // TODO: 5.0 Remove
             operation.vendorExtensions.put("x-missing-return-info-if-needed", "1.0");
           }
           if (operation.returnType.startsWith("List")) {
@@ -566,6 +573,111 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     generateJSONSpecFile(objs);
     fixPathShadowing(objs);
     return super.postProcessSupportingFileData(objs);
+  }
+
+
+  @Override
+  public List<CodegenSecurity> fromSecurity(Map<String, SecurityScheme> securitySchemeMap) {
+    List<? extends CodegenSecurity> securities = super.fromSecurity(securitySchemeMap);
+    List<CodegenSecurity> extendedSecurities = new ArrayList<>();
+
+    for (CodegenSecurity codegenSecurity : securities) {
+      ExtendedCodegenSecurity extendedCodegenSecurity = new ExtendedCodegenSecurity(codegenSecurity);
+      Object jwksUrl = extendedCodegenSecurity.vendorExtensions.get(X_JWKS_URL);
+
+      if (jwksUrl instanceof String) {
+        extendedCodegenSecurity.jwksUrl = (String) jwksUrl;
+      }
+
+      Object tokenIntrospectUrl = extendedCodegenSecurity.vendorExtensions.get(X_TOKEN_INTROSPECT_URL);
+
+      if (tokenIntrospectUrl instanceof String) {
+        extendedCodegenSecurity.tokenIntrospectUrl = (String) tokenIntrospectUrl;
+      }
+      extendedSecurities.add(extendedCodegenSecurity);
+    }
+
+    return extendedSecurities.stream()
+            .filter(security -> !security.name.equals(LCDP_API_KEY_NAME))
+            .collect(Collectors.toList());
+  }
+
+
+  class ExtendedCodegenSecurity extends CodegenSecurity {
+    public String jwksUrl;
+    public String tokenIntrospectUrl;
+
+    public ExtendedCodegenSecurity(CodegenSecurity cm) {
+      super();
+
+      this.name = cm.name;
+      this.type = cm.type;
+      this.scheme = cm.scheme;
+      this.isBasic = cm.isBasic;
+      this.isOAuth = cm.isOAuth;
+      this.isApiKey = cm.isApiKey;
+      this.isBasicBasic = cm.isBasicBasic;
+      this.isBasicBearer = cm.isBasicBearer;
+      this.isHttpSignature = cm.isHttpSignature;
+      this.bearerFormat = cm.bearerFormat;
+      this.vendorExtensions = new HashMap<String, Object>(cm.vendorExtensions);
+      this.keyParamName = cm.keyParamName;
+      this.isKeyInQuery = cm.isKeyInQuery;
+      this.isKeyInHeader = cm.isKeyInHeader;
+      this.isKeyInCookie = cm.isKeyInCookie;
+      this.flow = cm.flow;
+      this.authorizationUrl = cm.authorizationUrl;
+      this.tokenUrl = cm.tokenUrl;
+      this.refreshUrl = cm.refreshUrl;
+      this.scopes = cm.scopes;
+      this.isCode = cm.isCode;
+      this.isPassword = cm.isPassword;
+      this.isApplication = cm.isApplication;
+      this.isImplicit = cm.isImplicit;
+    }
+
+    @Override
+    public CodegenSecurity filterByScopeNames(List<String> filterScopes) {
+      CodegenSecurity codegenSecurity = super.filterByScopeNames(filterScopes);
+      ExtendedCodegenSecurity extendedCodegenSecurity =  new ExtendedCodegenSecurity(codegenSecurity);
+      extendedCodegenSecurity.jwksUrl = this.jwksUrl;
+      extendedCodegenSecurity.tokenIntrospectUrl = this.tokenIntrospectUrl;
+      return extendedCodegenSecurity;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == null) {
+        return false;
+      }
+
+      if (this.getClass() != o.getClass()) {
+        return false;
+      }
+
+      boolean result = super.equals(o);
+      JavaPlayRestServerCodegen.ExtendedCodegenSecurity that = (JavaPlayRestServerCodegen.ExtendedCodegenSecurity) o;
+      return result &&
+              Objects.equals(jwksUrl, that.jwksUrl) &&
+              Objects.equals(tokenIntrospectUrl, that.tokenIntrospectUrl);
+
+    }
+
+    @Override
+    public int hashCode() {
+      int superHash = super.hashCode();
+      return Objects.hash(superHash, tokenIntrospectUrl, jwksUrl);
+    }
+
+    @Override
+    public String toString() {
+      String superString = super.toString();
+      final StringBuilder sb = new StringBuilder(superString);
+      sb.append(", jwksUrl='").append(jwksUrl).append('\'');
+      sb.append(", tokenIntrospectUrl='").append(tokenIntrospectUrl).append('\'');
+      return sb.toString();
+    }
+
   }
 
   private void fixPathShadowing(Map<String, Object> objs)
@@ -671,7 +783,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   }
 
     /** ALL CODE AFTER THIS LINE SHOULD BE REMOVED WHEN THIS ISSUE IS FIXED : https://github.com/OpenAPITools/openapi-generator/issues/5852 **/
-  public static <T> Predicate<T> distinctByKey(
+  /*public static <T> Predicate<T> distinctByKey(
     Function<? super T, ?> keyExtractor) {
 
     Map<Object, Boolean> seen = new ConcurrentHashMap<>();
@@ -679,7 +791,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
   }
 
   @Override
-  public Map<String, Object> postProcessAllModels(Map<String, Object> objs) {
+  public Map<String, ModelsMap> postProcessAllModels(Map<String, ModelsMap> objs) {
     objs = super.postProcessAllModels(objs);
 
     if (this.useOneOfInterfaces) {
@@ -710,5 +822,5 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     }
 
     return objs;
-  }
+  }*/
 }
