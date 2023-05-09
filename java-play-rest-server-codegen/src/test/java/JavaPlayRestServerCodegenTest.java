@@ -48,6 +48,12 @@ public class JavaPlayRestServerCodegenTest {
     }
 
     //@Test
+    public void Empty() throws IOException
+    {
+
+    }
+
+    //@Test
     public void generateCodegen() throws IOException
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();
