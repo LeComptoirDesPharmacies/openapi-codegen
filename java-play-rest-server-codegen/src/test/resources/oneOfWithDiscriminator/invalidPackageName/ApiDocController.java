@@ -1,5 +1,6 @@
 package invalidPackageName;
 
+import javax.inject.*;
 import play.mvc.*;
 
 public class ApiDocController extends Controller {

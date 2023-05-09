@@ -1,44 +1,20 @@
 package invalidPackageName;
 
-import invalidPackageName.AuthenticationCredential;
-import invalidPackageName.RefreshSessionCredentialAllOf;
 import invalidPackageName.AnyAuthenticationCredential;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
-
 import java.util.Objects;
 /**
  * RefreshSessionCredential
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class RefreshSessionCredential extends AuthenticationCredential implements AnyAuthenticationCredential  {
-  @JsonProperty("refreshToken")
-  private String refreshToken;
-
-  @JsonProperty("grantType")
+public class RefreshSessionCredential implements AnyAuthenticationCredential {
   private String grantType;
 
-  public RefreshSessionCredential refreshToken(String refreshToken) {
-    this.refreshToken = refreshToken;
-    return this;
-  }
-
-   /**
-   * Get refreshToken
-   * @return refreshToken
-  **/
-    public String getRefreshToken() {
-    return refreshToken;
-  }
-
-  public void setRefreshToken(String refreshToken) {
-    this.refreshToken = refreshToken;
-  }
+  private String refreshToken;
 
   public RefreshSessionCredential grantType(String grantType) {
     this.grantType = grantType;
@@ -57,9 +33,26 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
     this.grantType = grantType;
   }
 
+  public RefreshSessionCredential refreshToken(String refreshToken) {
+    this.refreshToken = refreshToken;
+    return this;
+  }
+
+   /**
+   * Get refreshToken
+   * @return refreshToken
+  **/
+    public String getRefreshToken() {
+    return refreshToken;
+  }
+
+  public void setRefreshToken(String refreshToken) {
+    this.refreshToken = refreshToken;
+  }
+
 
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -67,14 +60,13 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
       return false;
     }
     RefreshSessionCredential refreshSessionCredential = (RefreshSessionCredential) o;
-    return Objects.equals(refreshToken, refreshSessionCredential.refreshToken) &&
-        Objects.equals(grantType, refreshSessionCredential.grantType) &&
-        super.equals(o);
+    return Objects.equals(grantType, refreshSessionCredential.grantType) &&
+        Objects.equals(refreshToken, refreshSessionCredential.refreshToken);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(refreshToken, grantType, super.hashCode());
+    return Objects.hash(grantType, refreshToken);
   }
 
   @SuppressWarnings("StringBufferReplaceableByString")
@@ -82,9 +74,9 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class RefreshSessionCredential {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
-    sb.append("    refreshToken: ").append(toIndentedString(refreshToken)).append("\n");
+    
     sb.append("    grantType: ").append(toIndentedString(grantType)).append("\n");
+    sb.append("    refreshToken: ").append(toIndentedString(refreshToken)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -93,7 +85,7 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

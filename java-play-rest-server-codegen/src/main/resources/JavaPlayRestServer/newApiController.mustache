@@ -47,7 +47,7 @@ import java.util.concurrent.CompletableFuture;
 {{/supportAsync}}
 
 {{#useBeanValidation}}
-import javax.validation.constraints.*;
+import {{javaxPackage}}.validation.constraints.*;
 import play.Configuration;
 {{/useBeanValidation}}
 
@@ -198,16 +198,9 @@ public class {{classname}}Controller extends Controller {
                 }
             }
             {{#defaultValue}}
-                    if({{paramName}}.isEmpty()){
-                    List<String> defaultValues = {{{.}}};
-                    if(!defaultValues.isEmpty()){
-                    for (String curParam : defaultValues) {
-                    if (!curParam.isEmpty()) {
-                {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
-                    }
-                    }
-                    }
-                    }
+            if ({{paramName}}.isEmpty() {
+                {{paramName}}.addAll({{>paramCollectionDefaultValue}});
+            }
             {{/defaultValue}}
             {{/collectionFormat}}
             {{^collectionFormat}}
@@ -262,16 +255,9 @@ public class {{classname}}Controller extends Controller {
                 }
             }
             {{#defaultValue}}
-                    if({{paramName}}.isEmpty()){
-                    List<String> defaultValues = {{{.}}};
-                    if(!defaultValues.isEmpty()){
-                    for (String curParam : defaultValues) {
-                    if (!curParam.isEmpty()) {
-                {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
-                    }
-                    }
-                    }
-                    }
+            if ({{paramName}}.isEmpty() {
+                {{paramName}}.addAll({{>paramCollectionDefaultValue}});
+            }
             {{/defaultValue}}
             {{/collectionFormat}}
             {{^collectionFormat}}
@@ -306,15 +292,8 @@ public class {{classname}}Controller extends Controller {
                 }
             }
             {{#defaultValue}}
-            if({{paramName}}.isEmpty()){
-                List<String> defaultValues = {{{.}}};
-                if(!defaultValues.isEmpty()){
-                    for (String curParam : defaultValues) {
-                        if (!curParam.isEmpty()) {
-                            {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
-                        }
-                    }
-                }
+            if ({{paramName}}.isEmpty() {
+                {{paramName}}.addAll({{>paramCollectionDefaultValue}});
             }
             {{/defaultValue}}
             {{/collectionFormat}}

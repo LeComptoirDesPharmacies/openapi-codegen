@@ -23,6 +23,7 @@
   "paths" : {
     "/token" : {
       "post" : {
+        "description" : "",
         "operationId" : "login",
         "requestBody" : {
           "content" : {
@@ -47,7 +48,7 @@
         },
         "summary" : "Create a new session",
         "tags" : [ "auth" ],
-        "x-contentType" : "application/json",
+        "x-content-type" : "application/json",
         "x-accepts" : "application/json"
       }
     }
@@ -67,7 +68,7 @@
         }, {
           "$ref" : "#/components/schemas/RefreshSessionCredential"
         } ],
-        "x-oneOf-name" : "AnyAuthenticationCredential"
+        "x-one-of-name" : "AnyAuthenticationCredential"
       },
       "AuthenticationCredential" : {
         "properties" : {
@@ -105,7 +106,9 @@
             "type" : "string"
           }
         },
-        "required" : [ "login", "password" ]
+        "required" : [ "login", "password" ],
+        "type" : "object",
+        "example" : null
       },
       "RefreshSessionCredential_allOf" : {
         "properties" : {
@@ -113,7 +116,9 @@
             "type" : "string"
           }
         },
-        "required" : [ "refreshToken" ]
+        "required" : [ "refreshToken" ],
+        "type" : "object",
+        "example" : null
       }
     }
   }

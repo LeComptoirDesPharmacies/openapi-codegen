@@ -36,6 +36,7 @@ import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @actions.ForwardHeader
 
 public class ManageRfiApiController extends Controller {
@@ -68,11 +69,11 @@ public class ManageRfiApiController extends Controller {
 
 
     
-    @be.objectify.deadbolt.java.actions.SubjectPresent
     @fr.lcdp.deadbolt.java.actions.ApiKey(
         keyLocation = "header",
         keyName = "x-recaptcha-token"
     )
+    @be.objectify.deadbolt.java.actions.SubjectPresent
     @BodyParser.Of(CustomBodyParser.class)
     public Result createRfi(Http.Request request) throws IOException {
         try {
@@ -84,13 +85,14 @@ public class ManageRfiApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<Void> obj = imp.createRfi(request);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     private Result buildResult(JavaResponse response)

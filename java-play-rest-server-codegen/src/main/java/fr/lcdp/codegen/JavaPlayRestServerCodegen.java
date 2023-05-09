@@ -1,8 +1,13 @@
 package fr.lcdp.codegen;
 
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.google.common.base.Splitter;
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.media.ArraySchema;
 import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.media.StringSchema;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.tags.Tag;
 import org.apache.commons.io.FilenameUtils;
@@ -14,12 +19,14 @@ import org.openapitools.codegen.model.ModelMap;
 import org.openapitools.codegen.model.ModelsMap;
 import org.openapitools.codegen.model.OperationMap;
 import org.openapitools.codegen.model.OperationsMap;
+import org.openapitools.codegen.utils.ModelUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static org.openapitools.codegen.utils.OnceLogger.once;
 import static org.openapitools.codegen.utils.StringUtils.camelize;
 
+import java.lang.reflect.Array;
 import java.util.*;
 import java.io.File;
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,6 +35,9 @@ import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
+
+import static org.openapitools.codegen.utils.CamelizeOption.LOWERCASE_FIRST_LETTER;
 
 public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements BeanValidationFeatures {
 
@@ -487,6 +497,13 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
       List<CodegenOperation> ops = operations.getOperation();
       for (CodegenOperation operation : ops) {
 
+        /** Custom lCDP code to get an array of default value instead of one string **/
+        /*for (CodegenParameter param : operation.allParams) {
+          if (param.isArray && param.defaultValue) {
+            param.defaultValue = param.defaultValue.split(",");
+          }
+        }*/
+
         for (CodegenParameter param : operation.allParams) {
           if (param.isFormParam && param.isFile) {
             param.dataType = "Http.MultipartFormData.FilePart<TemporaryFile>";
@@ -503,7 +520,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
         Matcher match = pathVariableMatcher.matcher(operation.path);
         while (match.find()) {
           String completeMatch = match.group();
-          String replacement = ":" + camelize(match.group(1), true);
+          String replacement = ":" + camelize(match.group(1), LOWERCASE_FIRST_LETTER);
           operation.path = operation.path.replace(completeMatch, replacement);
         }
 

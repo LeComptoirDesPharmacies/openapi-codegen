@@ -1,0 +1,10 @@
+{{#defaultValue}}
+    {{#items.isString}}
+        Splitter.on(",")
+        .trimResults()
+        .splitToList({{.}})
+    {{/items.isString}}
+    {{^items.isString}}
+        List.of({{.}})
+    {{/items.isString}}
+{{/defaultValue}}

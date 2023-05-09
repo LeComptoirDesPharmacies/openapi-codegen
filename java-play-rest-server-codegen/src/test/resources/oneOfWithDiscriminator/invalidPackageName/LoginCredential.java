@@ -1,30 +1,39 @@
 package invalidPackageName;
 
-import invalidPackageName.AuthenticationCredential;
-import invalidPackageName.LoginCredentialAllOf;
 import invalidPackageName.AnyAuthenticationCredential;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
-
 import java.util.Objects;
 /**
  * LoginCredential
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class LoginCredential extends AuthenticationCredential implements AnyAuthenticationCredential  {
-  @JsonProperty("login")
+public class LoginCredential implements AnyAuthenticationCredential {
+  private String grantType;
+
   private String login;
 
-  @JsonProperty("password")
   private String password;
 
-  @JsonProperty("grantType")
-  private String grantType;
+  public LoginCredential grantType(String grantType) {
+    this.grantType = grantType;
+    return this;
+  }
+
+   /**
+   * Action allowed by the request
+   * @return grantType
+  **/
+    public String getGrantType() {
+    return grantType;
+  }
+
+  public void setGrantType(String grantType) {
+    this.grantType = grantType;
+  }
 
   public LoginCredential login(String login) {
     this.login = login;
@@ -60,26 +69,9 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
     this.password = password;
   }
 
-  public LoginCredential grantType(String grantType) {
-    this.grantType = grantType;
-    return this;
-  }
-
-   /**
-   * Action allowed by the request
-   * @return grantType
-  **/
-    public String getGrantType() {
-    return grantType;
-  }
-
-  public void setGrantType(String grantType) {
-    this.grantType = grantType;
-  }
-
 
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -87,15 +79,14 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
       return false;
     }
     LoginCredential loginCredential = (LoginCredential) o;
-    return Objects.equals(login, loginCredential.login) &&
-        Objects.equals(password, loginCredential.password) &&
-        Objects.equals(grantType, loginCredential.grantType) &&
-        super.equals(o);
+    return Objects.equals(grantType, loginCredential.grantType) &&
+        Objects.equals(login, loginCredential.login) &&
+        Objects.equals(password, loginCredential.password);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(login, password, grantType, super.hashCode());
+    return Objects.hash(grantType, login, password);
   }
 
   @SuppressWarnings("StringBufferReplaceableByString")
@@ -103,10 +94,10 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LoginCredential {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    
+    sb.append("    grantType: ").append(toIndentedString(grantType)).append("\n");
     sb.append("    login: ").append(toIndentedString(login)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
-    sb.append("    grantType: ").append(toIndentedString(grantType)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -115,7 +106,7 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

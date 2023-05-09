@@ -4,18 +4,15 @@ import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
-
 import java.util.Objects;
 /**
  * LoginCredentialAllOf
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LoginCredentialAllOf  {
-  @JsonProperty("login")
   private String login;
 
-  @JsonProperty("password")
   private String password;
 
   public LoginCredentialAllOf login(String login) {
@@ -54,7 +51,7 @@ public class LoginCredentialAllOf  {
 
 
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -87,7 +84,7 @@ public class LoginCredentialAllOf  {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
