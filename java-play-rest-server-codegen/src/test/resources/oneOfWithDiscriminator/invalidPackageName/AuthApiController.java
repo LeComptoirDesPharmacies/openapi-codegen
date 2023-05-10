@@ -2,6 +2,7 @@ package invalidPackageName;
 
 import invalidPackageName.AnyAuthenticationCredential;
 
+import com.google.common.base.Splitter;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import openapitools.CustomBodyParser;

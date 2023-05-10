@@ -29,7 +29,7 @@ public enum SaleOfferStatus{
 
   private final String value;
 
-  SaleOfferStatus(String value) {
+ SaleOfferStatus(String value) {
     this.value = value;
   }
 

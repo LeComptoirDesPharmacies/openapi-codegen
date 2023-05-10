@@ -26,6 +26,7 @@
   "paths" : {
     "/users/{userId}" : {
       "get" : {
+        "description" : "",
         "operationId" : "getUser",
         "parameters" : [ {
           "description" : "The id of the user concerned by the request",

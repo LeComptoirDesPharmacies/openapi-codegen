@@ -79,7 +79,8 @@
           }
         },
         "required" : [ "grantType" ],
-        "type" : "object"
+        "type" : "object",
+        "x-parent" : true
       },
       "LoginCredential" : {
         "allOf" : [ {

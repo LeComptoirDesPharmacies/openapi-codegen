@@ -2,6 +2,7 @@ package invalidPackageName;
 
 import invalidPackageName.AnyMode;
 
+import com.google.common.base.Splitter;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import openapitools.CustomBodyParser;
@@ -37,6 +38,7 @@ import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @actions.ForwardHeader
 
 public class DefaultApiController extends Controller {
@@ -80,13 +82,14 @@ public class DefaultApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<AnyMode> obj = imp.getMode(request);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     private Result buildResult(JavaResponse response)

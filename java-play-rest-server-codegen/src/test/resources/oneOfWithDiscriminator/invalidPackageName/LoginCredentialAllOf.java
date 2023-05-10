@@ -1,18 +1,22 @@
 package invalidPackageName;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * LoginCredentialAllOf
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class LoginCredentialAllOf  {
+public class LoginCredentialAllOf   {
+  @JsonProperty("login")
   private String login;
 
+  @JsonProperty("password")
   private String password;
 
   public LoginCredentialAllOf login(String login) {

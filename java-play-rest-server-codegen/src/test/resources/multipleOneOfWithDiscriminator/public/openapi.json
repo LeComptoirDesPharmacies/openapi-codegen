@@ -43,7 +43,7 @@
         }, {
           "$ref" : "#/components/schemas/ModeB"
         } ],
-        "x-oneOf-name" : "AnyMode"
+        "x-one-of-name" : "AnyMode"
       },
       "AnyIdentifiedMode" : {
         "discriminator" : {
@@ -58,7 +58,7 @@
         }, {
           "$ref" : "#/components/schemas/ModeB"
         } ],
-        "x-oneOf-name" : "AnyIdentifiedMode"
+        "x-one-of-name" : "AnyIdentifiedMode"
       },
       "Mode" : {
         "properties" : {
@@ -69,7 +69,8 @@
           }
         },
         "required" : [ "distributionType" ],
-        "type" : "object"
+        "type" : "object",
+        "x-parent" : true
       },
       "ModeA" : {
         "allOf" : [ {
@@ -98,7 +99,9 @@
             "type" : "string"
           }
         },
-        "required" : [ "anyPropA" ]
+        "required" : [ "anyPropA" ],
+        "type" : "object",
+        "example" : null
       },
       "ModeC_allOf" : {
         "properties" : {
@@ -106,7 +109,9 @@
             "type" : "string"
           }
         },
-        "required" : [ "anyPropB" ]
+        "required" : [ "anyPropB" ],
+        "type" : "object",
+        "example" : null
       },
       "ModeB_allOf" : {
         "properties" : {
@@ -114,7 +119,9 @@
             "type" : "string"
           }
         },
-        "required" : [ "anyPropC" ]
+        "required" : [ "anyPropC" ],
+        "type" : "object",
+        "example" : null
       }
     }
   }

@@ -1,6 +1,7 @@
 package invalidPackageName;
 
 
+import com.google.common.base.Splitter;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import openapitools.CustomBodyParser;
@@ -36,6 +37,7 @@ import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @actions.ForwardHeader
 
 public class SearchUserFeatureApiController extends Controller {
@@ -79,13 +81,14 @@ public class SearchUserFeatureApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<Void> obj = imp.getUserFeatures(request);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     private Result buildResult(JavaResponse response)

@@ -2,6 +2,7 @@ package invalidPackageName;
 
 import invalidPackageName.SaleOfferStatus;
 
+import com.google.common.base.Splitter;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import openapitools.CustomBodyParser;
@@ -37,6 +38,7 @@ import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @actions.ForwardHeader
 
 public class SearchSaleOfferApiController extends Controller {
@@ -75,7 +77,7 @@ public class SearchSaleOfferApiController extends Controller {
         try {
             String[] stEqArray = request.queryString().get("st[eq]");
             List<String> stEqList = OpenAPIUtils.parametersToList("multi", stEqArray);
-            stEq = new ArrayList<SaleOfferStatus>();
+            stEq = new ArrayList<>();
             for (String curParam : stEqList) {
                 if (!curParam.isEmpty()) {
                     //noinspection UseBulkOperation
@@ -90,13 +92,14 @@ public class SearchSaleOfferApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<String> obj = imp.getSaleOffers(request, stEq);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     
@@ -111,13 +114,14 @@ public class SearchSaleOfferApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<Void> obj = imp.getSaleOffersByStatus(request, saleOfferStatus.get());
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     private Result buildResult(JavaResponse response)

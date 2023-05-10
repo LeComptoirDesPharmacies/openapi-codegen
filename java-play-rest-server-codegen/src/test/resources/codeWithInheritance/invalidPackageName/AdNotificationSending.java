@@ -1,7 +1,6 @@
 package invalidPackageName;
 
 import invalidPackageName.Ad;
-import invalidPackageName.AdNotificationSendingAllOf;
 import invalidPackageName.Notification;
 import invalidPackageName.NotificationSending;
 import com.fasterxml.jackson.annotation.*;
@@ -13,9 +12,9 @@ import java.util.Objects;
 /**
  * AdNotificationSending
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class AdNotificationSending extends NotificationSending {
+public class AdNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
   private Ad ad;
 
@@ -38,7 +37,7 @@ public class AdNotificationSending extends NotificationSending {
 
 
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -70,7 +69,7 @@ public class AdNotificationSending extends NotificationSending {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

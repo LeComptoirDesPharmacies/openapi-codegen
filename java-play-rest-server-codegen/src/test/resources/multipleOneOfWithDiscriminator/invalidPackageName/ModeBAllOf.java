@@ -1,5 +1,6 @@
 package invalidPackageName;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
@@ -9,9 +10,9 @@ import java.util.Objects;
 /**
  * ModeBAllOf
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class ModeBAllOf  {
+public class ModeBAllOf   {
   @JsonProperty("anyPropC")
   private String anyPropC;
 
@@ -34,7 +35,7 @@ public class ModeBAllOf  {
 
 
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -65,7 +66,7 @@ public class ModeBAllOf  {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

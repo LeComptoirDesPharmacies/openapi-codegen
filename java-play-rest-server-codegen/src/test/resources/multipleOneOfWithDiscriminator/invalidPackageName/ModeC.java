@@ -1,8 +1,8 @@
 package invalidPackageName;
 
 import invalidPackageName.Mode;
-import invalidPackageName.ModeCAllOf;
 import invalidPackageName.AnyIdentifiedMode;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.*;
@@ -14,14 +14,11 @@ import java.util.Objects;
 /**
  * ModeC
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class ModeC extends Mode implements AnyIdentifiedMode  {
+public class ModeC extends Mode implements AnyIdentifiedMode {
   @JsonProperty("anyPropB")
   private String anyPropB;
-
-  @JsonProperty("distributionType")
-  private String distributionType;
 
   public ModeC anyPropB(String anyPropB) {
     this.anyPropB = anyPropB;
@@ -40,26 +37,9 @@ public class ModeC extends Mode implements AnyIdentifiedMode  {
     this.anyPropB = anyPropB;
   }
 
-  public ModeC distributionType(String distributionType) {
-    this.distributionType = distributionType;
-    return this;
-  }
-
-   /**
-   * Type of distribution
-   * @return distributionType
-  **/
-    public String getDistributionType() {
-    return distributionType;
-  }
-
-  public void setDistributionType(String distributionType) {
-    this.distributionType = distributionType;
-  }
-
 
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -68,13 +48,12 @@ public class ModeC extends Mode implements AnyIdentifiedMode  {
     }
     ModeC modeC = (ModeC) o;
     return Objects.equals(anyPropB, modeC.anyPropB) &&
-        Objects.equals(distributionType, modeC.distributionType) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(anyPropB, distributionType, super.hashCode());
+    return Objects.hash(anyPropB, super.hashCode());
   }
 
   @SuppressWarnings("StringBufferReplaceableByString")
@@ -84,7 +63,6 @@ public class ModeC extends Mode implements AnyIdentifiedMode  {
     sb.append("class ModeC {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    anyPropB: ").append(toIndentedString(anyPropB)).append("\n");
-    sb.append("    distributionType: ").append(toIndentedString(distributionType)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -93,7 +71,7 @@ public class ModeC extends Mode implements AnyIdentifiedMode  {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

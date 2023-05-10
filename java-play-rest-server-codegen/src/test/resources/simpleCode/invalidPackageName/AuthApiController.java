@@ -2,6 +2,7 @@ package invalidPackageName;
 
 import invalidPackageName.Credential;
 
+import com.google.common.base.Splitter;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import openapitools.CustomBodyParser;
@@ -37,6 +38,7 @@ import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @actions.ForwardHeader
 
 public class AuthApiController extends Controller {
@@ -87,13 +89,14 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<String> obj = imp.login(request, credential);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     
@@ -101,7 +104,7 @@ public class AuthApiController extends Controller {
     public Result logout(Http.Request request, Long sessionId) throws IOException {
         String authorization = null;
         try {
-            String valueauthorization = request.getHeader("authorization");
+            String valueauthorization = request.header("authorization").get();
             if (valueauthorization != null) {
                 authorization = valueauthorization;
             } else {
@@ -115,13 +118,14 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-
             JavaResponse<Void> obj = imp.logout(request, sessionId, authorization);
             return this.buildResult(obj);
         }
         catch (RestException restException) {
             return this.buildResult(restException.buildResponse());
         }
+
+
     }
 
     private Result buildResult(JavaResponse response)

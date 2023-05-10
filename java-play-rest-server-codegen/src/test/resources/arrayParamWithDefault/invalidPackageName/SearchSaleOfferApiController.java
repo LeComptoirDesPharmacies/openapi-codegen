@@ -1,6 +1,7 @@
 package invalidPackageName;
 
 
+import com.google.common.base.Splitter;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import openapitools.CustomBodyParser;
@@ -82,10 +83,10 @@ public class SearchSaleOfferApiController extends Controller {
                     stEq.add(curParam);
                 }
             }
-            if (stEq.isEmpty() {
-                stEq.addAll(        Splitter.on(",")
-        .trimResults()
-        .splitToList(ENABLED,DISABLED)
+            if (stEq.isEmpty()) {
+                stEq.addAll(Splitter.on(",")
+    .trimResults()
+    .splitToList("ENABLED,DISABLED")
 );
             }
             

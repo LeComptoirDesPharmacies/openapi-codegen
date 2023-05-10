@@ -23,6 +23,7 @@
   "paths" : {
     "/session" : {
       "post" : {
+        "description" : "",
         "operationId" : "login",
         "requestBody" : {
           "content" : {
@@ -69,12 +70,13 @@
             "role" : "ADMINISTRATOR"
           } ]
         },
-        "x-contentType" : "application/json",
+        "x-content-type" : "application/json",
         "x-accepts" : "application/json"
       }
     },
     "/session/{sessionId}" : {
       "delete" : {
+        "description" : "",
         "operationId" : "logout",
         "parameters" : [ {
           "explode" : false,

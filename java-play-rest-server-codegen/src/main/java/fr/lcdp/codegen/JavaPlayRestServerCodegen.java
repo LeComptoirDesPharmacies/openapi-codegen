@@ -104,6 +104,11 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
     additionalProperties.put(DATE_LIBRARY, "java8");
     additionalProperties.put(JACKSON, true);
 
+    /**
+     * Enable normalizer
+     */
+    openapiNormalizer().put("REF_AS_PARENT_IN_ALLOF", "true");
+
     //Custom options for this generator
     cliOptions.add(createBooleanCliWithDefault(CONTROLLER_ONLY, "Whether to generate only API interface stubs without the server files.", controllerOnly));
     cliOptions.add(createBooleanCliWithDefault(USE_BEANVALIDATION, "Use BeanValidation API annotations", useBeanValidation));

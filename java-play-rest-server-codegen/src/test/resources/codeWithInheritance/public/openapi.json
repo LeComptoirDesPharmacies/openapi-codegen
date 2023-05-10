@@ -23,6 +23,7 @@
   "paths" : {
     "/notification" : {
       "get" : {
+        "description" : "",
         "operationId" : "getNotifications",
         "parameters" : [ {
           "explode" : false,
@@ -95,6 +96,7 @@
       "Ad" : {
         "properties" : {
           "reference" : {
+            "description" : "",
             "type" : "string"
           }
         },
@@ -103,6 +105,7 @@
       "LOrder" : {
         "properties" : {
           "reference" : {
+            "description" : "",
             "type" : "string"
           }
         },
@@ -127,9 +130,11 @@
             "type" : "string"
           },
           "subject" : {
+            "description" : "",
             "type" : "string"
           },
           "content" : {
+            "description" : "",
             "type" : "string"
           },
           "notificationSendings" : {
@@ -156,7 +161,8 @@
             "$ref" : "#/components/schemas/Notification"
           }
         },
-        "type" : "object"
+        "type" : "object",
+        "x-parent" : true
       },
       "AdNotificationSending" : {
         "allOf" : [ {
@@ -189,14 +195,18 @@
           "ad" : {
             "$ref" : "#/components/schemas/Ad"
           }
-        }
+        },
+        "type" : "object",
+        "example" : null
       },
       "LOrderNotificationSending_allOf" : {
         "properties" : {
           "ad" : {
             "$ref" : "#/components/schemas/LOrder"
           }
-        }
+        },
+        "type" : "object",
+        "example" : null
       }
     }
   }

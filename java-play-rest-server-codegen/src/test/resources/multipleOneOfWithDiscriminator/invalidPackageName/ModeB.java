@@ -1,9 +1,9 @@
 package invalidPackageName;
 
 import invalidPackageName.Mode;
-import invalidPackageName.ModeBAllOf;
 import invalidPackageName.AnyIdentifiedMode;
 import invalidPackageName.AnyMode;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.*;
@@ -15,14 +15,11 @@ import java.util.Objects;
 /**
  * ModeB
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode  {
+public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   @JsonProperty("anyPropC")
   private String anyPropC;
-
-  @JsonProperty("distributionType")
-  private String distributionType;
 
   public ModeB anyPropC(String anyPropC) {
     this.anyPropC = anyPropC;
@@ -41,26 +38,9 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode  {
     this.anyPropC = anyPropC;
   }
 
-  public ModeB distributionType(String distributionType) {
-    this.distributionType = distributionType;
-    return this;
-  }
-
-   /**
-   * Type of distribution
-   * @return distributionType
-  **/
-    public String getDistributionType() {
-    return distributionType;
-  }
-
-  public void setDistributionType(String distributionType) {
-    this.distributionType = distributionType;
-  }
-
 
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -69,13 +49,12 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode  {
     }
     ModeB modeB = (ModeB) o;
     return Objects.equals(anyPropC, modeB.anyPropC) &&
-        Objects.equals(distributionType, modeB.distributionType) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(anyPropC, distributionType, super.hashCode());
+    return Objects.hash(anyPropC, super.hashCode());
   }
 
   @SuppressWarnings("StringBufferReplaceableByString")
@@ -85,7 +64,6 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode  {
     sb.append("class ModeB {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    anyPropC: ").append(toIndentedString(anyPropC)).append("\n");
-    sb.append("    distributionType: ").append(toIndentedString(distributionType)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -94,7 +72,7 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode  {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

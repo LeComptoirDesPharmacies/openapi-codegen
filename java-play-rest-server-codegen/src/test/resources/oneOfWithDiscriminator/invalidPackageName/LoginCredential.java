@@ -1,39 +1,27 @@
 package invalidPackageName;
 
+import invalidPackageName.AuthenticationCredential;
 import invalidPackageName.AnyAuthenticationCredential;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * LoginCredential
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class LoginCredential implements AnyAuthenticationCredential {
-  private String grantType;
-
+public class LoginCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
+  @JsonProperty("login")
   private String login;
 
+  @JsonProperty("password")
   private String password;
-
-  public LoginCredential grantType(String grantType) {
-    this.grantType = grantType;
-    return this;
-  }
-
-   /**
-   * Action allowed by the request
-   * @return grantType
-  **/
-    public String getGrantType() {
-    return grantType;
-  }
-
-  public void setGrantType(String grantType) {
-    this.grantType = grantType;
-  }
 
   public LoginCredential login(String login) {
     this.login = login;
@@ -79,14 +67,14 @@ public class LoginCredential implements AnyAuthenticationCredential {
       return false;
     }
     LoginCredential loginCredential = (LoginCredential) o;
-    return Objects.equals(grantType, loginCredential.grantType) &&
-        Objects.equals(login, loginCredential.login) &&
-        Objects.equals(password, loginCredential.password);
+    return Objects.equals(login, loginCredential.login) &&
+        Objects.equals(password, loginCredential.password) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(grantType, login, password);
+    return Objects.hash(login, password, super.hashCode());
   }
 
   @SuppressWarnings("StringBufferReplaceableByString")
@@ -94,8 +82,7 @@ public class LoginCredential implements AnyAuthenticationCredential {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LoginCredential {\n");
-    
-    sb.append("    grantType: ").append(toIndentedString(grantType)).append("\n");
+    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    login: ").append(toIndentedString(login)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
     sb.append("}");

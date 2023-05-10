@@ -23,6 +23,7 @@
   "paths" : {
     "/sale-offers" : {
       "get" : {
+        "description" : "",
         "operationId" : "getSaleOffers",
         "parameters" : [ {
           "description" : "Filter on status to include in the search (can be given multiple time which result in a OR condition)",

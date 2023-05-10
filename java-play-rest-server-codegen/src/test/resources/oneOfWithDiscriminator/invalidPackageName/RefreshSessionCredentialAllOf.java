@@ -1,16 +1,19 @@
 package invalidPackageName;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
+
 import java.util.Objects;
 /**
  * RefreshSessionCredentialAllOf
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class RefreshSessionCredentialAllOf  {
+public class RefreshSessionCredentialAllOf   {
+  @JsonProperty("refreshToken")
   private String refreshToken;
 
   public RefreshSessionCredentialAllOf refreshToken(String refreshToken) {
