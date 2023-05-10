@@ -38,6 +38,8 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
 
   protected String confFolder = "conf";
 
+  private static final String LCDP_API_KEY_NAME = "apiKeyAuth";
+
   /**
    * Configures the type of generator.
    *
@@ -239,6 +241,15 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
   }
 
   @Override
+  public List<CodegenSecurity> fromSecurity(Map<String, SecurityScheme> securitySchemeMap) {
+    List<CodegenSecurity> securities = super.fromSecurity(securitySchemeMap);
+
+    return securities.stream()
+            .filter(security -> !security.name.equals(LCDP_API_KEY_NAME))
+            .collect(Collectors.toList());
+  }
+
+  @Override
   public OperationsMap postProcessOperationsWithModels(OperationsMap objs, List<ModelMap> allModels) {
     super.postProcessOperationsWithModels(objs, allModels);
 
@@ -246,7 +257,139 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
       objs.put(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, this.additionalControllerTypeAnnotations);
     }
 
+    Map<String, Object> operations = (Map<String, Object>) objs.get("operations");
+
+    if (operations != null) {
+      List<CodegenOperation> ops = (List<CodegenOperation>) operations.get("operation");
+
+      // Modify vendor extension restrict to be easier to process in mustache file
+      for (CodegenOperation operation : ops) {
+        reformatRestrictExtension(operation.vendorExtensions.get("x-restrict"));
+
+        if (Objects.nonNull(operation.authMethods)) {
+          // Propagate x-restrict to security
+          // This will allow us to use x-restrict in bearer basic authentication
+          Object xRestrict = operation.vendorExtensions.getOrDefault("x-restrict", null);
+          if (Objects.nonNull(xRestrict)) {
+            operation.authMethods.stream().forEach(authMethod -> {
+              authMethod.vendorExtensions.putIfAbsent("x-restrict", xRestrict);
+            });
+          }
+        }
+      }
+    }
+
     return objs;
+  }
+
+  /**
+   * Default x-restrict is formatted as follow :
+   * x-restrict:
+   *  roles:
+   *   - R1
+   *   - R2
+   *  capabilities:
+   *   - C1
+   *   - C2
+   *
+   *   Check should be : Any(Role) AND Any(Capability)
+   *
+   *  Thus, to be compliant with Deadbolt syntax, we are going to transform this input to :
+   *   groups:
+   *   - {
+   *       "role" : R1,
+   *       "capability" : C1
+   *   }
+   *   - {
+   *       "role" : R1,
+   *       "capability" : C2
+   *   }
+   *   - {
+   *       "role" : R2,
+   *       "capability" : C1
+   *   }
+   *   - {
+   *       "role" : R2,
+   *       "capability" : C2
+   *   }
+   *
+   */
+  private void reformatRestrictExtension(Object xRestrict)
+  {
+    if (Objects.isNull(xRestrict))
+    {
+      return;
+    }
+
+    if (!(xRestrict instanceof Map))
+    {
+      throw new IllegalArgumentException("x-restrict should be a map with at least one field in 'roles' and 'capabilities'");
+    }
+
+    Map<String, Object> xRestrictMap = (Map<String, Object>) xRestrict;
+
+    Object restrictRoles = xRestrictMap.get("roles");
+    Object restrictCapabilities = xRestrictMap.get("capabilities");
+
+    if (Objects.isNull(restrictRoles) && Objects.isNull(restrictCapabilities))
+    {
+      throw new IllegalArgumentException("x-restrict should be a map with at least one field in 'roles' and 'capabilities'");
+    }
+
+    if (Objects.isNull(restrictRoles))
+    {
+      restrictRoles = new ArrayList<>();
+    }
+
+    if (Objects.isNull(restrictCapabilities))
+    {
+      restrictCapabilities = new ArrayList<>();
+    }
+
+    if (!(restrictRoles instanceof List))
+    {
+      throw new IllegalArgumentException("x-restrict : roles should be a list of string");
+    }
+    if (!(restrictCapabilities instanceof List))
+    {
+      throw new IllegalArgumentException("x-restrict : capabilities should be a list of string");
+    }
+
+    List<String> restrictRolesList = (List<String>) restrictRoles;
+    List<String> restrictCapabilitiesList = (List<String>) restrictCapabilities;
+
+    List<Map<String, String>> result = new ArrayList<>();
+
+    if (!restrictRolesList.isEmpty() && !restrictCapabilitiesList.isEmpty())
+    {
+      result = restrictRolesList.stream()
+              .flatMap(role -> restrictCapabilitiesList.stream()
+                      .map(capability -> {
+                        Map<String, String> group = new HashMap<>();
+                        group.put("role", role);
+                        group.put("capability", capability);
+                        return group;
+                      }))
+              .collect(Collectors.toList());
+    }
+    else if (!restrictRolesList.isEmpty()) {
+      result = restrictRolesList.stream()
+              .map(role -> {
+                Map<String, String> group = new HashMap<>();
+                group.put("role", role);
+                return group;
+              }).collect(Collectors.toList());
+    }
+    else if (!restrictCapabilitiesList.isEmpty()) {
+      result = restrictCapabilitiesList.stream()
+              .map(capability -> {
+                Map<String, String> group = new HashMap<>();
+                group.put("capability", capability);
+                return group;
+              }).collect(Collectors.toList());
+    }
+
+    xRestrictMap.put("groups", result);
   }
 
   @Override
