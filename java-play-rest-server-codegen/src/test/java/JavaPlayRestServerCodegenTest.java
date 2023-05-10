@@ -47,10 +47,10 @@ public class JavaPlayRestServerCodegenTest {
         this.yamlName = yamlName;
     }
 
-    //@Test
+    @Test
     public void Empty() throws IOException
     {
-
+        Assert.assertTrue("test", true);
     }
 
     //@Test
