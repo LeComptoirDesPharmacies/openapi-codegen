@@ -157,6 +157,7 @@ public class {{classname}}Controller extends Controller {
                 {{paramName}} = mapper.readValue(node{{paramName}}.toString(), {{#isContainer}}new TypeReference<{{{dataType}}}>(){}{{/isContainer}}{{^isContainer}}{{{dataType}}}.class{{/isContainer}});
                 {{#useBeanValidation}}
                 if (configuration.getBoolean("useInputBeanValidation")) {
+                    {{#isContainer}}
                     {{#isArray}}
                     for ({{{dataType}}} curItem : {{paramName}}) {
                         OpenAPIUtils.validate(curItem);
@@ -167,6 +168,7 @@ public class {{classname}}Controller extends Controller {
                         OpenAPIUtils.validate(entry.getValue());
                     }
                     {{/isMap}}
+                    {{/isContainer}}
                     {{^isContainer}}
                     OpenAPIUtils.validate({{paramName}});
                     {{/isContainer}}
