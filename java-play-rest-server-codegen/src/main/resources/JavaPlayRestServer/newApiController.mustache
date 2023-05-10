@@ -3,6 +3,7 @@ package {{package}};
 {{#imports}}import {{import}};
 {{/imports}}
 
+import com.google.common.base.Splitter;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import openapitools.CustomBodyParser;
@@ -198,7 +199,7 @@ public class {{classname}}Controller extends Controller {
                 }
             }
             {{#defaultValue}}
-            if ({{paramName}}.isEmpty() {
+            if ({{paramName}}.isEmpty()) {
                 {{paramName}}.addAll({{>paramCollectionDefaultValue}});
             }
             {{/defaultValue}}
@@ -255,7 +256,7 @@ public class {{classname}}Controller extends Controller {
                 }
             }
             {{#defaultValue}}
-            if ({{paramName}}.isEmpty() {
+            if ({{paramName}}.isEmpty()) {
                 {{paramName}}.addAll({{>paramCollectionDefaultValue}});
             }
             {{/defaultValue}}
@@ -292,7 +293,7 @@ public class {{classname}}Controller extends Controller {
                 }
             }
             {{#defaultValue}}
-            if ({{paramName}}.isEmpty() {
+            if ({{paramName}}.isEmpty()) {
                 {{paramName}}.addAll({{>paramCollectionDefaultValue}});
             }
             {{/defaultValue}}
