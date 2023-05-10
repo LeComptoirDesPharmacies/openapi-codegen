@@ -140,6 +140,11 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
     if(!additionalProperties.containsKey("moduleName"))
       additionalProperties.put("moduleName", FilenameUtils.getBaseName(this.getInputSpec()));
 
+    if(additionalProperties.containsKey(USE_ONEOF_INTERFACES)) {
+      useOneOfInterfaces = Boolean.valueOf(additionalProperties.get(USE_ONEOF_INTERFACES).toString());
+      addOneOfInterfaceImports = useOneOfInterfaces;
+    }
+
     /**
      * Add our flags
      */
