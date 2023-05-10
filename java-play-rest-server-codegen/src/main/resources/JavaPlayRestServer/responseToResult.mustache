@@ -8,7 +8,7 @@ try {
         try {
 {{/supportAsync}}
 {{/returnType}}
-            {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}{{#useInterfaces}}imp.{{/useInterfaces}}{{operationId}}(request{{#hasParams}}, {{/hasParams}}{{#allParams}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}{{#supportAsync}}{{^returnType}};{{/returnType}}{{/supportAsync}}
+            {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}{{#useInterfaces}}imp.{{/useInterfaces}}{{operationId}}({{>callParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}{{#supportAsync}}{{^returnType}};{{/returnType}}{{/supportAsync}}
 {{#returnType}}
 {{^isResponseFile}}
 {{^returnTypeIsPrimitive}}
