@@ -134,12 +134,12 @@ public class {{classname}}Controller extends Controller {
         {{/queryParams}}
         {{#formParams}}
         {{#isFile}}
-        {{#isListContainer}}
+        {{#isArray}}
         List<{{{dataType}}}> {{paramName}} = null;
-        {{/isListContainer}}
-        {{^isListContainer}}
+        {{/isArray}}
+        {{^isArray}}
         {{{dataType}}} {{paramName}} = null;
-        {{/isListContainer}}
+        {{/isArray}}
         {{/isFile}}
         {{^isFile}}
         {{{dataType}}} {{paramName}} = null;
@@ -219,7 +219,7 @@ public class {{classname}}Controller extends Controller {
             {{/queryParams}}
             {{#formParams}}
             {{#isFile}}
-            {{#isListContainer}}
+            {{#isArray}}
             Http.MultipartFormData<TemporaryFile> body{{paramName}} = request.body().asMultipartFormData();
             {{paramName}} = body{{paramName}}.getFiles().stream().filter(fp -> fp.getKey().equals("{{baseName}}")).collect(Collectors.toList());
             {{#required}}
@@ -227,8 +227,8 @@ public class {{classname}}Controller extends Controller {
                 throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
             }
             {{/required}}
-            {{/isListContainer}}
-            {{^isListContainer}}
+            {{/isArray}}
+            {{^isArray}}
             Http.MultipartFormData<TemporaryFile> body{{paramName}} = request.body().asMultipartFormData();
             {{paramName}} = body{{paramName}}.getFile("{{baseName}}");
             {{#required}}
@@ -236,7 +236,7 @@ public class {{classname}}Controller extends Controller {
                 throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
             }
             {{/required}}
-            {{/isListContainer}}
+            {{/isArray}}
             {{/isFile}}
             {{^isFile}}
             {{#collectionFormat}}
