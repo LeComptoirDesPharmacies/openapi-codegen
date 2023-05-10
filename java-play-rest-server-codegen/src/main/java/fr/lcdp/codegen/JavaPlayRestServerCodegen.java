@@ -181,6 +181,9 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
             apiFolder,
             "Assets.scala"));
 
+    // Remove imp
+    this.apiTemplateFiles.remove("newApi.mustache");
+
     // Change conversion file
     /*this.apiTemplateFiles.remove("conversionBegin.mustache");
     this.apiTemplateFiles.put("jprs/conversionBegin.mustache", ".java");
