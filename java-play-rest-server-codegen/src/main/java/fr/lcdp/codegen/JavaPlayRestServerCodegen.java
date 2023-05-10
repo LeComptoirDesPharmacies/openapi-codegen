@@ -102,8 +102,7 @@ public class JavaPlayRestServerCodegen extends AbstractJavaCodegen implements Be
 
     additionalProperties.put("java8", true);
     additionalProperties.put(DATE_LIBRARY, "java8");
-    additionalProperties.put("JACKSON", "true");
-    additionalProperties.put("dateLibrary", "java8");
+    additionalProperties.put(JACKSON, "true");
 
     //Custom options for this generator
     cliOptions.add(createBooleanCliWithDefault(CONTROLLER_ONLY, "Whether to generate only API interface stubs without the server files.", controllerOnly));
