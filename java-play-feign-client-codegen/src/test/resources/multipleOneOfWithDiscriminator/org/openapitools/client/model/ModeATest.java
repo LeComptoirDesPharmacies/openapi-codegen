@@ -16,30 +16,22 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import org.openapitools.client.model.Mode;
-import org.openapitools.client.model.ModeAAllOf;
-import org.openapitools.client.model.AnyMode;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for ModeA
  */
-public class ModeATest {
+class ModeATest {
     private final ModeA model = new ModeA();
 
     /**
      * Model tests for ModeA
      */
     @Test
-    public void testModeA() {
+    void testModeA() {
         // TODO: test ModeA
     }
 
@@ -47,7 +39,7 @@ public class ModeATest {
      * Test the property 'distributionType'
      */
     @Test
-    public void distributionTypeTest() {
+    void distributionTypeTest() {
         // TODO: test distributionType
     }
 
@@ -55,7 +47,7 @@ public class ModeATest {
      * Test the property 'anyPropA'
      */
     @Test
-    public void anyPropATest() {
+    void anyPropATest() {
         // TODO: test anyPropA
     }
 

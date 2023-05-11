@@ -2,18 +2,17 @@
 # This file defines all application routes (Higher priority routes first)
 # ~~~~
 
-GET     /api                        invalidPackageName.ApiDocController.api
 
 
 #Functions for SearchUserFeature API
-GET     /v1/users/features                     invalidPackageName.SearchUserFeatureApiController.getUserFeatures(request: Request)
+GET     /v1/users/features                     controllers.SearchUserFeatureApiController.getUserFeatures(request: Request)
 
 #Functions for SearchUser API
-GET     /v1/users/:userId                     invalidPackageName.SearchUserApiController.getUser(request: Request, userId:Long)
+GET     /v1/users/:userId                     controllers.SearchUserApiController.getUser(request: Request, userId:Long)
 
 # Map static resources from the /public folder to the /assets URL path
-GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)
-GET           /assets/css/*file                              invalidPackageName.Assets.css(path="/lcdp-css", file: Asset)
-GET           /assets/js/*file                               invalidPackageName.Assets.js(path="/lcdp-js", file: Asset)
-GET           /assets/img/*file                              invalidPackageName.Assets.img(path="/img", file: Asset)
-GET           /assets/doc/*file                              invalidPackageName.Assets.doc(path="/doc", file: Asset)
+GET           /assets/*file                                  controllers.Assets.public(path="", file: Asset)
+GET           /assets/css/*file                              controllers.Assets.css(path="/lcdp-css", file: Asset)
+GET           /assets/js/*file                               controllers.Assets.js(path="/lcdp-js", file: Asset)
+GET           /assets/img/*file                              controllers.Assets.img(path="/img", file: Asset)
+GET           /assets/doc/*file                              controllers.Assets.doc(path="/doc", file: Asset)

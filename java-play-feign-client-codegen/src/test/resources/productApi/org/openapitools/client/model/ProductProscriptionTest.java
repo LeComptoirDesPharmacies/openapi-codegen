@@ -16,26 +16,23 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.time.OffsetDateTime;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for ProductProscription
  */
-public class ProductProscriptionTest {
+class ProductProscriptionTest {
     private final ProductProscription model = new ProductProscription();
 
     /**
      * Model tests for ProductProscription
      */
     @Test
-    public void testProductProscription() {
+    void testProductProscription() {
         // TODO: test ProductProscription
     }
 
@@ -43,7 +40,7 @@ public class ProductProscriptionTest {
      * Test the property 'id'
      */
     @Test
-    public void idTest() {
+    void idTest() {
         // TODO: test id
     }
 
@@ -51,7 +48,7 @@ public class ProductProscriptionTest {
      * Test the property 'batch'
      */
     @Test
-    public void batchTest() {
+    void batchTest() {
         // TODO: test batch
     }
 
@@ -59,7 +56,7 @@ public class ProductProscriptionTest {
      * Test the property 'createdAt'
      */
     @Test
-    public void createdAtTest() {
+    void createdAtTest() {
         // TODO: test createdAt
     }
 

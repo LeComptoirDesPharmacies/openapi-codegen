@@ -14,7 +14,7 @@ import java.net.URI;
 import utils.RestContext;
 import feign.*;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 @RestContext(serviceName = "Swagger Petstore", prefix = "/v1")
 public interface PetsApiWithUri extends ApiClient.Api {
 

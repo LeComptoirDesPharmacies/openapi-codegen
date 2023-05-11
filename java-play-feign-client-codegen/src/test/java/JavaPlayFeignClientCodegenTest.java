@@ -51,13 +51,6 @@ public class JavaPlayFeignClientCodegenTest {
     }
 
     @Test
-    public void Empty() throws IOException
-    {
-        Assert.assertTrue("test", true);
-    }
-
-
-    //@Test
     public void generateCodegen() throws IOException
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();

@@ -18,27 +18,57 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.util.ArrayList;
 import java.util.List;
-import org.openapitools.client.model.PaginatedObject;
-import org.openapitools.client.model.PaginatedProductProscriptionsAllOf;
 import org.openapitools.client.model.PagingMetadata;
 import org.openapitools.client.model.ProductProscription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * PaginatedProductProscriptions
  */
 @JsonPropertyOrder({
+  PaginatedProductProscriptions.JSON_PROPERTY_METADATA,
   PaginatedProductProscriptions.JSON_PROPERTY_RECORDS
 })
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+public class PaginatedProductProscriptions {
+  public static final String JSON_PROPERTY_METADATA = "metadata";
+  private PagingMetadata metadata;
 
-public class PaginatedProductProscriptions extends PaginatedObject {
   public static final String JSON_PROPERTY_RECORDS = "records";
   private List<ProductProscription> records = new ArrayList<>();
+
+  public PaginatedProductProscriptions() {
+  }
+
+  public PaginatedProductProscriptions metadata(PagingMetadata metadata) {
+    
+    this.metadata = metadata;
+    return this;
+  }
+
+   /**
+   * Get metadata
+   * @return metadata
+  **/
+  @javax.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_METADATA)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public PagingMetadata getMetadata() {
+    return metadata;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_METADATA)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setMetadata(PagingMetadata metadata) {
+    this.metadata = metadata;
+  }
 
 
   public PaginatedProductProscriptions records(List<ProductProscription> records) {
@@ -48,6 +78,9 @@ public class PaginatedProductProscriptions extends PaginatedObject {
   }
 
   public PaginatedProductProscriptions addRecordsItem(ProductProscription recordsItem) {
+    if (this.records == null) {
+      this.records = new ArrayList<>();
+    }
     this.records.add(recordsItem);
     return this;
   }
@@ -56,7 +89,7 @@ public class PaginatedProductProscriptions extends PaginatedObject {
    * Get records
    * @return records
   **/
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_RECORDS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -65,13 +98,14 @@ public class PaginatedProductProscriptions extends PaginatedObject {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_RECORDS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setRecords(List<ProductProscription> records) {
     this.records = records;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -79,21 +113,20 @@ public class PaginatedProductProscriptions extends PaginatedObject {
       return false;
     }
     PaginatedProductProscriptions paginatedProductProscriptions = (PaginatedProductProscriptions) o;
-    return Objects.equals(this.records, paginatedProductProscriptions.records) &&
-        super.equals(o);
+    return Objects.equals(this.metadata, paginatedProductProscriptions.metadata) &&
+        Objects.equals(this.records, paginatedProductProscriptions.records);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(records, super.hashCode());
+    return Objects.hash(metadata, records);
   }
-
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class PaginatedProductProscriptions {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    records: ").append(toIndentedString(records)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -103,7 +136,7 @@ public class PaginatedProductProscriptions extends PaginatedObject {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

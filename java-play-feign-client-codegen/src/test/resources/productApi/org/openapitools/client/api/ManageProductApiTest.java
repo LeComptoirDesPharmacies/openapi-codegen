@@ -5,9 +5,11 @@ import org.openapitools.client.model.Product;
 import org.openapitools.client.model.ProductCreationOrUpdateParameters;
 import org.openapitools.client.model.RestError;
 import org.openapitools.client.model.UpdateVidalPackageParameters;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -16,11 +18,11 @@ import java.util.Map;
 /**
  * API tests for ManageProductApi
  */
-public class ManageProductApiTest {
+class ManageProductApiTest {
 
     private ManageProductApi api;
 
-    @Before
+    @BeforeEach
     public void setup() {
         api = new ApiClient().buildClient(ManageProductApi.class);
     }
@@ -32,7 +34,7 @@ public class ManageProductApiTest {
      * Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId 
      */
     @Test
-    public void createProductTest() {
+    void createProductTest() {
         ProductCreationOrUpdateParameters productCreationOrUpdateParameters = null;
         // Product response = api.createProduct(productCreationOrUpdateParameters);
 
@@ -46,7 +48,7 @@ public class ManageProductApiTest {
      * 
      */
     @Test
-    public void setProductVidalPackageTest() {
+    void setProductVidalPackageTest() {
         Long productId = null;
         UpdateVidalPackageParameters updateVidalPackageParameters = null;
         // api.setProductVidalPackage(productId, updateVidalPackageParameters);
@@ -61,7 +63,7 @@ public class ManageProductApiTest {
      * Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type 
      */
     @Test
-    public void updateProductTest() {
+    void updateProductTest() {
         Long productId = null;
         ProductCreationOrUpdateParameters productCreationOrUpdateParameters = null;
         // Product response = api.updateProduct(productId, productCreationOrUpdateParameters);

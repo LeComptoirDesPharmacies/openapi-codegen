@@ -18,11 +18,11 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.math.BigDecimal;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * Vat
@@ -32,7 +32,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   Vat.JSON_PROPERTY_NAME,
   Vat.JSON_PROPERTY_VALUE
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Vat {
   public static final String JSON_PROPERTY_ID = "id";
   private String id;
@@ -43,6 +43,8 @@ public class Vat {
   public static final String JSON_PROPERTY_VALUE = "value";
   private BigDecimal value;
 
+  public Vat() {
+  }
 
   public Vat id(String id) {
     
@@ -55,7 +57,6 @@ public class Vat {
    * @return id
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Vat Id")
   @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -64,6 +65,8 @@ public class Vat {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setId(String id) {
     this.id = id;
   }
@@ -80,7 +83,6 @@ public class Vat {
    * @return name
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Vat name")
   @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -89,6 +91,8 @@ public class Vat {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setName(String name) {
     this.name = name;
   }
@@ -105,7 +109,6 @@ public class Vat {
    * @return value
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Vat value")
   @JsonProperty(JSON_PROPERTY_VALUE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -114,13 +117,14 @@ public class Vat {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_VALUE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setValue(BigDecimal value) {
     this.value = value;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -138,7 +142,6 @@ public class Vat {
     return Objects.hash(id, name, value);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -154,7 +157,7 @@ public class Vat {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

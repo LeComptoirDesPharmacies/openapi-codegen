@@ -18,10 +18,10 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * Mode
@@ -29,11 +29,13 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @JsonPropertyOrder({
   Mode.JSON_PROPERTY_DISTRIBUTION_TYPE
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Mode {
   public static final String JSON_PROPERTY_DISTRIBUTION_TYPE = "distributionType";
   private String distributionType;
 
+  public Mode() {
+  }
 
   public Mode distributionType(String distributionType) {
     
@@ -45,7 +47,7 @@ public class Mode {
    * Type of distribution
    * @return distributionType
   **/
-  @ApiModelProperty(required = true, value = "Type of distribution")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_DISTRIBUTION_TYPE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -54,13 +56,14 @@ public class Mode {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_DISTRIBUTION_TYPE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setDistributionType(String distributionType) {
     this.distributionType = distributionType;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -76,7 +79,6 @@ public class Mode {
     return Objects.hash(distributionType);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -90,7 +92,7 @@ public class Mode {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

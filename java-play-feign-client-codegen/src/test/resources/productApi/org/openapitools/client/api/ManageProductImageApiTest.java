@@ -2,9 +2,11 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
 import java.io.File;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -13,11 +15,11 @@ import java.util.Map;
 /**
  * API tests for ManageProductImageApi
  */
-public class ManageProductImageApiTest {
+class ManageProductImageApiTest {
 
     private ManageProductImageApi api;
 
-    @Before
+    @BeforeEach
     public void setup() {
         api = new ApiClient().buildClient(ManageProductImageApi.class);
     }
@@ -29,7 +31,7 @@ public class ManageProductImageApiTest {
      * 
      */
     @Test
-    public void createProductImageTest() {
+    void createProductImageTest() {
         Long productId = null;
         List<File> images = null;
         // api.createProductImage(productId, images);
@@ -44,7 +46,7 @@ public class ManageProductImageApiTest {
      * 
      */
     @Test
-    public void deleteProductImageTest() {
+    void deleteProductImageTest() {
         Long productId = null;
         Long imageId = null;
         // api.deleteProductImage(productId, imageId);

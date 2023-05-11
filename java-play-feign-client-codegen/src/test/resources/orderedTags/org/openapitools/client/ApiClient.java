@@ -2,9 +2,10 @@ package org.openapitools.client;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-
-
+import feign.okhttp.OkHttpClient;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -17,10 +18,16 @@ import feign.form.FormEncoder;
 import feign.jackson.JacksonDecoder;
 import feign.jackson.JacksonEncoder;
 import feign.slf4j.Slf4jLogger;
-import org.openapitools.client.auth.*;
+import org.openapitools.client.auth.HttpBasicAuth;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.auth.ApiKeyAuth;
+import org.openapitools.client.ApiResponseDecoder;
 
 
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class ApiClient {
+  private static final Logger log = Logger.getLogger(ApiClient.class.getName());
+
   public interface Api {}
 
   protected ObjectMapper objectMapper;
@@ -29,17 +36,19 @@ public class ApiClient {
   private Feign.Builder feignBuilder;
 
   public ApiClient() {
-    objectMapper = createObjectMapper();
     apiAuthorizations = new LinkedHashMap<String, RequestInterceptor>();
+    objectMapper = createObjectMapper();
     feignBuilder = Feign.builder()
+                .client(new OkHttpClient())
                 .encoder(new FormEncoder(new JacksonEncoder(objectMapper)))
-                .decoder(new JacksonDecoder(objectMapper))
+                .decoder(new ApiResponseDecoder(objectMapper))
                 .logger(new Slf4jLogger());
   }
 
   public ApiClient(String[] authNames) {
     this();
     for(String authName : authNames) {
+      log.log(Level.FINE, "Creating authentication {0}", authName);
       throw new RuntimeException("auth name \"" + authName + "\" not found in available auth names");
     }
   }
@@ -60,17 +69,6 @@ public class ApiClient {
   public ApiClient(String authName, String apiKey) {
     this(authName);
     this.setApiKey(apiKey);
-  }
-
-  /**
-   * Helper constructor for single basic auth or password oauth2
-   * @param authName
-   * @param username
-   * @param password
-   */
-  public ApiClient(String authName, String username, String password) {
-    this(authName);
-    this.setCredentials(username,  password);
   }
 
   public String getBasePath() {
@@ -113,8 +111,13 @@ public class ApiClient {
     return objectMapper;
   }
 
+
   public ObjectMapper getObjectMapper(){
     return objectMapper;
+  }
+
+  public void setObjectMapper(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
   }
 
   /**
@@ -163,19 +166,13 @@ public class ApiClient {
     return contentTypes[0];
   }
 
-
   /**
    * Helper method to configure the bearer token.
    * @param bearerToken the bearer token.
    */
   public void setBearerToken(String bearerToken) {
-    for(RequestInterceptor apiAuthorization : apiAuthorizations.values()) {
-      if (apiAuthorization instanceof HttpBearerAuth) {
-        ((HttpBearerAuth) apiAuthorization).setBearerToken(bearerToken);
-        return;
-      }
-    }
-    throw new RuntimeException("No Bearer authentication configured!");
+    HttpBearerAuth apiAuthorization =  getAuthorization(HttpBearerAuth.class);
+    apiAuthorization.setBearerToken(bearerToken);
   }
 
   /**
@@ -183,35 +180,23 @@ public class ApiClient {
    * @param apiKey API key
    */
   public void setApiKey(String apiKey) {
-    for(RequestInterceptor apiAuthorization : apiAuthorizations.values()) {
-      if (apiAuthorization instanceof ApiKeyAuth) {
-        ApiKeyAuth keyAuth = (ApiKeyAuth) apiAuthorization;
-        keyAuth.setApiKey(apiKey);
-        return ;
-      }
-    }
-    throw new RuntimeException("No API key authentication configured!");
+    ApiKeyAuth apiAuthorization =  getAuthorization(ApiKeyAuth.class);
+    apiAuthorization.setApiKey(apiKey);
   }
 
   /**
-   * Helper method to configure the username/password for basic auth or password OAuth
+   * Helper method to configure the username/password for basic auth
    * @param username Username
    * @param password Password
    */
   public void setCredentials(String username, String password) {
-    for(RequestInterceptor apiAuthorization : apiAuthorizations.values()) {
-      if (apiAuthorization instanceof HttpBasicAuth) {
-        HttpBasicAuth basicAuth = (HttpBasicAuth) apiAuthorization;
-        basicAuth.setCredentials(username, password);
-        return;
-      }
-    }
-    throw new RuntimeException("No Basic authentication or OAuth configured!");
+    HttpBasicAuth apiAuthorization = getAuthorization(HttpBasicAuth.class);
+    apiAuthorization.setCredentials(username, password);
   }
 
   /**
    * Gets request interceptor based on authentication name
-   * @param authName Authentiation name
+   * @param authName Authentication name
    * @return Request Interceptor
    */
   public RequestInterceptor getAuthorization(String authName) {
@@ -231,4 +216,11 @@ public class ApiClient {
     feignBuilder.requestInterceptor(authorization);
   }
 
+  private <T extends RequestInterceptor> T getAuthorization(Class<T> type) {
+    return (T) apiAuthorizations.values()
+                                .stream()
+                                .filter(requestInterceptor -> type.isAssignableFrom(requestInterceptor.getClass()))
+                                .findFirst()
+                                .orElseThrow(() -> new RuntimeException("No Oauth authentication or OAuth configured!"));
+    }
 }

@@ -16,25 +16,22 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for LaboratoryLinkAllOf
  */
-public class LaboratoryLinkAllOfTest {
+class LaboratoryLinkAllOfTest {
     private final LaboratoryLinkAllOf model = new LaboratoryLinkAllOf();
 
     /**
      * Model tests for LaboratoryLinkAllOf
      */
     @Test
-    public void testLaboratoryLinkAllOf() {
+    void testLaboratoryLinkAllOf() {
         // TODO: test LaboratoryLinkAllOf
     }
 
@@ -42,7 +39,7 @@ public class LaboratoryLinkAllOfTest {
      * Test the property 'id'
      */
     @Test
-    public void idTest() {
+    void idTest() {
         // TODO: test id
     }
 
@@ -50,7 +47,7 @@ public class LaboratoryLinkAllOfTest {
      * Test the property 'name'
      */
     @Test
-    public void nameTest() {
+    void nameTest() {
         // TODO: test name
     }
 

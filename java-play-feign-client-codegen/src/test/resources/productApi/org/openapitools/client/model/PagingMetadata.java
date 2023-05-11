@@ -18,22 +18,21 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * All information about current and available pages
  */
-@ApiModel(description = "All information about current and available pages")
 @JsonPropertyOrder({
   PagingMetadata.JSON_PROPERTY_PAGE,
   PagingMetadata.JSON_PROPERTY_PER_PAGE,
   PagingMetadata.JSON_PROPERTY_TOTAL_VISIBLE,
   PagingMetadata.JSON_PROPERTY_TOTAL_FOUND
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class PagingMetadata {
   public static final String JSON_PROPERTY_PAGE = "page";
   private Integer page;
@@ -47,6 +46,8 @@ public class PagingMetadata {
   public static final String JSON_PROPERTY_TOTAL_FOUND = "totalFound";
   private Integer totalFound;
 
+  public PagingMetadata() {
+  }
 
   public PagingMetadata page(Integer page) {
     
@@ -59,7 +60,7 @@ public class PagingMetadata {
    * minimum: 0
    * @return page
   **/
-  @ApiModelProperty(required = true, value = "Current page requested. Start at 0.")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_PAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -68,6 +69,8 @@ public class PagingMetadata {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_PAGE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setPage(Integer page) {
     this.page = page;
   }
@@ -84,7 +87,7 @@ public class PagingMetadata {
    * minimum: 1
    * @return perPage
   **/
-  @ApiModelProperty(required = true, value = "Number of item per page")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_PER_PAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -93,6 +96,8 @@ public class PagingMetadata {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_PER_PAGE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setPerPage(Integer perPage) {
     this.perPage = perPage;
   }
@@ -109,7 +114,7 @@ public class PagingMetadata {
    * minimum: 0
    * @return totalVisible
   **/
-  @ApiModelProperty(required = true, value = "Total number of item visible by the client in the request")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_TOTAL_VISIBLE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -118,6 +123,8 @@ public class PagingMetadata {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_TOTAL_VISIBLE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setTotalVisible(Integer totalVisible) {
     this.totalVisible = totalVisible;
   }
@@ -134,7 +141,7 @@ public class PagingMetadata {
    * minimum: 0
    * @return totalFound
   **/
-  @ApiModelProperty(required = true, value = "Total number of item found in database")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_TOTAL_FOUND)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -143,13 +150,14 @@ public class PagingMetadata {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_TOTAL_FOUND)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setTotalFound(Integer totalFound) {
     this.totalFound = totalFound;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -168,7 +176,6 @@ public class PagingMetadata {
     return Objects.hash(page, perPage, totalVisible, totalFound);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -185,7 +192,7 @@ public class PagingMetadata {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

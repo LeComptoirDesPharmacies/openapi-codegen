@@ -16,26 +16,23 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.client.model.ImageVersions;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for Image
  */
-public class ImageTest {
+class ImageTest {
     private final Image model = new Image();
 
     /**
      * Model tests for Image
      */
     @Test
-    public void testImage() {
+    void testImage() {
         // TODO: test Image
     }
 
@@ -43,7 +40,7 @@ public class ImageTest {
      * Test the property 'id'
      */
     @Test
-    public void idTest() {
+    void idTest() {
         // TODO: test id
     }
 
@@ -51,7 +48,7 @@ public class ImageTest {
      * Test the property 'active'
      */
     @Test
-    public void activeTest() {
+    void activeTest() {
         // TODO: test active
     }
 
@@ -59,7 +56,7 @@ public class ImageTest {
      * Test the property 'versions'
      */
     @Test
-    public void versionsTest() {
+    void versionsTest() {
         // TODO: test versions
     }
 

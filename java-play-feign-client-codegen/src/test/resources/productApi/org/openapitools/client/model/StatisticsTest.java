@@ -16,25 +16,22 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for Statistics
  */
-public class StatisticsTest {
+class StatisticsTest {
     private final Statistics model = new Statistics();
 
     /**
      * Model tests for Statistics
      */
     @Test
-    public void testStatistics() {
+    void testStatistics() {
         // TODO: test Statistics
     }
 
@@ -42,7 +39,7 @@ public class StatisticsTest {
      * Test the property 'waitingSaleOfferCount'
      */
     @Test
-    public void waitingSaleOfferCountTest() {
+    void waitingSaleOfferCountTest() {
         // TODO: test waitingSaleOfferCount
     }
 

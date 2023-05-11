@@ -2,6 +2,7 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.EncodingUtils;
+import org.openapitools.client.model.ApiResponse;
 
 import org.openapitools.client.model.ProductSecondaryType;
 import org.openapitools.client.model.ProductType;
@@ -11,10 +12,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import utils.RestContext;
 import feign.*;
+import utils.RestContext;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 @RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface SearchProductMetadataApi extends ApiClient.Api {
 
@@ -31,6 +32,20 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   List<ProductSecondaryType> getProductSecondaryTypes();
 
   /**
+   * Get product secondary types
+   * Similar to <code>getProductSecondaryTypes</code> but it also returns the http response headers .
+   * 
+   * @return A ApiResponse that wraps the response boyd and the http headers.
+   */
+  @RequestLine("GET /products/secondary-types")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo();
+
+
+
+  /**
    * Get product types
    * 
    * @return List&lt;ProductType&gt;
@@ -40,4 +55,18 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
     "Accept: application/json",
   })
   List<ProductType> getProductTypes();
+
+  /**
+   * Get product types
+   * Similar to <code>getProductTypes</code> but it also returns the http response headers .
+   * 
+   * @return A ApiResponse that wraps the response boyd and the http headers.
+   */
+  @RequestLine("GET /products/types")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo();
+
+
 }

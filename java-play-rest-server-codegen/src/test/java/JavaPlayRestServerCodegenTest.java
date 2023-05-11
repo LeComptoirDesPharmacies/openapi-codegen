@@ -33,6 +33,7 @@ public class JavaPlayRestServerCodegenTest {
                 {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
                 {"test/resources/nullableRef", "openapi"},
                 {"test/resources/orderedTags", "openapi"},
+                {"test/resources/pathShadowing", "openapi"},
                 {"test/resources/xRestrict", "openapi"},
                 {"test/resources/arrayParamWithDefault", "openapi"},
         });
@@ -47,13 +48,13 @@ public class JavaPlayRestServerCodegenTest {
         this.yamlName = yamlName;
     }
 
-    @Test
+    /*@Test
     public void Empty() throws IOException
     {
         Assert.assertTrue("test", true);
-    }
+    }*/
 
-    //@Test
+    @Test
     public void generateCodegen() throws IOException
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();

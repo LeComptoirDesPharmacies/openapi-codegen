@@ -18,28 +18,58 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.net.URI;
-import org.openapitools.client.model.HttpLink;
-import org.openapitools.client.model.LaboratoryLinkAllOf;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * LaboratoryLink
  */
 @JsonPropertyOrder({
+  LaboratoryLink.JSON_PROPERTY_HREF,
   LaboratoryLink.JSON_PROPERTY_ID,
   LaboratoryLink.JSON_PROPERTY_NAME
 })
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+public class LaboratoryLink {
+  public static final String JSON_PROPERTY_HREF = "href";
+  private URI href;
 
-public class LaboratoryLink extends HttpLink {
   public static final String JSON_PROPERTY_ID = "id";
   private Long id;
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
+
+  public LaboratoryLink() {
+  }
+
+  public LaboratoryLink href(URI href) {
+    
+    this.href = href;
+    return this;
+  }
+
+   /**
+   * Any URI that is using http or https protocol
+   * @return href
+  **/
+  @javax.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_HREF)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public URI getHref() {
+    return href;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_HREF)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setHref(URI href) {
+    this.href = href;
+  }
 
 
   public LaboratoryLink id(Long id) {
@@ -53,7 +83,6 @@ public class LaboratoryLink extends HttpLink {
    * @return id
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Identifier of the laboratory")
   @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -62,6 +91,8 @@ public class LaboratoryLink extends HttpLink {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setId(Long id) {
     this.id = id;
   }
@@ -78,7 +109,6 @@ public class LaboratoryLink extends HttpLink {
    * @return name
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Name of the laboratory")
   @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -87,13 +117,14 @@ public class LaboratoryLink extends HttpLink {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setName(String name) {
     this.name = name;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -101,22 +132,21 @@ public class LaboratoryLink extends HttpLink {
       return false;
     }
     LaboratoryLink laboratoryLink = (LaboratoryLink) o;
-    return Objects.equals(this.id, laboratoryLink.id) &&
-        Objects.equals(this.name, laboratoryLink.name) &&
-        super.equals(o);
+    return Objects.equals(this.href, laboratoryLink.href) &&
+        Objects.equals(this.id, laboratoryLink.id) &&
+        Objects.equals(this.name, laboratoryLink.name);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, super.hashCode());
+    return Objects.hash(href, id, name);
   }
-
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LaboratoryLink {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    sb.append("    href: ").append(toIndentedString(href)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
@@ -127,7 +157,7 @@ public class LaboratoryLink extends HttpLink {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

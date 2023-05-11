@@ -18,24 +18,54 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.net.URI;
-import org.openapitools.client.model.HttpLink;
-import org.openapitools.client.model.VidalPackageLinkAllOf;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * VidalPackageLink
  */
 @JsonPropertyOrder({
+  VidalPackageLink.JSON_PROPERTY_HREF,
   VidalPackageLink.JSON_PROPERTY_ID
 })
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+public class VidalPackageLink {
+  public static final String JSON_PROPERTY_HREF = "href";
+  private URI href;
 
-public class VidalPackageLink extends HttpLink {
   public static final String JSON_PROPERTY_ID = "id";
   private Long id;
+
+  public VidalPackageLink() {
+  }
+
+  public VidalPackageLink href(URI href) {
+    
+    this.href = href;
+    return this;
+  }
+
+   /**
+   * Any URI that is using http or https protocol
+   * @return href
+  **/
+  @javax.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_HREF)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public URI getHref() {
+    return href;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_HREF)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setHref(URI href) {
+    this.href = href;
+  }
 
 
   public VidalPackageLink id(Long id) {
@@ -49,7 +79,6 @@ public class VidalPackageLink extends HttpLink {
    * @return id
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Identifier of the vidal package")
   @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -58,13 +87,14 @@ public class VidalPackageLink extends HttpLink {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setId(Long id) {
     this.id = id;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -72,21 +102,20 @@ public class VidalPackageLink extends HttpLink {
       return false;
     }
     VidalPackageLink vidalPackageLink = (VidalPackageLink) o;
-    return Objects.equals(this.id, vidalPackageLink.id) &&
-        super.equals(o);
+    return Objects.equals(this.href, vidalPackageLink.href) &&
+        Objects.equals(this.id, vidalPackageLink.id);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, super.hashCode());
+    return Objects.hash(href, id);
   }
-
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class VidalPackageLink {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    sb.append("    href: ").append(toIndentedString(href)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -96,7 +125,7 @@ public class VidalPackageLink extends HttpLink {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

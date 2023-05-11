@@ -18,10 +18,10 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * AuthenticationCredential
@@ -29,11 +29,13 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @JsonPropertyOrder({
   AuthenticationCredential.JSON_PROPERTY_GRANT_TYPE
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class AuthenticationCredential {
   public static final String JSON_PROPERTY_GRANT_TYPE = "grantType";
   private String grantType;
 
+  public AuthenticationCredential() {
+  }
 
   public AuthenticationCredential grantType(String grantType) {
     
@@ -45,7 +47,7 @@ public class AuthenticationCredential {
    * Action allowed by the request
    * @return grantType
   **/
-  @ApiModelProperty(required = true, value = "Action allowed by the request")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -54,13 +56,14 @@ public class AuthenticationCredential {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setGrantType(String grantType) {
     this.grantType = grantType;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -76,7 +79,6 @@ public class AuthenticationCredential {
     return Objects.hash(grantType);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -90,7 +92,7 @@ public class AuthenticationCredential {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

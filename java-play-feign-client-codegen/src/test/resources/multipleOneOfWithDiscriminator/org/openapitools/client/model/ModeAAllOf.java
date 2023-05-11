@@ -18,10 +18,10 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * ModeAAllOf
@@ -29,11 +29,14 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @JsonPropertyOrder({
   ModeAAllOf.JSON_PROPERTY_ANY_PROP_A
 })
-
+@JsonTypeName("ModeA_allOf")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class ModeAAllOf {
   public static final String JSON_PROPERTY_ANY_PROP_A = "anyPropA";
   private String anyPropA;
 
+  public ModeAAllOf() {
+  }
 
   public ModeAAllOf anyPropA(String anyPropA) {
     
@@ -45,7 +48,7 @@ public class ModeAAllOf {
    * Get anyPropA
    * @return anyPropA
   **/
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_ANY_PROP_A)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -54,13 +57,14 @@ public class ModeAAllOf {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_ANY_PROP_A)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setAnyPropA(String anyPropA) {
     this.anyPropA = anyPropA;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -76,7 +80,6 @@ public class ModeAAllOf {
     return Objects.hash(anyPropA);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -90,7 +93,7 @@ public class ModeAAllOf {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

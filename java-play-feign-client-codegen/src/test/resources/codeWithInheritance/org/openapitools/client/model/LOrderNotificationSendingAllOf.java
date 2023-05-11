@@ -18,11 +18,11 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.client.model.LOrder;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * LOrderNotificationSendingAllOf
@@ -30,11 +30,14 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @JsonPropertyOrder({
   LOrderNotificationSendingAllOf.JSON_PROPERTY_AD
 })
-
+@JsonTypeName("LOrderNotificationSending_allOf")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class LOrderNotificationSendingAllOf {
   public static final String JSON_PROPERTY_AD = "ad";
   private LOrder ad;
 
+  public LOrderNotificationSendingAllOf() {
+  }
 
   public LOrderNotificationSendingAllOf ad(LOrder ad) {
     
@@ -47,7 +50,6 @@ public class LOrderNotificationSendingAllOf {
    * @return ad
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_AD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -56,13 +58,14 @@ public class LOrderNotificationSendingAllOf {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_AD)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setAd(LOrder ad) {
     this.ad = ad;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -78,7 +81,6 @@ public class LOrderNotificationSendingAllOf {
     return Objects.hash(ad);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -92,7 +94,7 @@ public class LOrderNotificationSendingAllOf {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

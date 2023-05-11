@@ -18,25 +18,55 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.client.model.Ad;
-import org.openapitools.client.model.AdNotificationSendingAllOf;
 import org.openapitools.client.model.Notification;
-import org.openapitools.client.model.NotificationSending;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * AdNotificationSending
  */
 @JsonPropertyOrder({
+  AdNotificationSending.JSON_PROPERTY_NOTIFICATION,
   AdNotificationSending.JSON_PROPERTY_AD
 })
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+public class AdNotificationSending {
+  public static final String JSON_PROPERTY_NOTIFICATION = "notification";
+  private Notification notification;
 
-public class AdNotificationSending extends NotificationSending {
   public static final String JSON_PROPERTY_AD = "ad";
   private Ad ad;
+
+  public AdNotificationSending() {
+  }
+
+  public AdNotificationSending notification(Notification notification) {
+    
+    this.notification = notification;
+    return this;
+  }
+
+   /**
+   * Get notification
+   * @return notification
+  **/
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Notification getNotification() {
+    return notification;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setNotification(Notification notification) {
+    this.notification = notification;
+  }
 
 
   public AdNotificationSending ad(Ad ad) {
@@ -50,7 +80,6 @@ public class AdNotificationSending extends NotificationSending {
    * @return ad
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_AD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -59,13 +88,14 @@ public class AdNotificationSending extends NotificationSending {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_AD)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setAd(Ad ad) {
     this.ad = ad;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -73,21 +103,20 @@ public class AdNotificationSending extends NotificationSending {
       return false;
     }
     AdNotificationSending adNotificationSending = (AdNotificationSending) o;
-    return Objects.equals(this.ad, adNotificationSending.ad) &&
-        super.equals(o);
+    return Objects.equals(this.notification, adNotificationSending.notification) &&
+        Objects.equals(this.ad, adNotificationSending.ad);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ad, super.hashCode());
+    return Objects.hash(notification, ad);
   }
-
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AdNotificationSending {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    sb.append("    notification: ").append(toIndentedString(notification)).append("\n");
     sb.append("    ad: ").append(toIndentedString(ad)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -97,7 +126,7 @@ public class AdNotificationSending extends NotificationSending {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

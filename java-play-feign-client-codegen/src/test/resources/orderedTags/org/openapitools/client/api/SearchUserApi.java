@@ -2,16 +2,17 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.EncodingUtils;
+import org.openapitools.client.model.ApiResponse;
 
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import utils.RestContext;
 import feign.*;
+import utils.RestContext;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 @RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface SearchUserApi extends ApiClient.Api {
 
@@ -26,4 +27,18 @@ public interface SearchUserApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void getUser(@Param("userId") Long userId);
+
+  /**
+   * Retrieve one user
+   * Similar to <code>getUser</code> but it also returns the http response headers .
+   * 
+   * @param userId The id of the user concerned by the request (required)
+   */
+  @RequestLine("GET /users/{userId}")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId);
+
+
 }

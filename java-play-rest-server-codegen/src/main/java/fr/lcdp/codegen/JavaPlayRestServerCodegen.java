@@ -190,54 +190,6 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
 
     // Remove imp
     this.apiTemplateFiles.remove("newApi.mustache");
-
-    // Change conversion file
-    /*this.apiTemplateFiles.remove("conversionBegin.mustache");
-    this.apiTemplateFiles.put("jprs/conversionBegin.mustache", ".java");
-    this.apiTemplateFiles.remove("conversionEnd.mustache");
-    this.apiTemplateFiles.put("jprs/conversionEnd.mustache", ".java");
-    this.apiTemplateFiles.remove("itemConversionBegin.mustache");
-    this.apiTemplateFiles.put("jprs/itemConversionBegin.mustache", ".java");
-    this.apiTemplateFiles.remove("itemConversionEnd.mustache");
-    this.apiTemplateFiles.put("jprs/itemConversionEnd.mustache", ".java");*/
-
-    // Change enumOuterClass file
-    //this.apiTemplateFiles.remove("enumOuterClass.mustache");
-    //this.apiTemplateFiles.put("jprs/enumOuterClass.mustache", ".java");
-
-    // Change formParams file
-    /*this.apiTemplateFiles.remove("formParams.mustache");
-    this.apiTemplateFiles.put("jprs/formParams.mustache", ".java");
-
-    // Change model file
-    this.apiTemplateFiles.remove("model.mustache");
-    this.apiTemplateFiles.put("jprs/model.mustache", ".java");*/
-
-    // Change newApi file
-   /* this.apiTemplateFiles.remove("newApiController.mustache");
-    this.apiTemplateFiles.put("jprs/newApiController.mustache", ".java");
-    this.apiTemplateFiles.remove("newApiInterface.mustache");
-    this.apiTemplateFiles.put("jprs/newApiInterface.mustache", ".java");*/
-
-    // Change openapiUtils file
-    /*this.apiTemplateFiles.remove("openapiUtils.mustache");
-    this.apiTemplateFiles.put("jprs/openapiUtils.mustache", ".java");
-
-    // Change pathParams file
-    this.apiTemplateFiles.remove("pathParams.mustache");
-    this.apiTemplateFiles.put("jprs/pathParams.mustache", ".java");
-
-    // Change pojo file
-    this.apiTemplateFiles.remove("pojo.mustache");
-    this.apiTemplateFiles.put("jprs/pojo.mustache", ".java");
-
-    // Change responseToResult file
-    this.apiTemplateFiles.remove("responseToResult.mustache");
-    this.apiTemplateFiles.put("jprs/responseToResult.mustache", ".java");
-
-    // Change typeInfoAnnotation file
-    this.apiTemplateFiles.remove("typeInfoAnnotation.mustache");
-    this.apiTemplateFiles.put("jprs/typeInfoAnnotation.mustache", ".java");*/
   }
 
   @Override
@@ -394,41 +346,21 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
 
   @Override
   public Map<String, Object> postProcessSupportingFileData(Map<String, Object> objs) {
-    fixPathShadowing(objs);
-    return super.postProcessSupportingFileData(objs);
-  }
-
-
-  private void fixPathShadowing(Map<String, Object> objs)
-  {
     // FIRST STEP : Sort APIs by tag order from openapi yaml
-    OpenAPI openAPI = (OpenAPI) objs.get("openAPI");
-
-    List<Tag> tags = Optional.ofNullable(openAPI.getTags())
-            .orElse(Collections.EMPTY_LIST);
-
-    // We should lower the tags as we are going to match lower operations "basename"
-    List<String> orderedTags = tags.stream().map(t -> t.getName().toLowerCase()).collect(Collectors.toList());
-
-    Map<String, Object> apiInfo = (Map<String, Object>) objs.get("apiInfo");
-    List<HashMap<String, Object>> apiList = (List<HashMap<String, Object>>) apiInfo.get("apis");
-
-    Collections.sort(apiList, new Comparator<HashMap<String, Object>>() {
-      @Override
-      public int compare(HashMap<String, Object> api1, HashMap<String, Object> api2) {
-        // Operation "basename" should be lowered as it may be camelcased
-        Integer indexOfApi1 = Optional.ofNullable(api1.get("baseName"))
-                .map(baseName -> orderedTags.indexOf(baseName.toString().toLowerCase()))
-                .orElse(-1);
-        Integer indexOfApi2 = Optional.ofNullable(api2.get("baseName"))
-                .map(baseName -> orderedTags.indexOf(baseName.toString().toLowerCase()))
-                .orElse(-1);
-        return Integer.compare(indexOfApi1, indexOfApi2);
-      }
-    });
+    fixTagOrders(objs);
 
     // SECOND STEP : Sort OPERATIONS in APIs according to path parameters
     // Sorted operations with static operations before the dynamic one
+    fixPathShadowing(objs);
+
+    return super.postProcessSupportingFileData(objs);
+  }
+
+  private void fixTagOrders(Map<String, Object> objs) {
+    Map<String, Object> apiInfo = (Map<String, Object>) objs.get("apiInfo");
+    List<HashMap<String, Object>> apiList = (List<HashMap<String, Object>>) apiInfo.get("apis");
+
+
     for (HashMap<String, Object> api : apiList) {
       HashMap<String, Object> operations = (HashMap<String, Object>) api.get("operations");
       List<CodegenOperation> operationList = (List<CodegenOperation>) operations.get("operation");
@@ -466,6 +398,33 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
         }
       }.reversed()); // ATTENTION : WE HAVE REVERSED HERE
     }
+  }
+
+  private void fixPathShadowing(Map<String, Object> objs) {
+    OpenAPI openAPI = (OpenAPI) objs.get("openAPI");
+
+    List<Tag> tags = Optional.ofNullable(openAPI.getTags())
+            .orElse(Collections.EMPTY_LIST);
+
+    // We should lower the tags as we are going to match lower operations "basename"
+    List<String> orderedTags = tags.stream().map(t -> t.getName().toLowerCase()).collect(Collectors.toList());
+
+    Map<String, Object> apiInfo = (Map<String, Object>) objs.get("apiInfo");
+    List<HashMap<String, Object>> apiList = (List<HashMap<String, Object>>) apiInfo.get("apis");
+
+    Collections.sort(apiList, new Comparator<HashMap<String, Object>>() {
+      @Override
+      public int compare(HashMap<String, Object> api1, HashMap<String, Object> api2) {
+        // Operation "basename" should be lowered as it may be camelcased
+        Integer indexOfApi1 = Optional.ofNullable(api1.get("baseName"))
+                .map(baseName -> orderedTags.indexOf(baseName.toString().toLowerCase()))
+                .orElse(-1);
+        Integer indexOfApi2 = Optional.ofNullable(api2.get("baseName"))
+                .map(baseName -> orderedTags.indexOf(baseName.toString().toLowerCase()))
+                .orElse(-1);
+        return Integer.compare(indexOfApi1, indexOfApi2);
+      }
+    });
   }
 
   private void removeSuportingFile(String templateName)

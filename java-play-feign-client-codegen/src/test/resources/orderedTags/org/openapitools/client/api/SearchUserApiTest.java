@@ -1,9 +1,11 @@
 package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -12,11 +14,11 @@ import java.util.Map;
 /**
  * API tests for SearchUserApi
  */
-public class SearchUserApiTest {
+class SearchUserApiTest {
 
     private SearchUserApi api;
 
-    @Before
+    @BeforeEach
     public void setup() {
         api = new ApiClient().buildClient(SearchUserApi.class);
     }
@@ -28,7 +30,7 @@ public class SearchUserApiTest {
      * 
      */
     @Test
-    public void getUserTest() {
+    void getUserTest() {
         Long userId = null;
         // api.getUser(userId);
 

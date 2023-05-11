@@ -18,11 +18,11 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.net.URI;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * ImageVersions
@@ -35,7 +35,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   ImageVersions.JSON_PROPERTY_XLARGE,
   ImageVersions.JSON_PROPERTY_ORIGINAL
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class ImageVersions {
   public static final String JSON_PROPERTY_XSMALL = "xsmall";
   private URI xsmall;
@@ -55,6 +55,8 @@ public class ImageVersions {
   public static final String JSON_PROPERTY_ORIGINAL = "original";
   private URI original;
 
+  public ImageVersions() {
+  }
 
   public ImageVersions xsmall(URI xsmall) {
     
@@ -67,7 +69,6 @@ public class ImageVersions {
    * @return xsmall
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "URI to S3 file (width 100px, height computed with original image aspect ratio)")
   @JsonProperty(JSON_PROPERTY_XSMALL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -76,6 +77,8 @@ public class ImageVersions {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_XSMALL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setXsmall(URI xsmall) {
     this.xsmall = xsmall;
   }
@@ -92,7 +95,6 @@ public class ImageVersions {
    * @return small
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "URI to S3 file (width 350px, height computed with original image aspect ratio)")
   @JsonProperty(JSON_PROPERTY_SMALL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -101,6 +103,8 @@ public class ImageVersions {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_SMALL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setSmall(URI small) {
     this.small = small;
   }
@@ -117,7 +121,6 @@ public class ImageVersions {
    * @return medium
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "URI to S3 file (width 1024px, height computed with original image aspect ratio)")
   @JsonProperty(JSON_PROPERTY_MEDIUM)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -126,6 +129,8 @@ public class ImageVersions {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_MEDIUM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setMedium(URI medium) {
     this.medium = medium;
   }
@@ -142,7 +147,6 @@ public class ImageVersions {
    * @return large
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "URI to S3 file (width 1920px, height computed with original image aspect ratio)")
   @JsonProperty(JSON_PROPERTY_LARGE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -151,6 +155,8 @@ public class ImageVersions {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_LARGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setLarge(URI large) {
     this.large = large;
   }
@@ -167,7 +173,6 @@ public class ImageVersions {
    * @return xlarge
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "URI to S3 file (width 3840px, height computed with original image aspect ratio)")
   @JsonProperty(JSON_PROPERTY_XLARGE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -176,6 +181,8 @@ public class ImageVersions {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_XLARGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setXlarge(URI xlarge) {
     this.xlarge = xlarge;
   }
@@ -192,7 +199,6 @@ public class ImageVersions {
    * @return original
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "URI to S3 file (Original size)")
   @JsonProperty(JSON_PROPERTY_ORIGINAL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -201,13 +207,14 @@ public class ImageVersions {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_ORIGINAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setOriginal(URI original) {
     this.original = original;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -228,7 +235,6 @@ public class ImageVersions {
     return Objects.hash(xsmall, small, medium, large, xlarge, original);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -247,7 +253,7 @@ public class ImageVersions {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

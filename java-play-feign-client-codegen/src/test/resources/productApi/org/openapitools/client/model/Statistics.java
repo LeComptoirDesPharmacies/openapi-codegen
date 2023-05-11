@@ -18,10 +18,10 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * Statistics
@@ -29,11 +29,13 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @JsonPropertyOrder({
   Statistics.JSON_PROPERTY_WAITING_SALE_OFFER_COUNT
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Statistics {
   public static final String JSON_PROPERTY_WAITING_SALE_OFFER_COUNT = "waitingSaleOfferCount";
   private Integer waitingSaleOfferCount;
 
+  public Statistics() {
+  }
 
   public Statistics waitingSaleOfferCount(Integer waitingSaleOfferCount) {
     
@@ -46,7 +48,6 @@ public class Statistics {
    * @return waitingSaleOfferCount
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_WAITING_SALE_OFFER_COUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -55,13 +56,14 @@ public class Statistics {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_WAITING_SALE_OFFER_COUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setWaitingSaleOfferCount(Integer waitingSaleOfferCount) {
     this.waitingSaleOfferCount = waitingSaleOfferCount;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -77,7 +79,6 @@ public class Statistics {
     return Objects.hash(waitingSaleOfferCount);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -91,7 +92,7 @@ public class Statistics {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

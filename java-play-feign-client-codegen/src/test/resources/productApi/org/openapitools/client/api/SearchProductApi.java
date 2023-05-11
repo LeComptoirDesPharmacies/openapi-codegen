@@ -2,6 +2,7 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.EncodingUtils;
+import org.openapitools.client.model.ApiResponse;
 
 import org.openapitools.client.model.PaginatedProducts;
 import org.openapitools.client.model.Product;
@@ -12,10 +13,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import utils.RestContext;
 import feign.*;
+import utils.RestContext;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 @RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface SearchProductApi extends ApiClient.Api {
 
@@ -31,6 +32,21 @@ public interface SearchProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   Product getProduct(@Param("productId") Long productId);
+
+  /**
+   * Retrieve a product with ID
+   * Similar to <code>getProduct</code> but it also returns the http response headers .
+   * 
+   * @param productId The id of the product concerned by the request (required)
+   * @return A ApiResponse that wraps the response boyd and the http headers.
+   */
+  @RequestLine("GET /products/{productId}")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<Product> getProductWithHttpInfo(@Param("productId") Long productId);
+
+
 
   /**
    * Search for products with his name or status
@@ -51,7 +67,30 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  PaginatedProducts getProducts(@Param("q") String q, @Param("vidalPackage[eq]") Long vidalPackageEq, @Param("st[eq]") List<ProductStatus> stEq, @Param("pt[eq]") String ptEq, @Param("spt[eq]") String sptEq, @Param("lab[eq]") List<Long> labEq, @Param("sWaitingSaleOfferCount[gte]") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+  PaginatedProducts getProducts(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+
+  /**
+   * Search for products with his name or status
+   * Similar to <code>getProducts</code> but it also returns the http response headers .
+   * 
+   * @param q Any field in the product contains &#39;q&#39; (optional)
+   * @param vidalPackageEq Vidal package equal this one (optional)
+   * @param stEq Filter on status to include in the search (can be given multiple time which result in a OR condition) (optional)
+   * @param ptEq Product type to search on (optional)
+   * @param sptEq Secondary product type to search on (optional)
+   * @param labEq Laboratory to search on (can be given multiple time which result in a OR condition) (optional)
+   * @param sWaitingSaleOfferCountGte Waiting sale offers count greater than or equal (optional)
+   * @param orderBy Sort by (optional, default to CREATED_AT:desc)
+   * @param p Page number to search for (start at 0) (optional)
+   * @param pp Number of user per page (optional)
+   * @return A ApiResponse that wraps the response boyd and the http headers.
+   */
+  @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+
 
   /**
    * Search for products with his name or status
@@ -81,9 +120,37 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
   "Accept: application/json",
   })
-  PaginatedProducts getProducts(@QueryMap(encoded=true) Map<String, Object> queryParams);
+  PaginatedProducts getProducts(@QueryMap(encoded=true) GetProductsQueryParams queryParams);
 
   /**
+  * Search for products with his name or status
+  * 
+  * Note, this is equivalent to the other <code>getProducts</code> that receives the query parameters as a map,
+  * but this one also exposes the Http response headers
+      * @param queryParams Map of query parameters as name-value pairs
+      *   <p>The following elements may be specified in the query map:</p>
+      *   <ul>
+          *   <li>q - Any field in the product contains &#39;q&#39; (optional)</li>
+          *   <li>vidalPackageEq - Vidal package equal this one (optional)</li>
+          *   <li>stEq - Filter on status to include in the search (can be given multiple time which result in a OR condition) (optional)</li>
+          *   <li>ptEq - Product type to search on (optional)</li>
+          *   <li>sptEq - Secondary product type to search on (optional)</li>
+          *   <li>labEq - Laboratory to search on (can be given multiple time which result in a OR condition) (optional)</li>
+          *   <li>sWaitingSaleOfferCountGte - Waiting sale offers count greater than or equal (optional)</li>
+          *   <li>orderBy - Sort by (optional, default to CREATED_AT:desc)</li>
+          *   <li>p - Page number to search for (start at 0) (optional)</li>
+          *   <li>pp - Number of user per page (optional)</li>
+      *   </ul>
+          * @return PaginatedProducts
+      */
+      @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
+      @Headers({
+    "Accept: application/json",
+      })
+   ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@QueryMap(encoded=true) GetProductsQueryParams queryParams);
+
+
+   /**
    * A convenience class for generating query parameters for the
    * <code>getProducts</code> method in a fluent style.
    */
@@ -139,4 +206,17 @@ public interface SearchProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void testFreeAccess();
+
+  /**
+   * Test generation without bearer
+   * Similar to <code>testFreeAccess</code> but it also returns the http response headers .
+   * 
+   */
+  @RequestLine("GET /products/testFreeAccess")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<Void> testFreeAccessWithHttpInfo();
+
+
 }

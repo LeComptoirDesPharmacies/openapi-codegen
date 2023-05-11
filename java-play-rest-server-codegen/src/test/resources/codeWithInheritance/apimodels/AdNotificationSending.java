@@ -1,0 +1,83 @@
+package apimodels;
+
+import apimodels.Ad;
+import apimodels.Notification;
+import apimodels.NotificationSending;
+import com.fasterxml.jackson.annotation.*;
+import java.util.Set;
+import javax.validation.*;
+import org.openapitools.jackson.nullable.JsonNullable;
+
+import java.util.Objects;
+import javax.validation.constraints.*;
+/**
+ * AdNotificationSending
+ */
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
+public class AdNotificationSending extends NotificationSending  {
+  @JsonProperty("ad")
+  @Valid
+
+  private Ad ad;
+
+  public AdNotificationSending ad(Ad ad) {
+    this.ad = ad;
+    return this;
+  }
+
+   /**
+   * Get ad
+   * @return ad
+  **/
+  @Valid
+  public Ad getAd() {
+    return ad;
+  }
+
+  public void setAd(Ad ad) {
+    this.ad = ad;
+  }
+
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    AdNotificationSending adNotificationSending = (AdNotificationSending) o;
+    return Objects.equals(ad, adNotificationSending.ad) &&
+        super.equals(o);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(ad, super.hashCode());
+  }
+
+  @SuppressWarnings("StringBufferReplaceableByString")
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class AdNotificationSending {\n");
+    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    sb.append("    ad: ").append(toIndentedString(ad)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
+}
+

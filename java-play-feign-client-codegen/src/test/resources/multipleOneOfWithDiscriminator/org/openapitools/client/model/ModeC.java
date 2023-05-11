@@ -18,30 +18,53 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import org.openapitools.client.model.Mode;
-import org.openapitools.client.model.ModeCAllOf;
-import org.openapitools.client.model.AnyIdentifiedMode;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * ModeC
  */
 @JsonPropertyOrder({
-  ModeC.JSON_PROPERTY_ANY_PROP_B,
-  ModeC.JSON_PROPERTY_DISTRIBUTION_TYPE
+  ModeC.JSON_PROPERTY_DISTRIBUTION_TYPE,
+  ModeC.JSON_PROPERTY_ANY_PROP_B
 })
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+public class ModeC {
+  public static final String JSON_PROPERTY_DISTRIBUTION_TYPE = "distributionType";
+  private String distributionType;
 
-public class ModeC extends Mode implements AnyIdentifiedMode {
   public static final String JSON_PROPERTY_ANY_PROP_B = "anyPropB";
   private String anyPropB;
 
-  public static final String JSON_PROPERTY_DISTRIBUTION_TYPE = "distributionType";
-  private String distributionType;
+  public ModeC() {
+  }
+
+  public ModeC distributionType(String distributionType) {
+    
+    this.distributionType = distributionType;
+    return this;
+  }
+
+   /**
+   * Type of distribution
+   * @return distributionType
+  **/
+  @javax.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_DISTRIBUTION_TYPE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getDistributionType() {
+    return distributionType;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_DISTRIBUTION_TYPE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setDistributionType(String distributionType) {
+    this.distributionType = distributionType;
+  }
 
 
   public ModeC anyPropB(String anyPropB) {
@@ -54,7 +77,7 @@ public class ModeC extends Mode implements AnyIdentifiedMode {
    * Get anyPropB
    * @return anyPropB
   **/
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_ANY_PROP_B)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -63,37 +86,14 @@ public class ModeC extends Mode implements AnyIdentifiedMode {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_ANY_PROP_B)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setAnyPropB(String anyPropB) {
     this.anyPropB = anyPropB;
   }
 
-
-  public ModeC distributionType(String distributionType) {
-    
-    this.distributionType = distributionType;
-    return this;
-  }
-
-   /**
-   * Type of distribution
-   * @return distributionType
-  **/
-  @ApiModelProperty(required = true, value = "Type of distribution")
-  @JsonProperty(JSON_PROPERTY_DISTRIBUTION_TYPE)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public String getDistributionType() {
-    return distributionType;
-  }
-
-
-  public void setDistributionType(String distributionType) {
-    this.distributionType = distributionType;
-  }
-
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -101,24 +101,21 @@ public class ModeC extends Mode implements AnyIdentifiedMode {
       return false;
     }
     ModeC modeC = (ModeC) o;
-    return Objects.equals(this.anyPropB, modeC.anyPropB) &&
-        Objects.equals(this.distributionType, modeC.distributionType) &&
-        super.equals(o);
+    return Objects.equals(this.distributionType, modeC.distributionType) &&
+        Objects.equals(this.anyPropB, modeC.anyPropB);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(anyPropB, distributionType, super.hashCode());
+    return Objects.hash(distributionType, anyPropB);
   }
-
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ModeC {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
-    sb.append("    anyPropB: ").append(toIndentedString(anyPropB)).append("\n");
     sb.append("    distributionType: ").append(toIndentedString(distributionType)).append("\n");
+    sb.append("    anyPropB: ").append(toIndentedString(anyPropB)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -127,7 +124,7 @@ public class ModeC extends Mode implements AnyIdentifiedMode {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
