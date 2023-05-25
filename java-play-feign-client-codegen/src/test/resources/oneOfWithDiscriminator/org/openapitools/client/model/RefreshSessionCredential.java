@@ -18,30 +18,53 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import org.openapitools.client.model.AuthenticationCredential;
-import org.openapitools.client.model.RefreshSessionCredentialAllOf;
-import org.openapitools.client.model.AnyAuthenticationCredential;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * RefreshSessionCredential
  */
 @JsonPropertyOrder({
-  RefreshSessionCredential.JSON_PROPERTY_REFRESH_TOKEN,
-  RefreshSessionCredential.JSON_PROPERTY_GRANT_TYPE
+  RefreshSessionCredential.JSON_PROPERTY_GRANT_TYPE,
+  RefreshSessionCredential.JSON_PROPERTY_REFRESH_TOKEN
 })
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+public class RefreshSessionCredential {
+  public static final String JSON_PROPERTY_GRANT_TYPE = "grantType";
+  private String grantType;
 
-public class RefreshSessionCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
   public static final String JSON_PROPERTY_REFRESH_TOKEN = "refreshToken";
   private String refreshToken;
 
-  public static final String JSON_PROPERTY_GRANT_TYPE = "grantType";
-  private String grantType;
+  public RefreshSessionCredential() {
+  }
+
+  public RefreshSessionCredential grantType(String grantType) {
+    
+    this.grantType = grantType;
+    return this;
+  }
+
+   /**
+   * Action allowed by the request
+   * @return grantType
+  **/
+  @javax.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getGrantType() {
+    return grantType;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setGrantType(String grantType) {
+    this.grantType = grantType;
+  }
 
 
   public RefreshSessionCredential refreshToken(String refreshToken) {
@@ -54,7 +77,7 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
    * Get refreshToken
    * @return refreshToken
   **/
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_REFRESH_TOKEN)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -63,37 +86,14 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
   }
 
 
+  @JsonProperty(JSON_PROPERTY_REFRESH_TOKEN)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setRefreshToken(String refreshToken) {
     this.refreshToken = refreshToken;
   }
 
-
-  public RefreshSessionCredential grantType(String grantType) {
-    
-    this.grantType = grantType;
-    return this;
-  }
-
-   /**
-   * Action allowed by the request
-   * @return grantType
-  **/
-  @ApiModelProperty(required = true, value = "Action allowed by the request")
-  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public String getGrantType() {
-    return grantType;
-  }
-
-
-  public void setGrantType(String grantType) {
-    this.grantType = grantType;
-  }
-
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -101,24 +101,21 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
       return false;
     }
     RefreshSessionCredential refreshSessionCredential = (RefreshSessionCredential) o;
-    return Objects.equals(this.refreshToken, refreshSessionCredential.refreshToken) &&
-        Objects.equals(this.grantType, refreshSessionCredential.grantType) &&
-        super.equals(o);
+    return Objects.equals(this.grantType, refreshSessionCredential.grantType) &&
+        Objects.equals(this.refreshToken, refreshSessionCredential.refreshToken);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(refreshToken, grantType, super.hashCode());
+    return Objects.hash(grantType, refreshToken);
   }
-
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class RefreshSessionCredential {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
-    sb.append("    refreshToken: ").append(toIndentedString(refreshToken)).append("\n");
     sb.append("    grantType: ").append(toIndentedString(grantType)).append("\n");
+    sb.append("    refreshToken: ").append(toIndentedString(refreshToken)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -127,7 +124,7 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

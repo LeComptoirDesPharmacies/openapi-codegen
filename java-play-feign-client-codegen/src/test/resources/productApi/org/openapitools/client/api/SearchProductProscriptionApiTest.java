@@ -3,9 +3,11 @@ package org.openapitools.client.api;
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.model.PaginatedProductProscriptions;
 import org.openapitools.client.model.RestError;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -14,11 +16,11 @@ import java.util.Map;
 /**
  * API tests for SearchProductProscriptionApi
  */
-public class SearchProductProscriptionApiTest {
+class SearchProductProscriptionApiTest {
 
     private SearchProductProscriptionApi api;
 
-    @Before
+    @BeforeEach
     public void setup() {
         api = new ApiClient().buildClient(SearchProductProscriptionApi.class);
     }
@@ -30,7 +32,7 @@ public class SearchProductProscriptionApiTest {
      * 
      */
     @Test
-    public void getProductProscriptionsTest() {
+    void getProductProscriptionsTest() {
         Long productId = null;
         String orderBy = null;
         Integer p = null;
@@ -49,7 +51,7 @@ public class SearchProductProscriptionApiTest {
      * listing them out individually.
      */
     @Test
-    public void getProductProscriptionsTestQueryMap() {
+    void getProductProscriptionsTestQueryMap() {
         Long productId = null;
         SearchProductProscriptionApi.GetProductProscriptionsQueryParams queryParams = new SearchProductProscriptionApi.GetProductProscriptionsQueryParams()
             .orderBy(null)

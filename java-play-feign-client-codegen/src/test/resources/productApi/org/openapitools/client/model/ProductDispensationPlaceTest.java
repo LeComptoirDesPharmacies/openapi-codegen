@@ -13,20 +13,18 @@
 
 package org.openapitools.client.model;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for ProductDispensationPlace
  */
-public class ProductDispensationPlaceTest {
+class ProductDispensationPlaceTest {
     /**
      * Model tests for ProductDispensationPlace
      */
     @Test
-    public void testProductDispensationPlace() {
+    void testProductDispensationPlace() {
         // TODO: test ProductDispensationPlace
     }
 

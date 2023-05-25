@@ -16,26 +16,23 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.client.model.PagingMetadata;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for PaginatedObject
  */
-public class PaginatedObjectTest {
+class PaginatedObjectTest {
     private final PaginatedObject model = new PaginatedObject();
 
     /**
      * Model tests for PaginatedObject
      */
     @Test
-    public void testPaginatedObject() {
+    void testPaginatedObject() {
         // TODO: test PaginatedObject
     }
 
@@ -43,7 +40,7 @@ public class PaginatedObjectTest {
      * Test the property 'metadata'
      */
     @Test
-    public void metadataTest() {
+    void metadataTest() {
         // TODO: test metadata
     }
 

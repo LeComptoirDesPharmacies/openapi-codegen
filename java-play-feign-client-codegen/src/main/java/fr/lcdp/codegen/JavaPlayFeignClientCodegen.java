@@ -54,7 +54,6 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
 
     library = FEIGN;
     dateLibrary = "java8";
-    feignVersion = FEIGN_10;
     testFolder = "";
     sourceFolder = "";
   }
@@ -80,6 +79,8 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
     removeSuportingFile("gitignore.mustache");
     removeSuportingFile("ServerVariable.mustache");
     removeSuportingFile("ServerConfiguration.mustache");
+    removeSuportingFile("openapi.mustache");
+    removeSuportingFile("maven.yml.mustache");
 
     // Replace default ApiClient.mustache with ours
 	String invokerFolder = (this.sourceFolder + '/' + this.invokerPackage).replace(".", "/");
@@ -97,12 +98,12 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
   private void removeSuportingFile(String templateName)
   {
     supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.templateFile.equals(templateName);
+      return supportingFile.getTemplateFile().equals(templateName);
     });
   }
 
   /** ALL CODE AFTER THIS LINE SHOULD BE REMOVED WHEN THIS ISSUE IS FIXED : https://github.com/OpenAPITools/openapi-generator/issues/5852 **/
-  public static <T> Predicate<T> distinctByKey(
+  /*public static <T> Predicate<T> distinctByKey(
     Function<? super T, ?> keyExtractor) {
 
     Map<Object, Boolean> seen = new ConcurrentHashMap<>();
@@ -141,5 +142,5 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
     }
 
     return objs;
-  }
+  }*/
 }

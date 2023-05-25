@@ -2,9 +2,11 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.model.NotificationSending;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -13,11 +15,11 @@ import java.util.Map;
 /**
  * API tests for NotificationApi
  */
-public class NotificationApiTest {
+class NotificationApiTest {
 
     private NotificationApi api;
 
-    @Before
+    @BeforeEach
     public void setup() {
         api = new ApiClient().buildClient(NotificationApi.class);
     }
@@ -29,7 +31,7 @@ public class NotificationApiTest {
      * 
      */
     @Test
-    public void getNotificationsTest() {
+    void getNotificationsTest() {
         String authorization = null;
         Long number = null;
         Long page = null;
@@ -47,7 +49,7 @@ public class NotificationApiTest {
      * listing them out individually.
      */
     @Test
-    public void getNotificationsTestQueryMap() {
+    void getNotificationsTestQueryMap() {
         String authorization = null;
         NotificationApi.GetNotificationsQueryParams queryParams = new NotificationApi.GetNotificationsQueryParams()
             .number(null)

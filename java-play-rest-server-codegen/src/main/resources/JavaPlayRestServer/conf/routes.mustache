@@ -12,7 +12,7 @@ GET     /api                        {{apiPackage}}.ApiDocController.api
 #Functions for {{{baseName}}} API
 {{#operations}}
 {{#operation}}
-{{httpMethod}}     {{{contextPath}}}{{{path}}}                     {{apiPackage}}.{{classname}}Controller.{{operationId}}(request: Request{{#hasPathParams}}, {{/hasPathParams}}{{#pathParams}}{{paramName}}:{{#allowableValues}}{{#isPrimitiveType}}{{{dataType}}}{{/isPrimitiveType}}{{^isPrimitiveType}}{{modelPackage}}.{{{dataType}}}.EnumWrapper{{/isPrimitiveType}}{{/allowableValues}}{{^allowableValues}}{{#isUuid}}java.util.UUID{{/isUuid}}{{^isUuid}}{{{dataType}}}{{/isUuid}}{{/allowableValues}}{{#hasMore}}, {{/hasMore}}{{/pathParams}})
+{{httpMethod}}     {{{contextPath}}}{{{path}}}                     {{apiPackage}}.{{classname}}Controller.{{operationId}}(request: Request{{#hasPathParams}}, {{/hasPathParams}}{{#pathParams}}{{paramName}}:{{#allowableValues}}{{#isPrimitiveType}}{{{dataType}}}{{/isPrimitiveType}}{{^isPrimitiveType}}{{modelPackage}}.{{{dataType}}}.EnumWrapper{{/isPrimitiveType}}{{/allowableValues}}{{^allowableValues}}{{#isUuid}}java.util.UUID{{/isUuid}}{{^isUuid}}{{{dataType}}}{{/isUuid}}{{/allowableValues}}{{^-last}}, {{/-last}}{{/pathParams}})
 {{/operation}}
 {{/operations}}
 {{/apis}}

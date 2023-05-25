@@ -3,9 +3,11 @@ package org.openapitools.client.api;
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.model.Error;
 import org.openapitools.client.model.Pet;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -14,11 +16,11 @@ import java.util.Map;
 /**
  * API tests for PetsApi
  */
-public class PetsApiTest {
+class PetsApiTest {
 
     private PetsApi api;
 
-    @Before
+    @BeforeEach
     public void setup() {
         api = new ApiClient().buildClient(PetsApi.class);
     }
@@ -30,7 +32,7 @@ public class PetsApiTest {
      * 
      */
     @Test
-    public void createPetsTest() {
+    void createPetsTest() {
         // api.createPets();
 
         // TODO: test validations
@@ -43,7 +45,7 @@ public class PetsApiTest {
      * 
      */
     @Test
-    public void listPetsTest() {
+    void listPetsTest() {
         Integer limit = null;
         // List<Pet> response = api.listPets(limit);
 
@@ -59,7 +61,7 @@ public class PetsApiTest {
      * listing them out individually.
      */
     @Test
-    public void listPetsTestQueryMap() {
+    void listPetsTestQueryMap() {
         PetsApi.ListPetsQueryParams queryParams = new PetsApi.ListPetsQueryParams()
             .limit(null);
         // List<Pet> response = api.listPets(queryParams);
@@ -73,7 +75,7 @@ public class PetsApiTest {
      * 
      */
     @Test
-    public void showPetByIdTest() {
+    void showPetByIdTest() {
         String petId = null;
         // Pet response = api.showPetById(petId);
 

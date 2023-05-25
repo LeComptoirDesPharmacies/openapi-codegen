@@ -2,6 +2,7 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.EncodingUtils;
+import org.openapitools.client.model.ApiResponse;
 
 import org.openapitools.client.model.PaginatedProductProscriptions;
 import org.openapitools.client.model.RestError;
@@ -10,10 +11,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import utils.RestContext;
 import feign.*;
+import utils.RestContext;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 @RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface SearchProductProscriptionApi extends ApiClient.Api {
 
@@ -32,6 +33,23 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
     "Accept: application/json",
   })
   PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+
+  /**
+   * Get product proscriptions
+   * Similar to <code>getProductProscriptions</code> but it also returns the http response headers .
+   * 
+   * @param productId The id of the product concerned by the request (required)
+   * @param orderBy Sort by (optional, default to BATCH:asc)
+   * @param p Page number to search for (start at 0) (optional)
+   * @param pp Number of proscriptions per page (optional)
+   * @return A ApiResponse that wraps the response boyd and the http headers.
+   */
+  @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+
 
   /**
    * Get product proscriptions
@@ -55,9 +73,31 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
   @Headers({
   "Accept: application/json",
   })
-  PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @QueryMap(encoded=true) Map<String, Object> queryParams);
+  PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
 
   /**
+  * Get product proscriptions
+  * 
+  * Note, this is equivalent to the other <code>getProductProscriptions</code> that receives the query parameters as a map,
+  * but this one also exposes the Http response headers
+              * @param productId The id of the product concerned by the request (required)
+      * @param queryParams Map of query parameters as name-value pairs
+      *   <p>The following elements may be specified in the query map:</p>
+      *   <ul>
+          *   <li>orderBy - Sort by (optional, default to BATCH:asc)</li>
+          *   <li>p - Page number to search for (start at 0) (optional)</li>
+          *   <li>pp - Number of proscriptions per page (optional)</li>
+      *   </ul>
+          * @return PaginatedProductProscriptions
+      */
+      @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
+      @Headers({
+    "Accept: application/json",
+      })
+   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
+
+
+   /**
    * A convenience class for generating query parameters for the
    * <code>getProductProscriptions</code> method in a fluent style.
    */

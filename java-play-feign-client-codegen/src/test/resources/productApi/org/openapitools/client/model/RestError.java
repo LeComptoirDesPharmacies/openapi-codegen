@@ -18,10 +18,10 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * RestError
@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RestError.JSON_PROPERTY_CODE,
   RestError.JSON_PROPERTY_MESSAGE
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class RestError {
   /**
    * Unique code to identify an error : * &#x60;CODE000&#x60; - Using outdated resource * &#x60;CODE001&#x60; - Invalid credentials * &#x60;CODE002&#x60; - Cannot renew token * &#x60;CODE003&#x60; - Invalid User CGV * &#x60;CODE004&#x60; - Resource already exists * &#x60;CODE005&#x60; - User account is disabled * &#x60;CODE006&#x60; - Invalid schedule * &#x60;CODE007&#x60; - Wrong Address according CHRONOPOST * &#x60;CODE008&#x60; - Invalid Mangopay Mandate * &#x60;CODE009&#x60; - Invalid Status * &#x60;CODE010&#x60; - Empty Meta-Order * &#x60;CODE011&#x60; - Empty User Address * &#x60;CODE012&#x60; - Empty User Legal Name * &#x60;CODE013&#x60; - Invalid quantities * &#x60;CODE014&#x60; - Invalid Meta-Order * &#x60;CODE015&#x60; - Can not release quantity greater than claimed * &#x60;CODE016&#x60; - Can not release a negative quantity of items 
@@ -168,6 +168,8 @@ public class RestError {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   private MessageEnum message;
 
+  public RestError() {
+  }
 
   public RestError code(CodeEnum code) {
     
@@ -179,7 +181,7 @@ public class RestError {
    * Unique code to identify an error : * &#x60;CODE000&#x60; - Using outdated resource * &#x60;CODE001&#x60; - Invalid credentials * &#x60;CODE002&#x60; - Cannot renew token * &#x60;CODE003&#x60; - Invalid User CGV * &#x60;CODE004&#x60; - Resource already exists * &#x60;CODE005&#x60; - User account is disabled * &#x60;CODE006&#x60; - Invalid schedule * &#x60;CODE007&#x60; - Wrong Address according CHRONOPOST * &#x60;CODE008&#x60; - Invalid Mangopay Mandate * &#x60;CODE009&#x60; - Invalid Status * &#x60;CODE010&#x60; - Empty Meta-Order * &#x60;CODE011&#x60; - Empty User Address * &#x60;CODE012&#x60; - Empty User Legal Name * &#x60;CODE013&#x60; - Invalid quantities * &#x60;CODE014&#x60; - Invalid Meta-Order * &#x60;CODE015&#x60; - Can not release quantity greater than claimed * &#x60;CODE016&#x60; - Can not release a negative quantity of items 
    * @return code
   **/
-  @ApiModelProperty(required = true, value = "Unique code to identify an error : * `CODE000` - Using outdated resource * `CODE001` - Invalid credentials * `CODE002` - Cannot renew token * `CODE003` - Invalid User CGV * `CODE004` - Resource already exists * `CODE005` - User account is disabled * `CODE006` - Invalid schedule * `CODE007` - Wrong Address according CHRONOPOST * `CODE008` - Invalid Mangopay Mandate * `CODE009` - Invalid Status * `CODE010` - Empty Meta-Order * `CODE011` - Empty User Address * `CODE012` - Empty User Legal Name * `CODE013` - Invalid quantities * `CODE014` - Invalid Meta-Order * `CODE015` - Can not release quantity greater than claimed * `CODE016` - Can not release a negative quantity of items ")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_CODE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -188,6 +190,8 @@ public class RestError {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_CODE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setCode(CodeEnum code) {
     this.code = code;
   }
@@ -203,7 +207,7 @@ public class RestError {
    * Unique code to identify an error : * &#x60;MESSAGE000&#x60; - Using outdated resource * &#x60;MESSAGE001&#x60; - Invalid credentials * &#x60;MESSAGE002&#x60; - Cannot renew token * &#x60;MESSAGE003&#x60; - Invalid User CGV * &#x60;MESSAGE004&#x60; - Resource already exists * &#x60;MESSAGE005&#x60; - User account is disabled * &#x60;MESSAGE006&#x60; - Invalid schedule * &#x60;MESSAGE007&#x60; - Wrong Address according CHRONOPOST * &#x60;MESSAGE008&#x60; - Invalid Mangopay Mandate * &#x60;MESSAGE009&#x60; - Invalid Status * &#x60;MESSAGE010&#x60; - Empty Meta-Order * &#x60;MESSAGE011&#x60; - Empty User Address * &#x60;MESSAGE012&#x60; - Empty User Legal Name * &#x60;MESSAGE013&#x60; - Invalid quantities * &#x60;MESSAGE014&#x60; - Invalid Meta-Order * &#x60;MESSAGE015&#x60; - Can not release quantity greater than claimed * &#x60;MESSAGE016&#x60; - Can not release a negative quantity of items 
    * @return message
   **/
-  @ApiModelProperty(required = true, value = "Unique code to identify an error : * `MESSAGE000` - Using outdated resource * `MESSAGE001` - Invalid credentials * `MESSAGE002` - Cannot renew token * `MESSAGE003` - Invalid User CGV * `MESSAGE004` - Resource already exists * `MESSAGE005` - User account is disabled * `MESSAGE006` - Invalid schedule * `MESSAGE007` - Wrong Address according CHRONOPOST * `MESSAGE008` - Invalid Mangopay Mandate * `MESSAGE009` - Invalid Status * `MESSAGE010` - Empty Meta-Order * `MESSAGE011` - Empty User Address * `MESSAGE012` - Empty User Legal Name * `MESSAGE013` - Invalid quantities * `MESSAGE014` - Invalid Meta-Order * `MESSAGE015` - Can not release quantity greater than claimed * `MESSAGE016` - Can not release a negative quantity of items ")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_MESSAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -212,13 +216,14 @@ public class RestError {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_MESSAGE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setMessage(MessageEnum message) {
     this.message = message;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -235,7 +240,6 @@ public class RestError {
     return Objects.hash(code, message);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -250,7 +254,7 @@ public class RestError {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

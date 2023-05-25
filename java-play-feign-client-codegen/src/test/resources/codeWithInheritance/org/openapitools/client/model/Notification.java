@@ -18,13 +18,13 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.util.ArrayList;
 import java.util.List;
 import org.openapitools.client.model.NotificationSending;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * Notification
@@ -36,7 +36,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   Notification.JSON_PROPERTY_CONTENT,
   Notification.JSON_PROPERTY_NOTIFICATION_SENDINGS
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Notification {
   /**
    * Notification type
@@ -158,8 +158,10 @@ public class Notification {
   private String content;
 
   public static final String JSON_PROPERTY_NOTIFICATION_SENDINGS = "notificationSendings";
-  private List<NotificationSending> notificationSendings = null;
+  private List<NotificationSending> notificationSendings;
 
+  public Notification() {
+  }
 
   public Notification name(NameEnum name) {
     
@@ -172,7 +174,6 @@ public class Notification {
    * @return name
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Notification type")
   @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -181,6 +182,8 @@ public class Notification {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setName(NameEnum name) {
     this.name = name;
   }
@@ -197,7 +200,6 @@ public class Notification {
    * @return readableName
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Human readable name")
   @JsonProperty(JSON_PROPERTY_READABLE_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -206,6 +208,8 @@ public class Notification {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_READABLE_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setReadableName(String readableName) {
     this.readableName = readableName;
   }
@@ -218,11 +222,10 @@ public class Notification {
   }
 
    /**
-   * Get subject
+   * 
    * @return subject
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_SUBJECT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -231,6 +234,8 @@ public class Notification {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_SUBJECT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setSubject(String subject) {
     this.subject = subject;
   }
@@ -243,11 +248,10 @@ public class Notification {
   }
 
    /**
-   * Get content
+   * 
    * @return content
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_CONTENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -256,6 +260,8 @@ public class Notification {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_CONTENT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setContent(String content) {
     this.content = content;
   }
@@ -280,7 +286,6 @@ public class Notification {
    * @return notificationSendings
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_NOTIFICATION_SENDINGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -289,13 +294,14 @@ public class Notification {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION_SENDINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setNotificationSendings(List<NotificationSending> notificationSendings) {
     this.notificationSendings = notificationSendings;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -315,7 +321,6 @@ public class Notification {
     return Objects.hash(name, readableName, subject, content, notificationSendings);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -333,7 +338,7 @@ public class Notification {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

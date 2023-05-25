@@ -1,9 +1,11 @@
 package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -12,11 +14,11 @@ import java.util.Map;
 /**
  * API tests for AuthApi
  */
-public class AuthApiTest {
+class AuthApiTest {
 
     private AuthApi api;
 
-    @Before
+    @BeforeEach
     public void setup() {
         api = new ApiClient().buildClient(AuthApi.class);
     }
@@ -28,7 +30,7 @@ public class AuthApiTest {
      * 
      */
     @Test
-    public void deleteRouteTest() {
+    void deleteRouteTest() {
         // api.deleteRoute();
 
         // TODO: test validations
@@ -41,7 +43,7 @@ public class AuthApiTest {
      * 
      */
     @Test
-    public void getRouteTest() {
+    void getRouteTest() {
         // String response = api.getRoute();
 
         // TODO: test validations
@@ -54,7 +56,7 @@ public class AuthApiTest {
      * 
      */
     @Test
-    public void postRouteTest() {
+    void postRouteTest() {
         // String response = api.postRoute();
 
         // TODO: test validations

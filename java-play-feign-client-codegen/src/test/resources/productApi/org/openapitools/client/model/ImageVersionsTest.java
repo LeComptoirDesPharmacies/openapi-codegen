@@ -16,26 +16,23 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.net.URI;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for ImageVersions
  */
-public class ImageVersionsTest {
+class ImageVersionsTest {
     private final ImageVersions model = new ImageVersions();
 
     /**
      * Model tests for ImageVersions
      */
     @Test
-    public void testImageVersions() {
+    void testImageVersions() {
         // TODO: test ImageVersions
     }
 
@@ -43,7 +40,7 @@ public class ImageVersionsTest {
      * Test the property 'xsmall'
      */
     @Test
-    public void xsmallTest() {
+    void xsmallTest() {
         // TODO: test xsmall
     }
 
@@ -51,7 +48,7 @@ public class ImageVersionsTest {
      * Test the property 'small'
      */
     @Test
-    public void smallTest() {
+    void smallTest() {
         // TODO: test small
     }
 
@@ -59,7 +56,7 @@ public class ImageVersionsTest {
      * Test the property 'medium'
      */
     @Test
-    public void mediumTest() {
+    void mediumTest() {
         // TODO: test medium
     }
 
@@ -67,7 +64,7 @@ public class ImageVersionsTest {
      * Test the property 'large'
      */
     @Test
-    public void largeTest() {
+    void largeTest() {
         // TODO: test large
     }
 
@@ -75,7 +72,7 @@ public class ImageVersionsTest {
      * Test the property 'xlarge'
      */
     @Test
-    public void xlargeTest() {
+    void xlargeTest() {
         // TODO: test xlarge
     }
 
@@ -83,7 +80,7 @@ public class ImageVersionsTest {
      * Test the property 'original'
      */
     @Test
-    public void originalTest() {
+    void originalTest() {
         // TODO: test original
     }
 

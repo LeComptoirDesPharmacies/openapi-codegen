@@ -3,6 +3,7 @@ package {{package}};
 {{#imports}}import {{import}};
 {{/imports}}
 
+import com.google.common.base.Splitter;
 import openapitools.JavaResponse;
 import openapitools.RestException;
 import openapitools.CustomBodyParser;
@@ -47,14 +48,15 @@ import java.util.concurrent.CompletableFuture;
 {{/supportAsync}}
 
 {{#useBeanValidation}}
-import javax.validation.constraints.*;
-import play.Configuration;
+import {{javaxPackage}}.validation.constraints.*;
+import com.typesafe.config.Config;
 {{/useBeanValidation}}
 
 {{#wrapCalls}}
 import openapitools.OpenAPIUtils.ApiAction;
 {{/wrapCalls}}
-{{>generatedAnnotation}}{{>additionalControllerTypeAnnotations}}
+{{>generatedAnnotation}}
+{{>additionalControllerTypeAnnotations}}
 {{#operations}}
 public class {{classname}}Controller extends Controller {
 
@@ -66,18 +68,24 @@ public class {{classname}}Controller extends Controller {
     {{/controllerOnly}}
     private final ObjectMapper mapper;
     {{#useBeanValidation}}
-    private final Configuration configuration;
+    private final Config configuration;
     {{/useBeanValidation}}
+    {{^useInterfaces}}
+    private final SecurityAPIUtils securityAPIUtils;
+    {{/useInterfaces}}
 
     static final org.slf4j.Logger LOG = LoggerFactory.getLogger({{classname}}Controller.class);
 
     @Inject
-    private {{classname}}Controller({{classname}}ControllerImp imp) {
+    private {{classname}}Controller({{#useBeanValidation}}Config configuration{{^controllerOnly}}, {{/controllerOnly}}{{/useBeanValidation}}{{^controllerOnly}}{{classname}}ControllerImp imp{{/controllerOnly}}) {
         this.imp = imp;
         mapper = createObjectMapper();
         {{#useBeanValidation}}
         this.configuration = configuration;
         {{/useBeanValidation}}
+        {{^useInterfaces}}
+        this.securityAPIUtils = securityAPIUtils;
+        {{/useInterfaces}}
     }
 
     private static ObjectMapper createObjectMapper() {
@@ -118,7 +126,7 @@ public class {{classname}}Controller extends Controller {
     {{/isApiKey}}
     {{/authMethods}}
     @BodyParser.Of(CustomBodyParser.class)
-    public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}(Http.Request request{{#hasPathParams}}, {{/hasPathParams}}{{#pathParams}}{{>pathParams}}{{#hasMore}}, {{/hasMore}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
+    public {{#supportAsync}}CompletionStage<{{/supportAsync}}Result{{#supportAsync}}>{{/supportAsync}} {{operationId}}(Http.Request request{{#hasPathParams}}, {{/hasPathParams}}{{#pathParams}}{{>pathParams}}{{^-last}},{{/-last}}{{/pathParams}}) {{^handleExceptions}}throws IOException{{/handleExceptions}}{{#handleExceptions}}throws Exception{{/handleExceptions}} {
         {{#bodyParams}}
         {{{dataType}}} {{paramName}} = null;
         {{/bodyParams}}
@@ -127,12 +135,12 @@ public class {{classname}}Controller extends Controller {
         {{/queryParams}}
         {{#formParams}}
         {{#isFile}}
-        {{#isListContainer}}
+        {{#isArray}}
         List<{{{dataType}}}> {{paramName}} = null;
-        {{/isListContainer}}
-        {{^isListContainer}}
+        {{/isArray}}
+        {{^isArray}}
         {{{dataType}}} {{paramName}} = null;
-        {{/isListContainer}}
+        {{/isArray}}
         {{/isFile}}
         {{^isFile}}
         {{{dataType}}} {{paramName}} = null;
@@ -149,16 +157,18 @@ public class {{classname}}Controller extends Controller {
                 {{paramName}} = mapper.readValue(node{{paramName}}.toString(), {{#isContainer}}new TypeReference<{{{dataType}}}>(){}{{/isContainer}}{{^isContainer}}{{{dataType}}}.class{{/isContainer}});
                 {{#useBeanValidation}}
                 if (configuration.getBoolean("useInputBeanValidation")) {
-                    {{#isListContainer}}
-                    for ({{{items.baseType}}} curItem : {{paramName}}) {
+                    {{#isContainer}}
+                    {{#isArray}}
+                    for ({{{dataType}}} curItem : {{paramName}}) {
                         OpenAPIUtils.validate(curItem);
                     }
-                    {{/isListContainer}}
-                    {{#isMapContainer}}
-                    for (Map.Entry<String, {{{items.baseType}}}> entry : {{paramName}}.entrySet()) {
+                    {{/isArray}}
+                    {{#isMap}}
+                    for (Map.Entry<String, {{{dataType}}}> entry : {{paramName}}.entrySet()) {
                         OpenAPIUtils.validate(entry.getValue());
                     }
-                    {{/isMapContainer}}
+                    {{/isMap}}
+                    {{/isContainer}}
                     {{^isContainer}}
                     OpenAPIUtils.validate({{paramName}});
                     {{/isContainer}}
@@ -183,13 +193,18 @@ public class {{classname}}Controller extends Controller {
             }
             {{/required}}
             List<String> {{paramName}}List = OpenAPIUtils.parametersToList("{{collectionFormat}}", {{paramName}}Array);
-            {{paramName}} = new Array{{{dataType}}}();
+            {{paramName}} = new {{#uniqueItems}}LinkedHashSet{{/uniqueItems}}{{^uniqueItems}}ArrayList{{/uniqueItems}}<>();
             for (String curParam : {{paramName}}List) {
                 if (!curParam.isEmpty()) {
                     //noinspection UseBulkOperation
                     {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
                 }
             }
+            {{#defaultValue}}
+            if ({{paramName}}.isEmpty()) {
+                {{paramName}}.addAll({{>paramCollectionDefaultValue}});
+            }
+            {{/defaultValue}}
             {{/collectionFormat}}
             {{^collectionFormat}}
             String value{{paramName}} = request.getQueryString("{{baseName}}");
@@ -207,16 +222,16 @@ public class {{classname}}Controller extends Controller {
             {{/queryParams}}
             {{#formParams}}
             {{#isFile}}
-            {{#isListContainer}}
+            {{#isArray}}
             Http.MultipartFormData<TemporaryFile> body{{paramName}} = request.body().asMultipartFormData();
             {{paramName}} = body{{paramName}}.getFiles().stream().filter(fp -> fp.getKey().equals("{{baseName}}")).collect(Collectors.toList());
             {{#required}}
-            if (({{paramName}}.isEmpty() || {{paramName}}.stream().allMatch(fp -> fp.getFile().length() == 0))) {
+            if (({{paramName}}.isEmpty() || {{paramName}}.stream().allMatch(fp -> fp.getFileSize() == 0))) {
                 throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
             }
             {{/required}}
-            {{/isListContainer}}
-            {{^isListContainer}}
+            {{/isArray}}
+            {{^isArray}}
             Http.MultipartFormData<TemporaryFile> body{{paramName}} = request.body().asMultipartFormData();
             {{paramName}} = body{{paramName}}.getFile("{{baseName}}");
             {{#required}}
@@ -224,7 +239,7 @@ public class {{classname}}Controller extends Controller {
                 throw new IllegalArgumentException("'{{baseName}}' file cannot be empty");
             }
             {{/required}}
-            {{/isListContainer}}
+            {{/isArray}}
             {{/isFile}}
             {{^isFile}}
             {{#collectionFormat}}
@@ -235,18 +250,23 @@ public class {{classname}}Controller extends Controller {
             }
             {{/required}}
             List<String> {{paramName}}List = OpenAPIUtils.parametersToList("{{collectionFormat}}", {{paramName}}Array);
-            {{paramName}} = new Array{{{dataType}}}();
+            {{paramName}} = new {{#uniqueItems}}LinkedHashSet{{/uniqueItems}}{{^uniqueItems}}ArrayList{{/uniqueItems}}<>();
             for (String curParam : {{paramName}}List) {
                 if (!curParam.isEmpty()) {
                     //noinspection UseBulkOperation
                     {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
                 }
             }
+            {{#defaultValue}}
+            if ({{paramName}}.isEmpty()) {
+                {{paramName}}.addAll({{>paramCollectionDefaultValue}});
+            }
+            {{/defaultValue}}
             {{/collectionFormat}}
             {{^collectionFormat}}
-            String value{{paramName}} = (request.body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}"))[0];
+            String[] value{{paramName}} = (request.body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}"))[0];
             if (value{{paramName}} != null) {
-                {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
+                {{paramName}} = {{>conversionBegin}}value{{paramName}}[0]{{>conversionEnd}};
             } else {
                 {{#required}}
                 throw new IllegalArgumentException("'{{baseName}}' parameter is required");
@@ -260,23 +280,28 @@ public class {{classname}}Controller extends Controller {
             {{/formParams}}
             {{#headerParams}}
             {{#collectionFormat}}
-            String[] {{paramName}}Array = request.headers().get("{{baseName}}");
+            String[] {{paramName}}Array = request.getHeaders().getAll("{{baseName}}").toArray(new String[0]);
             {{#required}}
             if ({{paramName}}Array == null) {
                 throw new IllegalArgumentException("'{{baseName}}' parameter is required");
             }
             {{/required}}
             List<String> {{paramName}}List = OpenAPIUtils.parametersToList("{{collectionFormat}}", {{paramName}}Array);
-            {{paramName}} = new Array{{{dataType}}}();
+            {{paramName}} = new {{#uniqueItems}}LinkedHashSet{{/uniqueItems}}{{^uniqueItems}}ArrayList{{/uniqueItems}}<>();
             for (String curParam : {{paramName}}List) {
                 if (!curParam.isEmpty()) {
                     //noinspection UseBulkOperation
                     {{paramName}}.add({{>itemConversionBegin}}curParam{{>itemConversionEnd}});
                 }
             }
+            {{#defaultValue}}
+            if ({{paramName}}.isEmpty()) {
+                {{paramName}}.addAll({{>paramCollectionDefaultValue}});
+            }
+            {{/defaultValue}}
             {{/collectionFormat}}
             {{^collectionFormat}}
-            String value{{paramName}} = request.getHeader("{{baseName}}");
+            String value{{paramName}} = request.header("{{baseName}}").get();
             if (value{{paramName}} != null) {
                 {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
             } else {
@@ -303,98 +328,18 @@ public class {{classname}}Controller extends Controller {
             }
             {{/supportAsync}}
         }
-        {{^controllerOnly}}
-        {{^supportAsync}}
-        try {
-        {{/supportAsync}}
-        {{^returnType}}
-        {{#supportAsync}}
-        return CompletableFuture.supplyAsync(() -> {
-        {{/supportAsync}}
-        {{/returnType}}
-
-        {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}    JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}imp.{{operationId}}({{>callParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}
-        {{#returnType}}
-        {{^isResponseFile}}
-        {{^returnTypeIsPrimitive}}
-        {{#useBeanValidation}}
-        {{^supportAsync}}
-        if (configuration.getBoolean("useOutputBeanValidation")) {
-            {{#isListContainer}}
-            for ({{{returnType}}} curItem : obj) {
-                OpenAPIUtils.validate(curItem);
-            }
-            {{/isListContainer}}
-            {{#isMapContainer}}
-            for (Map.Entry<String, {{{returnType}}}> entry : obj.entrySet()) {
-                OpenAPIUtils.validate(entry.getValue());
-            }
-            {{/isMapContainer}}
-            {{^returnContainer}}
-            OpenAPIUtils.validate(obj);
-            {{/returnContainer}}
-        }
-        {{/supportAsync}}
-        {{#supportAsync}}
-            if (configuration.getBoolean("useOutputBeanValidation")) {
-                {{#isListContainer}}
-                for ({{{returnType}}} curItem : obj) {
-                    OpenAPIUtils.validate(curItem);
-                }
-                {{/isListContainer}}
-                {{#isMapContainer}}
-                for (Map.Entry<String, {{{returnType}}}> entry : obj.entrySet()) {
-                    OpenAPIUtils.validate(entry.getValue());
-                }
-                {{/isMapContainer}}
-                {{^returnContainer}}
-                OpenAPIUtils.validate(obj);
-                {{/returnContainer}}
-            }
-        {{/supportAsync}}
-        {{/useBeanValidation}}
-        {{/returnTypeIsPrimitive}}
-        {{/isResponseFile}}
-        {{#supportAsync}}
-            return obj;
-        });
-        {{/supportAsync}}
-        {{/returnType}}
-        {{#returnType}}
-        {{#supportAsync}}
-        stage.exceptionally(exc -> {
-            if (exc instanceof RestException.class)
-            {
-                RestException restException = (RestException)exc;
-                return CompletableFuture.supplyAsync(() -> {
-                    return this.buildResult(restException.buildResponse());
-                });
-            }
-            else
-            {
-               throw exc;
-            }
-        })
-        .thenApply(obj -> {
-        {{/supportAsync}}
-            return this.buildResult(obj);
-        {{/returnType}}
-        {{^returnType}}
-            return this.buildResult(obj);
-        {{/returnType}}
-        {{#supportAsync}}
-        });
-        {{/supportAsync}}
-        {{^supportAsync}}
-        }
-        catch (RestException restException) {
-            return this.buildResult(restException.buildResponse());
-        }
-        {{/supportAsync}}
-        {{/controllerOnly}}
+        {{#useInterfaces}}
         {{#controllerOnly}}
-        return ok();
+                return ok();
         {{/controllerOnly}}
+        {{^controllerOnly}}
+        {{>responseToResult}}
+        {{/controllerOnly}}
+        {{/useInterfaces}}
+        {{^useInterfaces}}
+        {{>responseToResult}}
+        {{/useInterfaces}}
+
     }
 {{/operation}}
 

@@ -13,23 +13,63 @@
 
 package org.openapitools.client.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.client.model.LoginCredential;
 import org.openapitools.client.model.RefreshSessionCredential;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for AnyAuthenticationCredential
  */
-public class AnyAuthenticationCredentialTest {
+class AnyAuthenticationCredentialTest {
+    private final AnyAuthenticationCredential model = new AnyAuthenticationCredential();
+
+    /**
+     * Model tests for AnyAuthenticationCredential
+     */
+    @Test
+    void testAnyAuthenticationCredential() {
+        // TODO: test AnyAuthenticationCredential
+    }
+
+    /**
+     * Test the property 'grantType'
+     */
+    @Test
+    void grantTypeTest() {
+        // TODO: test grantType
+    }
+
+    /**
+     * Test the property 'login'
+     */
+    @Test
+    void loginTest() {
+        // TODO: test login
+    }
+
+    /**
+     * Test the property 'password'
+     */
+    @Test
+    void passwordTest() {
+        // TODO: test password
+    }
+
+    /**
+     * Test the property 'refreshToken'
+     */
+    @Test
+    void refreshTokenTest() {
+        // TODO: test refreshToken
+    }
+
 }

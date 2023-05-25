@@ -13,21 +13,18 @@
 
 package org.openapitools.client.model;
 
-import io.swagger.annotations.ApiModel;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for SaleOfferStatus
  */
-public class SaleOfferStatusTest {
+class SaleOfferStatusTest {
     /**
      * Model tests for SaleOfferStatus
      */
     @Test
-    public void testSaleOfferStatus() {
+    void testSaleOfferStatus() {
         // TODO: test SaleOfferStatus
     }
 

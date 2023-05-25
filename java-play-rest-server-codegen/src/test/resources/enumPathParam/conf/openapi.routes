@@ -2,15 +2,14 @@
 # This file defines all application routes (Higher priority routes first)
 # ~~~~
 
-GET     /api                        invalidPackageName.ApiDocController.api
 
 
 #Functions for SearchSaleOffer API
-GET     /v1/sale-offers/:saleOfferStatus                     invalidPackageName.SearchSaleOfferApiController.getSaleOffersByStatus(request: Request, saleOfferStatus:invalidPackageName.SaleOfferStatus.EnumWrapper)
+GET     /v1/sale-offers/:saleOfferStatus                     controllers.SearchSaleOfferApiController.getSaleOffersByStatus(request: Request, saleOfferStatus:apimodels.SaleOfferStatus.EnumWrapper)
 
 # Map static resources from the /public folder to the /assets URL path
-GET           /assets/*file                                  invalidPackageName.Assets.public(path="", file: Asset)
-GET           /assets/css/*file                              invalidPackageName.Assets.css(path="/lcdp-css", file: Asset)
-GET           /assets/js/*file                               invalidPackageName.Assets.js(path="/lcdp-js", file: Asset)
-GET           /assets/img/*file                              invalidPackageName.Assets.img(path="/img", file: Asset)
-GET           /assets/doc/*file                              invalidPackageName.Assets.doc(path="/doc", file: Asset)
+GET           /assets/*file                                  controllers.Assets.public(path="", file: Asset)
+GET           /assets/css/*file                              controllers.Assets.css(path="/lcdp-css", file: Asset)
+GET           /assets/js/*file                               controllers.Assets.js(path="/lcdp-js", file: Asset)
+GET           /assets/img/*file                              controllers.Assets.img(path="/img", file: Asset)
+GET           /assets/doc/*file                              controllers.Assets.doc(path="/doc", file: Asset)

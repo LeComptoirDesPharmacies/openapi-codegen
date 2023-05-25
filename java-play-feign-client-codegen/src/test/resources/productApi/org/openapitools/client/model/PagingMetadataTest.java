@@ -16,25 +16,22 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for PagingMetadata
  */
-public class PagingMetadataTest {
+class PagingMetadataTest {
     private final PagingMetadata model = new PagingMetadata();
 
     /**
      * Model tests for PagingMetadata
      */
     @Test
-    public void testPagingMetadata() {
+    void testPagingMetadata() {
         // TODO: test PagingMetadata
     }
 
@@ -42,7 +39,7 @@ public class PagingMetadataTest {
      * Test the property 'page'
      */
     @Test
-    public void pageTest() {
+    void pageTest() {
         // TODO: test page
     }
 
@@ -50,7 +47,7 @@ public class PagingMetadataTest {
      * Test the property 'perPage'
      */
     @Test
-    public void perPageTest() {
+    void perPageTest() {
         // TODO: test perPage
     }
 
@@ -58,7 +55,7 @@ public class PagingMetadataTest {
      * Test the property 'totalVisible'
      */
     @Test
-    public void totalVisibleTest() {
+    void totalVisibleTest() {
         // TODO: test totalVisible
     }
 
@@ -66,7 +63,7 @@ public class PagingMetadataTest {
      * Test the property 'totalFound'
      */
     @Test
-    public void totalFoundTest() {
+    void totalFoundTest() {
         // TODO: test totalFound
     }
 

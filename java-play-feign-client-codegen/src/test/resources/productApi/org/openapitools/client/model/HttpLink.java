@@ -18,24 +18,25 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.net.URI;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * A base type of objects representing links to resources.
  */
-@ApiModel(description = "A base type of objects representing links to resources.")
 @JsonPropertyOrder({
   HttpLink.JSON_PROPERTY_HREF
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class HttpLink {
   public static final String JSON_PROPERTY_HREF = "href";
   private URI href;
 
+  public HttpLink() {
+  }
 
   public HttpLink href(URI href) {
     
@@ -47,7 +48,7 @@ public class HttpLink {
    * Any URI that is using http or https protocol
    * @return href
   **/
-  @ApiModelProperty(required = true, value = "Any URI that is using http or https protocol")
+  @javax.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_HREF)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -56,13 +57,14 @@ public class HttpLink {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_HREF)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setHref(URI href) {
     this.href = href;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -78,7 +80,6 @@ public class HttpLink {
     return Objects.hash(href);
   }
 
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -92,7 +93,7 @@ public class HttpLink {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

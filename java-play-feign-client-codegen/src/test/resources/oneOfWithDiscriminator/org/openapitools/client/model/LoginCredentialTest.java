@@ -16,30 +16,22 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import org.openapitools.client.model.AuthenticationCredential;
-import org.openapitools.client.model.LoginCredentialAllOf;
-import org.openapitools.client.model.AnyAuthenticationCredential;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for LoginCredential
  */
-public class LoginCredentialTest {
+class LoginCredentialTest {
     private final LoginCredential model = new LoginCredential();
 
     /**
      * Model tests for LoginCredential
      */
     @Test
-    public void testLoginCredential() {
+    void testLoginCredential() {
         // TODO: test LoginCredential
     }
 
@@ -47,7 +39,7 @@ public class LoginCredentialTest {
      * Test the property 'grantType'
      */
     @Test
-    public void grantTypeTest() {
+    void grantTypeTest() {
         // TODO: test grantType
     }
 
@@ -55,7 +47,7 @@ public class LoginCredentialTest {
      * Test the property 'login'
      */
     @Test
-    public void loginTest() {
+    void loginTest() {
         // TODO: test login
     }
 
@@ -63,7 +55,7 @@ public class LoginCredentialTest {
      * Test the property 'password'
      */
     @Test
-    public void passwordTest() {
+    void passwordTest() {
         // TODO: test password
     }
 

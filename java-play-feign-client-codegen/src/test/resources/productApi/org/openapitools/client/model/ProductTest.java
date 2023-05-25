@@ -16,9 +16,8 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import org.openapitools.client.model.Barcodes;
@@ -32,25 +31,24 @@ import org.openapitools.client.model.ProductType;
 import org.openapitools.client.model.Statistics;
 import org.openapitools.client.model.Vat;
 import org.openapitools.client.model.VidalPackageLink;
+import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.NoSuchElementException;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for Product
  */
-public class ProductTest {
+class ProductTest {
     private final Product model = new Product();
 
     /**
      * Model tests for Product
      */
     @Test
-    public void testProduct() {
+    void testProduct() {
         // TODO: test Product
     }
 
@@ -58,7 +56,7 @@ public class ProductTest {
      * Test the property 'anyType'
      */
     @Test
-    public void anyTypeTest() {
+    void anyTypeTest() {
         // TODO: test anyType
     }
 
@@ -66,7 +64,7 @@ public class ProductTest {
      * Test the property 'id'
      */
     @Test
-    public void idTest() {
+    void idTest() {
         // TODO: test id
     }
 
@@ -74,7 +72,7 @@ public class ProductTest {
      * Test the property 'vidalPackage'
      */
     @Test
-    public void vidalPackageTest() {
+    void vidalPackageTest() {
         // TODO: test vidalPackage
     }
 
@@ -82,7 +80,7 @@ public class ProductTest {
      * Test the property 'isAutomaticVidalSyncEnabled'
      */
     @Test
-    public void isAutomaticVidalSyncEnabledTest() {
+    void isAutomaticVidalSyncEnabledTest() {
         // TODO: test isAutomaticVidalSyncEnabled
     }
 
@@ -90,7 +88,7 @@ public class ProductTest {
      * Test the property 'barcodes'
      */
     @Test
-    public void barcodesTest() {
+    void barcodesTest() {
         // TODO: test barcodes
     }
 
@@ -98,7 +96,7 @@ public class ProductTest {
      * Test the property 'name'
      */
     @Test
-    public void nameTest() {
+    void nameTest() {
         // TODO: test name
     }
 
@@ -106,7 +104,7 @@ public class ProductTest {
      * Test the property 'shortName'
      */
     @Test
-    public void shortNameTest() {
+    void shortNameTest() {
         // TODO: test shortName
     }
 
@@ -114,7 +112,7 @@ public class ProductTest {
      * Test the property 'dci'
      */
     @Test
-    public void dciTest() {
+    void dciTest() {
         // TODO: test dci
     }
 
@@ -122,7 +120,7 @@ public class ProductTest {
      * Test the property 'unitWeight'
      */
     @Test
-    public void unitWeightTest() {
+    void unitWeightTest() {
         // TODO: test unitWeight
     }
 
@@ -130,7 +128,7 @@ public class ProductTest {
      * Test the property 'unitPrice'
      */
     @Test
-    public void unitPriceTest() {
+    void unitPriceTest() {
         // TODO: test unitPrice
     }
 
@@ -138,7 +136,7 @@ public class ProductTest {
      * Test the property 'manufacturerPrice'
      */
     @Test
-    public void manufacturerPriceTest() {
+    void manufacturerPriceTest() {
         // TODO: test manufacturerPrice
     }
 
@@ -146,7 +144,7 @@ public class ProductTest {
      * Test the property 'type'
      */
     @Test
-    public void typeTest() {
+    void typeTest() {
         // TODO: test type
     }
 
@@ -154,7 +152,7 @@ public class ProductTest {
      * Test the property 'secondaryType'
      */
     @Test
-    public void secondaryTypeTest() {
+    void secondaryTypeTest() {
         // TODO: test secondaryType
     }
 
@@ -162,7 +160,7 @@ public class ProductTest {
      * Test the property 'laboratory'
      */
     @Test
-    public void laboratoryTest() {
+    void laboratoryTest() {
         // TODO: test laboratory
     }
 
@@ -170,7 +168,7 @@ public class ProductTest {
      * Test the property 'vat'
      */
     @Test
-    public void vatTest() {
+    void vatTest() {
         // TODO: test vat
     }
 
@@ -178,7 +176,7 @@ public class ProductTest {
      * Test the property 'narcoticPrescription'
      */
     @Test
-    public void narcoticPrescriptionTest() {
+    void narcoticPrescriptionTest() {
         // TODO: test narcoticPrescription
     }
 
@@ -186,7 +184,7 @@ public class ProductTest {
      * Test the property 'storageType'
      */
     @Test
-    public void storageTypeTest() {
+    void storageTypeTest() {
         // TODO: test storageType
     }
 
@@ -194,7 +192,7 @@ public class ProductTest {
      * Test the property 'status'
      */
     @Test
-    public void statusTest() {
+    void statusTest() {
         // TODO: test status
     }
 
@@ -202,7 +200,7 @@ public class ProductTest {
      * Test the property 'marketStatus'
      */
     @Test
-    public void marketStatusTest() {
+    void marketStatusTest() {
         // TODO: test marketStatus
     }
 
@@ -210,7 +208,7 @@ public class ProductTest {
      * Test the property 'dispensationPlace'
      */
     @Test
-    public void dispensationPlaceTest() {
+    void dispensationPlaceTest() {
         // TODO: test dispensationPlace
     }
 
@@ -218,7 +216,7 @@ public class ProductTest {
      * Test the property 'isOtc'
      */
     @Test
-    public void isOtcTest() {
+    void isOtcTest() {
         // TODO: test isOtc
     }
 
@@ -226,7 +224,7 @@ public class ProductTest {
      * Test the property 'isDrugInSport'
      */
     @Test
-    public void isDrugInSportTest() {
+    void isDrugInSportTest() {
         // TODO: test isDrugInSport
     }
 
@@ -234,7 +232,7 @@ public class ProductTest {
      * Test the property 'images'
      */
     @Test
-    public void imagesTest() {
+    void imagesTest() {
         // TODO: test images
     }
 
@@ -242,7 +240,7 @@ public class ProductTest {
      * Test the property 'createdAt'
      */
     @Test
-    public void createdAtTest() {
+    void createdAtTest() {
         // TODO: test createdAt
     }
 
@@ -250,7 +248,7 @@ public class ProductTest {
      * Test the property 'statistics'
      */
     @Test
-    public void statisticsTest() {
+    void statisticsTest() {
         // TODO: test statistics
     }
 
@@ -258,7 +256,7 @@ public class ProductTest {
      * Test the property 'restricted'
      */
     @Test
-    public void restrictedTest() {
+    void restrictedTest() {
         // TODO: test restricted
     }
 
@@ -266,7 +264,7 @@ public class ProductTest {
      * Test the property 'proscriptions'
      */
     @Test
-    public void proscriptionsTest() {
+    void proscriptionsTest() {
         // TODO: test proscriptions
     }
 

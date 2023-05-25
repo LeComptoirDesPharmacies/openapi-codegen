@@ -16,25 +16,22 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for ModeCAllOf
  */
-public class ModeCAllOfTest {
+class ModeCAllOfTest {
     private final ModeCAllOf model = new ModeCAllOf();
 
     /**
      * Model tests for ModeCAllOf
      */
     @Test
-    public void testModeCAllOf() {
+    void testModeCAllOf() {
         // TODO: test ModeCAllOf
     }
 
@@ -42,7 +39,7 @@ public class ModeCAllOfTest {
      * Test the property 'anyPropB'
      */
     @Test
-    public void anyPropBTest() {
+    void anyPropBTest() {
         // TODO: test anyPropB
     }
 

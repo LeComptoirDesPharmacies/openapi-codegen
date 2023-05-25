@@ -2,6 +2,7 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.EncodingUtils;
+import org.openapitools.client.model.ApiResponse;
 
 import org.openapitools.client.model.NotificationSending;
 
@@ -9,10 +10,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import utils.RestContext;
 import feign.*;
+import utils.RestContext;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 @RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface NotificationApi extends ApiClient.Api {
 
@@ -31,6 +32,23 @@ public interface NotificationApi extends ApiClient.Api {
     "authorization: {authorization}"
   })
   List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
+
+  /**
+   * Request all notifications
+   * Similar to <code>getNotifications</code> but it also returns the http response headers .
+   * 
+   * @param authorization  (optional)
+   * @param number Number of notifications (optional)
+   * @param page Page number to search for (optional)
+   * @return A ApiResponse that wraps the response boyd and the http headers.
+   */
+  @RequestLine("GET /notification?number={number}&page={page}")
+  @Headers({
+    "Accept: application/json",
+    "authorization: {authorization}"
+  })
+  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
+
 
   /**
    * Request all notifications
@@ -54,9 +72,31 @@ public interface NotificationApi extends ApiClient.Api {
   "Accept: application/json",
       "authorization: {authorization}"
   })
-  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) Map<String, Object> queryParams);
+  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
 
   /**
+  * Request all notifications
+  * 
+  * Note, this is equivalent to the other <code>getNotifications</code> that receives the query parameters as a map,
+  * but this one also exposes the Http response headers
+              * @param authorization  (optional)
+      * @param queryParams Map of query parameters as name-value pairs
+      *   <p>The following elements may be specified in the query map:</p>
+      *   <ul>
+          *   <li>number - Number of notifications (optional)</li>
+          *   <li>page - Page number to search for (optional)</li>
+      *   </ul>
+          * @return List&lt;NotificationSending&gt;
+      */
+      @RequestLine("GET /notification?number={number}&page={page}")
+      @Headers({
+    "Accept: application/json",
+          "authorization: {authorization}"
+      })
+   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
+
+
+   /**
    * A convenience class for generating query parameters for the
    * <code>getNotifications</code> method in a fluent style.
    */

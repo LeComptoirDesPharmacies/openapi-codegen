@@ -16,33 +16,31 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.math.BigDecimal;
 import org.openapitools.client.model.Barcodes;
 import org.openapitools.client.model.ProductDispensationPlace;
 import org.openapitools.client.model.ProductMarketStatus;
 import org.openapitools.client.model.ProductStatus;
+import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.NoSuchElementException;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for ProductCreationOrUpdateParameters
  */
-public class ProductCreationOrUpdateParametersTest {
+class ProductCreationOrUpdateParametersTest {
     private final ProductCreationOrUpdateParameters model = new ProductCreationOrUpdateParameters();
 
     /**
      * Model tests for ProductCreationOrUpdateParameters
      */
     @Test
-    public void testProductCreationOrUpdateParameters() {
+    void testProductCreationOrUpdateParameters() {
         // TODO: test ProductCreationOrUpdateParameters
     }
 
@@ -50,7 +48,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'vidalPackageId'
      */
     @Test
-    public void vidalPackageIdTest() {
+    void vidalPackageIdTest() {
         // TODO: test vidalPackageId
     }
 
@@ -58,7 +56,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'isAutomaticVidalSyncEnabled'
      */
     @Test
-    public void isAutomaticVidalSyncEnabledTest() {
+    void isAutomaticVidalSyncEnabledTest() {
         // TODO: test isAutomaticVidalSyncEnabled
     }
 
@@ -66,7 +64,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'barcodes'
      */
     @Test
-    public void barcodesTest() {
+    void barcodesTest() {
         // TODO: test barcodes
     }
 
@@ -74,7 +72,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'name'
      */
     @Test
-    public void nameTest() {
+    void nameTest() {
         // TODO: test name
     }
 
@@ -82,7 +80,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'shortName'
      */
     @Test
-    public void shortNameTest() {
+    void shortNameTest() {
         // TODO: test shortName
     }
 
@@ -90,7 +88,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'dci'
      */
     @Test
-    public void dciTest() {
+    void dciTest() {
         // TODO: test dci
     }
 
@@ -98,7 +96,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'unitWeight'
      */
     @Test
-    public void unitWeightTest() {
+    void unitWeightTest() {
         // TODO: test unitWeight
     }
 
@@ -106,7 +104,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'unitPrice'
      */
     @Test
-    public void unitPriceTest() {
+    void unitPriceTest() {
         // TODO: test unitPrice
     }
 
@@ -114,7 +112,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'manufacturerPrice'
      */
     @Test
-    public void manufacturerPriceTest() {
+    void manufacturerPriceTest() {
         // TODO: test manufacturerPrice
     }
 
@@ -122,7 +120,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'typeId'
      */
     @Test
-    public void typeIdTest() {
+    void typeIdTest() {
         // TODO: test typeId
     }
 
@@ -130,7 +128,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'secondaryTypeId'
      */
     @Test
-    public void secondaryTypeIdTest() {
+    void secondaryTypeIdTest() {
         // TODO: test secondaryTypeId
     }
 
@@ -138,7 +136,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'refundRate'
      */
     @Test
-    public void refundRateTest() {
+    void refundRateTest() {
         // TODO: test refundRate
     }
 
@@ -146,7 +144,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'laboratoryId'
      */
     @Test
-    public void laboratoryIdTest() {
+    void laboratoryIdTest() {
         // TODO: test laboratoryId
     }
 
@@ -154,7 +152,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'vatId'
      */
     @Test
-    public void vatIdTest() {
+    void vatIdTest() {
         // TODO: test vatId
     }
 
@@ -162,7 +160,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'narcoticPrescription'
      */
     @Test
-    public void narcoticPrescriptionTest() {
+    void narcoticPrescriptionTest() {
         // TODO: test narcoticPrescription
     }
 
@@ -170,7 +168,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'storageType'
      */
     @Test
-    public void storageTypeTest() {
+    void storageTypeTest() {
         // TODO: test storageType
     }
 
@@ -178,7 +176,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'marketStatus'
      */
     @Test
-    public void marketStatusTest() {
+    void marketStatusTest() {
         // TODO: test marketStatus
     }
 
@@ -186,7 +184,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'status'
      */
     @Test
-    public void statusTest() {
+    void statusTest() {
         // TODO: test status
     }
 
@@ -194,7 +192,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'dispensationPlace'
      */
     @Test
-    public void dispensationPlaceTest() {
+    void dispensationPlaceTest() {
         // TODO: test dispensationPlace
     }
 
@@ -202,7 +200,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'isOtc'
      */
     @Test
-    public void isOtcTest() {
+    void isOtcTest() {
         // TODO: test isOtc
     }
 
@@ -210,7 +208,7 @@ public class ProductCreationOrUpdateParametersTest {
      * Test the property 'isDrugInSport'
      */
     @Test
-    public void isDrugInSportTest() {
+    void isDrugInSportTest() {
         // TODO: test isDrugInSport
     }
 

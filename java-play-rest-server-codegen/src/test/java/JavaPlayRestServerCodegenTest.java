@@ -33,7 +33,9 @@ public class JavaPlayRestServerCodegenTest {
                 {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
                 {"test/resources/nullableRef", "openapi"},
                 {"test/resources/orderedTags", "openapi"},
+                {"test/resources/pathShadowing", "openapi"},
                 {"test/resources/xRestrict", "openapi"},
+                {"test/resources/arrayParamWithDefault", "openapi"},
         });
     }
 
@@ -52,25 +54,25 @@ public class JavaPlayRestServerCodegenTest {
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
 
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hideGenerationTimestamp", true);
+        properties.put("additionalControllerTypeAnnotations", "@actions.ForwardHeader");
+
         Path inputPath = FileSystems.getDefault().getPath(".")
                 .toAbsolutePath()
                 .getParent()
                 .getParent()
-                .toAbsolutePath();;
+                .toAbsolutePath();
 
-        Map<String, Object> properties = new HashMap<>();
-        properties.put("hideGenerationTimestamp", true);
-        properties.put("additionalControllerTypeAnnotations", "@actions.ForwardHeader");
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-rest-server")
                 .setAdditionalProperties(properties)
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
-        MockDefaultGenerator generator = new MockDefaultGenerator();
+        DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
         generator.opts(clientOptInput).generate();
-
-        GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/"+this.filePath);
         Files.createDirectories(expectedContent);

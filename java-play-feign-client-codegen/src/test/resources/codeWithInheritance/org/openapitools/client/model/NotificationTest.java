@@ -16,28 +16,25 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.util.ArrayList;
 import java.util.List;
 import org.openapitools.client.model.NotificationSending;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for Notification
  */
-public class NotificationTest {
+class NotificationTest {
     private final Notification model = new Notification();
 
     /**
      * Model tests for Notification
      */
     @Test
-    public void testNotification() {
+    void testNotification() {
         // TODO: test Notification
     }
 
@@ -45,7 +42,7 @@ public class NotificationTest {
      * Test the property 'name'
      */
     @Test
-    public void nameTest() {
+    void nameTest() {
         // TODO: test name
     }
 
@@ -53,7 +50,7 @@ public class NotificationTest {
      * Test the property 'readableName'
      */
     @Test
-    public void readableNameTest() {
+    void readableNameTest() {
         // TODO: test readableName
     }
 
@@ -61,7 +58,7 @@ public class NotificationTest {
      * Test the property 'subject'
      */
     @Test
-    public void subjectTest() {
+    void subjectTest() {
         // TODO: test subject
     }
 
@@ -69,7 +66,7 @@ public class NotificationTest {
      * Test the property 'content'
      */
     @Test
-    public void contentTest() {
+    void contentTest() {
         // TODO: test content
     }
 
@@ -77,7 +74,7 @@ public class NotificationTest {
      * Test the property 'notificationSendings'
      */
     @Test
-    public void notificationSendingsTest() {
+    void notificationSendingsTest() {
         // TODO: test notificationSendings
     }
 

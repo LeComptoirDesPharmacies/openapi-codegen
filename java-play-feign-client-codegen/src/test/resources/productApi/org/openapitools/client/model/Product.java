@@ -18,9 +18,8 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import org.openapitools.client.model.Barcodes;
@@ -34,10 +33,12 @@ import org.openapitools.client.model.ProductType;
 import org.openapitools.client.model.Statistics;
 import org.openapitools.client.model.Vat;
 import org.openapitools.client.model.VidalPackageLink;
+import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * Product
@@ -71,16 +72,16 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   Product.JSON_PROPERTY_RESTRICTED,
   Product.JSON_PROPERTY_PROSCRIPTIONS
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Product {
   public static final String JSON_PROPERTY_ANY_TYPE = "anyType";
-  private Object anyType = null;
+  private JsonNullable<Object> anyType = JsonNullable.<Object>of(null);
 
   public static final String JSON_PROPERTY_ID = "id";
   private Long id;
 
   public static final String JSON_PROPERTY_VIDAL_PACKAGE = "vidalPackage";
-  private JsonNullable<VidalPackageLink> vidalPackage = JsonNullable.<VidalPackageLink>of(null);
+  private JsonNullable<VidalPackageLink> vidalPackage = JsonNullable.<VidalPackageLink>undefined();
 
   public static final String JSON_PROPERTY_IS_AUTOMATIC_VIDAL_SYNC_ENABLED = "isAutomaticVidalSyncEnabled";
   private Boolean isAutomaticVidalSyncEnabled;
@@ -107,16 +108,16 @@ public class Product {
   private JsonNullable<BigDecimal> manufacturerPrice = JsonNullable.<BigDecimal>undefined();
 
   public static final String JSON_PROPERTY_TYPE = "type";
-  private JsonNullable<ProductType> type = JsonNullable.<ProductType>of(null);
+  private JsonNullable<ProductType> type = JsonNullable.<ProductType>undefined();
 
   public static final String JSON_PROPERTY_SECONDARY_TYPE = "secondaryType";
-  private JsonNullable<ProductSecondaryType> secondaryType = JsonNullable.<ProductSecondaryType>of(null);
+  private JsonNullable<ProductSecondaryType> secondaryType = JsonNullable.<ProductSecondaryType>undefined();
 
   public static final String JSON_PROPERTY_LABORATORY = "laboratory";
-  private JsonNullable<LaboratoryLink> laboratory = JsonNullable.<LaboratoryLink>of(null);
+  private JsonNullable<LaboratoryLink> laboratory = JsonNullable.<LaboratoryLink>undefined();
 
   public static final String JSON_PROPERTY_VAT = "vat";
-  private JsonNullable<Vat> vat = JsonNullable.<Vat>of(null);
+  private JsonNullable<Vat> vat = JsonNullable.<Vat>undefined();
 
   public static final String JSON_PROPERTY_NARCOTIC_PRESCRIPTION = "narcoticPrescription";
   private JsonNullable<Boolean> narcoticPrescription = JsonNullable.<Boolean>undefined();
@@ -125,13 +126,13 @@ public class Product {
   private JsonNullable<String> storageType = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_STATUS = "status";
-  private JsonNullable<ProductStatus> status = JsonNullable.<ProductStatus>of(null);
+  private JsonNullable<ProductStatus> status = JsonNullable.<ProductStatus>undefined();
 
   public static final String JSON_PROPERTY_MARKET_STATUS = "marketStatus";
-  private JsonNullable<ProductMarketStatus> marketStatus = JsonNullable.<ProductMarketStatus>of(null);
+  private JsonNullable<ProductMarketStatus> marketStatus = JsonNullable.<ProductMarketStatus>undefined();
 
   public static final String JSON_PROPERTY_DISPENSATION_PLACE = "dispensationPlace";
-  private JsonNullable<ProductDispensationPlace> dispensationPlace = JsonNullable.<ProductDispensationPlace>of(null);
+  private JsonNullable<ProductDispensationPlace> dispensationPlace = JsonNullable.<ProductDispensationPlace>undefined();
 
   public static final String JSON_PROPERTY_IS_OTC = "isOtc";
   private Boolean isOtc;
@@ -154,10 +155,12 @@ public class Product {
   public static final String JSON_PROPERTY_PROSCRIPTIONS = "proscriptions";
   private HttpLink proscriptions;
 
+  public Product() {
+  }
 
   public Product anyType(Object anyType) {
+    this.anyType = JsonNullable.<Object>of(anyType);
     
-    this.anyType = anyType;
     return this;
   }
 
@@ -166,17 +169,26 @@ public class Product {
    * @return anyType
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
+  @JsonIgnore
+
+  public Object getAnyType() {
+        return anyType.orElse(null);
+  }
+
   @JsonProperty(JSON_PROPERTY_ANY_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public Object getAnyType() {
+  public JsonNullable<Object> getAnyType_JsonNullable() {
     return anyType;
   }
-
+  
+  @JsonProperty(JSON_PROPERTY_ANY_TYPE)
+  public void setAnyType_JsonNullable(JsonNullable<Object> anyType) {
+    this.anyType = anyType;
+  }
 
   public void setAnyType(Object anyType) {
-    this.anyType = anyType;
+    this.anyType = JsonNullable.<Object>of(anyType);
   }
 
 
@@ -191,7 +203,6 @@ public class Product {
    * @return id
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -200,6 +211,8 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setId(Long id) {
     this.id = id;
   }
@@ -216,7 +229,6 @@ public class Product {
    * @return vidalPackage
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public VidalPackageLink getVidalPackage() {
@@ -251,7 +263,6 @@ public class Product {
    * @return isAutomaticVidalSyncEnabled
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Indicates if automatic synchronization to vidal is enabled")
   @JsonProperty(JSON_PROPERTY_IS_AUTOMATIC_VIDAL_SYNC_ENABLED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -260,6 +271,8 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_IS_AUTOMATIC_VIDAL_SYNC_ENABLED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setIsAutomaticVidalSyncEnabled(Boolean isAutomaticVidalSyncEnabled) {
     this.isAutomaticVidalSyncEnabled = isAutomaticVidalSyncEnabled;
   }
@@ -276,7 +289,6 @@ public class Product {
    * @return barcodes
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_BARCODES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -285,6 +297,8 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_BARCODES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setBarcodes(Barcodes barcodes) {
     this.barcodes = barcodes;
   }
@@ -301,7 +315,6 @@ public class Product {
    * @return name
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -310,6 +323,8 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setName(String name) {
     this.name = name;
   }
@@ -326,7 +341,6 @@ public class Product {
    * @return shortName
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public String getShortName() {
@@ -361,7 +375,6 @@ public class Product {
    * @return dci
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public String getDci() {
@@ -397,7 +410,6 @@ public class Product {
    * @return unitWeight
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Weight of a single unit in grams")
   @JsonIgnore
 
   public BigDecimal getUnitWeight() {
@@ -432,7 +444,6 @@ public class Product {
    * @return unitPrice
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Public price of the product")
   @JsonIgnore
 
   public BigDecimal getUnitPrice() {
@@ -467,7 +478,6 @@ public class Product {
    * @return manufacturerPrice
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Manufacturer price of the product")
   @JsonIgnore
 
   public BigDecimal getManufacturerPrice() {
@@ -502,7 +512,6 @@ public class Product {
    * @return type
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public ProductType getType() {
@@ -537,7 +546,6 @@ public class Product {
    * @return secondaryType
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public ProductSecondaryType getSecondaryType() {
@@ -572,7 +580,6 @@ public class Product {
    * @return laboratory
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public LaboratoryLink getLaboratory() {
@@ -607,7 +614,6 @@ public class Product {
    * @return vat
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public Vat getVat() {
@@ -642,7 +648,6 @@ public class Product {
    * @return narcoticPrescription
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public Boolean getNarcoticPrescription() {
@@ -677,7 +682,6 @@ public class Product {
    * @return storageType
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public String getStorageType() {
@@ -712,7 +716,6 @@ public class Product {
    * @return status
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public ProductStatus getStatus() {
@@ -747,7 +750,6 @@ public class Product {
    * @return marketStatus
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public ProductMarketStatus getMarketStatus() {
@@ -782,7 +784,6 @@ public class Product {
    * @return dispensationPlace
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public ProductDispensationPlace getDispensationPlace() {
@@ -817,7 +818,6 @@ public class Product {
    * @return isOtc
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_IS_OTC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -826,6 +826,8 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_IS_OTC)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setIsOtc(Boolean isOtc) {
     this.isOtc = isOtc;
   }
@@ -842,7 +844,6 @@ public class Product {
    * @return isDrugInSport
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public Boolean getIsDrugInSport() {
@@ -877,7 +878,6 @@ public class Product {
    * @return images
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_IMAGES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -886,6 +886,8 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_IMAGES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setImages(HttpLink images) {
     this.images = images;
   }
@@ -902,7 +904,6 @@ public class Product {
    * @return createdAt
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Creation date of this product")
   @JsonProperty(JSON_PROPERTY_CREATED_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -911,6 +912,8 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_CREATED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
   }
@@ -927,7 +930,6 @@ public class Product {
    * @return statistics
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_STATISTICS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -936,6 +938,8 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_STATISTICS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setStatistics(Statistics statistics) {
     this.statistics = statistics;
   }
@@ -952,7 +956,6 @@ public class Product {
    * @return restricted
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "If True, can only be sold by LABORATORY. If False, it can be sold by anyone.")
   @JsonProperty(JSON_PROPERTY_RESTRICTED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -961,6 +964,8 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_RESTRICTED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setRestricted(Boolean restricted) {
     this.restricted = restricted;
   }
@@ -977,7 +982,6 @@ public class Product {
    * @return proscriptions
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonProperty(JSON_PROPERTY_PROSCRIPTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
@@ -986,13 +990,14 @@ public class Product {
   }
 
 
+  @JsonProperty(JSON_PROPERTY_PROSCRIPTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setProscriptions(HttpLink proscriptions) {
     this.proscriptions = proscriptions;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -1000,28 +1005,28 @@ public class Product {
       return false;
     }
     Product product = (Product) o;
-    return Objects.equals(this.anyType, product.anyType) &&
+    return equalsNullable(this.anyType, product.anyType) &&
         Objects.equals(this.id, product.id) &&
-        Objects.equals(this.vidalPackage, product.vidalPackage) &&
+        equalsNullable(this.vidalPackage, product.vidalPackage) &&
         Objects.equals(this.isAutomaticVidalSyncEnabled, product.isAutomaticVidalSyncEnabled) &&
         Objects.equals(this.barcodes, product.barcodes) &&
         Objects.equals(this.name, product.name) &&
-        Objects.equals(this.shortName, product.shortName) &&
-        Objects.equals(this.dci, product.dci) &&
-        Objects.equals(this.unitWeight, product.unitWeight) &&
-        Objects.equals(this.unitPrice, product.unitPrice) &&
-        Objects.equals(this.manufacturerPrice, product.manufacturerPrice) &&
-        Objects.equals(this.type, product.type) &&
-        Objects.equals(this.secondaryType, product.secondaryType) &&
-        Objects.equals(this.laboratory, product.laboratory) &&
-        Objects.equals(this.vat, product.vat) &&
-        Objects.equals(this.narcoticPrescription, product.narcoticPrescription) &&
-        Objects.equals(this.storageType, product.storageType) &&
-        Objects.equals(this.status, product.status) &&
-        Objects.equals(this.marketStatus, product.marketStatus) &&
-        Objects.equals(this.dispensationPlace, product.dispensationPlace) &&
+        equalsNullable(this.shortName, product.shortName) &&
+        equalsNullable(this.dci, product.dci) &&
+        equalsNullable(this.unitWeight, product.unitWeight) &&
+        equalsNullable(this.unitPrice, product.unitPrice) &&
+        equalsNullable(this.manufacturerPrice, product.manufacturerPrice) &&
+        equalsNullable(this.type, product.type) &&
+        equalsNullable(this.secondaryType, product.secondaryType) &&
+        equalsNullable(this.laboratory, product.laboratory) &&
+        equalsNullable(this.vat, product.vat) &&
+        equalsNullable(this.narcoticPrescription, product.narcoticPrescription) &&
+        equalsNullable(this.storageType, product.storageType) &&
+        equalsNullable(this.status, product.status) &&
+        equalsNullable(this.marketStatus, product.marketStatus) &&
+        equalsNullable(this.dispensationPlace, product.dispensationPlace) &&
         Objects.equals(this.isOtc, product.isOtc) &&
-        Objects.equals(this.isDrugInSport, product.isDrugInSport) &&
+        equalsNullable(this.isDrugInSport, product.isDrugInSport) &&
         Objects.equals(this.images, product.images) &&
         Objects.equals(this.createdAt, product.createdAt) &&
         Objects.equals(this.statistics, product.statistics) &&
@@ -1029,11 +1034,21 @@ public class Product {
         Objects.equals(this.proscriptions, product.proscriptions);
   }
 
-  @Override
-  public int hashCode() {
-    return Objects.hash(anyType, id, vidalPackage, isAutomaticVidalSyncEnabled, barcodes, name, shortName, dci, unitWeight, unitPrice, manufacturerPrice, type, secondaryType, laboratory, vat, narcoticPrescription, storageType, status, marketStatus, dispensationPlace, isOtc, isDrugInSport, images, createdAt, statistics, restricted, proscriptions);
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
+  @Override
+  public int hashCode() {
+    return Objects.hash(hashCodeNullable(anyType), id, hashCodeNullable(vidalPackage), isAutomaticVidalSyncEnabled, barcodes, name, hashCodeNullable(shortName), hashCodeNullable(dci), hashCodeNullable(unitWeight), hashCodeNullable(unitPrice), hashCodeNullable(manufacturerPrice), hashCodeNullable(type), hashCodeNullable(secondaryType), hashCodeNullable(laboratory), hashCodeNullable(vat), hashCodeNullable(narcoticPrescription), hashCodeNullable(storageType), hashCodeNullable(status), hashCodeNullable(marketStatus), hashCodeNullable(dispensationPlace), isOtc, hashCodeNullable(isDrugInSport), images, createdAt, statistics, restricted, proscriptions);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+  }
 
   @Override
   public String toString() {
@@ -1074,7 +1089,7 @@ public class Product {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

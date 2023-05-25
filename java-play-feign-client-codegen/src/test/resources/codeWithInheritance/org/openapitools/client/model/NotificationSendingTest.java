@@ -16,26 +16,23 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.client.model.Notification;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for NotificationSending
  */
-public class NotificationSendingTest {
+class NotificationSendingTest {
     private final NotificationSending model = new NotificationSending();
 
     /**
      * Model tests for NotificationSending
      */
     @Test
-    public void testNotificationSending() {
+    void testNotificationSending() {
         // TODO: test NotificationSending
     }
 
@@ -43,7 +40,7 @@ public class NotificationSendingTest {
      * Test the property 'notification'
      */
     @Test
-    public void notificationTest() {
+    void notificationTest() {
         // TODO: test notification
     }
 

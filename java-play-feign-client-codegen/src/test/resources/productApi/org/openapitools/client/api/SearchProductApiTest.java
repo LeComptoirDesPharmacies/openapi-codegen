@@ -5,9 +5,11 @@ import org.openapitools.client.model.PaginatedProducts;
 import org.openapitools.client.model.Product;
 import org.openapitools.client.model.ProductStatus;
 import org.openapitools.client.model.RestError;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -16,11 +18,11 @@ import java.util.Map;
 /**
  * API tests for SearchProductApi
  */
-public class SearchProductApiTest {
+class SearchProductApiTest {
 
     private SearchProductApi api;
 
-    @Before
+    @BeforeEach
     public void setup() {
         api = new ApiClient().buildClient(SearchProductApi.class);
     }
@@ -32,7 +34,7 @@ public class SearchProductApiTest {
      * 
      */
     @Test
-    public void getProductTest() {
+    void getProductTest() {
         Long productId = null;
         // Product response = api.getProduct(productId);
 
@@ -46,7 +48,7 @@ public class SearchProductApiTest {
      * 
      */
     @Test
-    public void getProductsTest() {
+    void getProductsTest() {
         String q = null;
         Long vidalPackageEq = null;
         List<ProductStatus> stEq = null;
@@ -71,7 +73,7 @@ public class SearchProductApiTest {
      * listing them out individually.
      */
     @Test
-    public void getProductsTestQueryMap() {
+    void getProductsTestQueryMap() {
         SearchProductApi.GetProductsQueryParams queryParams = new SearchProductApi.GetProductsQueryParams()
             .q(null)
             .vidalPackageEq(null)
@@ -94,7 +96,7 @@ public class SearchProductApiTest {
      * 
      */
     @Test
-    public void testFreeAccessTest() {
+    void testFreeAccessTest() {
         // api.testFreeAccess();
 
         // TODO: test validations

@@ -18,13 +18,14 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * Barcodes
@@ -34,7 +35,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   Barcodes.JSON_PROPERTY_CIP13,
   Barcodes.JSON_PROPERTY_EAN
 })
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Barcodes {
   public static final String JSON_PROPERTY_CIP = "cip";
   private JsonNullable<String> cip = JsonNullable.<String>undefined();
@@ -45,6 +46,8 @@ public class Barcodes {
   public static final String JSON_PROPERTY_EAN = "ean";
   private JsonNullable<String> ean = JsonNullable.<String>undefined();
 
+  public Barcodes() {
+  }
 
   public Barcodes cip(String cip) {
     this.cip = JsonNullable.<String>of(cip);
@@ -57,7 +60,6 @@ public class Barcodes {
    * @return cip
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public String getCip() {
@@ -92,7 +94,6 @@ public class Barcodes {
    * @return cip13
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public String getCip13() {
@@ -127,7 +128,6 @@ public class Barcodes {
    * @return ean
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
   @JsonIgnore
 
   public String getEan() {
@@ -150,9 +150,8 @@ public class Barcodes {
     this.ean = JsonNullable.<String>of(ean);
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -160,16 +159,26 @@ public class Barcodes {
       return false;
     }
     Barcodes barcodes = (Barcodes) o;
-    return Objects.equals(this.cip, barcodes.cip) &&
-        Objects.equals(this.cip13, barcodes.cip13) &&
-        Objects.equals(this.ean, barcodes.ean);
+    return equalsNullable(this.cip, barcodes.cip) &&
+        equalsNullable(this.cip13, barcodes.cip13) &&
+        equalsNullable(this.ean, barcodes.ean);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cip, cip13, ean);
+    return Objects.hash(hashCodeNullable(cip), hashCodeNullable(cip13), hashCodeNullable(ean));
   }
 
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+  }
 
   @Override
   public String toString() {
@@ -186,7 +195,7 @@ public class Barcodes {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

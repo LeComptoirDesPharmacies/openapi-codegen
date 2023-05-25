@@ -1,0 +1,76 @@
+{{^controllerOnly}}
+{{^supportAsync}}
+try {
+{{/supportAsync}}
+{{^returnType}}
+{{#supportAsync}}
+        CompletableFuture<Result> result = CompletableFuture.supplyAsync(() -> {
+        try {
+{{/supportAsync}}
+{{/returnType}}
+            {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}{{#useInterfaces}}imp.{{/useInterfaces}}{{operationId}}({{>callParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}{{#supportAsync}}{{^returnType}};{{/returnType}}{{/supportAsync}}
+{{#returnType}}
+{{^isResponseFile}}
+{{^returnTypeIsPrimitive}}
+{{#useBeanValidation}}
+
+        if (configuration.getBoolean("useOutputBeanValidation")) {
+
+            {{#isArray}}
+            for ({{{returnType}}} curItem : obj.getContent()) {
+                OpenAPIUtils.validate(curItem);
+            }
+            {{/isArray}}
+            {{#isMap}}
+            for (Map.Entry<String, {{{returnType}}}> entry : obj.getContent().entrySet()) {
+                OpenAPIUtils.validate(entry.getValue());
+            }
+            {{/isMap}}
+            {{^returnContainer}}
+            OpenAPIUtils.validate(obj.getContent());
+            {{/returnContainer}}
+        }
+
+{{/useBeanValidation}}
+{{/returnTypeIsPrimitive}}
+{{/isResponseFile}}
+{{#supportAsync}}
+        return obj;
+    });
+{{/supportAsync}}
+{{/returnType}}
+{{#returnType}}
+{{#supportAsync}}
+        stage.exceptionally(exc -> {
+            if (exc instanceof RestException.class)
+            {
+                RestException restException = (RestException)exc;
+                return CompletableFuture.supplyAsync(() -> {
+                    return this.buildResult(restException.buildResponse());
+                });
+            }
+            else
+            {
+               throw exc;
+            }
+        })
+        .thenApply(obj -> {
+{{/supportAsync}}
+            return this.buildResult(obj);
+{{/returnType}}
+{{^returnType}}
+            return this.buildResult(obj);
+{{/returnType}}
+{{#supportAsync}}
+        )});
+{{/supportAsync}}
+{{^supportAsync}}
+        }
+        catch (RestException restException) {
+            return this.buildResult(restException.buildResponse());
+        }
+{{/supportAsync}}
+{{/controllerOnly}}
+{{#controllerOnly}}
+        return ok();
+{{/controllerOnly}}

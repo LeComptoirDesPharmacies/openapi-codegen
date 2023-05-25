@@ -14,7 +14,7 @@ import java.net.URI;
 import utils.RestContext;
 import feign.*;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 @RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface SearchProductImageApiWithUri extends ApiClient.Api {
 

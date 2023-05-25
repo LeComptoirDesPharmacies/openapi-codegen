@@ -2,9 +2,11 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.model.SaleOfferStatus;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -13,11 +15,11 @@ import java.util.Map;
 /**
  * API tests for SearchSaleOfferApi
  */
-public class SearchSaleOfferApiTest {
+class SearchSaleOfferApiTest {
 
     private SearchSaleOfferApi api;
 
-    @Before
+    @BeforeEach
     public void setup() {
         api = new ApiClient().buildClient(SearchSaleOfferApi.class);
     }
@@ -29,7 +31,7 @@ public class SearchSaleOfferApiTest {
      * 
      */
     @Test
-    public void getSaleOffersTest() {
+    void getSaleOffersTest() {
         List<SaleOfferStatus> stEq = null;
         // String response = api.getSaleOffers(stEq);
 
@@ -45,7 +47,7 @@ public class SearchSaleOfferApiTest {
      * listing them out individually.
      */
     @Test
-    public void getSaleOffersTestQueryMap() {
+    void getSaleOffersTestQueryMap() {
         SearchSaleOfferApi.GetSaleOffersQueryParams queryParams = new SearchSaleOfferApi.GetSaleOffersQueryParams()
             .stEq(null);
         // String response = api.getSaleOffers(queryParams);
@@ -59,7 +61,7 @@ public class SearchSaleOfferApiTest {
      * 
      */
     @Test
-    public void getSaleOffersByStatusTest() {
+    void getSaleOffersByStatusTest() {
         SaleOfferStatus saleOfferStatus = null;
         // api.getSaleOffersByStatus(saleOfferStatus);
 

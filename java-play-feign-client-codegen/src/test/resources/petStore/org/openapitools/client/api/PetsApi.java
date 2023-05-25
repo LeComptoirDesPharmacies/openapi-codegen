@@ -2,6 +2,7 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.EncodingUtils;
+import org.openapitools.client.model.ApiResponse;
 
 import org.openapitools.client.model.Error;
 import org.openapitools.client.model.Pet;
@@ -10,10 +11,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import utils.RestContext;
 import feign.*;
+import utils.RestContext;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 @RestContext(serviceName = "Swagger Petstore", prefix = "/v1")
 public interface PetsApi extends ApiClient.Api {
 
@@ -29,6 +30,19 @@ public interface PetsApi extends ApiClient.Api {
   void createPets();
 
   /**
+   * Create a pet
+   * Similar to <code>createPets</code> but it also returns the http response headers .
+   * 
+   */
+  @RequestLine("POST /pets")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<Void> createPetsWithHttpInfo();
+
+
+
+  /**
    * List all pets
    * 
    * @param limit How many items to return at one time (max 100) (optional)
@@ -39,6 +53,20 @@ public interface PetsApi extends ApiClient.Api {
     "Accept: application/json",
   })
   List<Pet> listPets(@Param("limit") Integer limit);
+
+  /**
+   * List all pets
+   * Similar to <code>listPets</code> but it also returns the http response headers .
+   * 
+   * @param limit How many items to return at one time (max 100) (optional)
+   * @return A ApiResponse that wraps the response boyd and the http headers.
+   */
+  @RequestLine("GET /pets?limit={limit}")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") Integer limit);
+
 
   /**
    * List all pets
@@ -59,9 +87,28 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
   "Accept: application/json",
   })
-  List<Pet> listPets(@QueryMap(encoded=true) Map<String, Object> queryParams);
+  List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
 
   /**
+  * List all pets
+  * 
+  * Note, this is equivalent to the other <code>listPets</code> that receives the query parameters as a map,
+  * but this one also exposes the Http response headers
+      * @param queryParams Map of query parameters as name-value pairs
+      *   <p>The following elements may be specified in the query map:</p>
+      *   <ul>
+          *   <li>limit - How many items to return at one time (max 100) (optional)</li>
+      *   </ul>
+          * @return List&lt;Pet&gt;
+      */
+      @RequestLine("GET /pets?limit={limit}")
+      @Headers({
+    "Accept: application/json",
+      })
+   ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
+
+
+   /**
    * A convenience class for generating query parameters for the
    * <code>listPets</code> method in a fluent style.
    */
@@ -83,4 +130,19 @@ public interface PetsApi extends ApiClient.Api {
     "Accept: application/json",
   })
   Pet showPetById(@Param("petId") String petId);
+
+  /**
+   * Info for a specific pet
+   * Similar to <code>showPetById</code> but it also returns the http response headers .
+   * 
+   * @param petId The id of the pet to retrieve (required)
+   * @return A ApiResponse that wraps the response boyd and the http headers.
+   */
+  @RequestLine("GET /pets/{petId}")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId);
+
+
 }

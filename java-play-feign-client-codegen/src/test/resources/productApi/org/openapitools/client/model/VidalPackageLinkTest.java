@@ -16,28 +16,23 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.net.URI;
-import org.openapitools.client.model.HttpLink;
-import org.openapitools.client.model.VidalPackageLinkAllOf;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for VidalPackageLink
  */
-public class VidalPackageLinkTest {
+class VidalPackageLinkTest {
     private final VidalPackageLink model = new VidalPackageLink();
 
     /**
      * Model tests for VidalPackageLink
      */
     @Test
-    public void testVidalPackageLink() {
+    void testVidalPackageLink() {
         // TODO: test VidalPackageLink
     }
 
@@ -45,7 +40,7 @@ public class VidalPackageLinkTest {
      * Test the property 'href'
      */
     @Test
-    public void hrefTest() {
+    void hrefTest() {
         // TODO: test href
     }
 
@@ -53,7 +48,7 @@ public class VidalPackageLinkTest {
      * Test the property 'id'
      */
     @Test
-    public void idTest() {
+    void idTest() {
         // TODO: test id
     }
 

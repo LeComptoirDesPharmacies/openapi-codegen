@@ -31,7 +31,7 @@ public interface {{classname}}WithUri extends ApiClient.Api {
    * @param {{paramName}} {{description}}{{#required}} (required){{/required}}{{^required}} (optional{{^isContainer}}{{#defaultValue}}, default to {{.}}{{/defaultValue}}{{/isContainer}}){{/required}}
 {{/allParams}}
 {{#returnType}}
-   * @return {{returnType}}
+   * @return {{.}}
 {{/returnType}}
 {{#externalDocs}}
   * {{description}}
@@ -40,12 +40,12 @@ public interface {{classname}}WithUri extends ApiClient.Api {
    */
   @RequestLine("{{httpMethod}}")
   @Headers({
-{{#vendorExtensions.x-contentType}}    "Content-Type: {{vendorExtensions.x-contentType}}",
-{{/vendorExtensions.x-contentType}}    "Accept: {{vendorExtensions.x-accepts}}",{{#headerParams}}
-    "{{baseName}}: {{=<% %>=}}{<%paramName%>}<%={{ }}=%>"{{#hasMore}},
-    {{/hasMore}}{{/headerParams}}
+{{#vendorExtensions.x-content-type}}    "Content-Type: {{vendorExtensions.x-content-type}}",
+{{/vendorExtensions.x-content-type}}    "Accept: {{vendorExtensions.x-accepts}}",{{#headerParams}}
+    "{{baseName}}: {{=<% %>=}}{<%paramName%>}<%={{ }}=%>"{{^-last}},
+    {{/-last}}{{/headerParams}}
   })
-  {{#returnType}}{{{returnType}}} {{/returnType}}{{^returnType}}void {{/returnType}}{{nickname}}(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}});
+  {{#returnType}}{{{.}}} {{/returnType}}{{^returnType}}void {{/returnType}}{{nickname}}(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}});
 
   {{/operation}}
 {{/operations}}

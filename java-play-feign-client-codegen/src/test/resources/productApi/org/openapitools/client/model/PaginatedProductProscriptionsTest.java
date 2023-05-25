@@ -16,31 +16,26 @@ package org.openapitools.client.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.util.ArrayList;
 import java.util.List;
-import org.openapitools.client.model.PaginatedObject;
-import org.openapitools.client.model.PaginatedProductProscriptionsAllOf;
 import org.openapitools.client.model.PagingMetadata;
 import org.openapitools.client.model.ProductProscription;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 /**
  * Model tests for PaginatedProductProscriptions
  */
-public class PaginatedProductProscriptionsTest {
+class PaginatedProductProscriptionsTest {
     private final PaginatedProductProscriptions model = new PaginatedProductProscriptions();
 
     /**
      * Model tests for PaginatedProductProscriptions
      */
     @Test
-    public void testPaginatedProductProscriptions() {
+    void testPaginatedProductProscriptions() {
         // TODO: test PaginatedProductProscriptions
     }
 
@@ -48,7 +43,7 @@ public class PaginatedProductProscriptionsTest {
      * Test the property 'metadata'
      */
     @Test
-    public void metadataTest() {
+    void metadataTest() {
         // TODO: test metadata
     }
 
@@ -56,7 +51,7 @@ public class PaginatedProductProscriptionsTest {
      * Test the property 'records'
      */
     @Test
-    public void recordsTest() {
+    void recordsTest() {
         // TODO: test records
     }
 

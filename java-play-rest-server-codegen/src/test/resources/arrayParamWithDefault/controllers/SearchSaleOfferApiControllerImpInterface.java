@@ -1,0 +1,17 @@
+package controllers;
+
+
+import play.mvc.Http;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
+import play.libs.Files.TemporaryFile;
+import openapitools.JavaResponse;
+
+import javax.validation.constraints.*;
+
+@SuppressWarnings("RedundantThrows")
+public interface SearchSaleOfferApiControllerImpInterface {
+    JavaResponse<String> getSaleOffers(Http.Request request, List<String> stEq);
+
+}
