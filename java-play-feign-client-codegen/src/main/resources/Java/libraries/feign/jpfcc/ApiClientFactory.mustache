@@ -24,9 +24,8 @@ public class ApiClientFactory {
   /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  private ApiClient buildBaseClient(String userToken) {
+  private ApiClient buildBaseClient() {
     HttpBearerAuth authInterceptor = new HttpBearerAuth(null);
-    authInterceptor.setBearerToken(userToken);
     VersionRequestInterceptor versionInterceptor = new VersionRequestInterceptor();
     String userVersion = this.configuration.getString("application.version");
     versionInterceptor.setVersion(userVersion);
@@ -40,8 +39,8 @@ public class ApiClientFactory {
   /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  public <T extends ApiClient.Api> T buildClient(String userToken, Class<T> clientClass) {
-    ApiClient apiClient = this.buildBaseClient(userToken);
+  public <T extends ApiClient.Api> T buildClient(Class<T> clientClass) {
+    ApiClient apiClient = this.buildBaseClient();
 
     RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
 
@@ -58,8 +57,8 @@ public class ApiClientFactory {
     /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  public <T extends ApiClient.Api> T buildClientWithUri(String userToken, Class<T> clientClass) {
-    ApiClient apiClient = this.buildBaseClient(userToken);
+  public <T extends ApiClient.Api> T buildClientWithUri(Class<T> clientClass) {
+    ApiClient apiClient = this.buildBaseClient();
 
     // Compute basepath
     apiClient.setBasePath("");
