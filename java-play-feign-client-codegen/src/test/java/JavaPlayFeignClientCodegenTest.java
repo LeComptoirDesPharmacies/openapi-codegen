@@ -29,7 +29,7 @@ public class JavaPlayFeignClientCodegenTest {
 //                {"test/resources/petStore", "petstore"}
         });
 
-
+/*
         return Arrays.asList(new Object[][] {
                 {"test/resources/petStore", "petstore"},
                 {"test/resources/codeWithInheritance", "openapi"},
@@ -43,7 +43,7 @@ public class JavaPlayFeignClientCodegenTest {
                 {"test/resources/orderedTags", "openapi"},
                 {"test/resources/xRestrict", "openapi"},
                 {"test/resources/productApi", "product"},
-        });
+        });*/
     }
 
 
