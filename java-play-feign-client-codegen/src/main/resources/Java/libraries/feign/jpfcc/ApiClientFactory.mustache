@@ -25,7 +25,6 @@ public class ApiClientFactory {
    * Create a feign client with LcdpBearerAuth authorization.
    */
   private ApiClient buildBaseClient(String apiKey) {
-    HttpBearerAuth authInterceptor = new HttpBearerAuth(null);
     VersionRequestInterceptor versionInterceptor = new VersionRequestInterceptor();
     String userVersion = this.configuration.getString("application.version");
     versionInterceptor.setVersion(userVersion);
