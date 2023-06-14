@@ -41,13 +41,13 @@ public class ApiClientFactory {
         apiClient.addAuthorization("apiKeyAuth", apiKeyAuth);
     }
 
+    // Compute basepath
+    RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
+
     String baseUrl = configuration.getBaseUrl();
     if (Objects.isNull(baseUrl)) {
         baseUrl = this.configuration.getString("upstream."+restContext.serviceName());
     }
-
-    // Compute basepath
-    RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
 
     String urlPrefix = restContext.prefix();
 
