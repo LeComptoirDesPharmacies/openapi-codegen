@@ -88,6 +88,7 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
 
     this.supportingFiles.add(new SupportingFile("jpfcc/VersionRequestInterceptor.mustache", invokerFolder, "VersionRequestInterceptor.java"));
     this.supportingFiles.add(new SupportingFile("jpfcc/ApiClientFactory.mustache", invokerFolder, "ApiClientFactory.java"));
+    this.supportingFiles.add(new SupportingFile("jpfcc/ApiClientConfiguration.mustache", invokerFolder, "ApiClientConfiguration.java"));
 
     // Change api.mustache file
     this.apiTemplateFiles.remove("api.mustache");

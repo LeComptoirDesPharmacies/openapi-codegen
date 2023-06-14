@@ -9,6 +9,7 @@ import utils.RestContext;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import {{invokerPackage}}.ApiClient;
+import {{invokerPackage}}.ApiClientConfiguration;
 
 @Singleton
 public class ApiClientFactory {
@@ -24,42 +25,30 @@ public class ApiClientFactory {
   /**
    * Create a feign client with LcdpBearerAuth authorization.
    */
-  private ApiClient buildBaseClient(String apiKey) {
+  public <T extends ApiClient.Api> T buildClient(Class<T> clientClass, ApiClientConfiguration configuration) {
+    ApiClient apiClient = new ApiClient("apiKeyAuth", apiKey);
+
     VersionRequestInterceptor versionInterceptor = new VersionRequestInterceptor();
     String userVersion = this.configuration.getString("application.version");
     versionInterceptor.setVersion(userVersion);
-    ApiClient apiClient = new ApiClient("apiKeyAuth", apiKey);
     apiClient.addAuthorization("version", versionInterceptor);
 
-    return apiClient;
-  }
+    if (Objects.nonNull(configuration.getApiKey())) {
+        apiClient.setApiKey(configuration.getApiKey());
+    }
 
-  /**
-   * Create a feign client with LcdpBearerAuth authorization.
-   */
-  public <T extends ApiClient.Api> T buildClient(Class<T> clientClass, String apiKey) {
-    ApiClient apiClient = this.buildBaseClient(apiKey);
+    if (Objects.nonNull(configuration.getBasePath())) {
+        apiClient.setBasePath(configuration.getBasePath())
+    } else {
+        RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
 
-    RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
+        // Compute basepath
+        String baseUrl = this.configuration.getString("upstream."+restContext.serviceName());
 
-    // Compute basepath
-    String baseUrl = this.configuration.getString("upstream."+restContext.serviceName());
+        String urlPrefix = restContext.prefix();
 
-    String urlPrefix = restContext.prefix();
-
-    apiClient.setBasePath(baseUrl+urlPrefix);
-
-    return apiClient.buildClient(clientClass);
-  }
-
-    /**
-   * Create a feign client with LcdpBearerAuth authorization.
-   */
-  public <T extends ApiClient.Api> T buildClientWithUri(Class<T> clientClass, String apiKey) {
-    ApiClient apiClient = this.buildBaseClient(apiKey);
-
-    // Compute basepath
-    apiClient.setBasePath("");
+        apiClient.setBasePath(baseUrl+urlPrefix);
+    }
 
     return apiClient.buildClient(clientClass);
   }
