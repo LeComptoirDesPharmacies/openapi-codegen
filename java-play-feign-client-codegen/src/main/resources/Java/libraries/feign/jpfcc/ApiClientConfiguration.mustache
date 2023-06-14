@@ -11,7 +11,7 @@ public class ApiClientConfiguration {
 
     private String apiKey;
 
-    private String basePath;
+    private String baseUrl;
 
     @Inject
     public ApiClientConfiguration()
@@ -24,8 +24,8 @@ public class ApiClientConfiguration {
         return this;
     }
 
-    public ApiClientConfiguration withBasePath(String basePath) {
-        this.basePath = basePath;
+    public ApiClientConfiguration withBasePath(String baseUrl) {
+        this.baseUrl = baseUrl;
         return this;
     }
 
@@ -33,7 +33,7 @@ public class ApiClientConfiguration {
         return apiKey;
     }
 
-    public String getBasePath() {
+    public String getBaseUrl() {
         return basePath;
     }
 }

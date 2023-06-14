@@ -41,18 +41,17 @@ public class ApiClientFactory {
         apiClient.addAuthorization("apiKeyAuth", apiKeyAuth);
     }
 
-    if (Objects.nonNull(configuration.getBasePath())) {
-        apiClient.setBasePath(configuration.getBasePath());
-    } else {
-        RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
-
-        // Compute basepath
-        String baseUrl = this.configuration.getString("upstream."+restContext.serviceName());
-
-        String urlPrefix = restContext.prefix();
-
-        apiClient.setBasePath(baseUrl+urlPrefix);
+    String baseUrl = configuration.getBaseUrl();
+    if (Objects.isNull(baseUrl)) {
+        baseUrl = this.configuration.getString("upstream."+restContext.serviceName());
     }
+
+    // Compute basepath
+    RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
+
+    String urlPrefix = restContext.prefix();
+
+    apiClient.setBasePath(baseUrl+urlPrefix);
 
     return apiClient.buildClient(clientClass);
   }
