@@ -39,7 +39,7 @@ public class ApiClientFactory {
     }
 
     if (Objects.nonNull(configuration.getBasePath())) {
-        apiClient.setBasePath(configuration.getBasePath())
+        apiClient.setBasePath(configuration.getBasePath());
     } else {
         RestContext restContext = (RestContext)clientClass.getAnnotation(RestContext.class);
 
