@@ -2,6 +2,7 @@ package {{invokerPackage}};
 
 import com.typesafe.config.Config;
 import java.util.Map;
+import {{invokerPackage}}.auth.ApiKeyAuth;
 import {{invokerPackage}}.auth.HttpBearerAuth;
 import {{invokerPackage}}.custom.VersionRequestInterceptor;
 import play.mvc.Http;
@@ -35,7 +36,9 @@ public class ApiClientFactory {
     apiClient.addAuthorization("version", versionInterceptor);
 
     if (Objects.nonNull(configuration.getApiKey())) {
-        apiClient.setApiKey(configuration.getApiKey());
+        ApiKeyAuth apiKeyAuth = new ApiKeyAuth("header", "x-api-key");
+        apiKeyAuth.setApiKey(configuration.getApiKey());
+        apiClient.addAuthorization("apiKeyAuth", apiKeyAuth);
     }
 
     if (Objects.nonNull(configuration.getBasePath())) {
