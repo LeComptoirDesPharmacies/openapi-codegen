@@ -10,6 +10,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 import {{invokerPackage}}.ApiClient;
 import {{invokerPackage}}.ApiClientConfiguration;
+import java.util.Objects;
 
 @Singleton
 public class ApiClientFactory {
@@ -26,7 +27,7 @@ public class ApiClientFactory {
    * Create a feign client with LcdpBearerAuth authorization.
    */
   public <T extends ApiClient.Api> T buildClient(Class<T> clientClass, ApiClientConfiguration configuration) {
-    ApiClient apiClient = new ApiClient("apiKeyAuth", apiKey);
+    ApiClient apiClient = new ApiClient();
 
     VersionRequestInterceptor versionInterceptor = new VersionRequestInterceptor();
     String userVersion = this.configuration.getString("application.version");
