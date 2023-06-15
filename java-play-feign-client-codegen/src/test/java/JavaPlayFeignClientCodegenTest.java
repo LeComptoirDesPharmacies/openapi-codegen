@@ -26,9 +26,7 @@ public class JavaPlayFeignClientCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
-                {"test/resources/petStore", "petstore"}
-
-                /*
+                {"test/resources/petStore", "petstore"},
                 {"test/resources/codeWithInheritance", "openapi"},
                 {"test/resources/enumPathParam", "openapi"},
                 {"test/resources/simpleCode", "openapi"},
@@ -39,7 +37,7 @@ public class JavaPlayFeignClientCodegenTest {
                 {"test/resources/oneOfWithDiscriminator", "openapi"},
                 {"test/resources/orderedTags", "openapi"},
                 {"test/resources/xRestrict", "openapi"},
-                {"test/resources/productApi", "product"}*/
+                {"test/resources/productApi", "product"}
         });
     }
 
@@ -78,6 +76,7 @@ public class JavaPlayFeignClientCodegenTest {
 
         Path expectedContent = Paths.get("src/"+this.filePath);
         Files.createDirectories(expectedContent);
+
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
 }
