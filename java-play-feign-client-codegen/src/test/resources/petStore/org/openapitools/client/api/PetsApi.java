@@ -52,7 +52,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  List<Pet> listPets(@HeaderMap Map<String, Object> headerMap, @Param("limit") Integer limit);
+  List<Pet> listPets(@Param("limit") Integer limit);
 
   /**
    * List all pets
@@ -129,7 +129,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  Pet showPetById(@HeaderMap Map<String, Object> headerMap, @Param("petId") String petId);
+  Pet showPetById(@Param("petId") String petId);
 
   /**
    * Info for a specific pet
