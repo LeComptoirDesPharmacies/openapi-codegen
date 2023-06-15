@@ -11,9 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -34,13 +32,6 @@ public interface SearchProductImageApi extends ApiClient.Api {
   })
   Image getProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId);
 
-  @RequestLine("GET /products/{productId}/images/{imageId}")
-  @Headers({
-    "Accept: application/json",
-  })
-  Image getProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId,  @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Return product&#39;s images
    * Similar to <code>getProductImage</code> but it also returns the http response headers .
@@ -54,51 +45,6 @@ public interface SearchProductImageApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Image> getProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId);
-
-  @RequestLine("GET /products/{productId}/images/{imageId}")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Image> getProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId,  @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Return product&#39;s images
-   * 
-   * @param productId The id of the product concerned by the request (required)
-   * @param imageId The id of the product image concerned by the request (required)
-   * @return Image
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  Image getProductImage(URI baseUri, Long productId, Long imageId);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  Image getProductImage(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Return product&#39;s images
-   * 
-   * @param productId The id of the product concerned by the request (required)
-   * @param imageId The id of the product image concerned by the request (required)
-   * @return Image
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Image> getProductImageWithHttpInfo(URI baseUri, Long productId, Long imageId);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Image> getProductImageWithHttpInfo(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -114,13 +60,6 @@ public interface SearchProductImageApi extends ApiClient.Api {
   })
   List<Image> getProductImages(@Param("productId") Long productId);
 
-  @RequestLine("GET /products/{productId}/images")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Image> getProductImages(@Param("productId") Long productId,  @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Return product&#39;s images
    * Similar to <code>getProductImages</code> but it also returns the http response headers .
@@ -133,49 +72,6 @@ public interface SearchProductImageApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<Image>> getProductImagesWithHttpInfo(@Param("productId") Long productId);
-
-  @RequestLine("GET /products/{productId}/images")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Image>> getProductImagesWithHttpInfo(@Param("productId") Long productId,  @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Return product&#39;s images
-   * 
-   * @param productId The id of the product concerned by the request (required)
-   * @return List&lt;Image&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Image> getProductImages(URI baseUri, Long productId);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Image> getProductImages(URI baseUri, Long productId, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Return product&#39;s images
-   * 
-   * @param productId The id of the product concerned by the request (required)
-   * @return List&lt;Image&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Image>> getProductImagesWithHttpInfo(URI baseUri, Long productId);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Image>> getProductImagesWithHttpInfo(URI baseUri, Long productId, @RequestHeader("Authorization") String authorization);
 
 
 }

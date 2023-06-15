@@ -10,9 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -35,14 +33,6 @@ public interface NotificationApi extends ApiClient.Api {
   })
   List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
 
-  @RequestLine("GET /notification?number={number}&page={page}")
-  @Headers({
-    "Accept: application/json",
-    "authorization: {authorization}"
-  })
-  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Request all notifications
    * Similar to <code>getNotifications</code> but it also returns the http response headers .
@@ -59,12 +49,6 @@ public interface NotificationApi extends ApiClient.Api {
   })
   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
 
-  @RequestLine("GET /notification?number={number}&page={page}")
-  @Headers({
-    "Accept: application/json",
-    "authorization: {authorization}"
-  })
-  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @RequestHeader("Authorization") String authorization);
 
   /**
    * Request all notifications
@@ -90,13 +74,6 @@ public interface NotificationApi extends ApiClient.Api {
   })
   List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
 
-  @RequestLine("GET /notification?number={number}&page={page}")
-  @Headers({
-  "Accept: application/json",
-      "authorization: {authorization}"
-  })
-  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
-
   /**
   * Request all notifications
   * 
@@ -118,12 +95,6 @@ public interface NotificationApi extends ApiClient.Api {
       })
    ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
 
-      @RequestLine("GET /notification?number={number}&page={page}")
-      @Headers({
-    "Accept: application/json",
-          "authorization: {authorization}"
-      })
-   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
@@ -139,50 +110,4 @@ public interface NotificationApi extends ApiClient.Api {
       return this;
     }
   }
-
-  /**
-   * Request all notifications
-   * 
-   * @param authorization  (optional)
-   * @param number Number of notifications (optional)
-   * @param page Page number to search for (optional)
-   * @return List&lt;NotificationSending&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-    "authorization: {authorization}"
-  })
-  List<NotificationSending> getNotifications(URI baseUri, String authorization, Long number, Long page);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-    "authorization: {authorization}"
-  })
-  List<NotificationSending> getNotifications(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Request all notifications
-   * 
-   * @param authorization  (optional)
-   * @param number Number of notifications (optional)
-   * @param page Page number to search for (optional)
-   * @return List&lt;NotificationSending&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-    "authorization: {authorization}"
-  })
-  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(URI baseUri, String authorization, Long number, Long page);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-    "authorization: {authorization}"
-  })
-  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
-
-
 }

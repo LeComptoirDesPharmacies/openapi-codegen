@@ -10,9 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -31,13 +29,6 @@ public interface DefaultApi extends ApiClient.Api {
   })
   AnyMode getMode();
 
-  @RequestLine("GET /modes")
-  @Headers({
-    "Accept: application/json",
-  })
-  AnyMode getMode( @RequestHeader("Authorization") String authorization);
-
-
   /**
    * 
    * Similar to <code>getMode</code> but it also returns the http response headers .
@@ -49,47 +40,6 @@ public interface DefaultApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<AnyMode> getModeWithHttpInfo();
-
-  @RequestLine("GET /modes")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<AnyMode> getModeWithHttpInfo( @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * 
-   * 
-   * @return AnyMode
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  AnyMode getMode(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  AnyMode getMode(URI baseUri, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * 
-   * 
-   * @return AnyMode
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<AnyMode> getModeWithHttpInfo(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<AnyMode> getModeWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

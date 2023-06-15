@@ -10,9 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -31,13 +29,6 @@ public interface AuthApi extends ApiClient.Api {
   })
   List<Session> getSessions();
 
-  @RequestLine("GET /sessions")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Session> getSessions( @RequestHeader("Authorization") String authorization);
-
-
   /**
    * 
    * Similar to <code>getSessions</code> but it also returns the http response headers .
@@ -49,47 +40,6 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<Session>> getSessionsWithHttpInfo();
-
-  @RequestLine("GET /sessions")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Session>> getSessionsWithHttpInfo( @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * 
-   * 
-   * @return List&lt;Session&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Session> getSessions(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Session> getSessions(URI baseUri, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * 
-   * 
-   * @return List&lt;Session&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Session>> getSessionsWithHttpInfo(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Session>> getSessionsWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

@@ -9,9 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -30,13 +28,6 @@ public interface SearchUserApi extends ApiClient.Api {
   })
   void getUser(@Param("userId") Long userId);
 
-  @RequestLine("GET /users/{userId}")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getUser(@Param("userId") Long userId,  @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Retrieve one user
    * Similar to <code>getUser</code> but it also returns the http response headers .
@@ -48,47 +39,6 @@ public interface SearchUserApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId);
-
-  @RequestLine("GET /users/{userId}")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId,  @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Retrieve one user
-   * 
-   * @param userId The id of the user concerned by the request (required)
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getUser(URI baseUri, Long userId);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getUser(URI baseUri, Long userId, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Retrieve one user
-   * 
-   * @param userId The id of the user concerned by the request (required)
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getUserWithHttpInfo(URI baseUri, Long userId);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getUserWithHttpInfo(URI baseUri, Long userId, @RequestHeader("Authorization") String authorization);
 
 
 }

@@ -11,9 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -31,13 +29,6 @@ public interface PetsApi extends ApiClient.Api {
   })
   void createPets();
 
-  @RequestLine("POST /pets")
-  @Headers({
-    "Accept: application/json",
-  })
-  void createPets( @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Create a pet
    * Similar to <code>createPets</code> but it also returns the http response headers .
@@ -48,45 +39,6 @@ public interface PetsApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> createPetsWithHttpInfo();
-
-  @RequestLine("POST /pets")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> createPetsWithHttpInfo( @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Create a pet
-   * 
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Accept: application/json",
-  })
-  void createPets(URI baseUri);
-
-  @RequestLine("POST")
-  @Headers({
-    "Accept: application/json",
-  })
-  void createPets(URI baseUri, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Create a pet
-   * 
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> createPetsWithHttpInfo(URI baseUri);
-
-  @RequestLine("POST")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> createPetsWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -102,13 +54,6 @@ public interface PetsApi extends ApiClient.Api {
   })
   List<Pet> listPets(@Param("limit") Integer limit);
 
-  @RequestLine("GET /pets?limit={limit}")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Pet> listPets(@Param("limit") Integer limit,  @RequestHeader("Authorization") String authorization);
-
-
   /**
    * List all pets
    * Similar to <code>listPets</code> but it also returns the http response headers .
@@ -122,11 +67,6 @@ public interface PetsApi extends ApiClient.Api {
   })
   ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") Integer limit);
 
-  @RequestLine("GET /pets?limit={limit}")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") Integer limit,  @RequestHeader("Authorization") String authorization);
 
   /**
    * List all pets
@@ -149,12 +89,6 @@ public interface PetsApi extends ApiClient.Api {
   })
   List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
 
-  @RequestLine("GET /pets?limit={limit}")
-  @Headers({
-  "Accept: application/json",
-  })
-  List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
-
   /**
   * List all pets
   * 
@@ -173,11 +107,6 @@ public interface PetsApi extends ApiClient.Api {
       })
    ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
 
-      @RequestLine("GET /pets?limit={limit}")
-      @Headers({
-    "Accept: application/json",
-      })
-   ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
@@ -191,44 +120,6 @@ public interface PetsApi extends ApiClient.Api {
   }
 
   /**
-   * List all pets
-   * 
-   * @param limit How many items to return at one time (max 100) (optional)
-   * @return List&lt;Pet&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Pet> listPets(URI baseUri, Integer limit);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Pet> listPets(URI baseUri, Integer limit, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * List all pets
-   * 
-   * @param limit How many items to return at one time (max 100) (optional)
-   * @return List&lt;Pet&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Pet>> listPetsWithHttpInfo(URI baseUri, Integer limit);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Pet>> listPetsWithHttpInfo(URI baseUri, Integer limit, @RequestHeader("Authorization") String authorization);
-
-
-
-  /**
    * Info for a specific pet
    * 
    * @param petId The id of the pet to retrieve (required)
@@ -239,13 +130,6 @@ public interface PetsApi extends ApiClient.Api {
     "Accept: application/json",
   })
   Pet showPetById(@Param("petId") String petId);
-
-  @RequestLine("GET /pets/{petId}")
-  @Headers({
-    "Accept: application/json",
-  })
-  Pet showPetById(@Param("petId") String petId,  @RequestHeader("Authorization") String authorization);
-
 
   /**
    * Info for a specific pet
@@ -259,49 +143,6 @@ public interface PetsApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId);
-
-  @RequestLine("GET /pets/{petId}")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId,  @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Info for a specific pet
-   * 
-   * @param petId The id of the pet to retrieve (required)
-   * @return Pet
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  Pet showPetById(URI baseUri, String petId);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  Pet showPetById(URI baseUri, String petId, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Info for a specific pet
-   * 
-   * @param petId The id of the pet to retrieve (required)
-   * @return Pet
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Pet> showPetByIdWithHttpInfo(URI baseUri, String petId);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Pet> showPetByIdWithHttpInfo(URI baseUri, String petId, @RequestHeader("Authorization") String authorization);
 
 
 }

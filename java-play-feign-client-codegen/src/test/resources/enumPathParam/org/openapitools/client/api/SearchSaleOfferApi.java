@@ -10,9 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -31,13 +29,6 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   })
   void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
 
-  @RequestLine("GET /sale-offers/{saleOfferStatus}")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Search sale offers by status
    * Similar to <code>getSaleOffersByStatus</code> but it also returns the http response headers .
@@ -49,47 +40,6 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
-
-  @RequestLine("GET /sale-offers/{saleOfferStatus}")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Search sale offers by status
-   * 
-   * @param saleOfferStatus  (required)
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getSaleOffersByStatus(URI baseUri, SaleOfferStatus saleOfferStatus);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getSaleOffersByStatus(URI baseUri, SaleOfferStatus saleOfferStatus, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Search sale offers by status
-   * 
-   * @param saleOfferStatus  (required)
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(URI baseUri, SaleOfferStatus saleOfferStatus);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(URI baseUri, SaleOfferStatus saleOfferStatus, @RequestHeader("Authorization") String authorization);
 
 
 }

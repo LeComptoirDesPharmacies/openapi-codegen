@@ -12,9 +12,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -33,13 +31,6 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   })
   List<ProductSecondaryType> getProductSecondaryTypes();
 
-  @RequestLine("GET /products/secondary-types")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductSecondaryType> getProductSecondaryTypes( @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Get product secondary types
    * Similar to <code>getProductSecondaryTypes</code> but it also returns the http response headers .
@@ -51,47 +42,6 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo();
-
-  @RequestLine("GET /products/secondary-types")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo( @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Get product secondary types
-   * 
-   * @return List&lt;ProductSecondaryType&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductSecondaryType> getProductSecondaryTypes(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductSecondaryType> getProductSecondaryTypes(URI baseUri, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Get product secondary types
-   * 
-   * @return List&lt;ProductSecondaryType&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -106,13 +56,6 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   })
   List<ProductType> getProductTypes();
 
-  @RequestLine("GET /products/types")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductType> getProductTypes( @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Get product types
    * Similar to <code>getProductTypes</code> but it also returns the http response headers .
@@ -124,47 +67,6 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<ProductType>> getProductTypesWithHttpInfo();
-
-  @RequestLine("GET /products/types")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo( @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Get product types
-   * 
-   * @return List&lt;ProductType&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductType> getProductTypes(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductType> getProductTypes(URI baseUri, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Get product types
-   * 
-   * @return List&lt;ProductType&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

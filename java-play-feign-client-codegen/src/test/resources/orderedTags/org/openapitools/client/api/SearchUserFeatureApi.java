@@ -9,9 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -29,13 +27,6 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
   })
   void getUserFeatures();
 
-  @RequestLine("GET /users/features")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getUserFeatures( @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Get features relatives to an user
    * Similar to <code>getUserFeatures</code> but it also returns the http response headers .
@@ -46,45 +37,6 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> getUserFeaturesWithHttpInfo();
-
-  @RequestLine("GET /users/features")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getUserFeaturesWithHttpInfo( @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Get features relatives to an user
-   * 
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getUserFeatures(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getUserFeatures(URI baseUri, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Get features relatives to an user
-   * 
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getUserFeaturesWithHttpInfo(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getUserFeaturesWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

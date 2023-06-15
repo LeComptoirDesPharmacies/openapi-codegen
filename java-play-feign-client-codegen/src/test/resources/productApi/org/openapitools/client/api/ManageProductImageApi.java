@@ -10,9 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -33,14 +31,6 @@ public interface ManageProductImageApi extends ApiClient.Api {
   })
   void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images);
 
-  @RequestLine("POST /products/{productId}/images")
-  @Headers({
-    "Content-Type: multipart/form-data",
-    "Accept: application/json",
-  })
-  void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images,  @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Upload one or more images
    * Similar to <code>createProductImage</code> but it also returns the http response headers .
@@ -54,54 +44,6 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images);
-
-  @RequestLine("POST /products/{productId}/images")
-  @Headers({
-    "Content-Type: multipart/form-data",
-    "Accept: application/json",
-  })
-  ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images,  @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Upload one or more images
-   * 
-   * @param productId The id of the product concerned by the request (required)
-   * @param images File to upload related to image type (Max 10 Mo) (optional)
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: multipart/form-data",
-    "Accept: application/json",
-  })
-  void createProductImage(URI baseUri, Long productId, List<File> images);
-
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: multipart/form-data",
-    "Accept: application/json",
-  })
-  void createProductImage(URI baseUri, Long productId, List<File> images, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Upload one or more images
-   * 
-   * @param productId The id of the product concerned by the request (required)
-   * @param images File to upload related to image type (Max 10 Mo) (optional)
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: multipart/form-data",
-    "Accept: application/json",
-  })
-  ApiResponse<Void> createProductImageWithHttpInfo(URI baseUri, Long productId, List<File> images);
-
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: multipart/form-data",
-    "Accept: application/json",
-  })
-  ApiResponse<Void> createProductImageWithHttpInfo(URI baseUri, Long productId, List<File> images, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -117,13 +59,6 @@ public interface ManageProductImageApi extends ApiClient.Api {
   })
   void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId);
 
-  @RequestLine("DELETE /products/{productId}/images/{imageId}")
-  @Headers({
-    "Accept: application/json",
-  })
-  void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId,  @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Remove product&#39;s image
    * Similar to <code>deleteProductImage</code> but it also returns the http response headers .
@@ -136,49 +71,6 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId);
-
-  @RequestLine("DELETE /products/{productId}/images/{imageId}")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId,  @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Remove product&#39;s image
-   * 
-   * @param productId The id of the product concerned by the request (required)
-   * @param imageId The id of the product image concerned by the request (required)
-   */
-  @RequestLine("DELETE")
-  @Headers({
-    "Accept: application/json",
-  })
-  void deleteProductImage(URI baseUri, Long productId, Long imageId);
-
-  @RequestLine("DELETE")
-  @Headers({
-    "Accept: application/json",
-  })
-  void deleteProductImage(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Remove product&#39;s image
-   * 
-   * @param productId The id of the product concerned by the request (required)
-   * @param imageId The id of the product image concerned by the request (required)
-   */
-  @RequestLine("DELETE")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> deleteProductImageWithHttpInfo(URI baseUri, Long productId, Long imageId);
-
-  @RequestLine("DELETE")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> deleteProductImageWithHttpInfo(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
 
 
 }

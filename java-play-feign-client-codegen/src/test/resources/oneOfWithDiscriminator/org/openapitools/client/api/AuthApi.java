@@ -10,9 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -32,14 +30,6 @@ public interface AuthApi extends ApiClient.Api {
   })
   void login(AnyAuthenticationCredential anyAuthenticationCredential);
 
-  @RequestLine("POST /token")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  void login(AnyAuthenticationCredential anyAuthenticationCredential,  @RequestHeader("Authorization") String authorization);
-
-
   /**
    * Create a new session
    * Similar to <code>login</code> but it also returns the http response headers .
@@ -52,52 +42,6 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential);
-
-  @RequestLine("POST /token")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential,  @RequestHeader("Authorization") String authorization);
-
-
-  /**
-   * Create a new session
-   * 
-   * @param anyAuthenticationCredential Credentials to use in order to create the session (required)
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  void login(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential);
-
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  void login(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential, @RequestHeader("Authorization") String authorization);
-
-  /**
-   * Create a new session
-   * 
-   * @param anyAuthenticationCredential Credentials to use in order to create the session (required)
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  ApiResponse<Void> loginWithHttpInfo(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential);
-
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  ApiResponse<Void> loginWithHttpInfo(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential, @RequestHeader("Authorization") String authorization);
 
 
 }
