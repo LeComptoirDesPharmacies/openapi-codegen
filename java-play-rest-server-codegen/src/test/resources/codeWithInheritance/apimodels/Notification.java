@@ -13,7 +13,7 @@ import javax.validation.constraints.*;
 /**
  * Notification
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Notification   {
   /**

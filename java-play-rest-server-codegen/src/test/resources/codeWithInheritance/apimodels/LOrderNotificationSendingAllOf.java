@@ -12,7 +12,7 @@ import javax.validation.constraints.*;
 /**
  * LOrderNotificationSendingAllOf
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrderNotificationSendingAllOf   {
   @JsonProperty("ad")

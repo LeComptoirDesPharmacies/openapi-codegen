@@ -39,7 +39,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import javax.validation.constraints.*;
 import com.typesafe.config.Config;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+
 @actions.ForwardHeader
 
 public class ManageRfiApiController extends Controller {
@@ -74,7 +74,7 @@ public class ManageRfiApiController extends Controller {
 
 
     
-    @fr.lcdp.deadbolt.java.actions.ApiKey(
+    @fr.lcdp.deadbolt.actions.ApiKey(
         keyLocation = "header",
         keyName = "x-recaptcha-token"
     )

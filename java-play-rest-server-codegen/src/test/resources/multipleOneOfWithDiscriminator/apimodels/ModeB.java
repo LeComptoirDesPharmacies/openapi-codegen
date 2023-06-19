@@ -16,7 +16,7 @@ import javax.validation.constraints.*;
 /**
  * ModeB
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   @JsonProperty("anyPropC")

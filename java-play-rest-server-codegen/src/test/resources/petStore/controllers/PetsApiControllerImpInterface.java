@@ -16,7 +16,7 @@ import javax.validation.constraints.*;
 public interface PetsApiControllerImpInterface {
     JavaResponse<Void> createPets(Http.Request request);
 
-    JavaResponse<List<Pet>> listPets(Http.Request request, Integer limit);
+    JavaResponse<> listPets(Http.Request request, Integer limit);
 
     JavaResponse<Pet> showPetById(Http.Request request, String petId);
 

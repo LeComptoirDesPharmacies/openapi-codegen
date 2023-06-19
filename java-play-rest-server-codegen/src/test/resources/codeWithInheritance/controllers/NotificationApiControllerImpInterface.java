@@ -13,6 +13,6 @@ import javax.validation.constraints.*;
 
 @SuppressWarnings("RedundantThrows")
 public interface NotificationApiControllerImpInterface {
-    JavaResponse<List<NotificationSending>> getNotifications(Http.Request request, String authorization,  @Min(1) @Max(10)Long number,  @Min(1) @Max(10)Long page);
+    JavaResponse<> getNotifications(Http.Request request, String authorization,  @Min(1) @Max(10)Long number,  @Min(1) @Max(10)Long page);
 
 }
