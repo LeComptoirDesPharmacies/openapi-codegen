@@ -10,7 +10,7 @@ import javax.validation.constraints.*;
 /**
  * Credential
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Credential   {
   @JsonProperty("login")

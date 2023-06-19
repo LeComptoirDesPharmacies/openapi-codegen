@@ -11,7 +11,7 @@ import javax.validation.constraints.*;
 /**
  * RefreshSessionCredentialAllOf
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class RefreshSessionCredentialAllOf   {
   @JsonProperty("refreshToken")

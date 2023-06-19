@@ -12,7 +12,7 @@ import javax.validation.constraints.*;
 /**
  * Session
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Session   {
   @JsonProperty("user")

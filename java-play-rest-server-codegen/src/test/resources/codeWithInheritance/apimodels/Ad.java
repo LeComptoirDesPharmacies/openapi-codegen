@@ -10,7 +10,7 @@ import javax.validation.constraints.*;
 /**
  * Ad
  */
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Ad   {
   @JsonProperty("reference")

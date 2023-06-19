@@ -40,7 +40,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import javax.validation.constraints.*;
 import com.typesafe.config.Config;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @actions.ForwardHeader
 
 public class NotificationApiController extends Controller {
@@ -107,7 +107,7 @@ public class NotificationApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-            JavaResponse<> obj = imp.getNotifications(request, authorization, number, page);
+            JavaResponse<List<NotificationSending>> obj = imp.getNotifications(request, authorization, number, page);
 
         if (configuration.getBoolean("useOutputBeanValidation")) {
 

@@ -41,7 +41,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import javax.validation.constraints.*;
 import com.typesafe.config.Config;
 
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @actions.ForwardHeader
 
 public class PetsApiController extends Controller {
@@ -116,7 +116,7 @@ public class PetsApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-            JavaResponse<> obj = imp.listPets(request, limit);
+            JavaResponse<List<Pet>> obj = imp.listPets(request, limit);
 
         if (configuration.getBoolean("useOutputBeanValidation")) {
 
