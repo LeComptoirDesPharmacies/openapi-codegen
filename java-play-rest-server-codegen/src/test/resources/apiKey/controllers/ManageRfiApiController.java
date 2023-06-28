@@ -74,7 +74,7 @@ public class ManageRfiApiController extends Controller {
 
 
     
-    @fr.lcdp.deadbolt.java.actions.ApiKey(
+    @fr.lcdp.deadbolt.actions.ApiKey(
         keyLocation = "header",
         keyName = "x-recaptcha-token"
     )

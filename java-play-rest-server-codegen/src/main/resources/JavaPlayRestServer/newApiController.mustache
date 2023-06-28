@@ -119,7 +119,7 @@ public class {{classname}}Controller extends Controller {
     {{/vendorExtensions.x-restrict}}
     {{/isBasicBearer}}
     {{#isApiKey}}
-    @fr.lcdp.deadbolt.java.actions.ApiKey(
+    @fr.lcdp.deadbolt.actions.ApiKey(
         {{#isKeyInHeader}}keyLocation = "header"{{/isKeyInHeader}}{{#isKeyInQuery}}keyLocation = "query"{{/isKeyInQuery}}{{#isKeyInCookie}}keyLocation = "cookie"{{/isKeyInCookie}},
         keyName = "{{keyParamName}}"
     )

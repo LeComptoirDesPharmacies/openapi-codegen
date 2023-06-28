@@ -79,20 +79,20 @@ pipelines:
               # build and deploy PyPi python-openapi-generator-cli
               - cd python-openapi-generator-cli
               - python3 setup.py sdist bdist_wheel
-              - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
         - step:
             name: Build & Deploy the Python Rest Client And Server Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-client-codegen
               - cd python-rest-client-codegen
               - python3 setup.py sdist bdist_wheel
-              - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiCodegenVersion": $version }' > ../versions/pypi.json
               # build and deploy PyPi python-rest-server-codegen
               - cd ../python-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
-              - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-release-local dist/*
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
             artifacts:
               - versions/*
         - step:
@@ -154,20 +154,20 @@ pipelines:
               # build and deploy PyPi python-rest-client-codegen
               - cd python-openapi-generator-cli
               - python3 setup.py sdist bdist_wheel
-              - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
         - step:
             name: Build & Deploy the Python Rest Client And Server Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-client-codegen
               - cd python-rest-client-codegen
               - python3 setup.py sdist bdist_wheel
-              - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiCodegenVersion": $version }' > ../versions/pypi.json
               # build and deploy PyPi python-rest-server-codegen
               - cd ../python-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
-              - python3 -m twine upload --repository-url https://lcdp.jfrog.io/artifactory/api/pypi/lcdp-pypi-dev-local dist/*
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
             artifacts:
               - versions/*
         - step:
