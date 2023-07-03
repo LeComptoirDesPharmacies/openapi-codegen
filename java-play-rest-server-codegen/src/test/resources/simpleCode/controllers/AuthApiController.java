@@ -111,7 +111,7 @@ public class AuthApiController extends Controller {
     public Result logout(Http.Request request, Long sessionId) throws IOException {
         String authorization = null;
         try {
-            String valueauthorization = request.header("authorization").get();
+            String valueauthorization = request.header("authorization").orElse(null);
             if (valueauthorization != null) {
                 authorization = valueauthorization;
             } else {
