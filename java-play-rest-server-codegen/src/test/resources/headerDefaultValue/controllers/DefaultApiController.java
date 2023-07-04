@@ -42,19 +42,19 @@ import com.typesafe.config.Config;
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @actions.ForwardHeader
 
-public class AuthApiController extends Controller {
+public class DefaultApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
     static int defaultChunkSize = 1024 * 8;
 
-    private final AuthApiControllerImpInterface imp;
+    private final DefaultApiControllerImpInterface imp;
     private final ObjectMapper mapper;
     private final Config configuration;
 
-    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(AuthApiController.class);
+    static final org.slf4j.Logger LOG = LoggerFactory.getLogger(DefaultApiController.class);
 
     @Inject
-    private AuthApiController(Config configuration, AuthApiControllerImp imp) {
+    private DefaultApiController(Config configuration, DefaultApiControllerImp imp) {
         this.imp = imp;
         mapper = createObjectMapper();
         this.configuration = configuration;
@@ -76,14 +76,14 @@ public class AuthApiController extends Controller {
     
     @BodyParser.Of(CustomBodyParser.class)
     public Result getRoute(Http.Request request) throws IOException {
-        Boolean xWithSync = null;
+        Boolean xNotRequiredWithDefault = null;
         Boolean xRequiredWithoutDefault = null;
         try {
-            String valuexWithSync = request.header("X-With-Sync").orElse(null);
-            if (valuexWithSync != null) {
-                xWithSync = OpenAPIUtils.stringToBool(valuexWithSync);
+            String valuexNotRequiredWithDefault = request.header("X-Not-Required-With-Default").orElse(null);
+            if (valuexNotRequiredWithDefault != null) {
+                xNotRequiredWithDefault = OpenAPIUtils.stringToBool(valuexNotRequiredWithDefault);
             } else {
-                xWithSync = false;
+                xNotRequiredWithDefault = false;
             }
             String valuexRequiredWithoutDefault = request.header("X-Required-Without-Default").orElse(null);
             if (valuexRequiredWithoutDefault != null) {
@@ -99,7 +99,7 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-            JavaResponse<String> obj = imp.getRoute(request, xRequiredWithoutDefault, xWithSync);
+            JavaResponse<String> obj = imp.getRoute(request, xRequiredWithoutDefault, xNotRequiredWithDefault);
             return this.buildResult(obj);
         }
         catch (RestException restException) {

@@ -4,8 +4,8 @@
 
 
 
-#Functions for Auth API
-GET     /v1/route                     controllers.AuthApiController.getRoute(request: Request)
+#Functions for Default API
+GET     /route                     controllers.DefaultApiController.getRoute(request: Request)
 
 # Map static resources from the /public folder to the /assets URL path
 GET           /assets/*file                                  controllers.Assets.public(path="", file: Asset)

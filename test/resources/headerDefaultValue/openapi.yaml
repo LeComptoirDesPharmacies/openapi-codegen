@@ -1,24 +1,10 @@
 openapi: "3.0.0"
-servers:
-  - url: 'https://lecomptoirdespharmacies.fr/v1'
 info:
-  description: "This is the REST API of LCDP products"
-  version: "1.0.0"
-  title: "LCDP REST API"
-  termsOfService: "https://www.lecomptoirdespharmacies.fr/mentions-legales"
-  contact:
-    email: "contact@lecomptoirdespharmacies.fr"
-  license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
-tags:
-- name: "auth"
-  description: "Authentication/Authorization of users"
+  title: "API"
+  version: "1.0"
 paths:
   /route:
     get:
-      tags:
-      - "auth"
       summary: "Get route"
       description: ""
       operationId: "getRoute"
@@ -26,16 +12,14 @@ paths:
         - bearerAuth: []
       parameters:
         - in: 'header'
-          name: X-With-Sync
+          name: X-Not-Required-With-Default
           required: false
-          description: If true, will sync the product against catalogs
           schema:
             type: boolean
             default: false
         - in: 'header'
           name: X-Required-Without-Default
           required: true
-          description: If true, will sync the product against catalogs
           schema:
             type: boolean
       responses:

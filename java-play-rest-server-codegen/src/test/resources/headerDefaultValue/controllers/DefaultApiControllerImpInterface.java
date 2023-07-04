@@ -11,7 +11,7 @@ import openapitools.JavaResponse;
 import javax.validation.constraints.*;
 
 @SuppressWarnings("RedundantThrows")
-public interface AuthApiControllerImpInterface {
-    JavaResponse<String> getRoute(Http.Request request, Boolean xRequiredWithoutDefault, Boolean xWithSync);
+public interface DefaultApiControllerImpInterface {
+    JavaResponse<String> getRoute(Http.Request request, Boolean xRequiredWithoutDefault, Boolean xNotRequiredWithDefault);
 
 }
