@@ -88,6 +88,7 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
 
     this.supportingFiles.add(new SupportingFile("jpfcc/VersionRequestInterceptor.mustache", invokerFolder, "VersionRequestInterceptor.java"));
     this.supportingFiles.add(new SupportingFile("jpfcc/ApiClientFactory.mustache", invokerFolder, "ApiClientFactory.java"));
+    this.supportingFiles.add(new SupportingFile("jpfcc/ApiClientConfiguration.mustache", invokerFolder, "ApiClientConfiguration.java"));
 
     // Change api.mustache file
     this.apiTemplateFiles.remove("api.mustache");
@@ -101,46 +102,4 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
       return supportingFile.getTemplateFile().equals(templateName);
     });
   }
-
-  /** ALL CODE AFTER THIS LINE SHOULD BE REMOVED WHEN THIS ISSUE IS FIXED : https://github.com/OpenAPITools/openapi-generator/issues/5852 **/
-  /*public static <T> Predicate<T> distinctByKey(
-    Function<? super T, ?> keyExtractor) {
-
-    Map<Object, Boolean> seen = new ConcurrentHashMap<>();
-    return t -> seen.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
-  }
-
-  @Override
-  public Map<String, Object> postProcessAllModels(Map<String, Object> objs) {
-    objs = super.postProcessAllModels(objs);
-
-    if (this.useOneOfInterfaces) {
-      for (Map.Entry modelsEntry : objs.entrySet()) {
-        Map<String, Object> modelsAttrs = (Map<String, Object>) modelsEntry.getValue();
-        List<Object> models = (List<Object>) modelsAttrs.get("models");
-        for (Object _mo : models) {
-          Map<String, Object> mo = (Map<String, Object>) _mo;
-          CodegenModel cm = (CodegenModel) mo.get("model");
-          if (cm.getVendorExtensions().containsKey("implements"))
-          {
-            if (cm.vars.size() > 0) {
-              // Filter duplicate
-              cm.vars = cm.vars.stream()
-                      .filter(distinctByKey(codegenProperty -> codegenProperty.baseName))
-                      .collect(Collectors.toList());
-
-              // Re-compute hasMore flag
-              CodegenProperty last = cm.vars.remove(cm.vars.size() - 1);
-              last.hasMore = false;
-              cm.vars.stream().map(codegenProperty -> codegenProperty.hasMore=true);
-              cm.vars.add(last);
-              cm.hasVars = true;
-            }
-          }
-        }
-      }
-    }
-
-    return objs;
-  }*/
 }

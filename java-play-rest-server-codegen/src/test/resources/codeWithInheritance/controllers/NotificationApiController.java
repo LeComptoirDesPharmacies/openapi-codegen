@@ -93,7 +93,7 @@ public class NotificationApiController extends Controller {
             } else {
                 page = null;
             }
-            String valueauthorization = request.header("authorization").get();
+            String valueauthorization = request.header("authorization").orElse(null);
             if (valueauthorization != null) {
                 authorization = valueauthorization;
             } else {
