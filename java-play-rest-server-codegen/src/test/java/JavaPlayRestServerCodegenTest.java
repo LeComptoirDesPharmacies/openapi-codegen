@@ -36,7 +36,8 @@ public class JavaPlayRestServerCodegenTest {
                 {"test/resources/pathShadowing", "openapi"},
                 {"test/resources/xRestrict", "openapi"},
                 {"test/resources/arrayParamWithDefault", "openapi"},
-                {"test/resources/headerDefaultValue", "openapi"}
+                {"test/resources/headerDefaultValue", "openapi"},
+                {"test/resources/noSchemaReuse", "openapi"}
         });
     }
 
