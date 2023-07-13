@@ -22,7 +22,7 @@ public class JavaPlayRestServerCodegenTest {
 
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
-        return Arrays.asList(new Object[][] {
+        return Arrays.asList(new Object[][]{
                 {"test/resources/apiKey", "openapi"},
                 {"test/resources/oneOfWithDiscriminator", "openapi"},
                 {"test/resources/codeWithInheritance", "openapi"},
@@ -36,6 +36,8 @@ public class JavaPlayRestServerCodegenTest {
                 {"test/resources/pathShadowing", "openapi"},
                 {"test/resources/xRestrict", "openapi"},
                 {"test/resources/arrayParamWithDefault", "openapi"},
+                {"test/resources/headerDefaultValue", "openapi"},
+                {"test/resources/noSchemaReuse", "openapi"}
         });
     }
 

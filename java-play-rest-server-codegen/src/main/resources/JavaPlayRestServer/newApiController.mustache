@@ -301,7 +301,7 @@ public class {{classname}}Controller extends Controller {
             {{/defaultValue}}
             {{/collectionFormat}}
             {{^collectionFormat}}
-            String value{{paramName}} = request.header("{{baseName}}").get();
+            String value{{paramName}} = request.header("{{baseName}}").orElse(null);
             if (value{{paramName}} != null) {
                 {{paramName}} = {{>conversionBegin}}value{{paramName}}{{>conversionEnd}};
             } else {

@@ -1,6 +1,7 @@
 .openapi-generator-ignore
 README.md
 org/openapitools/client/ApiClient.java
+org/openapitools/client/ApiClientConfiguration.java
 org/openapitools/client/ApiClientFactory.java
 org/openapitools/client/ApiResponseDecoder.java
 org/openapitools/client/EncodingUtils.java
