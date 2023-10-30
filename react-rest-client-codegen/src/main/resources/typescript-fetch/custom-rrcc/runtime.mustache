@@ -168,7 +168,7 @@ export class Configuration {
         return undefined;
     }
 
-    get accessToken(): ((name: string, scopes?: string[]) => string) | undefined {
+    get accessToken(): ((name: string, scopes?: string[]) => Promise<string>) | undefined {
         const accessToken = this.configuration.accessToken;
         if (accessToken) {
             return typeof accessToken === 'function' ? accessToken : () => Promise.resolve(accessToken);
