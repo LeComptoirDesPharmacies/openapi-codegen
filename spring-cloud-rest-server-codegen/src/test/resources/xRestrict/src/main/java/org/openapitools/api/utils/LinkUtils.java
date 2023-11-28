@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.MultiValueMap;
 import org.springframework.util.StringValueResolver;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import javax.servlet.http.HttpServletRequest;
@@ -35,7 +34,7 @@ public class LinkUtils implements EmbeddedValueResolverAware {
         this.resolver = resolver;
     }
 
-    public String buildLink(NativeWebRequest request, Class api, String operationId, MultiValueMap<String, String> queryParams, String... variables)
+    public String buildLink(HttpServletRequest request, Class api, String operationId, MultiValueMap<String, String> queryParams, String... variables)
     {
         String urlPrefix = resolver.resolveStringValue(AnnotationUtils.findAnnotation(api, RequestMapping.class).value()[0]);
         String urlTemplate = "";
