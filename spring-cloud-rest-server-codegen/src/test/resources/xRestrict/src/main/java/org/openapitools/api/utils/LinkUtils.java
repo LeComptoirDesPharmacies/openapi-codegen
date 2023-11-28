@@ -54,11 +54,10 @@ public class LinkUtils implements EmbeddedValueResolverAware {
         String scheme = "http";
         String port = null;
         if (Objects.nonNull(request)) {
-            HttpServletRequest servletRequest = request.getNativeRequest(HttpServletRequest.class); // Retrieve the original request
             // Note: the header can contains multiple values if we get through multiple proxy, only take the first one (See : https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/x-forwarded-headers.html#x-forwarded-for)
-            hostname = Optional.ofNullable(servletRequest.getHeader("X-Forwarded-Host")).map(elt -> elt.split(",")[0]).orElse(servletRequest.getServerName());
-            scheme = Optional.ofNullable(servletRequest.getHeader("X-Forwarded-Proto")).map(elt -> elt.split(",")[0]).orElse(servletRequest.getScheme());
-            port = Optional.ofNullable(servletRequest.getHeader("X-Forwarded-Port")).map(elt -> elt.split(",")[0]).orElse(Integer.toString(servletRequest.getServerPort()));
+            hostname = Optional.ofNullable(request.getHeader("X-Forwarded-Host")).map(elt -> elt.split(",")[0]).orElse(request.getServerName());
+            scheme = Optional.ofNullable(request.getHeader("X-Forwarded-Proto")).map(elt -> elt.split(",")[0]).orElse(request.getScheme());
+            port = Optional.ofNullable(request.getHeader("X-Forwarded-Port")).map(elt -> elt.split(",")[0]).orElse(Integer.toString(request.getServerPort()));
 
             String[] hostAndPort = hostname.split(":", 2);
             if (hostAndPort.length == 2)
