@@ -159,12 +159,12 @@ public class {{classname}}Controller extends Controller {
                 if (configuration.getBoolean("useInputBeanValidation")) {
                     {{#isContainer}}
                     {{#isArray}}
-                    for ({{{dataType}}} curItem : {{paramName}}) {
+                    for ({{{items.baseType}}} curItem : {{paramName}}) {
                         OpenAPIUtils.validate(curItem);
                     }
                     {{/isArray}}
                     {{#isMap}}
-                    for (Map.Entry<String, {{{dataType}}}> entry : {{paramName}}.entrySet()) {
+                    for (Map.Entry<String, {{{items.baseType}}}> entry : {{paramName}}.entrySet()) {
                         OpenAPIUtils.validate(entry.getValue());
                     }
                     {{/isMap}}
