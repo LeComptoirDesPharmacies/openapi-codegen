@@ -1,5 +1,4 @@
 import subprocess
-import re
 import glob
 import shutil
 import os
@@ -30,7 +29,7 @@ setup(
     'connexion==2.12.0',
     'python_dateutil >= 2.6.0',
     'Flask == 2.1.2',
-    'pyjwt==1.4.2',
+    'pyjwt==2.8.0',
   ],
   setup_requires=['setuptools-git-versioning==1.4.0'],
   packages=[TOP_LEVEL_PACKAGE_NAME],
