@@ -1,6 +1,6 @@
 package openapitools;
 
-import akka.util.ByteString;
+import org.apache.pekko.util.ByteString;
 import com.google.inject.Inject;
 import play.api.http.HttpConfiguration;
 import play.api.mvc.PlayBodyParsers;
