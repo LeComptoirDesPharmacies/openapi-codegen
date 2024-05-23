@@ -1,48 +1,42 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import org.openapitools.model.Mode;
-import org.openapitools.model.ModeAAllOf;
-import org.openapitools.model.AnyMode;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * ModeA
  */
 
-public class ModeA extends Mode implements AnyMode  {
-  @JsonProperty("anyPropA")
-  private String anyPropA;
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+public class ModeA implements AnyMode {
 
-  @JsonProperty("distributionType")
   private String distributionType;
 
-  public ModeA anyPropA(String anyPropA) {
-    this.anyPropA = anyPropA;
-    return this;
+  private String anyPropA;
+
+  public ModeA() {
+    super();
   }
 
   /**
-   * Get anyPropA
-   * @return anyPropA
-  */
-  @ApiModelProperty(required = true, value = "")
-  @NotNull
-
-
-  public String getAnyPropA() {
-    return anyPropA;
-  }
-
-  public void setAnyPropA(String anyPropA) {
+   * Constructor with only required parameters
+   */
+  public ModeA(String distributionType, String anyPropA) {
+    this.distributionType = distributionType;
     this.anyPropA = anyPropA;
   }
 
@@ -55,10 +49,9 @@ public class ModeA extends Mode implements AnyMode  {
    * Type of distribution
    * @return distributionType
   */
-  @ApiModelProperty(required = true, value = "Type of distribution")
-  @NotNull
-
-@Pattern(regexp="^(A|B|C)$") 
+  @NotNull @Pattern(regexp = "^(A|B|C)$") 
+  @Schema(name = "distributionType", description = "Type of distribution", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("distributionType")
   public String getDistributionType() {
     return distributionType;
   }
@@ -67,9 +60,28 @@ public class ModeA extends Mode implements AnyMode  {
     this.distributionType = distributionType;
   }
 
+  public ModeA anyPropA(String anyPropA) {
+    this.anyPropA = anyPropA;
+    return this;
+  }
+
+  /**
+   * Get anyPropA
+   * @return anyPropA
+  */
+  @NotNull 
+  @Schema(name = "anyPropA", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("anyPropA")
+  public String getAnyPropA() {
+    return anyPropA;
+  }
+
+  public void setAnyPropA(String anyPropA) {
+    this.anyPropA = anyPropA;
+  }
 
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -77,23 +89,21 @@ public class ModeA extends Mode implements AnyMode  {
       return false;
     }
     ModeA modeA = (ModeA) o;
-    return Objects.equals(this.anyPropA, modeA.anyPropA) &&
-        Objects.equals(this.distributionType, modeA.distributionType) &&
-        super.equals(o);
+    return Objects.equals(this.distributionType, modeA.distributionType) &&
+        Objects.equals(this.anyPropA, modeA.anyPropA);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(anyPropA, distributionType, super.hashCode());
+    return Objects.hash(distributionType, anyPropA);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ModeA {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
-    sb.append("    anyPropA: ").append(toIndentedString(anyPropA)).append("\n");
     sb.append("    distributionType: ").append(toIndentedString(distributionType)).append("\n");
+    sb.append("    anyPropA: ").append(toIndentedString(anyPropA)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -102,10 +112,11 @@ public class ModeA extends Mode implements AnyMode  {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
     return o.toString().replace("\n", "\n    ");
   }
 }
+

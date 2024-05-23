@@ -1,56 +1,44 @@
-import org.junit.Assert;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.apache.commons.lang3.tuple.Pair;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.openapitools.codegen.ClientOptInput;
 import org.openapitools.codegen.DefaultGenerator;
-import org.openapitools.codegen.MockDefaultGenerator;
-import org.junit.Test;
 import org.openapitools.codegen.config.CodegenConfigurator;
-import org.apache.commons.io.DirectoryWalker;
 
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Stream;
 
-@RunWith(Parameterized.class)
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 public class SpringCloudFeignClientCodegenTest {
-    @Parameterized.Parameters(name = "{index} : {0}")
-    public static Collection<Object[]> data() {
-        return Arrays.asList(new Object[][] {
-                {"test/resources/petStore", "petstore"},
-                {"test/resources/codeWithInheritance", "openapi"},
-                {"test/resources/enumPathParam", "openapi"},
-                {"test/resources/simpleCode", "openapi"},
-                {"test/resources/apiKey", "openapi"},
-                {"test/resources/arrayOfReferencedEnum", "openapi"},
-                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
-                {"test/resources/nullableRef", "openapi"},
-                {"test/resources/oneOfWithDiscriminator", "openapi"},
-                {"test/resources/orderedTags", "openapi"},
-                {"test/resources/xRestrict", "openapi"},
-                {"test/resources/productApi", "product"},
-        });
+
+    public static Stream<Pair<String, String>> data() {
+        return Stream.of(
+                Pair.of("test/resources/petStore", "petstore"),
+                Pair.of("test/resources/codeWithInheritance", "openapi"),
+                Pair.of("test/resources/enumPathParam", "openapi"),
+                Pair.of("test/resources/simpleCode", "openapi"),
+                Pair.of("test/resources/apiKey", "openapi"),
+                Pair.of("test/resources/arrayOfReferencedEnum", "openapi"),
+                Pair.of("test/resources/multipleOneOfWithDiscriminator", "openapi"),
+                Pair.of("test/resources/nullableRef", "openapi"),
+                Pair.of("test/resources/oneOfWithDiscriminator", "openapi"),
+                Pair.of("test/resources/orderedTags", "openapi"),
+                Pair.of("test/resources/xRestrict", "openapi"),
+                Pair.of("test/resources/productApi", "product")
+        );
     }
 
-    private final String filePath;
-    private final String yamlName;
-
-    public SpringCloudFeignClientCodegenTest(String filePath, String yamlName) {
-        this.filePath = filePath;
-        this.yamlName = yamlName;
-    }
-
-    @Test
-    public void generateCodegen() throws IOException
-    {
+    @ParameterizedTest
+    @MethodSource("data")
+    public void generateCodegen(Pair<String, String> pair) throws IOException {
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
 
@@ -60,21 +48,27 @@ public class SpringCloudFeignClientCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
+//        System.out.println(FileSystems.getDefault().getPath(".")
+//                .toAbsolutePath().getParent() + "/src/" + pair.getLeft());
+
+
+//        Files.createDirectories(expectedContent);
+
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("spring-cloud-feign-client")
                 .setAdditionalProperties(properties)
-                .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
+                .setInputSpec(inputPath + "/" + pair.getLeft() + "/" + pair.getRight() + ".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
-        MockDefaultGenerator generator = new MockDefaultGenerator();
+//                .setOutputDir(FileSystems.getDefault().getPath(".")
+//                        .toAbsolutePath().getParent() + "/src/" + pair.getLeft());
+
+        DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.opts(clientOptInput).generate();
 
-        GeneratorUtils.writeGeneratedFiles(generator);
-
-        Path expectedContent = Paths.get("src/"+this.filePath);
-        Files.createDirectories(expectedContent);
-        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
+        Path expectedContent = Paths.get("src/" + pair.getLeft());
+        assertTrue(DirectoryUtils.isEqual(expectedContent, outputPath, true), "Generated code and expected one are not similar. Look : " + outputPath + " and " + expectedContent);
     }
 }

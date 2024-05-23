@@ -1,0 +1,15 @@
+.openapi-generator-ignore
+src/main/java/org/openapitools/api/NotificationApi.java
+src/main/java/org/openapitools/api/NotificationApiClient.java
+src/main/java/org/openapitools/api/NotificationApiWithUri.java
+src/main/java/org/openapitools/api/NotificationApiWithUriClient.java
+src/main/java/org/openapitools/configuration/ApiKeyRequestInterceptor.java
+src/main/java/org/openapitools/configuration/AuthorizationToken.java
+src/main/java/org/openapitools/configuration/ClientConfiguration.java
+src/main/java/org/openapitools/configuration/DynamicApiKeyRequestInterceptor.java
+src/main/java/org/openapitools/model/Ad.java
+src/main/java/org/openapitools/model/AdNotificationSending.java
+src/main/java/org/openapitools/model/LOrder.java
+src/main/java/org/openapitools/model/LOrderNotificationSending.java
+src/main/java/org/openapitools/model/Notification.java
+src/main/java/org/openapitools/model/NotificationSending.java

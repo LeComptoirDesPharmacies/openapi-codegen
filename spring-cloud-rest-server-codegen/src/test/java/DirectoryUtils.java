@@ -71,8 +71,8 @@ public class DirectoryUtils {
             File compareFile = compareDirectory.toFile();
 
             // check, if there is the same number of files/subdirectories
-            File[] directoryFiles = directoryFile.listFiles();
-            File[] compareFiles = compareFile.listFiles();
+            File[] directoryFiles = directoryFile.listFiles(FilenameFilter -> !FilenameFilter.getName().equals(".DS_Store"));
+            File[] compareFiles = compareFile.listFiles(FilenameFilter -> !FilenameFilter.getName().equals(".DS_Store"));
 
             if (directoryFiles != null && compareFiles != null) {
                 //LOGGER.info("directoryFiles: " + directoryFiles.length + " vs compareFiles: " + compareFiles.length);
@@ -107,7 +107,7 @@ public class DirectoryUtils {
             throws IOException {
 
         // LOGGER.info("compareDirectoryContents: " + directory);
-        try (DirectoryStream<Path> directoryStream = Files.newDirectoryStream(directory)) {
+        try (DirectoryStream<Path> directoryStream = Files.newDirectoryStream(directory, entry -> !entry.getFileName().toString().equals(".DS_Store"))) {
 
             for (Path directoryFilePath : directoryStream) {
                 // LOGGER.info("processing " + directoryFilePath);

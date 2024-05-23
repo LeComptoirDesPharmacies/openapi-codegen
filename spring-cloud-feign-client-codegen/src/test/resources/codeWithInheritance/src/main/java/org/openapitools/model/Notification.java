@@ -1,23 +1,31 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.openapitools.model.NotificationSending;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * Notification
  */
 
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
 public class Notification {
+
   /**
    * Notification type
    */
@@ -125,21 +133,16 @@ public class Notification {
     }
   }
 
-  @JsonProperty("name")
   private NameEnum name;
 
-  @JsonProperty("readableName")
   private String readableName;
 
-  @JsonProperty("subject")
   private String subject;
 
-  @JsonProperty("content")
   private String content;
 
-  @JsonProperty("notificationSendings")
   @Valid
-  private List<NotificationSending> notificationSendings = null;
+  private List<@Valid NotificationSending> notificationSendings = new ArrayList<>();
 
   public Notification name(NameEnum name) {
     this.name = name;
@@ -150,9 +153,9 @@ public class Notification {
    * Notification type
    * @return name
   */
-  @ApiModelProperty(value = "Notification type")
-
-
+  
+  @Schema(name = "name", description = "Notification type", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("name")
   public NameEnum getName() {
     return name;
   }
@@ -170,9 +173,9 @@ public class Notification {
    * Human readable name
    * @return readableName
   */
-  @ApiModelProperty(value = "Human readable name")
-
-
+  
+  @Schema(name = "readableName", description = "Human readable name", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("readableName")
   public String getReadableName() {
     return readableName;
   }
@@ -187,12 +190,12 @@ public class Notification {
   }
 
   /**
-   * Get subject
+   * 
    * @return subject
   */
-  @ApiModelProperty(value = "")
-
-
+  
+  @Schema(name = "subject", description = "", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("subject")
   public String getSubject() {
     return subject;
   }
@@ -207,12 +210,12 @@ public class Notification {
   }
 
   /**
-   * Get content
+   * 
    * @return content
   */
-  @ApiModelProperty(value = "")
-
-
+  
+  @Schema(name = "content", description = "", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("content")
   public String getContent() {
     return content;
   }
@@ -221,7 +224,7 @@ public class Notification {
     this.content = content;
   }
 
-  public Notification notificationSendings(List<NotificationSending> notificationSendings) {
+  public Notification notificationSendings(List<@Valid NotificationSending> notificationSendings) {
     this.notificationSendings = notificationSendings;
     return this;
   }
@@ -238,21 +241,19 @@ public class Notification {
    * Get notificationSendings
    * @return notificationSendings
   */
-  @ApiModelProperty(value = "")
-
-  @Valid
-
-  public List<NotificationSending> getNotificationSendings() {
+  @Valid 
+  @Schema(name = "notificationSendings", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("notificationSendings")
+  public List<@Valid NotificationSending> getNotificationSendings() {
     return notificationSendings;
   }
 
-  public void setNotificationSendings(List<NotificationSending> notificationSendings) {
+  public void setNotificationSendings(List<@Valid NotificationSending> notificationSendings) {
     this.notificationSendings = notificationSendings;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -276,7 +277,6 @@ public class Notification {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Notification {\n");
-    
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    readableName: ").append(toIndentedString(readableName)).append("\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
@@ -290,10 +290,11 @@ public class Notification {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
     return o.toString().replace("\n", "\n    ");
   }
 }
+

@@ -59,21 +59,11 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
   public void processOpts() {
     super.processOpts();
 
-    supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.templateFile.equals("pom.mustache");
-    });
-    supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.templateFile.equals("README.mustache");
-    });
-
-    // Replace default api.mustache with custom one
-    this.apiTemplateFiles.remove("api.mustache");
-    this.apiTemplateFiles.put("custom-scrsc/api.mustache", ".java");
+    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("pom.mustache"));
+    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("README.mustache"));
 
     // Remove apiUtil
-    supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.templateFile.equals("apiUtil.mustache");
-    });
+    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("apiUtil.mustache"));
 
     // JWT Config
     this.supportingFiles.add(new SupportingFile("custom-scrsc/security/actuatorSecurityConfig.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "config").replace(".", File.separator), "ActuatorSecurityConfig.java"));
