@@ -1,0 +1,94 @@
+package org.openapitools.model;
+
+import java.net.URI;
+import java.util.Objects;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
+import javax.validation.Valid;
+import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
+
+/**
+ * AuthenticationCredential
+ */
+
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+public class AuthenticationCredential {
+
+  private String grantType;
+
+  public AuthenticationCredential() {
+    super();
+  }
+
+  /**
+   * Constructor with only required parameters
+   */
+  public AuthenticationCredential(String grantType) {
+    this.grantType = grantType;
+  }
+
+  public AuthenticationCredential grantType(String grantType) {
+    this.grantType = grantType;
+    return this;
+  }
+
+  /**
+   * Action allowed by the request
+   * @return grantType
+  */
+  @NotNull @Pattern(regexp = "^(password|refresh_token)$") 
+  @Schema(name = "grantType", description = "Action allowed by the request", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("grantType")
+  public String getGrantType() {
+    return grantType;
+  }
+
+  public void setGrantType(String grantType) {
+    this.grantType = grantType;
+  }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    AuthenticationCredential authenticationCredential = (AuthenticationCredential) o;
+    return Objects.equals(this.grantType, authenticationCredential.grantType);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(grantType);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class AuthenticationCredential {\n");
+    sb.append("    grantType: ").append(toIndentedString(grantType)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
+}
+

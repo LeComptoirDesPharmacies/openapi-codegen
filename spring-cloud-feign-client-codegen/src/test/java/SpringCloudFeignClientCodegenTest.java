@@ -48,12 +48,6 @@ public class SpringCloudFeignClientCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
-//        System.out.println(FileSystems.getDefault().getPath(".")
-//                .toAbsolutePath().getParent() + "/src/" + pair.getLeft());
-
-
-//        Files.createDirectories(expectedContent);
-
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
@@ -61,8 +55,6 @@ public class SpringCloudFeignClientCodegenTest {
                 .setAdditionalProperties(properties)
                 .setInputSpec(inputPath + "/" + pair.getLeft() + "/" + pair.getRight() + ".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
-//                .setOutputDir(FileSystems.getDefault().getPath(".")
-//                        .toAbsolutePath().getParent() + "/src/" + pair.getLeft());
 
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
