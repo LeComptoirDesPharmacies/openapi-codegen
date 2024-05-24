@@ -16,11 +16,12 @@ public class SessionApiWebSecurityConfigurer implements ServiceWebSecurityConfig
         http
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                        .requestMatchers(HttpMethod.POST, "/v1/session")
+                    .requestMatchers(HttpMethod.POST, "/v1/session")
                     .hasAnyRole(
                         "ADMINISTRATOR"
                         )
                     
+                    .requestMatchers(HttpMethod.DELETE, "/v1/session/{sessionId}")
                         .permitAll()
                 )
             ;

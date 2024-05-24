@@ -18,8 +18,8 @@ public class {{classname}}WebSecurityConfigurer implements ServiceWebSecurityCon
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
                 {{#operation}}
+                    .requestMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}")
                     {{#vendorExtensions.x-restrict}}
-                        .requestMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}")
                     {{#vendorExtensions.x-restrict.roles}}{{#-first}}.hasAnyRole({{/-first}}
                         "{{.}}"{{^-last}}, {{/-last}}{{#-last}}
                         ){{/-last}}{{/vendorExtensions.x-restrict.roles}}

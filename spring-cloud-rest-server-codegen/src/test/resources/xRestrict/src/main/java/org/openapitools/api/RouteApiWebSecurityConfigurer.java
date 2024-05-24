@@ -16,19 +16,19 @@ public class RouteApiWebSecurityConfigurer implements ServiceWebSecurityConfigur
         http
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                        .requestMatchers(HttpMethod.DELETE, "/v1/route")
+                    .requestMatchers(HttpMethod.DELETE, "/v1/route")
                     
                     .hasAnyAuthority(
                         "PUB_READ", 
                         "PUB_WRITE"
                         )
-                        .requestMatchers(HttpMethod.GET, "/v1/route")
+                    .requestMatchers(HttpMethod.GET, "/v1/route")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER"
                         )
                     
-                        .requestMatchers(HttpMethod.POST, "/v1/route")
+                    .requestMatchers(HttpMethod.POST, "/v1/route")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER"
