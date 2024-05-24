@@ -6,17 +6,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
-import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
 
 import java.util.List;
 
 @Configuration
+@EnableWebSecurity
 @Order(2)
-public class ServicesSecurityConfig extends WebSecurityConfigurerAdapter {
+public class ServicesSecurityConfig {
 
     @Autowired
     JwtTokenProvider jwtTokenProvider;
@@ -24,19 +25,18 @@ public class ServicesSecurityConfig extends WebSecurityConfigurerAdapter {
     @Autowired(required = false)
     List<ServiceWebSecurityConfigurer> serviceWebSecurityConfigurers;
 
-    @Override
-    protected void configure(HttpSecurity http) throws Exception {
-        http
-            .httpBasic().disable()
-            .csrf().disable()
-            .sessionManagement()
-            .sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http.httpBasic(AbstractHttpConfigurer::disable)
+            .csrf(AbstractHttpConfigurer::disable)
+            .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults());
 
         for(ServiceWebSecurityConfigurer configurer : serviceWebSecurityConfigurers)
         {
-          configurer.configure(http);
+        configurer.configure(http);
         }
 
-        http.apply(new JwtSecurityConfigurer(jwtTokenProvider));
+        return http.build();
     }
 }

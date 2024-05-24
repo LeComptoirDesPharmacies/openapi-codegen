@@ -6,6 +6,8 @@ import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import static org.openapitools.codegen.config.CodegenConfigurator.LOGGER;
+
 /**
  * General directory manipulation utilities.
  * <p>
@@ -64,8 +66,8 @@ public class DirectoryUtils {
                                                           boolean checkFileContent) throws IOException {
 
         if (directory != null && compareDirectory != null) {
-            // LOGGER.info("checking directory " + directory);
-            // LOGGER.info("checking compareDirectory " + compareDirectory);
+             LOGGER.info("checking directory " + directory);
+             LOGGER.info("checking compareDirectory " + compareDirectory);
 
             File directoryFile = directory.toFile();
             File compareFile = compareDirectory.toFile();
@@ -75,12 +77,12 @@ public class DirectoryUtils {
             File[] compareFiles = compareFile.listFiles(FilenameFilter -> !FilenameFilter.getName().equals(".DS_Store"));
 
             if (directoryFiles != null && compareFiles != null) {
-                //LOGGER.info("directoryFiles: " + directoryFiles.length + " vs compareFiles: " + compareFiles.length);
+                LOGGER.info("directoryFiles: " + directoryFiles.length + " vs compareFiles: " + compareFiles.length);
                 if (directoryFiles.length == compareFiles.length) {
                     return compareDirectoryContents(directory, compareDirectory, checkFileContent);
 
                 } else {
-                    //LOGGER.info("number of files in directory are different " + directoryFiles.length + " vs compareDirectory: " + compareFiles.length);
+                    LOGGER.info("number of files in directory are different " + directoryFiles.length + " vs compareDirectory: " + compareFiles.length);
                     return false;
                 }
             } else {
@@ -106,11 +108,11 @@ public class DirectoryUtils {
     private static boolean compareDirectoryContents(Path directory, Path compareDirectory, boolean checkFileContent)
             throws IOException {
 
-        // LOGGER.info("compareDirectoryContents: " + directory);
+         LOGGER.info("compareDirectoryContents: " + directory);
         try (DirectoryStream<Path> directoryStream = Files.newDirectoryStream(directory, entry -> !entry.getFileName().toString().equals(".DS_Store"))) {
 
             for (Path directoryFilePath : directoryStream) {
-                // LOGGER.info("processing " + directoryFilePath);
+                 LOGGER.info("processing " + directoryFilePath);
                 // search for directoryFile in the compareDirectory
                 Path compareFilePath = compareDirectory.resolve(directoryFilePath.getFileName());
 
@@ -118,15 +120,15 @@ public class DirectoryUtils {
 
                     File directoryFile = directoryFilePath.toFile();
                     if (directoryFile.isFile()) {
-                        // LOGGER.info("checking file " + directoryFilePath);
+                         LOGGER.info("checking file " + directoryFilePath);
                         if (checkFileContent && !FileUtils.contentEquals(compareFilePath.toFile(), directoryFile)) {
-                            // LOGGER.info("files not equal: compare: " + compareFilePath.toFile() + ", directory: " +
-                            // directoryFilePath.getFileName() + "!");
+                             LOGGER.info("files not equal: compare: " + compareFilePath.toFile() + ", directory: " +
+                             directoryFilePath.getFileName() + "!");
                             return false;
                         }
 
                     } else {
-                        // LOGGER.info("going into recursion with directory " +directoryFilePath);
+                         LOGGER.info("going into recursion with directory " +directoryFilePath);
                         boolean result = isEverythingInCompareDirectory(directoryFilePath, compareFilePath,
                                 checkFileContent);
 
@@ -136,7 +138,7 @@ public class DirectoryUtils {
                         }
                     }
                 } else {
-                    // LOGGER.info(directoryFilePath.toString() + ":compareFilepath not found");
+                     LOGGER.info(directoryFilePath.toString() + ":compareFilepath not found");
                     return false;
                 }
 

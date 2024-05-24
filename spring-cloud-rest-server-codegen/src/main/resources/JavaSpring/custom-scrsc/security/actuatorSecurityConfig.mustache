@@ -13,8 +13,9 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@EnableWebSecurity
 @Order(1)
-public class ActuatorSecurityConfig extends WebSecurityConfigurerAdapter {
+public class ActuatorSecurityConfig {
 
     @Autowired
     JwtTokenProvider jwtTokenProvider;

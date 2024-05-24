@@ -15,8 +15,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import java.util.List;
 
 @Configuration
+@EnableWebSecurity
 @Order(2)
-public class ServicesSecurityConfig extends WebSecurityConfigurerAdapter {
+public class ServicesSecurityConfig {
 
     @Autowired
     JwtTokenProvider jwtTokenProvider;
