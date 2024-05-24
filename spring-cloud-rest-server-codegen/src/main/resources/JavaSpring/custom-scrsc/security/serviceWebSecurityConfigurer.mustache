@@ -1,17 +1,9 @@
 package {{package}};
 
 import {{invokerPackage}}.config.ServiceWebSecurityConfigurer;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.util.Assert;
-import org.springframework.util.StringUtils;
 
 import java.util.StringJoiner;
 
@@ -22,54 +14,21 @@ public class {{classname}}WebSecurityConfigurer implements ServiceWebSecurityCon
     public void configure(HttpSecurity http) throws Exception
     {
         http
-          {{#operations}}
-          {{#operation}}
-          .requestMatchers()
-            .antMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}")
-          .and()
-          .authorizeRequests()
-              .antMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}")
-                  {{#vendorExtensions.x-restrict}}
-                  .access(new StringJoiner(" and ")
-                      {{#vendorExtensions.x-restrict.roles}}{{#-first}}.add(hasAnyRole({{/-first}}
+            {{#operations}}
+            .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
+                authorizationManagerRequestMatcherRegistry
+                {{#operation}}
+                    .requestMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}")
+                    {{#vendorExtensions.x-restrict.roles}}{{#-first}}.hasAnyRole({{/-first}}
                         "{{.}}"{{^-last}}, {{/-last}}{{#-last}}
-                      )){{/-last}}{{/vendorExtensions.x-restrict.roles}}
-                      {{#vendorExtensions.x-restrict.capabilities}}{{#-first}}.add(hasAnyAuthority({{/-first}}
+                        ){{/-last}}{{/vendorExtensions.x-restrict.roles}}
+                    {{#vendorExtensions.x-restrict.capabilities}}{{#-first}}.hasAnyAuthority({{/-first}}
                         "{{.}}"{{^-last}}, {{/-last}}{{#-last}}
-                      )){{/-last}}{{/vendorExtensions.x-restrict.capabilities}}.toString()
-                  )
-                  {{/vendorExtensions.x-restrict}}
-                  {{^vendorExtensions.x-restrict}}
-                  .permitAll()
-                  {{/vendorExtensions.x-restrict}}
-          {{^-last}}.and(){{/-last}}
-          {{/operation}}
-          {{/operations}};
+                        ){{/-last}}{{/vendorExtensions.x-restrict.capabilities}}
+                    {{^vendorExtensions.x-restrict}}
+                        .permitAll()
+                    {{/vendorExtensions.x-restrict}}
+                {{/operation}}
+            {{/operations}};
     }
-
-    /** THE FOLLOWING CODE COME FROM ExpressionUrlAuthorizationConfigurer class **/
-    private static String hasAnyRole(String... authorities) {
-		String anyAuthorities = StringUtils.arrayToDelimitedString(authorities,
-				"','ROLE_");
-		return "hasAnyRole('ROLE_" + anyAuthorities + "')";
-	}
-
-	private static String hasRole(String role) {
-		Assert.notNull(role, "role cannot be null");
-		if (role.startsWith("ROLE_")) {
-			throw new IllegalArgumentException(
-					"role should not start with 'ROLE_' since it is automatically inserted. Got '"
-							+ role + "'");
-		}
-		return "hasRole('ROLE_" + role + "')";
-	}
-
-	private static String hasAuthority(String authority) {
-		return "hasAuthority('" + authority + "')";
-	}
-
-	private static String hasAnyAuthority(String... authorities) {
-		String anyAuthorities = StringUtils.arrayToDelimitedString(authorities, "','");
-		return "hasAnyAuthority('" + anyAuthorities + "')";
-	}
 }
