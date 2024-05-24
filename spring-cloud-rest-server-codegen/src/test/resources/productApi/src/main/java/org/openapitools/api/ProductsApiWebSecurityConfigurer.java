@@ -16,7 +16,7 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
         http
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.POST, "/api/v1/products")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/products")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER", 
@@ -27,34 +27,29 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/images")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/images")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "LABORATORY"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/proscriptions")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/proscriptions")
                     .hasAnyRole(
                         "ADMINISTRATOR"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/images/{imageId}")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/images/{imageId}")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "LABORATORY"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/proscriptions/{proscriptionId}")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/proscriptions/{proscriptionId}")
                     .hasAnyRole(
                         "ADMINISTRATOR"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER", 
@@ -65,28 +60,24 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images/{imageId}")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images/{imageId}")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "LABORATORY"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "LABORATORY"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/proscriptions")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/proscriptions")
                     .hasAnyRole(
                         "ADMINISTRATOR"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/secondary-types")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/products/secondary-types")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER", 
@@ -97,8 +88,7 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/types")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/products/types")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER", 
@@ -109,8 +99,7 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/products")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER", 
@@ -121,8 +110,7 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.PUT, "/api/v1/products/{productId}/vidal-package")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/products/{productId}/vidal-package")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER", 
@@ -133,10 +121,8 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
-                    )
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/testFreeAccess")
                         .permitAll()
-                    .requestMatchers(HttpMethod.PATCH, "/api/v1/products/{productId}")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/products/{productId}")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER", 
@@ -147,7 +133,7 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
-                    )
+                )
             ;
     }
 }

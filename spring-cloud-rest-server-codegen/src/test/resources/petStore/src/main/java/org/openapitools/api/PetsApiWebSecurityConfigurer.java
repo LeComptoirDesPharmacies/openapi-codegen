@@ -16,12 +16,10 @@ public class PetsApiWebSecurityConfigurer implements ServiceWebSecurityConfigure
         http
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.POST, "/v1/pets")
                         .permitAll()
-                    .requestMatchers(HttpMethod.GET, "/v1/pets")
                         .permitAll()
-                    .requestMatchers(HttpMethod.GET, "/v1/pets/{petId}")
                         .permitAll()
+                )
             ;
     }
 }

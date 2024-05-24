@@ -16,10 +16,9 @@ public class SaleOffersApiWebSecurityConfigurer implements ServiceWebSecurityCon
         http
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.GET, "/v1/sale-offers")
                         .permitAll()
-                    .requestMatchers(HttpMethod.GET, "/v1/sale-offers/{saleOfferStatus}")
                         .permitAll()
+                )
             ;
     }
 }
