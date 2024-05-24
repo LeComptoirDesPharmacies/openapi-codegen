@@ -27,28 +27,33 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/images")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "LABORATORY"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/proscriptions")
                     .hasAnyRole(
                         "ADMINISTRATOR"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/images/{imageId}")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "LABORATORY"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/proscriptions/{proscriptionId}")
                     .hasAnyRole(
                         "ADMINISTRATOR"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
@@ -60,23 +65,27 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images/{imageId}")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "LABORATORY"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "LABORATORY"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/proscriptions")
                     .hasAnyRole(
                         "ADMINISTRATOR"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.GET, "/api/v1/products/secondary-types")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
@@ -88,6 +97,7 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.GET, "/api/v1/products/types")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
@@ -99,6 +109,7 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.GET, "/api/v1/products")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
@@ -110,6 +121,7 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.PUT, "/api/v1/products/{productId}/vidal-package")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
@@ -121,9 +133,8 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.GET, "/api/v1/products/testFreeAccess")
-                    
-                    
                         .permitAll()
                     .requestMatchers(HttpMethod.PATCH, "/api/v1/products/{productId}")
                     .hasAnyRole(
@@ -136,6 +147,7 @@ public class ProductsApiWebSecurityConfigurer implements ServiceWebSecurityConfi
                         "LITIGATION"
                         )
                     
+                    )
             ;
     }
 }

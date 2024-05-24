@@ -17,8 +17,6 @@ public class SessionApiWebSecurityConfigurer implements ServiceWebSecurityConfig
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
                     .requestMatchers(HttpMethod.GET, "/v1/session/{sessionId}")
-                    
-                    
                         .permitAll()
             ;
     }

@@ -17,8 +17,6 @@ public class RfisApiWebSecurityConfigurer implements ServiceWebSecurityConfigure
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
                     .requestMatchers(HttpMethod.POST, "/api/v1/rfis")
-                    
-                    
                         .permitAll()
             ;
     }

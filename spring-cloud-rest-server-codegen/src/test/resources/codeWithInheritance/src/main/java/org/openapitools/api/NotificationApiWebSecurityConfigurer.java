@@ -17,8 +17,6 @@ public class NotificationApiWebSecurityConfigurer implements ServiceWebSecurityC
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
                     .requestMatchers(HttpMethod.GET, "/v1/notification")
-                    
-                    
                         .permitAll()
             ;
     }

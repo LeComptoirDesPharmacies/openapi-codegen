@@ -17,8 +17,6 @@ public class ModesApiWebSecurityConfigurer implements ServiceWebSecurityConfigur
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
                     .requestMatchers(HttpMethod.GET, "/modes")
-                    
-                    
                         .permitAll()
             ;
     }

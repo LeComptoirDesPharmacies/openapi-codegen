@@ -19,12 +19,15 @@ public class {{classname}}WebSecurityConfigurer implements ServiceWebSecurityCon
                 authorizationManagerRequestMatcherRegistry
                 {{#operation}}
                     .requestMatchers(HttpMethod.{{httpMethod}}, "{{{contextPath}}}{{{path}}}")
+                    {{#vendorExtensions.x-restrict}}
                     {{#vendorExtensions.x-restrict.roles}}{{#-first}}.hasAnyRole({{/-first}}
                         "{{.}}"{{^-last}}, {{/-last}}{{#-last}}
                         ){{/-last}}{{/vendorExtensions.x-restrict.roles}}
                     {{#vendorExtensions.x-restrict.capabilities}}{{#-first}}.hasAnyAuthority({{/-first}}
                         "{{.}}"{{^-last}}, {{/-last}}{{#-last}}
                         ){{/-last}}{{/vendorExtensions.x-restrict.capabilities}}
+                    )
+                    {{/vendorExtensions.x-restrict}}
                     {{^vendorExtensions.x-restrict}}
                         .permitAll()
                     {{/vendorExtensions.x-restrict}}

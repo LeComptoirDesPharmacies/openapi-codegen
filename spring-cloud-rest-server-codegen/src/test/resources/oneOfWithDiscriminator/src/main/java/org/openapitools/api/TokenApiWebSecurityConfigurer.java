@@ -17,8 +17,6 @@ public class TokenApiWebSecurityConfigurer implements ServiceWebSecurityConfigur
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
                     .requestMatchers(HttpMethod.POST, "/v1/token")
-                    
-                    
                         .permitAll()
             ;
     }

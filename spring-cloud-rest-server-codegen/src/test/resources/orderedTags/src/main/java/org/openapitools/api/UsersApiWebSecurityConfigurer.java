@@ -17,12 +17,8 @@ public class UsersApiWebSecurityConfigurer implements ServiceWebSecurityConfigur
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
                     .requestMatchers(HttpMethod.GET, "/v1/users/{userId}")
-                    
-                    
                         .permitAll()
                     .requestMatchers(HttpMethod.GET, "/v1/users/features")
-                    
-                    
                         .permitAll()
             ;
     }

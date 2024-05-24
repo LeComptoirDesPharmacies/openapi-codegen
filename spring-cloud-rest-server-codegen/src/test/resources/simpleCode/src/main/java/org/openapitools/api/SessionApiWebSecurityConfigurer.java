@@ -21,9 +21,8 @@ public class SessionApiWebSecurityConfigurer implements ServiceWebSecurityConfig
                         "ADMINISTRATOR"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.DELETE, "/v1/session/{sessionId}")
-                    
-                    
                         .permitAll()
             ;
     }

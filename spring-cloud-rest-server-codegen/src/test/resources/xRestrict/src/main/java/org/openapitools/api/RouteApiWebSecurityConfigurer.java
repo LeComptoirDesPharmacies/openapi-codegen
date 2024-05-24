@@ -22,12 +22,14 @@ public class RouteApiWebSecurityConfigurer implements ServiceWebSecurityConfigur
                         "PUB_READ", 
                         "PUB_WRITE"
                         )
+                    )
                     .requestMatchers(HttpMethod.GET, "/v1/route")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
                         "SELLER_BUYER"
                         )
                     
+                    )
                     .requestMatchers(HttpMethod.POST, "/v1/route")
                     .hasAnyRole(
                         "ADMINISTRATOR", 
@@ -37,6 +39,7 @@ public class RouteApiWebSecurityConfigurer implements ServiceWebSecurityConfigur
                         "PUB_READ", 
                         "PUB_WRITE"
                         )
+                    )
             ;
     }
 }
