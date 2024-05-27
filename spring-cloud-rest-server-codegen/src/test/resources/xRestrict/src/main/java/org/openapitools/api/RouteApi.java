@@ -34,6 +34,7 @@ import javax.annotation.Generated;
 @Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
 @Validated
 @Tag(name = "auth", description = "Authentication/Authorization of users")
+@RequestMapping("${openapi.lCDPREST.base-path:/v1}")
 public interface RouteApi {
 
     /**

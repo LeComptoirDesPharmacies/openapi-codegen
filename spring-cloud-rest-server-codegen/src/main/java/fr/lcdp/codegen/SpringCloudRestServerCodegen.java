@@ -52,6 +52,7 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
      */
     interfaceOnly = true;
     skipDefaultInterface = true;
+    this.setRequestMappingMode(RequestMappingMode.api_interface);
     this.setLibrary("spring-cloud");
   }
 

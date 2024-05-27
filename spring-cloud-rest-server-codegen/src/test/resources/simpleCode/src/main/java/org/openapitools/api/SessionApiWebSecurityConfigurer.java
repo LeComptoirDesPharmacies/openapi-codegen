@@ -20,7 +20,7 @@ public class SessionApiWebSecurityConfigurer implements ServiceWebSecurityConfig
                     .hasAnyRole(
                         "ADMINISTRATOR"
                         )
-                    
+                    /**/
                     .requestMatchers(HttpMethod.DELETE, "/v1/session/{sessionId}")
                         .permitAll()
                 )

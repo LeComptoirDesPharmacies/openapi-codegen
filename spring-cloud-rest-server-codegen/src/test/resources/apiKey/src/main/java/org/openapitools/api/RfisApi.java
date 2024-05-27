@@ -34,6 +34,7 @@ import javax.annotation.Generated;
 @Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
 @Validated
 @Tag(name = "ManageRfi", description = "Client request for information")
+@RequestMapping("${openapi.lCDPREST.base-path:/api/v1}")
 public interface RfisApi {
 
     /**

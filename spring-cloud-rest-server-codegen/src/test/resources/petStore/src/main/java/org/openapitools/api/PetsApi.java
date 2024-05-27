@@ -36,6 +36,7 @@ import javax.annotation.Generated;
 @Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
 @Validated
 @Tag(name = "pets", description = "the pets API")
+@RequestMapping("${openapi.swaggerPetstore.base-path:/v1}")
 public interface PetsApi {
 
     /**

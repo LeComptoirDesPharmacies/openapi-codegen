@@ -47,6 +47,7 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
      */
     interfaceOnly = false;
     skipDefaultInterface = true;
+    this.setRequestMappingMode(RequestMappingMode.api_interface);
     this.setLibrary("spring-cloud");
   }
 

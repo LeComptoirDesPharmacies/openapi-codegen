@@ -61,6 +61,6 @@ public class SpringCloudFeignClientCodegenTest {
         generator.opts(clientOptInput).generate();
 
         Path expectedContent = Paths.get("src/" + pair.getLeft());
-//        assertTrue(DirectoryUtils.isEqual(expectedContent, outputPath, true), "Generated code and expected one are not similar. Look : " + outputPath + " and " + expectedContent);
+        assertTrue(DirectoryUtils.isEqual(expectedContent, outputPath, true), "Generated code and expected one are not similar. Look : " + outputPath + " and " + expectedContent);
     }
 }
