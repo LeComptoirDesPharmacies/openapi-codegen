@@ -1,10 +1,7 @@
 .openapi-generator-ignore
 src/main/java/org/openapitools/api/SessionApi.java
-src/main/java/org/openapitools/api/SessionApiWebSecurityConfigurer.java
+src/main/java/org/openapitools/api/SessionApiWebSecurityConfig.java
 src/main/java/org/openapitools/api/config/ActuatorSecurityConfig.java
-src/main/java/org/openapitools/api/config/DefaultSecurityConfig.java
-src/main/java/org/openapitools/api/config/ServiceWebSecurityConfigurer.java
-src/main/java/org/openapitools/api/config/ServicesSecurityConfig.java
 src/main/java/org/openapitools/api/exception/ErrorController.java
 src/main/java/org/openapitools/api/exception/RestException.java
 src/main/java/org/openapitools/api/security/jwt/InvalidJwtAuthenticationException.java
@@ -16,5 +13,6 @@ src/main/java/org/openapitools/api/security/jwt/JwtTokenProvider.java
 src/main/java/org/openapitools/api/security/jwt/RestRequest.java
 src/main/java/org/openapitools/api/security/jwt/SecurityConstants.java
 src/main/java/org/openapitools/api/utils/LinkUtils.java
+src/main/java/org/openapitools/api/utils/Utils.java
 src/main/java/org/openapitools/model/Session.java
 src/main/java/org/openapitools/model/User.java

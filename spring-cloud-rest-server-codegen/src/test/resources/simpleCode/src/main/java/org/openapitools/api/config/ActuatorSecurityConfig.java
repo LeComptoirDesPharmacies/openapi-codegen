@@ -16,24 +16,16 @@ import org.springframework.security.web.SecurityFilterChain;
 @Order(1)
 public class ActuatorSecurityConfig {
 
-    private final JwtTokenProvider jwtTokenProvider;
-
-    @Autowired
-    public ActuatorSecurityConfig(JwtTokenProvider jwtTokenProvider) {
-        this.jwtTokenProvider = jwtTokenProvider;
-    }
-
     @Bean
     public SecurityFilterChain filterChainActuator(HttpSecurity http) throws Exception {
         return http
+            .securityMatcher("/actuator/**")
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers("/actuator/health").permitAll()
-                    .anyRequest().authenticated())
-            .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
+                    .requestMatchers("/actuator/health").permitAll())
             .build();
     }
 }
