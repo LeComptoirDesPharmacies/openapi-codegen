@@ -7,7 +7,6 @@ package org.openapitools.api;
 
 import org.openapitools.model.Error;
 import org.openapitools.model.Pet;
-import feign.RequestLine;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -29,7 +28,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import javax.validation.constraints.*;
-import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -46,7 +44,6 @@ public interface PetsApi {
      * @return Null response (status code 201)
      *         or unexpected error (status code 200)
      */
-    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @Operation(
         operationId = "createPets",
         summary = "Create a pet",
@@ -58,7 +55,6 @@ public interface PetsApi {
             })
         }
     )
-    */
     @RequestMapping(
         method = RequestMethod.POST,
         value = "/pets",
@@ -77,7 +73,6 @@ public interface PetsApi {
      * @return A paged array of pets (status code 200)
      *         or unexpected error (status code 200)
      */
-    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @Operation(
         operationId = "listPets",
         summary = "List all pets",
@@ -91,7 +86,6 @@ public interface PetsApi {
             })
         }
     )
-    */
     @RequestMapping(
         method = RequestMethod.GET,
         value = "/pets",
@@ -110,7 +104,6 @@ public interface PetsApi {
      * @return Expected response to a valid request (status code 200)
      *         or unexpected error (status code 200)
      */
-    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @Operation(
         operationId = "showPetById",
         summary = "Info for a specific pet",
@@ -124,7 +117,6 @@ public interface PetsApi {
             })
         }
     )
-    */
     @RequestMapping(
         method = RequestMethod.GET,
         value = "/pets/{petId}",

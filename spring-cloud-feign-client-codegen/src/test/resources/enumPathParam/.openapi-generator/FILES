@@ -1,8 +1,8 @@
 .openapi-generator-ignore
-src/main/java/org/openapitools/api/SaleOffersApi.java
-src/main/java/org/openapitools/api/SaleOffersApiClient.java
-src/main/java/org/openapitools/api/SaleOffersApiWithUri.java
-src/main/java/org/openapitools/api/SaleOffersApiWithUriClient.java
+src/main/java/org/openapitools/api/SearchSaleOfferApi.java
+src/main/java/org/openapitools/api/SearchSaleOfferApiClient.java
+src/main/java/org/openapitools/api/SearchSaleOfferApiWithUri.java
+src/main/java/org/openapitools/api/SearchSaleOfferApiWithUriClient.java
 src/main/java/org/openapitools/configuration/ApiKeyRequestInterceptor.java
 src/main/java/org/openapitools/configuration/AuthorizationToken.java
 src/main/java/org/openapitools/configuration/ClientConfiguration.java

@@ -1,8 +1,12 @@
 .openapi-generator-ignore
-src/main/java/org/openapitools/api/UsersApi.java
-src/main/java/org/openapitools/api/UsersApiClient.java
-src/main/java/org/openapitools/api/UsersApiWithUri.java
-src/main/java/org/openapitools/api/UsersApiWithUriClient.java
+src/main/java/org/openapitools/api/SearchUserApi.java
+src/main/java/org/openapitools/api/SearchUserApiClient.java
+src/main/java/org/openapitools/api/SearchUserApiWithUri.java
+src/main/java/org/openapitools/api/SearchUserApiWithUriClient.java
+src/main/java/org/openapitools/api/SearchUserFeatureApi.java
+src/main/java/org/openapitools/api/SearchUserFeatureApiClient.java
+src/main/java/org/openapitools/api/SearchUserFeatureApiWithUri.java
+src/main/java/org/openapitools/api/SearchUserFeatureApiWithUriClient.java
 src/main/java/org/openapitools/configuration/ApiKeyRequestInterceptor.java
 src/main/java/org/openapitools/configuration/AuthorizationToken.java
 src/main/java/org/openapitools/configuration/ClientConfiguration.java

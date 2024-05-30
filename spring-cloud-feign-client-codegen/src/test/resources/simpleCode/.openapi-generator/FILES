@@ -1,8 +1,8 @@
 .openapi-generator-ignore
-src/main/java/org/openapitools/api/SessionApi.java
-src/main/java/org/openapitools/api/SessionApiClient.java
-src/main/java/org/openapitools/api/SessionApiWithUri.java
-src/main/java/org/openapitools/api/SessionApiWithUriClient.java
+src/main/java/org/openapitools/api/AuthApi.java
+src/main/java/org/openapitools/api/AuthApiClient.java
+src/main/java/org/openapitools/api/AuthApiWithUri.java
+src/main/java/org/openapitools/api/AuthApiWithUriClient.java
 src/main/java/org/openapitools/configuration/ApiKeyRequestInterceptor.java
 src/main/java/org/openapitools/configuration/AuthorizationToken.java
 src/main/java/org/openapitools/configuration/ClientConfiguration.java
