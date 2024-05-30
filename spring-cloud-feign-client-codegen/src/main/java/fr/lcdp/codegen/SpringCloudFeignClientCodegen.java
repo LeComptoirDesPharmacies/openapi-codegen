@@ -68,8 +68,6 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
     this.apiTemplateFiles.put("custom-scfcc/apiWithUriClient.mustache", "WithUriClient.java");
 
     // Modify Api
-    this.apiTemplateFiles.remove("api.mustache");
-    this.apiTemplateFiles.put("custom-scfcc/api.mustache", ".java");
     this.apiTemplateFiles.put("custom-scfcc/apiWithUri.mustache", "WithUri.java");
   }
 }
