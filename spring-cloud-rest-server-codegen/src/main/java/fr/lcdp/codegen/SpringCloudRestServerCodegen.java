@@ -82,7 +82,6 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
 
 	// Utils
     this.supportingFiles.add(new SupportingFile("custom-scrsc/linkUtils.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "utils").replace(".", File.separator), "LinkUtils.java"));
-    this.supportingFiles.add(new SupportingFile("custom-scrsc/utils.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "utils").replace(".", File.separator), "Utils.java"));
 
     // Exception
     this.supportingFiles.add(new SupportingFile("custom-scrsc/exception/restException.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "exception").replace(".", File.separator), "RestException.java"));

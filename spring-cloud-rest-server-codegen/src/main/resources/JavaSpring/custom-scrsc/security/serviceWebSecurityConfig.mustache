@@ -30,7 +30,6 @@ public class {{classname}}WebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain{{classname}}(HttpSecurity http) throws Exception {
         http
-            .securityMatcher(Utils.getEndpoint("{{contextPath}}", "{{classname}}"))
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
