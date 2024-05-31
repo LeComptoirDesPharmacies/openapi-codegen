@@ -5,7 +5,7 @@
  */
 package org.openapitools.api;
 
-import org.openapitools.model.AnyAuthenticationCredential;
+import org.openapitools.model.SaleOfferStatus;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -34,34 +34,35 @@ import javax.annotation.Generated;
 
 @Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
 @Validated
-@Tag(name = "auth", description = "the auth API")
+@Tag(name = "searchSaleOffer", description = "Search sale offer")
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
-public interface TokenApi {
+public interface SearchSaleOfferApi {
 
     /**
-     * POST /token : Create a new session
-     * 
+     * GET /sale-offers/{saleOfferStatus} : Search sale offers by status
      *
-     * @param anyAuthenticationCredential Credentials to use in order to create the session (required)
-     * @return Session created (status code 200)
+     * @param saleOfferStatus  (required)
+     * @return Success (status code 200)
+     *         or Access denied (status code 403)
+     *         or Bad Request (status code 400)
      */
     @Operation(
-        operationId = "login",
-        summary = "Create a new session",
-        description = "",
-        tags = { "auth" },
+        operationId = "getSaleOffersByStatus",
+        summary = "Search sale offers by status",
+        tags = { "searchSaleOffer" },
         responses = {
-            @ApiResponse(responseCode = "200", description = "Session created")
+            @ApiResponse(responseCode = "200", description = "Success"),
+            @ApiResponse(responseCode = "403", description = "Access denied"),
+            @ApiResponse(responseCode = "400", description = "Bad Request")
         }
     )
     @RequestMapping(
-        method = RequestMethod.POST,
-        value = "/token",
-        consumes = { "application/json" }
+        method = RequestMethod.GET,
+        value = "/sale-offers/{saleOfferStatus}"
     )
     
-    ResponseEntity<Void> login(
-        @Parameter(name = "AnyAuthenticationCredential", description = "Credentials to use in order to create the session", required = true) @Valid @RequestBody AnyAuthenticationCredential anyAuthenticationCredential
+    ResponseEntity<Void> getSaleOffersByStatus(
+        @Parameter(name = "saleOfferStatus", description = "", required = true, in = ParameterIn.PATH) @PathVariable("saleOfferStatus") SaleOfferStatus saleOfferStatus
     );
 
 }

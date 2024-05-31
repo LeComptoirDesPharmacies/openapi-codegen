@@ -33,36 +33,35 @@ import javax.annotation.Generated;
 
 @Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
 @Validated
-@Tag(name = "ManageRfi", description = "Client request for information")
-@RequestMapping("${openapi.lCDPREST.base-path:/api/v1}")
-public interface RfisApi {
+@Tag(name = "searchUser", description = "Retrieve users informations")
+@RequestMapping("${openapi.lCDPREST.base-path:/v1}")
+public interface SearchUserApi {
 
     /**
-     * POST /rfis : Contact form
+     * GET /users/{userId} : Retrieve one user
+     * 
      *
-     * @return Message sent (status code 204)
-     *         or Order not found (status code 404)
+     * @param userId The id of the user concerned by the request (required)
+     * @return successful operation (status code 200)
+     *         or User not found (status code 404)
      */
     @Operation(
-        operationId = "createRfi",
-        summary = "Contact form",
-        tags = { "ManageRfi" },
+        operationId = "getUser",
+        summary = "Retrieve one user",
+        description = "",
+        tags = { "searchUser" },
         responses = {
-            @ApiResponse(responseCode = "204", description = "Message sent"),
-            @ApiResponse(responseCode = "404", description = "Order not found")
-        },
-        security = {
-            @SecurityRequirement(name = "captchaApiKey"),
-            @SecurityRequirement(name = "bearerAuth")
+            @ApiResponse(responseCode = "200", description = "successful operation"),
+            @ApiResponse(responseCode = "404", description = "User not found")
         }
     )
     @RequestMapping(
-        method = RequestMethod.POST,
-        value = "/rfis"
+        method = RequestMethod.GET,
+        value = "/users/{userId}"
     )
     
-    ResponseEntity<Void> createRfi(
-        
+    ResponseEntity<Void> getUser(
+        @Parameter(name = "userId", description = "The id of the user concerned by the request", required = true, in = ParameterIn.PATH) @PathVariable("userId") Long userId
     );
 
 }

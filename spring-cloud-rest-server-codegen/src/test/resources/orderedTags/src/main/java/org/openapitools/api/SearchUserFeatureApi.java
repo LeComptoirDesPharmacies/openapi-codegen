@@ -33,37 +33,9 @@ import javax.annotation.Generated;
 
 @Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
 @Validated
-@Tag(name = "searchUser", description = "Retrieve users informations")
+@Tag(name = "searchUserFeature", description = "Search in user features")
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
-public interface UsersApi {
-
-    /**
-     * GET /users/{userId} : Retrieve one user
-     * 
-     *
-     * @param userId The id of the user concerned by the request (required)
-     * @return successful operation (status code 200)
-     *         or User not found (status code 404)
-     */
-    @Operation(
-        operationId = "getUser",
-        summary = "Retrieve one user",
-        description = "",
-        tags = { "searchUser" },
-        responses = {
-            @ApiResponse(responseCode = "200", description = "successful operation"),
-            @ApiResponse(responseCode = "404", description = "User not found")
-        }
-    )
-    @RequestMapping(
-        method = RequestMethod.GET,
-        value = "/users/{userId}"
-    )
-    
-    ResponseEntity<Void> getUser(
-        @Parameter(name = "userId", description = "The id of the user concerned by the request", required = true, in = ParameterIn.PATH) @PathVariable("userId") Long userId
-    );
-
+public interface SearchUserFeatureApi {
 
     /**
      * GET /users/features : Get features relatives to an user

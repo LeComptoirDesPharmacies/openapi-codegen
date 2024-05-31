@@ -17,21 +17,20 @@ import static org.springframework.security.authorization.AuthorityAuthorizationM
 import static org.springframework.security.authorization.AuthorizationManagers.allOf;
 
 @Configuration
-public class RouteApiWebSecurityConfig {
+public class SearchProductMetadataApiWebSecurityConfig {
 
     private final JwtTokenProvider jwtTokenProvider;
 
     @Autowired
-    public RouteApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
+    public SearchProductMetadataApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
         this.jwtTokenProvider = jwtTokenProvider;
     }
 
     @Bean
-    public SecurityFilterChain filterChainRouteApi(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChainSearchProductMetadataApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.DELETE, "/v1/route")
-                            .requestMatchers(HttpMethod.GET, "/v1/route")
-                            .requestMatchers(HttpMethod.POST, "/v1/route")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/api/v1/products/secondary-types")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products/types")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -39,35 +38,42 @@ public class RouteApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.DELETE, "/v1/route")
-                        .access(allOf(
-                                                hasAnyAuthority(
-                            "PUB_READ", 
-
-                            "PUB_WRITE"
-                            )
-                      ))
-                    .requestMatchers(HttpMethod.GET, "/v1/route")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/products/secondary-types")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
 
-                            "SELLER_BUYER"
+                            "SELLER_BUYER", 
+
+                            "LABORATORY", 
+
+                            "TEST", 
+
+                            "HOLLIDAYS", 
+
+                            "UNPAID", 
+
+                            "LITIGATION"
                             )
                                               ))
-                    .requestMatchers(HttpMethod.POST, "/v1/route")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/products/types")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
 
-                            "SELLER_BUYER"
-                            ),
-                        hasAnyAuthority(
-                            "PUB_READ", 
+                            "SELLER_BUYER", 
 
-                            "PUB_WRITE"
+                            "LABORATORY", 
+
+                            "TEST", 
+
+                            "HOLLIDAYS", 
+
+                            "UNPAID", 
+
+                            "LITIGATION"
                             )
-                      ))
+                                              ))
                 )
             ;
 

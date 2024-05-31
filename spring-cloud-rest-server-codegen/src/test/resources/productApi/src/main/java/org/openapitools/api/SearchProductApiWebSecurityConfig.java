@@ -17,19 +17,21 @@ import static org.springframework.security.authorization.AuthorityAuthorizationM
 import static org.springframework.security.authorization.AuthorizationManagers.allOf;
 
 @Configuration
-public class SaleOffersApiWebSecurityConfig {
+public class SearchProductApiWebSecurityConfig {
 
     private final JwtTokenProvider jwtTokenProvider;
 
     @Autowired
-    public SaleOffersApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
+    public SearchProductApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
         this.jwtTokenProvider = jwtTokenProvider;
     }
 
     @Bean
-    public SecurityFilterChain filterChainSaleOffersApi(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChainSearchProductApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/v1/sale-offers/{saleOfferStatus}")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products/testFreeAccess")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -37,7 +39,43 @@ public class SaleOffersApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.GET, "/v1/sale-offers/{saleOfferStatus}")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}")
+                        .access(allOf(
+                        hasAnyRole(
+                            "ADMINISTRATOR", 
+
+                            "SELLER_BUYER", 
+
+                            "LABORATORY", 
+
+                            "TEST", 
+
+                            "HOLLIDAYS", 
+
+                            "UNPAID", 
+
+                            "LITIGATION"
+                            )
+                                              ))
+                    .requestMatchers(HttpMethod.GET, "/api/v1/products")
+                        .access(allOf(
+                        hasAnyRole(
+                            "ADMINISTRATOR", 
+
+                            "SELLER_BUYER", 
+
+                            "LABORATORY", 
+
+                            "TEST", 
+
+                            "HOLLIDAYS", 
+
+                            "UNPAID", 
+
+                            "LITIGATION"
+                            )
+                                              ))
+                    .requestMatchers(HttpMethod.GET, "/api/v1/products/testFreeAccess")
                         .permitAll()
                 )
             ;

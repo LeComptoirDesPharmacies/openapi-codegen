@@ -36,7 +36,7 @@ import javax.annotation.Generated;
 @Validated
 @Tag(name = "auth", description = "Authentication/Authorization of users")
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
-public interface SessionApi {
+public interface AuthApi {
 
     /**
      * GET /session/{sessionId}

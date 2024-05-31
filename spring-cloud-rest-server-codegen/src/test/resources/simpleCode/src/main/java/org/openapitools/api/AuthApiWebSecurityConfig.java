@@ -17,19 +17,20 @@ import static org.springframework.security.authorization.AuthorityAuthorizationM
 import static org.springframework.security.authorization.AuthorizationManagers.allOf;
 
 @Configuration
-public class RfisApiWebSecurityConfig {
+public class AuthApiWebSecurityConfig {
 
     private final JwtTokenProvider jwtTokenProvider;
 
     @Autowired
-    public RfisApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
+    public AuthApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
         this.jwtTokenProvider = jwtTokenProvider;
     }
 
     @Bean
-    public SecurityFilterChain filterChainRfisApi(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChainAuthApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/api/v1/rfis")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/v1/session")
+                            .requestMatchers(HttpMethod.DELETE, "/v1/session/{sessionId}")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -37,7 +38,13 @@ public class RfisApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.POST, "/api/v1/rfis")
+                    .requestMatchers(HttpMethod.POST, "/v1/session")
+                        .access(allOf(
+                        hasAnyRole(
+                            "ADMINISTRATOR"
+                            )
+                                              ))
+                    .requestMatchers(HttpMethod.DELETE, "/v1/session/{sessionId}")
                         .permitAll()
                 )
             ;

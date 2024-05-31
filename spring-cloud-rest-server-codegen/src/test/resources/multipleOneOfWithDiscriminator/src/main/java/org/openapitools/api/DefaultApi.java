@@ -34,9 +34,9 @@ import javax.annotation.Generated;
 
 @Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
 @Validated
-@Tag(name = "modes", description = "the modes API")
+@Tag(name = "Default", description = "the Default API")
 @RequestMapping("${openapi.title.base-path:}")
-public interface ModesApi {
+public interface DefaultApi {
 
     /**
      * GET /modes

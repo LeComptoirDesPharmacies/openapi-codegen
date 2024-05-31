@@ -5,7 +5,6 @@
  */
 package org.openapitools.api;
 
-import org.openapitools.model.SaleOfferStatus;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -34,35 +33,36 @@ import javax.annotation.Generated;
 
 @Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
 @Validated
-@Tag(name = "searchSaleOffer", description = "Search sale offer")
-@RequestMapping("${openapi.lCDPREST.base-path:/v1}")
-public interface SaleOffersApi {
+@Tag(name = "ManageRfi", description = "Client request for information")
+@RequestMapping("${openapi.lCDPREST.base-path:/api/v1}")
+public interface ManageRfiApi {
 
     /**
-     * GET /sale-offers/{saleOfferStatus} : Search sale offers by status
+     * POST /rfis : Contact form
      *
-     * @param saleOfferStatus  (required)
-     * @return Success (status code 200)
-     *         or Access denied (status code 403)
-     *         or Bad Request (status code 400)
+     * @return Message sent (status code 204)
+     *         or Order not found (status code 404)
      */
     @Operation(
-        operationId = "getSaleOffersByStatus",
-        summary = "Search sale offers by status",
-        tags = { "searchSaleOffer" },
+        operationId = "createRfi",
+        summary = "Contact form",
+        tags = { "ManageRfi" },
         responses = {
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "403", description = "Access denied"),
-            @ApiResponse(responseCode = "400", description = "Bad Request")
+            @ApiResponse(responseCode = "204", description = "Message sent"),
+            @ApiResponse(responseCode = "404", description = "Order not found")
+        },
+        security = {
+            @SecurityRequirement(name = "captchaApiKey"),
+            @SecurityRequirement(name = "bearerAuth")
         }
     )
     @RequestMapping(
-        method = RequestMethod.GET,
-        value = "/sale-offers/{saleOfferStatus}"
+        method = RequestMethod.POST,
+        value = "/rfis"
     )
     
-    ResponseEntity<Void> getSaleOffersByStatus(
-        @Parameter(name = "saleOfferStatus", description = "", required = true, in = ParameterIn.PATH) @PathVariable("saleOfferStatus") SaleOfferStatus saleOfferStatus
+    ResponseEntity<Void> createRfi(
+        
     );
 
 }

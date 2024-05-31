@@ -17,19 +17,21 @@ import static org.springframework.security.authorization.AuthorityAuthorizationM
 import static org.springframework.security.authorization.AuthorizationManagers.allOf;
 
 @Configuration
-public class TokenApiWebSecurityConfig {
+public class AuthApiWebSecurityConfig {
 
     private final JwtTokenProvider jwtTokenProvider;
 
     @Autowired
-    public TokenApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
+    public AuthApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
         this.jwtTokenProvider = jwtTokenProvider;
     }
 
     @Bean
-    public SecurityFilterChain filterChainTokenApi(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChainAuthApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/v1/token")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.DELETE, "/v1/route")
+                            .requestMatchers(HttpMethod.GET, "/v1/route")
+                            .requestMatchers(HttpMethod.POST, "/v1/route")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -37,8 +39,35 @@ public class TokenApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.POST, "/v1/token")
-                        .permitAll()
+                    .requestMatchers(HttpMethod.DELETE, "/v1/route")
+                        .access(allOf(
+                                                hasAnyAuthority(
+                            "PUB_READ", 
+
+                            "PUB_WRITE"
+                            )
+                      ))
+                    .requestMatchers(HttpMethod.GET, "/v1/route")
+                        .access(allOf(
+                        hasAnyRole(
+                            "ADMINISTRATOR", 
+
+                            "SELLER_BUYER"
+                            )
+                                              ))
+                    .requestMatchers(HttpMethod.POST, "/v1/route")
+                        .access(allOf(
+                        hasAnyRole(
+                            "ADMINISTRATOR", 
+
+                            "SELLER_BUYER"
+                            ),
+                        hasAnyAuthority(
+                            "PUB_READ", 
+
+                            "PUB_WRITE"
+                            )
+                      ))
                 )
             ;
 

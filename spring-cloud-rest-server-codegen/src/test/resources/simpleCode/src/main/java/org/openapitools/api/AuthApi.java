@@ -5,6 +5,7 @@
  */
 package org.openapitools.api;
 
+import org.openapitools.model.Credential;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -35,101 +36,67 @@ import javax.annotation.Generated;
 @Validated
 @Tag(name = "auth", description = "Authentication/Authorization of users")
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
-public interface RouteApi {
+public interface AuthApi {
 
     /**
-     * DELETE /route : Delete route
+     * POST /session : Create a new session
      * 
      *
+     * @param credential Credentials to use in order to create the session (required)
+     * @return Session id created (status code 200)
+     *         or Invalid input (status code 405)
+     */
+    @Operation(
+        operationId = "login",
+        summary = "Create a new session",
+        description = "",
+        tags = { "auth" },
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Session id created", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = String.class))
+            }),
+            @ApiResponse(responseCode = "405", description = "Invalid input")
+        }
+    )
+    @RequestMapping(
+        method = RequestMethod.POST,
+        value = "/session",
+        produces = { "application/json" },
+        consumes = { "application/json" }
+    )
+    
+    ResponseEntity<String> login(
+        @Parameter(name = "Credential", description = "Credentials to use in order to create the session", required = true) @Valid @RequestBody Credential credential
+    );
+
+
+    /**
+     * DELETE /session/{sessionId} : Delete an existing session
+     * 
+     *
+     * @param sessionId Session id to delete (required)
+     * @param authorization  (optional)
      * @return Invalid ID supplied (status code 400)
      *         or User not found (status code 404)
      */
     @Operation(
-        operationId = "deleteRoute",
-        summary = "Delete route",
+        operationId = "logout",
+        summary = "Delete an existing session",
         description = "",
         tags = { "auth" },
         responses = {
             @ApiResponse(responseCode = "400", description = "Invalid ID supplied"),
             @ApiResponse(responseCode = "404", description = "User not found")
-        },
-        security = {
-            @SecurityRequirement(name = "bearerAuth")
         }
     )
     @RequestMapping(
         method = RequestMethod.DELETE,
-        value = "/route"
+        value = "/session/{sessionId}"
     )
     
-    ResponseEntity<Void> deleteRoute(
-        
-    );
-
-
-    /**
-     * GET /route : Get route
-     * 
-     *
-     * @return Session id created (status code 200)
-     *         or Invalid input (status code 405)
-     */
-    @Operation(
-        operationId = "getRoute",
-        summary = "Get route",
-        description = "",
-        tags = { "auth" },
-        responses = {
-            @ApiResponse(responseCode = "200", description = "Session id created", content = {
-                @Content(mediaType = "application/json", schema = @Schema(implementation = String.class))
-            }),
-            @ApiResponse(responseCode = "405", description = "Invalid input")
-        },
-        security = {
-            @SecurityRequirement(name = "bearerAuth")
-        }
-    )
-    @RequestMapping(
-        method = RequestMethod.GET,
-        value = "/route",
-        produces = { "application/json" }
-    )
-    
-    ResponseEntity<String> getRoute(
-        
-    );
-
-
-    /**
-     * POST /route : Create route
-     * 
-     *
-     * @return Session id created (status code 200)
-     *         or Invalid input (status code 405)
-     */
-    @Operation(
-        operationId = "postRoute",
-        summary = "Create route",
-        description = "",
-        tags = { "auth" },
-        responses = {
-            @ApiResponse(responseCode = "200", description = "Session id created", content = {
-                @Content(mediaType = "application/json", schema = @Schema(implementation = String.class))
-            }),
-            @ApiResponse(responseCode = "405", description = "Invalid input")
-        },
-        security = {
-            @SecurityRequirement(name = "bearerAuth")
-        }
-    )
-    @RequestMapping(
-        method = RequestMethod.POST,
-        value = "/route",
-        produces = { "application/json" }
-    )
-    
-    ResponseEntity<String> postRoute(
-        
+    ResponseEntity<Void> logout(
+        @Parameter(name = "sessionId", description = "Session id to delete", required = true, in = ParameterIn.PATH) @PathVariable("sessionId") Long sessionId,
+        @Parameter(name = "authorization", description = "", in = ParameterIn.HEADER) @RequestHeader(value = "authorization", required = false) String authorization
     );
 
 }

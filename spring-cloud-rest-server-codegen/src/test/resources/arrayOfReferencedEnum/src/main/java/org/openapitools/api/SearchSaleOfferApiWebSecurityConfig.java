@@ -17,19 +17,20 @@ import static org.springframework.security.authorization.AuthorityAuthorizationM
 import static org.springframework.security.authorization.AuthorizationManagers.allOf;
 
 @Configuration
-public class ModesApiWebSecurityConfig {
+public class SearchSaleOfferApiWebSecurityConfig {
 
     private final JwtTokenProvider jwtTokenProvider;
 
     @Autowired
-    public ModesApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
+    public SearchSaleOfferApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
         this.jwtTokenProvider = jwtTokenProvider;
     }
 
     @Bean
-    public SecurityFilterChain filterChainModesApi(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChainSearchSaleOfferApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/modes")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/v1/sale-offers")
+                            .requestMatchers(HttpMethod.GET, "/v1/sale-offers/{saleOfferStatus}")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -37,7 +38,9 @@ public class ModesApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.GET, "/modes")
+                    .requestMatchers(HttpMethod.GET, "/v1/sale-offers")
+                        .permitAll()
+                    .requestMatchers(HttpMethod.GET, "/v1/sale-offers/{saleOfferStatus}")
                         .permitAll()
                 )
             ;

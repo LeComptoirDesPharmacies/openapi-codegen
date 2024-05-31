@@ -36,7 +36,7 @@ import javax.annotation.Generated;
 @Validated
 @Tag(name = "searchSaleOffer", description = "Search sale offer")
 @RequestMapping("${openapi.lCDPREST.base-path:/v1}")
-public interface SaleOffersApi {
+public interface SearchSaleOfferApi {
 
     /**
      * GET /sale-offers : Search sale offers

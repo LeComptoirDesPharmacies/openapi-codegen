@@ -54,6 +54,7 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
     skipDefaultInterface = true;
     this.setRequestMappingMode(RequestMappingMode.api_interface);
     this.setLibrary("spring-cloud");
+    this.setUseTags(true);
   }
 
   @Override

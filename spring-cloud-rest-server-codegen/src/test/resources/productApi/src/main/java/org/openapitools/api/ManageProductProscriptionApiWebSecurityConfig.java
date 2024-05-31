@@ -17,19 +17,20 @@ import static org.springframework.security.authorization.AuthorityAuthorizationM
 import static org.springframework.security.authorization.AuthorizationManagers.allOf;
 
 @Configuration
-public class SessionApiWebSecurityConfig {
+public class ManageProductProscriptionApiWebSecurityConfig {
 
     private final JwtTokenProvider jwtTokenProvider;
 
     @Autowired
-    public SessionApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
+    public ManageProductProscriptionApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
         this.jwtTokenProvider = jwtTokenProvider;
     }
 
     @Bean
-    public SecurityFilterChain filterChainSessionApi(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChainManageProductProscriptionApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/v1/session/{sessionId}")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/proscriptions")
+                            .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/proscriptions/{proscriptionId}")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -37,8 +38,18 @@ public class SessionApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.GET, "/v1/session/{sessionId}")
-                        .permitAll()
+                    .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/proscriptions")
+                        .access(allOf(
+                        hasAnyRole(
+                            "ADMINISTRATOR"
+                            )
+                                              ))
+                    .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/proscriptions/{proscriptionId}")
+                        .access(allOf(
+                        hasAnyRole(
+                            "ADMINISTRATOR"
+                            )
+                                              ))
                 )
             ;
 
