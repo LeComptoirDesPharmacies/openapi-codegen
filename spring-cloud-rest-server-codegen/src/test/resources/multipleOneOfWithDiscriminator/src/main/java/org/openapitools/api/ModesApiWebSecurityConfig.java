@@ -2,7 +2,6 @@ package org.openapitools.api;
 
 import org.openapitools.api.security.jwt.JwtSecurityConfigurer;
 import org.openapitools.api.security.jwt.JwtTokenProvider;
-import org.openapitools.api.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,7 +29,8 @@ public class ModesApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainModesApi(HttpSecurity http) throws Exception {
         http
-            .securityMatcher(Utils.getEndpoint("", "ModesApi"))
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/modes")
+                            )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

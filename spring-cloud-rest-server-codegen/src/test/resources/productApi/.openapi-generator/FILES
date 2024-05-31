@@ -13,7 +13,6 @@ src/main/java/org/openapitools/api/security/jwt/JwtTokenProvider.java
 src/main/java/org/openapitools/api/security/jwt/RestRequest.java
 src/main/java/org/openapitools/api/security/jwt/SecurityConstants.java
 src/main/java/org/openapitools/api/utils/LinkUtils.java
-src/main/java/org/openapitools/api/utils/Utils.java
 src/main/java/org/openapitools/model/Barcodes.java
 src/main/java/org/openapitools/model/HttpLink.java
 src/main/java/org/openapitools/model/Image.java

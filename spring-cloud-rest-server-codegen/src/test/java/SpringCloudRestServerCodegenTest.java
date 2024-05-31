@@ -36,8 +36,8 @@ public class SpringCloudRestServerCodegenTest {
         );
     }
 
-    //@ParameterizedTest
-    //@MethodSource("data")
+    @ParameterizedTest
+    @MethodSource("data")
     public void generateCodegen(Pair<String, String> pair) throws IOException {
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));

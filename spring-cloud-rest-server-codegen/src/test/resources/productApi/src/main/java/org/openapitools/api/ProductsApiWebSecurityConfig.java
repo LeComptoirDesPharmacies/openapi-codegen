@@ -2,7 +2,6 @@ package org.openapitools.api;
 
 import org.openapitools.api.security.jwt.JwtSecurityConfigurer;
 import org.openapitools.api.security.jwt.JwtTokenProvider;
-import org.openapitools.api.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,7 +29,22 @@ public class ProductsApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainProductsApi(HttpSecurity http) throws Exception {
         http
-            .securityMatcher(Utils.getEndpoint("/api/v1", "ProductsApi"))
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/api/v1/products")
+                            .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/images")
+                            .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/proscriptions")
+                            .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/images/{imageId}")
+                            .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/proscriptions/{proscriptionId}")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images/{imageId}")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/proscriptions")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products/secondary-types")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products/types")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products")
+                            .requestMatchers(HttpMethod.PUT, "/api/v1/products/{productId}/vidal-package")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/products/testFreeAccess")
+                            .requestMatchers(HttpMethod.PATCH, "/api/v1/products/{productId}")
+                            )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
