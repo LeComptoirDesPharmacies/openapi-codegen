@@ -43,8 +43,7 @@ public interface NotificationApiWithUri {
     
     ResponseEntity<List<NotificationSending>> getNotifications(
     	URI baseUri
-        , @Parameter(name = "authorization", description = "", in = ParameterIn.HEADER) @RequestHeader(value = "authorization", required = false) String authorization,
-            
+        , @Parameter(name = "authorization", description = "", in = ParameterIn.HEADER) @RequestHeader(value = "authorization", required = false) String authorization
     );
 
 }
