@@ -3,6 +3,6 @@ package org.openapitools.api;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.openapitools.configuration.ClientConfiguration;
 
-@FeignClient(name="lcdp-monolith-service", contextId="ManageProduct", url="${upstream.lcdp-monolith-service}", configuration = ClientConfiguration.class, path = "/api/v1")
+@FeignClient(name="lcdp-monolith-service:manageProduct", contextId="ManageProduct", url="${upstream.lcdp-monolith-service:https://www.lcdp.ovh/api/v1}", configuration = ClientConfiguration.class, path = "/api/v1}")
 public interface ManageProductApiClient extends ManageProductApi {
 }
