@@ -58,6 +58,7 @@ public class SpringCloudRestServerCodegenTest {
 
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
         generator.opts(clientOptInput).generate();
 
         Path expectedContent = Paths.get("src/" + pair.getLeft());
