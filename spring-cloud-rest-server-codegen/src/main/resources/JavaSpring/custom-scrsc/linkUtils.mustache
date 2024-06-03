@@ -7,6 +7,7 @@ package {{invokerPackage}}.utils;
     import io.swagger.annotations.ApiOperation;
 {{/swagger1AnnotationLibrary}}
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.context.EmbeddedValueResolverAware;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.stereotype.Component;
@@ -36,12 +37,24 @@ public class LinkUtils implements EmbeddedValueResolverAware {
 
     public String buildLink(HttpServletRequest request, Class api, String operationId, MultiValueMap<String, String> queryParams, String... variables)
     {
-        String urlPrefix = resolver.resolveStringValue(AnnotationUtils.findAnnotation(api, RequestMapping.class).value()[0]);
-        String urlTemplate = "";
+         String urlPrefix = ImmutableList.of(
+                        Optional.ofNullable(
+                                AnnotationUtils.findAnnotation(api, FeignClient.class))
+                                .map(FeignClient::path),
+                        Optional.ofNullable(
+                                AnnotationUtils.findAnnotation(api, RequestMapping.class))
+                                .map(requestMapping -> requestMapping.value()[0])
+                        ).stream()
+                .flatMap(Optional::stream)
+                .findFirst()
+                .map(resolver::resolveStringValue)
+                .orElse(StringUtils.EMPTY);
+
+        String urlTemplate = StringUtils.EMPTY;
         for (Method method : api.getMethods())
         {
 {{#swagger2AnnotationLibrary}}
-            if (Objects.equals(method.getAnnotation(Operation.class).method(), operationId))
+            if (Objects.equals(method.getAnnotation(Operation.class).operationId(), operationId))
 {{/swagger2AnnotationLibrary}}
 {{#swagger1AnnotationLibrary}}
             if (Objects.equals(method.getAnnotation(ApiOperation.class).nickname(), operationId))
