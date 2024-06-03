@@ -47,8 +47,8 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
      */
     interfaceOnly = false;
     skipDefaultInterface = true;
-    this.setRequestMappingMode(RequestMappingMode.api_interface);
     this.setLibrary("spring-cloud");
+    this.setUseTags(true);
   }
 
   @Override
@@ -65,11 +65,11 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
     this.supportingFiles.add(new SupportingFile("custom-scfcc/dynamicApiKeyRequestInterceptor.mustache", (this.sourceFolder + File.separator + this.configPackage).replace(".", File.separator), "DynamicApiKeyRequestInterceptor.java"));
 
     // Modify ApiClient
+    this.apiTemplateFiles.remove("apiClient.mustache");
+    this.apiTemplateFiles.put("custom-scfcc/apiClient.mustache", "Client.java");
     this.apiTemplateFiles.put("custom-scfcc/apiWithUriClient.mustache", "WithUriClient.java");
 
     // Modify Api
-    this.apiTemplateFiles.remove("api.mustache");
-    this.apiTemplateFiles.put("custom-scfcc/api.mustache", ".java");
     this.apiTemplateFiles.put("custom-scfcc/apiWithUri.mustache", "WithUri.java");
   }
 }

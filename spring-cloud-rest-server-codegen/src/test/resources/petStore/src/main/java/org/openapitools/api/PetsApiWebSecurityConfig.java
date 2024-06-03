@@ -2,7 +2,6 @@ package org.openapitools.api;
 
 import org.openapitools.api.security.jwt.JwtSecurityConfigurer;
 import org.openapitools.api.security.jwt.JwtTokenProvider;
-import org.openapitools.api.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,7 +29,10 @@ public class PetsApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainPetsApi(HttpSecurity http) throws Exception {
         http
-            .securityMatcher(Utils.getEndpoint("/v1", "PetsApi"))
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/v1/pets")
+                            .requestMatchers(HttpMethod.GET, "/v1/pets")
+                            .requestMatchers(HttpMethod.GET, "/v1/pets/{petId}")
+                            )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

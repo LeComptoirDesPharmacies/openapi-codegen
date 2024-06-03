@@ -2,7 +2,6 @@ package {{package}};
 
 import {{invokerPackage}}.security.jwt.JwtSecurityConfigurer;
 import {{invokerPackage}}.security.jwt.JwtTokenProvider;
-import {{invokerPackage}}.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,7 +29,8 @@ public class {{classname}}WebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain{{classname}}(HttpSecurity http) throws Exception {
         http
-            .securityMatcher(Utils.getEndpoint("{{contextPath}}", "{{classname}}"))
+            .securityMatchers(matchers -> matchers{{#operations}}{{#operation}}.requestMatchers(HttpMethod.{{httpMethod}}, "{{contextPath}}{{path}}")
+                            {{/operation}}{{/operations}})
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

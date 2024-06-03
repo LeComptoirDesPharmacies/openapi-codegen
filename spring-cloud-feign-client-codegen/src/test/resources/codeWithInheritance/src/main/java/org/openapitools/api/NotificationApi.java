@@ -6,7 +6,6 @@
 package org.openapitools.api;
 
 import org.openapitools.model.NotificationSending;
-import feign.RequestLine;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -28,7 +27,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import javax.validation.constraints.*;
-import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -51,7 +49,6 @@ public interface NotificationApi {
      *         or Access denied (status code 403)
      *         or User not found (status code 405)
      */
-    /* This section is commented until https://github.com/OpenAPITools/openapi-generator/issues/199 is processed
     @Operation(
         operationId = "getNotifications",
         summary = "Request all notifications",
@@ -66,7 +63,6 @@ public interface NotificationApi {
             @ApiResponse(responseCode = "405", description = "User not found")
         }
     )
-    */
     @RequestMapping(
         method = RequestMethod.GET,
         value = "/notification",

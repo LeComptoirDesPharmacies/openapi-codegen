@@ -1,7 +1,8 @@
 package org.openapitools.api.utils;
 
-    import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.context.EmbeddedValueResolverAware;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.stereotype.Component;
@@ -9,6 +10,8 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.util.StringValueResolver;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.util.UriComponentsBuilder;
+import com.google.common.collect.ImmutableList;
+import org.apache.commons.lang3.StringUtils;
 
 import javax.servlet.http.HttpServletRequest;
 import java.lang.reflect.Method;
@@ -31,11 +34,23 @@ public class LinkUtils implements EmbeddedValueResolverAware {
 
     public String buildLink(HttpServletRequest request, Class api, String operationId, MultiValueMap<String, String> queryParams, String... variables)
     {
-        String urlPrefix = resolver.resolveStringValue(AnnotationUtils.findAnnotation(api, RequestMapping.class).value()[0]);
-        String urlTemplate = "";
+         String urlPrefix = ImmutableList.of(
+                        Optional.ofNullable(
+                                AnnotationUtils.findAnnotation(api, FeignClient.class))
+                                .map(FeignClient::path),
+                        Optional.ofNullable(
+                                AnnotationUtils.findAnnotation(api, RequestMapping.class))
+                                .map(requestMapping -> requestMapping.value()[0])
+                        ).stream()
+                .flatMap(Optional::stream)
+                .findFirst()
+                .map(resolver::resolveStringValue)
+                .orElse(StringUtils.EMPTY);
+
+        String urlTemplate = StringUtils.EMPTY;
         for (Method method : api.getMethods())
         {
-            if (Objects.equals(method.getAnnotation(Operation.class).method(), operationId))
+            if (Objects.equals(method.getAnnotation(Operation.class).operationId(), operationId))
             {
                 urlTemplate = method.getAnnotation(RequestMapping.class).value()[0];
                 break;

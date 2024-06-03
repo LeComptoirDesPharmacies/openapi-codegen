@@ -48,6 +48,14 @@ public class SpringCloudRestServerCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
+        boolean setupTestResults = false;
+        if (setupTestResults) {
+            outputPath = FileSystems.getDefault().getPath(".")
+                    .toAbsolutePath()
+                    .getParent()
+                    .resolve("src/" + pair.getLeft());
+        }
+
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
@@ -58,6 +66,7 @@ public class SpringCloudRestServerCodegenTest {
 
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
         generator.opts(clientOptInput).generate();
 
         Path expectedContent = Paths.get("src/" + pair.getLeft());

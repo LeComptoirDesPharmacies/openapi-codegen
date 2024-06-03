@@ -1,9 +1,0 @@
-.openapi-generator-ignore
-src/main/java/org/openapitools/api/RouteApi.java
-src/main/java/org/openapitools/api/RouteApiClient.java
-src/main/java/org/openapitools/api/RouteApiWithUri.java
-src/main/java/org/openapitools/api/RouteApiWithUriClient.java
-src/main/java/org/openapitools/configuration/ApiKeyRequestInterceptor.java
-src/main/java/org/openapitools/configuration/AuthorizationToken.java
-src/main/java/org/openapitools/configuration/ClientConfiguration.java
-src/main/java/org/openapitools/configuration/DynamicApiKeyRequestInterceptor.java

@@ -1,9 +1,0 @@
-.openapi-generator-ignore
-src/main/java/org/openapitools/api/RfisApi.java
-src/main/java/org/openapitools/api/RfisApiClient.java
-src/main/java/org/openapitools/api/RfisApiWithUri.java
-src/main/java/org/openapitools/api/RfisApiWithUriClient.java
-src/main/java/org/openapitools/configuration/ApiKeyRequestInterceptor.java
-src/main/java/org/openapitools/configuration/AuthorizationToken.java
-src/main/java/org/openapitools/configuration/ClientConfiguration.java
-src/main/java/org/openapitools/configuration/DynamicApiKeyRequestInterceptor.java
