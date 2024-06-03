@@ -2,6 +2,7 @@ package org.openapitools.api.utils;
 
     import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.context.EmbeddedValueResolverAware;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.stereotype.Component;
@@ -31,11 +32,18 @@ public class LinkUtils implements EmbeddedValueResolverAware {
 
     public String buildLink(HttpServletRequest request, Class api, String operationId, MultiValueMap<String, String> queryParams, String... variables)
     {
-        String urlPrefix = resolver.resolveStringValue(AnnotationUtils.findAnnotation(api, RequestMapping.class).value()[0]);
+        String urlPrefix = Optional.ofNullable(AnnotationUtils.findAnnotation(api, FeignClient.class))
+                .map(FeignClient::path)
+                .map(resolver::resolveStringValue)
+                .orElseGet(() -> Optional.ofNullable(AnnotationUtils.findAnnotation(api, RequestMapping.class))
+                        .map(requestMapping -> requestMapping.value()[0])
+                        .map(resolver::resolveStringValue)
+                        .orElse(""));
+
         String urlTemplate = "";
         for (Method method : api.getMethods())
         {
-            if (Objects.equals(method.getAnnotation(Operation.class).method(), operationId))
+            if (Objects.equals(method.getAnnotation(Operation.class).operationId(), operationId))
             {
                 urlTemplate = method.getAnnotation(RequestMapping.class).value()[0];
                 break;
