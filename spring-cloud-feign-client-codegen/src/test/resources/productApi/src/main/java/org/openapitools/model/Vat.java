@@ -1,27 +1,31 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.math.BigDecimal;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * Vat
  */
 
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
 public class Vat {
-  @JsonProperty("id")
+
   private String id;
 
-  @JsonProperty("name")
   private String name;
 
-  @JsonProperty("value")
   private BigDecimal value;
 
   public Vat id(String id) {
@@ -33,9 +37,9 @@ public class Vat {
    * Vat Id
    * @return id
   */
-  @ApiModelProperty(value = "Vat Id")
-
-
+  
+  @Schema(name = "id", description = "Vat Id", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("id")
   public String getId() {
     return id;
   }
@@ -53,9 +57,9 @@ public class Vat {
    * Vat name
    * @return name
   */
-  @ApiModelProperty(value = "Vat name")
-
-
+  
+  @Schema(name = "name", description = "Vat name", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("name")
   public String getName() {
     return name;
   }
@@ -73,10 +77,9 @@ public class Vat {
    * Vat value
    * @return value
   */
-  @ApiModelProperty(value = "Vat value")
-
-  @Valid
-
+  @Valid 
+  @Schema(name = "value", description = "Vat value", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("value")
   public BigDecimal getValue() {
     return value;
   }
@@ -85,9 +88,8 @@ public class Vat {
     this.value = value;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -109,7 +111,6 @@ public class Vat {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Vat {\n");
-    
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
@@ -121,10 +122,11 @@ public class Vat {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
     return o.toString().replace("\n", "\n    ");
   }
 }
+

@@ -1,36 +1,37 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.net.URI;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * ImageVersions
  */
 
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
 public class ImageVersions {
-  @JsonProperty("xsmall")
+
   private URI xsmall;
 
-  @JsonProperty("small")
   private URI small;
 
-  @JsonProperty("medium")
   private URI medium;
 
-  @JsonProperty("large")
   private URI large;
 
-  @JsonProperty("xlarge")
   private URI xlarge;
 
-  @JsonProperty("original")
   private URI original;
 
   public ImageVersions xsmall(URI xsmall) {
@@ -42,10 +43,9 @@ public class ImageVersions {
    * URI to S3 file (width 100px, height computed with original image aspect ratio)
    * @return xsmall
   */
-  @ApiModelProperty(value = "URI to S3 file (width 100px, height computed with original image aspect ratio)")
-
-  @Valid
-
+  @Valid 
+  @Schema(name = "xsmall", description = "URI to S3 file (width 100px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("xsmall")
   public URI getXsmall() {
     return xsmall;
   }
@@ -63,10 +63,9 @@ public class ImageVersions {
    * URI to S3 file (width 350px, height computed with original image aspect ratio)
    * @return small
   */
-  @ApiModelProperty(value = "URI to S3 file (width 350px, height computed with original image aspect ratio)")
-
-  @Valid
-
+  @Valid 
+  @Schema(name = "small", description = "URI to S3 file (width 350px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("small")
   public URI getSmall() {
     return small;
   }
@@ -84,10 +83,9 @@ public class ImageVersions {
    * URI to S3 file (width 1024px, height computed with original image aspect ratio)
    * @return medium
   */
-  @ApiModelProperty(value = "URI to S3 file (width 1024px, height computed with original image aspect ratio)")
-
-  @Valid
-
+  @Valid 
+  @Schema(name = "medium", description = "URI to S3 file (width 1024px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("medium")
   public URI getMedium() {
     return medium;
   }
@@ -105,10 +103,9 @@ public class ImageVersions {
    * URI to S3 file (width 1920px, height computed with original image aspect ratio)
    * @return large
   */
-  @ApiModelProperty(value = "URI to S3 file (width 1920px, height computed with original image aspect ratio)")
-
-  @Valid
-
+  @Valid 
+  @Schema(name = "large", description = "URI to S3 file (width 1920px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("large")
   public URI getLarge() {
     return large;
   }
@@ -126,10 +123,9 @@ public class ImageVersions {
    * URI to S3 file (width 3840px, height computed with original image aspect ratio)
    * @return xlarge
   */
-  @ApiModelProperty(value = "URI to S3 file (width 3840px, height computed with original image aspect ratio)")
-
-  @Valid
-
+  @Valid 
+  @Schema(name = "xlarge", description = "URI to S3 file (width 3840px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("xlarge")
   public URI getXlarge() {
     return xlarge;
   }
@@ -147,10 +143,9 @@ public class ImageVersions {
    * URI to S3 file (Original size)
    * @return original
   */
-  @ApiModelProperty(value = "URI to S3 file (Original size)")
-
-  @Valid
-
+  @Valid 
+  @Schema(name = "original", description = "URI to S3 file (Original size)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("original")
   public URI getOriginal() {
     return original;
   }
@@ -159,9 +154,8 @@ public class ImageVersions {
     this.original = original;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -186,7 +180,6 @@ public class ImageVersions {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ImageVersions {\n");
-    
     sb.append("    xsmall: ").append(toIndentedString(xsmall)).append("\n");
     sb.append("    small: ").append(toIndentedString(small)).append("\n");
     sb.append("    medium: ").append(toIndentedString(medium)).append("\n");
@@ -201,10 +194,11 @@ public class ImageVersions {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
     return o.toString().replace("\n", "\n    ");
   }
 }
+

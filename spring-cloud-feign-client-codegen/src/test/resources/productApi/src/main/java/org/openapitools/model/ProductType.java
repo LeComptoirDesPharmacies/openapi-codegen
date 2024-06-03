@@ -1,23 +1,28 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * ProductType
  */
 
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
 public class ProductType {
-  @JsonProperty("id")
+
   private String id;
 
-  @JsonProperty("name")
   private String name;
 
   public ProductType id(String id) {
@@ -29,9 +34,9 @@ public class ProductType {
    * Id of the product type (machine name)
    * @return id
   */
-  @ApiModelProperty(value = "Id of the product type (machine name)")
-
-
+  
+  @Schema(name = "id", description = "Id of the product type (machine name)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("id")
   public String getId() {
     return id;
   }
@@ -49,9 +54,9 @@ public class ProductType {
    * Readable name for display
    * @return name
   */
-  @ApiModelProperty(value = "Readable name for display")
-
-
+  
+  @Schema(name = "name", description = "Readable name for display", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("name")
   public String getName() {
     return name;
   }
@@ -60,9 +65,8 @@ public class ProductType {
     this.name = name;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -83,7 +87,6 @@ public class ProductType {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ProductType {\n");
-    
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
@@ -94,10 +97,11 @@ public class ProductType {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
     return o.toString().replace("\n", "\n    ");
   }
 }
+

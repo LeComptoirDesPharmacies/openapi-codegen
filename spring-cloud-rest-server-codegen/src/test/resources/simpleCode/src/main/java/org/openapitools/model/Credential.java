@@ -1,23 +1,28 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * Credential
  */
 
-public class Credential   {
-  @JsonProperty("login")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+public class Credential {
+
   private String login;
 
-  @JsonProperty("password")
   private String password;
 
   public Credential login(String login) {
@@ -29,9 +34,9 @@ public class Credential   {
    * User e-mail
    * @return login
   */
-  @ApiModelProperty(value = "User e-mail")
-
-
+  
+  @Schema(name = "login", description = "User e-mail", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("login")
   public String getLogin() {
     return login;
   }
@@ -49,9 +54,9 @@ public class Credential   {
    * User password
    * @return password
   */
-  @ApiModelProperty(value = "User password")
-
-
+  
+  @Schema(name = "password", description = "User password", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("password")
   public String getPassword() {
     return password;
   }
@@ -60,9 +65,8 @@ public class Credential   {
     this.password = password;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -83,7 +87,6 @@ public class Credential   {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Credential {\n");
-    
     sb.append("    login: ").append(toIndentedString(login)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
     sb.append("}");
@@ -94,7 +97,7 @@ public class Credential   {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

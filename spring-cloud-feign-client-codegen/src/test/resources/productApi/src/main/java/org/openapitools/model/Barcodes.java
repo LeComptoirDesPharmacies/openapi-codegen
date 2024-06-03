@@ -1,27 +1,34 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.util.NoSuchElementException;
+import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * Barcodes
  */
 
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
 public class Barcodes {
-  @JsonProperty("cip")
-  private JsonNullable<String> cip = JsonNullable.undefined();
 
-  @JsonProperty("cip13")
-  private JsonNullable<String> cip13 = JsonNullable.undefined();
+  private JsonNullable<String> cip = JsonNullable.<String>undefined();
 
-  @JsonProperty("ean")
-  private JsonNullable<String> ean = JsonNullable.undefined();
+  private JsonNullable<String> cip13 = JsonNullable.<String>undefined();
+
+  private JsonNullable<String> ean = JsonNullable.<String>undefined();
 
   public Barcodes cip(String cip) {
     this.cip = JsonNullable.of(cip);
@@ -32,9 +39,9 @@ public class Barcodes {
    * Get cip
    * @return cip
   */
-  @ApiModelProperty(value = "")
-
-
+  
+  @Schema(name = "cip", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("cip")
   public JsonNullable<String> getCip() {
     return cip;
   }
@@ -52,9 +59,9 @@ public class Barcodes {
    * Get cip13
    * @return cip13
   */
-  @ApiModelProperty(value = "")
-
-
+  
+  @Schema(name = "cip13", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("cip13")
   public JsonNullable<String> getCip13() {
     return cip13;
   }
@@ -72,9 +79,9 @@ public class Barcodes {
    * Get ean
    * @return ean
   */
-  @ApiModelProperty(value = "")
-
-
+  
+  @Schema(name = "ean", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("ean")
   public JsonNullable<String> getEan() {
     return ean;
   }
@@ -83,9 +90,8 @@ public class Barcodes {
     this.ean = ean;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -93,21 +99,31 @@ public class Barcodes {
       return false;
     }
     Barcodes barcodes = (Barcodes) o;
-    return Objects.equals(this.cip, barcodes.cip) &&
-        Objects.equals(this.cip13, barcodes.cip13) &&
-        Objects.equals(this.ean, barcodes.ean);
+    return equalsNullable(this.cip, barcodes.cip) &&
+        equalsNullable(this.cip13, barcodes.cip13) &&
+        equalsNullable(this.ean, barcodes.ean);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cip, cip13, ean);
+    return Objects.hash(hashCodeNullable(cip), hashCodeNullable(cip13), hashCodeNullable(ean));
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Barcodes {\n");
-    
     sb.append("    cip: ").append(toIndentedString(cip)).append("\n");
     sb.append("    cip13: ").append(toIndentedString(cip13)).append("\n");
     sb.append("    ean: ").append(toIndentedString(ean)).append("\n");
@@ -119,10 +135,11 @@ public class Barcodes {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
     return o.toString().replace("\n", "\n    ");
   }
 }
+

@@ -1,24 +1,41 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * Error
  */
 
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
 public class Error {
-  @JsonProperty("code")
+
   private Integer code;
 
-  @JsonProperty("message")
   private String message;
+
+  public Error() {
+    super();
+  }
+
+  /**
+   * Constructor with only required parameters
+   */
+  public Error(Integer code, String message) {
+    this.code = code;
+    this.message = message;
+  }
 
   public Error code(Integer code) {
     this.code = code;
@@ -29,10 +46,9 @@ public class Error {
    * Get code
    * @return code
   */
-  @ApiModelProperty(required = true, value = "")
-  @NotNull
-
-
+  @NotNull 
+  @Schema(name = "code", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("code")
   public Integer getCode() {
     return code;
   }
@@ -50,10 +66,9 @@ public class Error {
    * Get message
    * @return message
   */
-  @ApiModelProperty(required = true, value = "")
-  @NotNull
-
-
+  @NotNull 
+  @Schema(name = "message", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("message")
   public String getMessage() {
     return message;
   }
@@ -62,9 +77,8 @@ public class Error {
     this.message = message;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -85,7 +99,6 @@ public class Error {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Error {\n");
-    
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("}");
@@ -96,10 +109,11 @@ public class Error {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
     return o.toString().replace("\n", "\n    ");
   }
 }
+

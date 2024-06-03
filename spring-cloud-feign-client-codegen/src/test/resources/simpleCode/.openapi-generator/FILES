@@ -1,0 +1,10 @@
+.openapi-generator-ignore
+src/main/java/org/openapitools/api/SessionApi.java
+src/main/java/org/openapitools/api/SessionApiClient.java
+src/main/java/org/openapitools/api/SessionApiWithUri.java
+src/main/java/org/openapitools/api/SessionApiWithUriClient.java
+src/main/java/org/openapitools/configuration/ApiKeyRequestInterceptor.java
+src/main/java/org/openapitools/configuration/AuthorizationToken.java
+src/main/java/org/openapitools/configuration/ClientConfiguration.java
+src/main/java/org/openapitools/configuration/DynamicApiKeyRequestInterceptor.java
+src/main/java/org/openapitools/model/Credential.java

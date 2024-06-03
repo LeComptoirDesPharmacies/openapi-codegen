@@ -1,23 +1,40 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.model.PagingMetadata;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * An object which is not complete (only a specific page is available)
  */
-@ApiModel(description = "An object which is not complete (only a specific page is available)")
 
-public class PaginatedObject   {
-  @JsonProperty("metadata")
+@Schema(name = "PaginatedObject", description = "An object which is not complete (only a specific page is available)")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+public class PaginatedObject {
+
   private PagingMetadata metadata;
+
+  public PaginatedObject() {
+    super();
+  }
+
+  /**
+   * Constructor with only required parameters
+   */
+  public PaginatedObject(PagingMetadata metadata) {
+    this.metadata = metadata;
+  }
 
   public PaginatedObject metadata(PagingMetadata metadata) {
     this.metadata = metadata;
@@ -28,11 +45,9 @@ public class PaginatedObject   {
    * Get metadata
    * @return metadata
   */
-  @ApiModelProperty(required = true, value = "")
-  @NotNull
-
-  @Valid
-
+  @NotNull @Valid 
+  @Schema(name = "metadata", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("metadata")
   public PagingMetadata getMetadata() {
     return metadata;
   }
@@ -41,9 +56,8 @@ public class PaginatedObject   {
     this.metadata = metadata;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -63,7 +77,6 @@ public class PaginatedObject   {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class PaginatedObject {\n");
-    
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -73,7 +86,7 @@ public class PaginatedObject   {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

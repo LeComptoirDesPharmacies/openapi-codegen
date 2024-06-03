@@ -1,31 +1,48 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * All information about current and available pages
  */
-@ApiModel(description = "All information about current and available pages")
 
-public class PagingMetadata   {
-  @JsonProperty("page")
+@Schema(name = "PagingMetadata", description = "All information about current and available pages")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+public class PagingMetadata {
+
   private Integer page;
 
-  @JsonProperty("perPage")
   private Integer perPage;
 
-  @JsonProperty("totalVisible")
   private Integer totalVisible;
 
-  @JsonProperty("totalFound")
   private Integer totalFound;
+
+  public PagingMetadata() {
+    super();
+  }
+
+  /**
+   * Constructor with only required parameters
+   */
+  public PagingMetadata(Integer page, Integer perPage, Integer totalVisible, Integer totalFound) {
+    this.page = page;
+    this.perPage = perPage;
+    this.totalVisible = totalVisible;
+    this.totalFound = totalFound;
+  }
 
   public PagingMetadata page(Integer page) {
     this.page = page;
@@ -37,10 +54,9 @@ public class PagingMetadata   {
    * minimum: 0
    * @return page
   */
-  @ApiModelProperty(required = true, value = "Current page requested. Start at 0.")
-  @NotNull
-
-@Min(0)
+  @NotNull @Min(0) 
+  @Schema(name = "page", description = "Current page requested. Start at 0.", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("page")
   public Integer getPage() {
     return page;
   }
@@ -59,10 +75,9 @@ public class PagingMetadata   {
    * minimum: 1
    * @return perPage
   */
-  @ApiModelProperty(required = true, value = "Number of item per page")
-  @NotNull
-
-@Min(1)
+  @NotNull @Min(1) 
+  @Schema(name = "perPage", description = "Number of item per page", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("perPage")
   public Integer getPerPage() {
     return perPage;
   }
@@ -81,10 +96,9 @@ public class PagingMetadata   {
    * minimum: 0
    * @return totalVisible
   */
-  @ApiModelProperty(required = true, value = "Total number of item visible by the client in the request")
-  @NotNull
-
-@Min(0)
+  @NotNull @Min(0) 
+  @Schema(name = "totalVisible", description = "Total number of item visible by the client in the request", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("totalVisible")
   public Integer getTotalVisible() {
     return totalVisible;
   }
@@ -103,10 +117,9 @@ public class PagingMetadata   {
    * minimum: 0
    * @return totalFound
   */
-  @ApiModelProperty(required = true, value = "Total number of item found in database")
-  @NotNull
-
-@Min(0)
+  @NotNull @Min(0) 
+  @Schema(name = "totalFound", description = "Total number of item found in database", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("totalFound")
   public Integer getTotalFound() {
     return totalFound;
   }
@@ -115,9 +128,8 @@ public class PagingMetadata   {
     this.totalFound = totalFound;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -140,7 +152,6 @@ public class PagingMetadata   {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class PagingMetadata {\n");
-    
     sb.append("    page: ").append(toIndentedString(page)).append("\n");
     sb.append("    perPage: ").append(toIndentedString(perPage)).append("\n");
     sb.append("    totalVisible: ").append(toIndentedString(totalVisible)).append("\n");
@@ -153,7 +164,7 @@ public class PagingMetadata   {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

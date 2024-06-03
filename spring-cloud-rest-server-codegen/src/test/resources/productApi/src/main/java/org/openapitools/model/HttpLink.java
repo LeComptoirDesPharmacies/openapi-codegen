@@ -1,23 +1,40 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.net.URI;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * A base type of objects representing links to resources.
  */
-@ApiModel(description = "A base type of objects representing links to resources.")
 
-public class HttpLink   {
-  @JsonProperty("href")
+@Schema(name = "HttpLink", description = "A base type of objects representing links to resources.")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+public class HttpLink {
+
   private URI href;
+
+  public HttpLink() {
+    super();
+  }
+
+  /**
+   * Constructor with only required parameters
+   */
+  public HttpLink(URI href) {
+    this.href = href;
+  }
 
   public HttpLink href(URI href) {
     this.href = href;
@@ -28,11 +45,9 @@ public class HttpLink   {
    * Any URI that is using http or https protocol
    * @return href
   */
-  @ApiModelProperty(required = true, value = "Any URI that is using http or https protocol")
-  @NotNull
-
-  @Valid
-
+  @NotNull @Valid 
+  @Schema(name = "href", description = "Any URI that is using http or https protocol", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("href")
   public URI getHref() {
     return href;
   }
@@ -41,9 +56,8 @@ public class HttpLink   {
     this.href = href;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -63,7 +77,6 @@ public class HttpLink   {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class HttpLink {\n");
-    
     sb.append("    href: ").append(toIndentedString(href)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -73,7 +86,7 @@ public class HttpLink   {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

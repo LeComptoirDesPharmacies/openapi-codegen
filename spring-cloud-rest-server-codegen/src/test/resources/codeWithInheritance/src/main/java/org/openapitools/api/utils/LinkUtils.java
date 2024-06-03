@@ -1,8 +1,7 @@
 package org.openapitools.api.utils;
 
-import io.swagger.annotations.ApiOperation;
+    import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.context.EmbeddedValueResolverAware;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.stereotype.Component;
@@ -14,11 +13,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 import javax.servlet.http.HttpServletRequest;
 import java.lang.reflect.Method;
 import java.net.URI;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Map;
 import java.util.Objects;
-import java.util.stream.Collectors;
 import java.util.Optional;
 
 @Component
@@ -40,7 +35,7 @@ public class LinkUtils implements EmbeddedValueResolverAware {
         String urlTemplate = "";
         for (Method method : api.getMethods())
         {
-            if (Objects.equals(method.getAnnotation(ApiOperation.class).nickname(), operationId))
+            if (Objects.equals(method.getAnnotation(Operation.class).method(), operationId))
             {
                 urlTemplate = method.getAnnotation(RequestMapping.class).value()[0];
                 break;

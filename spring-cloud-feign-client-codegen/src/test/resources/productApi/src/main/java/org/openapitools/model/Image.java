@@ -1,27 +1,31 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.model.ImageVersions;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * Image
  */
 
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
 public class Image {
-  @JsonProperty("id")
+
   private Long id;
 
-  @JsonProperty("active")
   private Boolean active;
 
-  @JsonProperty("versions")
   private ImageVersions versions;
 
   public Image id(Long id) {
@@ -33,9 +37,9 @@ public class Image {
    * Image identifier
    * @return id
   */
-  @ApiModelProperty(value = "Image identifier")
-
-
+  
+  @Schema(name = "id", description = "Image identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("id")
   public Long getId() {
     return id;
   }
@@ -53,9 +57,9 @@ public class Image {
    * Image is active
    * @return active
   */
-  @ApiModelProperty(value = "Image is active")
-
-
+  
+  @Schema(name = "active", description = "Image is active", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("active")
   public Boolean getActive() {
     return active;
   }
@@ -73,10 +77,9 @@ public class Image {
    * Get versions
    * @return versions
   */
-  @ApiModelProperty(value = "")
-
-  @Valid
-
+  @Valid 
+  @Schema(name = "versions", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("versions")
   public ImageVersions getVersions() {
     return versions;
   }
@@ -85,9 +88,8 @@ public class Image {
     this.versions = versions;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -109,7 +111,6 @@ public class Image {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Image {\n");
-    
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
     sb.append("    versions: ").append(toIndentedString(versions)).append("\n");
@@ -121,10 +122,11 @@ public class Image {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
     return o.toString().replace("\n", "\n    ");
   }
 }
+

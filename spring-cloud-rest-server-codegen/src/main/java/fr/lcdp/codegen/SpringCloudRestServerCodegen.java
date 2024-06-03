@@ -52,6 +52,7 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
      */
     interfaceOnly = true;
     skipDefaultInterface = true;
+    this.setRequestMappingMode(RequestMappingMode.api_interface);
     this.setLibrary("spring-cloud");
   }
 
@@ -59,28 +60,15 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
   public void processOpts() {
     super.processOpts();
 
-    supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.templateFile.equals("pom.mustache");
-    });
-    supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.templateFile.equals("README.mustache");
-    });
-
-    // Replace default api.mustache with custom one
-    this.apiTemplateFiles.remove("api.mustache");
-    this.apiTemplateFiles.put("custom-scrsc/api.mustache", ".java");
+    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("pom.mustache"));
+    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("README.mustache"));
 
     // Remove apiUtil
-    supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.templateFile.equals("apiUtil.mustache");
-    });
+    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("apiUtil.mustache"));
 
     // JWT Config
     this.supportingFiles.add(new SupportingFile("custom-scrsc/security/actuatorSecurityConfig.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "config").replace(".", File.separator), "ActuatorSecurityConfig.java"));
-    this.supportingFiles.add(new SupportingFile("custom-scrsc/security/defaultSecurityConfig.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "config").replace(".", File.separator), "DefaultSecurityConfig.java"));
-    this.supportingFiles.add(new SupportingFile("custom-scrsc/security/servicesSecurityConfig.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "config").replace(".", File.separator), "ServicesSecurityConfig.java"));
-    this.supportingFiles.add(new SupportingFile("custom-scrsc/security/serviceWebSecurityConfigurerInterface.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "config").replace(".", File.separator), "ServiceWebSecurityConfigurer.java"));
-    this.apiTemplateFiles.put("custom-scrsc/security/serviceWebSecurityConfigurer.mustache", "WebSecurityConfigurer.java");
+    this.apiTemplateFiles.put("custom-scrsc/security/serviceWebSecurityConfig.mustache", "WebSecurityConfig.java");
 
     // JWT Security
     this.supportingFiles.add(new SupportingFile("custom-scrsc/security/invalidJwtAuthenticationException.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "security" + File.separator + "jwt").replace(".", File.separator), "InvalidJwtAuthenticationException.java"));
@@ -94,6 +82,7 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
 
 	// Utils
     this.supportingFiles.add(new SupportingFile("custom-scrsc/linkUtils.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "utils").replace(".", File.separator), "LinkUtils.java"));
+    this.supportingFiles.add(new SupportingFile("custom-scrsc/utils.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "utils").replace(".", File.separator), "Utils.java"));
 
     // Exception
     this.supportingFiles.add(new SupportingFile("custom-scrsc/exception/restException.mustache", (this.sourceFolder + File.separator + this.invokerPackage + File.separator + "exception").replace(".", File.separator), "RestException.java"));

@@ -1,20 +1,26 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * Ad
  */
 
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
 public class Ad {
-  @JsonProperty("reference")
+
   private String reference;
 
   public Ad reference(String reference) {
@@ -23,12 +29,12 @@ public class Ad {
   }
 
   /**
-   * Get reference
+   * 
    * @return reference
   */
-  @ApiModelProperty(value = "")
-
-
+  
+  @Schema(name = "reference", description = "", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("reference")
   public String getReference() {
     return reference;
   }
@@ -37,9 +43,8 @@ public class Ad {
     this.reference = reference;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -59,7 +64,6 @@ public class Ad {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Ad {\n");
-    
     sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -69,10 +73,11 @@ public class Ad {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }
     return o.toString().replace("\n", "\n    ");
   }
 }
+

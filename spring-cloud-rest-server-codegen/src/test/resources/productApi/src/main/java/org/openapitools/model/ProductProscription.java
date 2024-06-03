@@ -1,27 +1,33 @@
 package org.openapitools.model;
 
+import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import java.time.OffsetDateTime;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.openapitools.jackson.nullable.JsonNullable;
+import java.time.OffsetDateTime;
 import javax.validation.Valid;
 import javax.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import javax.annotation.Generated;
 
 /**
  * ProductProscription
  */
 
-public class ProductProscription   {
-  @JsonProperty("id")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+public class ProductProscription {
+
   private Long id;
 
-  @JsonProperty("batch")
   private String batch;
 
-  @JsonProperty("createdAt")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   private OffsetDateTime createdAt;
 
   public ProductProscription id(Long id) {
@@ -33,9 +39,9 @@ public class ProductProscription   {
    * Get id
    * @return id
   */
-  @ApiModelProperty(value = "")
-
-
+  
+  @Schema(name = "id", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("id")
   public Long getId() {
     return id;
   }
@@ -53,9 +59,9 @@ public class ProductProscription   {
    * Get batch
    * @return batch
   */
-  @ApiModelProperty(value = "")
-
-
+  
+  @Schema(name = "batch", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("batch")
   public String getBatch() {
     return batch;
   }
@@ -73,10 +79,9 @@ public class ProductProscription   {
    * Get createdAt
    * @return createdAt
   */
-  @ApiModelProperty(value = "")
-
-  @Valid
-
+  @Valid 
+  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("createdAt")
   public OffsetDateTime getCreatedAt() {
     return createdAt;
   }
@@ -85,9 +90,8 @@ public class ProductProscription   {
     this.createdAt = createdAt;
   }
 
-
   @Override
-  public boolean equals(java.lang.Object o) {
+  public boolean equals(Object o) {
     if (this == o) {
       return true;
     }
@@ -109,7 +113,6 @@ public class ProductProscription   {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ProductProscription {\n");
-    
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    batch: ").append(toIndentedString(batch)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -121,7 +124,7 @@ public class ProductProscription   {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(java.lang.Object o) {
+  private String toIndentedString(Object o) {
     if (o == null) {
       return "null";
     }

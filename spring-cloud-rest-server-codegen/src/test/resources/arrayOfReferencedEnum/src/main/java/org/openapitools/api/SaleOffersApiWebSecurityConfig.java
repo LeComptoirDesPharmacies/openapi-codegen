@@ -1,0 +1,49 @@
+package org.openapitools.api;
+
+import org.openapitools.api.security.jwt.JwtSecurityConfigurer;
+import org.openapitools.api.security.jwt.JwtTokenProvider;
+import org.openapitools.api.utils.Utils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+
+import static org.springframework.security.authorization.AuthorityAuthorizationManager.hasAnyAuthority;
+import static org.springframework.security.authorization.AuthorityAuthorizationManager.hasAnyRole;
+import static org.springframework.security.authorization.AuthorizationManagers.allOf;
+
+@Configuration
+public class SaleOffersApiWebSecurityConfig {
+
+    private final JwtTokenProvider jwtTokenProvider;
+
+    @Autowired
+    public SaleOffersApiWebSecurityConfig(JwtTokenProvider jwtTokenProvider) {
+        this.jwtTokenProvider = jwtTokenProvider;
+    }
+
+    @Bean
+    public SecurityFilterChain filterChainSaleOffersApi(HttpSecurity http) throws Exception {
+        http
+            .securityMatcher(Utils.getEndpoint("/v1", "SaleOffersApi"))
+            .httpBasic(AbstractHttpConfigurer::disable)
+            .csrf(AbstractHttpConfigurer::disable)
+            .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
+            .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
+                authorizationManagerRequestMatcherRegistry
+                    .requestMatchers(HttpMethod.GET, "/v1/sale-offers")
+                        .permitAll()
+                    .requestMatchers(HttpMethod.GET, "/v1/sale-offers/{saleOfferStatus}")
+                        .permitAll()
+                )
+            ;
+
+        return http.build();
+    }
+}
