@@ -37,15 +37,20 @@ public class LinkUtils implements EmbeddedValueResolverAware {
 
     public String buildLink(HttpServletRequest request, Class api, String operationId, MultiValueMap<String, String> queryParams, String... variables)
     {
-        String urlPrefix = Optional.ofNullable(AnnotationUtils.findAnnotation(api, FeignClient.class))
-                .map(FeignClient::path)
+         String urlPrefix = ImmutableList.of(
+                        Optional.ofNullable(
+                                AnnotationUtils.findAnnotation(api, FeignClient.class))
+                                .map(FeignClient::path),
+                        Optional.ofNullable(
+                                AnnotationUtils.findAnnotation(api, RequestMapping.class))
+                                .map(requestMapping -> requestMapping.value()[0])
+                        ).stream()
+                .flatMap(Optional::stream)
+                .findFirst()
                 .map(resolver::resolveStringValue)
-                .orElseGet(() -> Optional.ofNullable(AnnotationUtils.findAnnotation(api, RequestMapping.class))
-                        .map(requestMapping -> requestMapping.value()[0])
-                        .map(resolver::resolveStringValue)
-                        .orElse(""));
+                .orElse(StringUtils.EMPTY);
 
-        String urlTemplate = "";
+        String urlTemplate = StringUtils.EMPTY;
         for (Method method : api.getMethods())
         {
 {{#swagger2AnnotationLibrary}}
