@@ -125,6 +125,8 @@ pipelines:
               - cd react-rest-client-codegen
               - mvn package
               - create-npmrc
+              # Upgrade version to next patch for develop, feature, bugfix and hotfix
+              - npm version patch
               - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
               - npm publish
@@ -137,6 +139,8 @@ pipelines:
               - cd json-codegen
               - mvn package
               - create-npmrc
+              # Upgrade version to next patch for develop, feature, bugfix and hotfix
+              - npm version patch
               - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "jsonCodegenVersion")' ./package.json > ../versions/json.json
               - npm publish
@@ -146,6 +150,8 @@ pipelines:
               # build and deploy npm
               - cd node-openapi-generator-cli
               - create-npmrc
+              # Upgrade version to next patch for develop, feature, bugfix and hotfix
+              - npm version patch
               - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
               - npm publish
         - step:
