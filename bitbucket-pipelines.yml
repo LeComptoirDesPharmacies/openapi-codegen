@@ -210,23 +210,9 @@ pipelines:
             # Tag master and push
             - git tag -a -m "Tagging for release ${NEW_VERSION}" "${NEW_VERSION}"
             - git push origin ${NEW_VERSION}
-            # Merge release branch to develop
+            # Merge master branch to develop
             - git checkout develop
             - git merge master
-            - git push
-            # Upgade version to next patch for develop
-            - cd react-rest-client-codegen
-            - npm version patch
-            - cd ..
-            - cd node-openapi-generator-cli
-            - npm version patch
-            - cd ..
-            - cd json-codegen
-            - npm version patch
-            # Commit change of version
-            - cd ..
-            - git add .
-            - git diff --quiet && git diff --staged --quiet || git commit -m "Patch version ${NEW_VERSION}"
             - git push
             # Delete release branch
             - git push origin --delete ${BITBUCKET_BRANCH}
