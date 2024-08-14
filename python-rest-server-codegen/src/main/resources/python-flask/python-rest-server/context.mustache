@@ -2,7 +2,7 @@ import connexion
 
 def create_context():
     # Get decoded token from request
-    token_info = connexion.context['token_info']
+    token_info = connexion.context.get('token_info', None)
 
     security_context = None
     if token_info:
