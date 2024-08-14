@@ -10,7 +10,7 @@ TOP_LEVEL_PACKAGE_NAME = "python_rest_server_codegen"
 class CustomBuild(build_py):
   def run(self):
     # Build target jar
-    subprocess.check_call(["mvn", "clean", "package", "-DskipTests=true"])
+    subprocess.check_call(["mvn", "clean", "package"])
 
     # Run classic build that will convert ghost_package to toplevel
     build_py.run(self)
