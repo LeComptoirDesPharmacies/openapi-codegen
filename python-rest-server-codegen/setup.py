@@ -28,7 +28,7 @@ setup(
   install_requires=[
     'connexion==3.1.0',
     'python_dateutil >= 2.6.0',
-    'Flask == 2.3.3',
+    'Flask == 3.0.3',
     'pyjwt==2.8.0',
   ],
   setup_requires=['setuptools-git-versioning==1.4.0'],
