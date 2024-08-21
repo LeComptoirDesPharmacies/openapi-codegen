@@ -15,7 +15,7 @@ class ApiResolver(RestyResolver):
         :param default_module_name: Default module name for operations
         :type default_module_name: str
         """
-        RestyResolver.__init__(self, default_module_name, collection_endpoint_name)
+        RestyResolver.__init__(self, default_module_name, collection_endpoint_name=collection_endpoint_name)
 
     def resolve_operation_id(self, operation):
         """
