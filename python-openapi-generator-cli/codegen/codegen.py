@@ -99,6 +99,7 @@ def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
     "--package-name", package_name + "." + api_name,
      #"--model-package", '.models',
      #"--api-package", '.controllers',  # api-package is used by client codegen,
+     "--fastapi-implementation-package", package_name_impl + "." + api_name + ".controllers"
   ]
 
   additional_properties = [
