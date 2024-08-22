@@ -90,6 +90,23 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
             supportingFile.getFolder().equals(StringUtils.substringAfter(apiImplFileFolder(), outputFolder))
         );
 
+        this.removeSupportingFile("__main__.mustache");
+        this.removeSupportingFile("dockerignore.mustache");
+        this.removeSupportingFile("gitignore.mustache");
+        this.removeSupportingFile("Dockerfile.mustache");
+        this.removeSupportingFile("README.mustache");
+        this.removeSupportingFile("requirements.mustache");
+        this.removeSupportingFile("setup.mustache");
+        this.removeSupportingFile("test-requirements.mustache");
+        this.removeSupportingFile("git_push.sh.mustache");
+        this.removeSupportingFile("gitlab-ci.mustache");
+        this.removeSupportingFile("tox.mustache");
+        this.removeSupportingFile("travis.mustache");
+
+        this.removeSupportingFile("docker-compose.yaml");
+        this.removeSupportingFile(".flake8.mustache");
+        this.removeSupportingFile(".flake8");
+
         //supportingFiles.add(new SupportingFile("python-rest-server/api.mustache", packagePath(), "health.py"));
         //this.removeSupportingFile("api.mustache");
 
@@ -158,6 +175,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         return FilenameUtils.getBaseName(this.getInputSpec());
     }
 
+
     @Override
     public void processOpts() {
         super.processOpts();
@@ -176,37 +194,12 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         this.removeSupportingFile("tox.mustache");
         this.removeSupportingFile("travis.mustache");
 
+        this.removeSupportingFile("docker-compose.yaml");
+
         // Remove API test templates
         apiTestTemplateFiles.clear();
-
-        // Modify controller mustache to fix 'body' naming problem (See : https://github.com/OpenAPITools/openapi-generator/issues/1666)
-        apiTemplateFiles.remove("controller.mustache");
-        apiTemplateFiles.put("python-rest-server/controller.mustache", ".py");
-
-        // Assign package prefix for imports
-        if (!this.additionalProperties.containsKey(PACKAGE_NAME_IMPL)) {
-            this.additionalProperties.put(PACKAGE_NAME_IMPL, "impl");
-        }
-
-        // Doc package
-        if (!this.additionalProperties.containsKey(API_DOC_PATH)) {
-            this.additionalProperties.put(API_DOC_PATH, "docs/");
-        }
-        if (!this.additionalProperties.containsKey(MODEL_DOC_PATH)) {
-            this.additionalProperties.put(MODEL_DOC_PATH, "docs/");
-        }
-
-        // Test package
-        if (!this.additionalProperties.containsKey(TEST_PACKAGE)) {
-            this.additionalProperties.put(TEST_PACKAGE, "tests");
-        }
-        this.testPackage = this.additionalProperties.get(TEST_PACKAGE).toString();
-
-        // Get module name and assign it
-        if(!additionalProperties.containsKey("moduleName"))
-            additionalProperties.put("moduleName", getModuleName());
-
     }
+
 
     private void removeSupportingFile(String templateName)
     {
