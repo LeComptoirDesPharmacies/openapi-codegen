@@ -84,6 +84,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
         // Remove useless files
         this.removeSupportingFile("pyproject_toml.mustache");
+        this.removeSupportingFile("gitignore.mustache");
 
     }
 
