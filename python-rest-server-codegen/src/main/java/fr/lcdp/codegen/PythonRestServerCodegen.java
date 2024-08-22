@@ -93,7 +93,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         });
     }
 
-    @Override
+    /*@Override
     public Map<String, ModelsMap> postProcessAllModels(Map<String, ModelsMap> objs) {
         Map<String, ModelsMap> processed = super.postProcessAllModels(objs);
 
@@ -113,7 +113,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         }
 
         return processed;
-    }
+    }*/
 
     public String getPackageNameImpl(){
         return (String) additionalProperties.get(PACKAGE_NAME_IMPL);
