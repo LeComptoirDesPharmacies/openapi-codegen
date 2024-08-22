@@ -86,13 +86,6 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         this.removeSupportingFile("openapi.yaml");
         this.removeSupportingFile("poetry.lock");
         this.removeSupportingFile("setup.cfg");
-        this.removeSupportingFile
-
-        supportingFiles.removeIf(supportingFile ->
-            supportingFile.getTemplateFile().equals("__init__.mustache")
-                    &&
-            supportingFile.getFolder().equals(StringUtils.substringAfter(apiImplFileFolder(), outputFolder))
-        );
 
         this.removeSupportingFile("__main__.mustache");
         this.removeSupportingFile("dockerignore.mustache");
@@ -113,7 +106,6 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
         //supportingFiles.add(new SupportingFile("python-rest-server/api.mustache", packagePath(), "health.py"));
         //this.removeSupportingFile("api.mustache");
-        testPackage.removeSupportingFile
 
         apiTemplateFiles.remove("api.mustache");
         apiTemplateFiles.put("python-rest-server/api.mustache", ".py");
