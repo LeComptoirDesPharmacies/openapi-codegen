@@ -6,6 +6,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.CodegenSecurity;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
+import org.openapitools.codegen.languages.PythonFastAPIServerCodegen;
 import org.openapitools.codegen.languages.PythonFlaskConnexionServerCodegen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
+public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PythonRestServerCodegen.class);
 
@@ -72,7 +73,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
         return (String) additionalProperties.get(PACKAGE_NAME_IMPL);
     }
 
-    @Override
+   /* @Override
     protected void addSupportingFiles() {
 
         // Fix model to_dict
@@ -176,5 +177,5 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
             // Default method to not replace '"' with '\"' which is required for ECMA 262 -> Python
             return pattern.replaceAll("\"", "\\\\\"");
         }
-    }
+    }*/
 }

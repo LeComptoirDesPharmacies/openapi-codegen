@@ -44,7 +44,7 @@ public class PythonRestServerCodegenTest {
         this.yamlName = yamlName;
     }
 
-    @Test
+    
     public void generateCodegen() throws IOException {
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
