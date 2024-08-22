@@ -84,6 +84,21 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         this.removeSupportingFile("pyproject_toml.mustache");
         this.removeSupportingFile("gitignore.mustache");
 
+        this.removeSupportingFile("__main__.mustache");
+        this.removeSupportingFile("dockerignore.mustache");
+        this.removeSupportingFile("gitignore.mustache");
+        this.removeSupportingFile("Dockerfile.mustache");
+        this.removeSupportingFile("README.mustache");
+        this.removeSupportingFile("requirements.mustache");
+        this.removeSupportingFile("setup.mustache");
+        this.removeSupportingFile("test-requirements.mustache");
+        this.removeSupportingFile("git_push.sh.mustache");
+        this.removeSupportingFile("gitlab-ci.mustache");
+        this.removeSupportingFile("tox.mustache");
+        this.removeSupportingFile("travis.mustache");
+
+        this.removeSupportingFile("docker-compose.yaml");
+
         //supportingFiles.add(new SupportingFile("python-rest-server/api.mustache", packagePath(), "health.py"));
         //this.removeSupportingFile("api.mustache");
 
@@ -151,7 +166,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     private String getModuleName(){
         return FilenameUtils.getBaseName(this.getInputSpec());
     }
-    */
+
 
     @Override
     public void processOpts() {
@@ -177,7 +192,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         apiTestTemplateFiles.clear();
     }
 
-/*
+
     private void removeSupportingFile(String templateName)
     {
         supportingFiles.removeIf(supportingFile -> {
