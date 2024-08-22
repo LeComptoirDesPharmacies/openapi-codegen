@@ -89,6 +89,9 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         this.removeSupportingFile("requirements.mustache");
         this.removeSupportingFile("setup_cfg.mustache");
         this.removeSupportingFile("conftest.mustache");
+        this.removeSupportingFile("Dockerfile.mustache");
+        this.removeSupportingFile("pyproject_toml.mustache");
+        this.removeSupportingFile("README.mustache");
 
         supportingFiles.removeIf(supportingFile ->
             supportingFile.getTemplateFile().equals("__init__.mustache")
