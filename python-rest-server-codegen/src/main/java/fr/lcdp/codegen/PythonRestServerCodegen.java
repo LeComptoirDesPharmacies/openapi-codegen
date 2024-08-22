@@ -87,23 +87,24 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         this.removeSupportingFile("openapi.yaml");
         this.removeSupportingFile("poetry.lock");
         this.removeSupportingFile("setup.cfg");
+        this.removeSupportingFile("pyproject.toml");
 
-        this.removeSupportingFile("__main__.mustache");
-        this.removeSupportingFile("dockerignore.mustache");
-        this.removeSupportingFile("gitignore.mustache");
-        this.removeSupportingFile("Dockerfile.mustache");
-        this.removeSupportingFile("README.mustache");
-        this.removeSupportingFile("requirements.mustache");
-        this.removeSupportingFile("setup.mustache");
-        this.removeSupportingFile("test-requirements.mustache");
-        this.removeSupportingFile("git_push.sh.mustache");
-        this.removeSupportingFile("gitlab-ci.mustache");
-        this.removeSupportingFile("tox.mustache");
-        this.removeSupportingFile("travis.mustache");
-
-        this.removeSupportingFile("docker-compose.yaml");
-        this.removeSupportingFile(".flake8.mustache");
-        this.removeSupportingFile(".flake8");
+//         this.removeSupportingFile("__main__.mustache");
+//         this.removeSupportingFile("dockerignore.mustache");
+//         this.removeSupportingFile("gitignore.mustache");
+//         this.removeSupportingFile("Dockerfile.mustache");
+//         this.removeSupportingFile("README.mustache");
+//         this.removeSupportingFile("requirements.mustache");
+//         this.removeSupportingFile("setup.mustache");
+//         this.removeSupportingFile("test-requirements.mustache");
+//         this.removeSupportingFile("git_push.sh.mustache");
+//         this.removeSupportingFile("gitlab-ci.mustache");
+//         this.removeSupportingFile("tox.mustache");
+//         this.removeSupportingFile("travis.mustache");
+//
+//         this.removeSupportingFile("docker-compose.yaml");
+//         this.removeSupportingFile(".flake8.mustache");
+//         this.removeSupportingFile(".flake8");
 
         // Remove API test templates
         apiTestTemplateFiles.clear();
