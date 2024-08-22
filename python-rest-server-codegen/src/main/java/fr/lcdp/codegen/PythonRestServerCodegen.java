@@ -98,6 +98,8 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         this.removeSupportingFile("travis.mustache");
 
         this.removeSupportingFile("docker-compose.yaml");
+        this.removeSupportingFile(".flake8.mustache");
+        this.removeSupportingFile(".flake8");
 
         //supportingFiles.add(new SupportingFile("python-rest-server/api.mustache", packagePath(), "health.py"));
         //this.removeSupportingFile("api.mustache");
