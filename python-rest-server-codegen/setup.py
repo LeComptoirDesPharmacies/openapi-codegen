@@ -28,7 +28,7 @@ setup(
   install_requires=[
     'connexion==3.1.0',
     'python_dateutil >= 2.6.0',
-    'Flask == 2.2.5',
+    'Flask == 2.1.2',
     'Werkzeug == 2.2.2',
     'pyjwt==2.8.0',
   ],
