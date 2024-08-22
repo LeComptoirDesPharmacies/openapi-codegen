@@ -107,7 +107,6 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         // Remove API test templates
         apiTestTemplateFiles.clear();
         modelTestTemplateFiles.clear();
-        testPackage.clear();
 
         //supportingFiles.add(new SupportingFile("python-rest-server/api.mustache", packagePath(), "health.py"));
         //this.removeSupportingFile("api.mustache");
