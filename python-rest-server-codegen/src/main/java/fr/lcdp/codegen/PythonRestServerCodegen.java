@@ -17,6 +17,7 @@ import org.slf4j.LoggerFactory;
 import java.io.File;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -102,10 +103,12 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
                 CodegenModel model = m.getModel();
 
                 Set<String> modelsToImport = (Set)model.getVendorExtensions().get("x-py-model-imports");
-                Set<String> correctedValue = modelsToImport.stream()
-                        .map(value -> value.replace(packageName + ".models.", modelPackage))
-                        .collect(Collectors.toSet());
-                model.getVendorExtensions().put("x-py-model-imports", correctedValue);
+                if (Objects.nonNull(modelsToImport)) {
+                    Set<String> correctedValue = modelsToImport.stream()
+                            .map(value -> value.replace(packageName + ".models.", modelPackage))
+                            .collect(Collectors.toSet());
+                    model.getVendorExtensions().put("x-py-model-imports", correctedValue);
+                }
             }
         }
 
