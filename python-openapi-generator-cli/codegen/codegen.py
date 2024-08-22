@@ -99,8 +99,6 @@ def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
     "--package-name", package_name + "." + api_name,
      #"--model-package", '.models',
      #"--api-package", '.controllers',  # api-package is used by client codegen,
-     "--fastapiImplementationPackage", package_name_impl + "." + api_name + ".controllers",
-     "--legacyDiscriminatorBehavior", "false"
   ]
 
   additional_properties = [
@@ -109,6 +107,8 @@ def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
     "testPackage=" + api_name + '.tests',
     "apiDocPath=" + api_name + '/docs',
     "modelDocPath=" + api_name + '/docs',
+    "fastapiImplementationPackage=" + package_name_impl + "." + api_name + ".controllers",
+    "legacyDiscriminatorBehavior=false"
   ]
 
   execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_spec_file_path, outdir, properties,
