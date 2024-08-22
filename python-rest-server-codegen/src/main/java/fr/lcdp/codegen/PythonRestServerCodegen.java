@@ -3,17 +3,21 @@ package fr.lcdp.codegen;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.openapitools.codegen.CodegenModel;
 import org.openapitools.codegen.CodegenSecurity;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.PythonFastAPIServerCodegen;
 import org.openapitools.codegen.languages.PythonFlaskConnexionServerCodegen;
+import org.openapitools.codegen.model.ModelMap;
+import org.openapitools.codegen.model.ModelsMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
@@ -34,6 +38,9 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
      */
     public PythonRestServerCodegen(){
         super();
+
+        // Do not add 'src' as source folder in the tree
+        additionalProperties.put("sourceFolder", ".");
 
         LOGGER.info("Start PythonRestServerCodegen");
     }
@@ -69,16 +76,6 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     }
 
     @Override
-    public String apiFileFolder() {
-        return this.outputFolder + File.separator + this.apiPackage().replace('.', File.separatorChar);
-    }
-
-    @Override
-    public String modelFileFolder() {
-        return this.outputFolder + File.separator + this.modelPackage().replace('.', File.separatorChar);
-    }
-
-    @Override
     public void processOpts() {
         super.processOpts();
 
@@ -93,6 +90,26 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         supportingFiles.removeIf(supportingFile -> {
             return supportingFile.getTemplateFile().equals(templateName);
         });
+    }
+
+    @Override
+    public Map<String, ModelsMap> postProcessAllModels(Map<String, ModelsMap> objs) {
+        Map<String, ModelsMap> processed = super.postProcessAllModels(objs);
+
+        for (Map.Entry<String, ModelsMap> entry : processed.entrySet()) {
+
+            for (ModelMap m : entry.getValue().getModels()) {
+                CodegenModel model = m.getModel();
+
+                Set<String> modelsToImport = (Set)model.getVendorExtensions().get("x-py-model-imports");
+                Set<String> correctedValue = modelsToImport.stream()
+                        .map(value -> value.replace(packageName + ".models.", modelPackage))
+                        .collect(Collectors.toSet());
+                model.getVendorExtensions().put("x-py-model-imports", correctedValue);
+            }
+        }
+
+        return processed;
     }
 
     public String getPackageNameImpl(){
