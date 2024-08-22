@@ -84,6 +84,12 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         this.removeSupportingFile("pyproject_toml.mustache");
         this.removeSupportingFile("gitignore.mustache");
 
+        supportingFiles.removeIf(supportingFile ->
+            supportingFile.getTemplateFile().equals("__init__.mustache")
+                    &&
+            supportingFile.getFolder().equals(StringUtils.substringAfter(apiImplFileFolder(), outputFolder))
+        );
+
         //supportingFiles.add(new SupportingFile("python-rest-server/api.mustache", packagePath(), "health.py"));
         //this.removeSupportingFile("api.mustache");
 
