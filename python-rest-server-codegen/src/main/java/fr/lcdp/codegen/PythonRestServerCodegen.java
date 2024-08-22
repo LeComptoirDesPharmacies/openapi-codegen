@@ -80,6 +80,9 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     public void processOpts() {
         super.processOpts();
 
+
+        supportingFiles.add(new SupportingFile("healthcheck.mustache", "", "healthcheck.py"));
+
         // Remove useless files
         this.removeSupportingFile("gitignore.mustache");
         this.removeSupportingFile(".flake8.mustache");
