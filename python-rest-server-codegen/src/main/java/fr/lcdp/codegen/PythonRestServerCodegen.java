@@ -81,14 +81,11 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         super.processOpts();
 
         // Remove useless files
-        this.removeSupportingFile("pyproject_toml.mustache");
-        this.removeSupportingFile("gitignore.mustache");
-
-        supportingFiles.removeIf(supportingFile ->
-            supportingFile.getTemplateFile().equals("__init__.mustache")
-                    &&
-            supportingFile.getFolder().equals(StringUtils.substringAfter(apiImplFileFolder(), outputFolder))
-        );
+        this.removeSupportingFile(".flake8");
+        this.removeSupportingFile("docker-compose.yaml");
+        this.removeSupportingFile("openapi.yaml");
+        this.removeSupportingFile("poetry.lock");
+        this.removeSupportingFile("setup.cfg");
 
         this.removeSupportingFile("__main__.mustache");
         this.removeSupportingFile("dockerignore.mustache");
