@@ -68,6 +68,15 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         return "Generates a python-lcdp-server.";
     }
 
+    @Override
+    public String apiFileFolder() {
+        return this.outputFolder + File.separator + this.apiPackage().replace('.', File.separatorChar);
+    }
+
+    @Override
+    public String modelFileFolder() {
+        return this.outputFolder + File.separator + this.modelPackage().replace('.', File.separatorChar);
+    }
 
     public String getPackageNameImpl(){
         return (String) additionalProperties.get(PACKAGE_NAME_IMPL);
