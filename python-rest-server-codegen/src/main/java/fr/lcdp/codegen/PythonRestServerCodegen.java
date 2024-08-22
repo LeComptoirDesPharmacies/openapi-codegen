@@ -78,6 +78,22 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         return this.outputFolder + File.separator + this.modelPackage().replace('.', File.separatorChar);
     }
 
+    @Override
+    public void processOpts() {
+        super.processOpts();
+
+        // Remove useless files
+        this.removeSupportingFile("pyproject_toml.mustache");
+
+    }
+
+    private void removeSupportingFile(String templateName)
+    {
+        supportingFiles.removeIf(supportingFile -> {
+            return supportingFile.getTemplateFile().equals(templateName);
+        });
+    }
+
     public String getPackageNameImpl(){
         return (String) additionalProperties.get(PACKAGE_NAME_IMPL);
     }
