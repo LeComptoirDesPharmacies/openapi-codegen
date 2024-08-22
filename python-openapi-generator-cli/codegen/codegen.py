@@ -98,8 +98,7 @@ def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
   properties = [
     "--package-name", package_name,
      "--model-package", api_name + '.models',
-     "--api-package", api_name + '.controllers',  # api-package is used by client codegen,
-    "--openapi-normalizer SIMPLIFY_ONEOF_ANYOF=true"
+     "--api-package", api_name + '.controllers'  # api-package is used by client codegen,
   ]
 
   additional_properties = [
@@ -122,8 +121,7 @@ def execute_consumer_codegen(openapi_codegen_java_classpath, codegen_name,
   properties = [
     "--package-name", package_name + '.' + api_name,
      "--model-package", 'models',
-     "--api-package", 'controllers',
-    "--openapi-normalizer SIMPLIFY_ONEOF_ANYOF=true"
+     "--api-package", 'controllers'
   ]
 
   additional_properties = [
