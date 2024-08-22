@@ -81,30 +81,20 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         super.processOpts();
 
         // Remove useless files
-        this.removeSupportingFile(".flake8");
-        this.removeSupportingFile("docker-compose.yaml");
+        this.removeSupportingFile("gitignore.mustache");
+        this.removeSupportingFile(".flake8.mustache");
         this.removeSupportingFile("docker-compose.mustache");
-        this.removeSupportingFile("openapi.yaml");
-        this.removeSupportingFile("poetry.lock");
-        this.removeSupportingFile("setup.cfg");
-        this.removeSupportingFile("pyproject.toml");
+        this.removeSupportingFile("openapi.mustache");
+        this.removeSupportingFile("poetry.mustache");
+        this.removeSupportingFile("requirements.mustache");
+        this.removeSupportingFile("setup_cfg.mustache");
+        this.removeSupportingFile("conftest.mustache");
 
-//         this.removeSupportingFile("__main__.mustache");
-//         this.removeSupportingFile("dockerignore.mustache");
-//         this.removeSupportingFile("gitignore.mustache");
-//         this.removeSupportingFile("Dockerfile.mustache");
-//         this.removeSupportingFile("README.mustache");
-//         this.removeSupportingFile("requirements.mustache");
-//         this.removeSupportingFile("setup.mustache");
-//         this.removeSupportingFile("test-requirements.mustache");
-//         this.removeSupportingFile("git_push.sh.mustache");
-//         this.removeSupportingFile("gitlab-ci.mustache");
-//         this.removeSupportingFile("tox.mustache");
-//         this.removeSupportingFile("travis.mustache");
-//
-//         this.removeSupportingFile("docker-compose.yaml");
-//         this.removeSupportingFile(".flake8.mustache");
-//         this.removeSupportingFile(".flake8");
+        supportingFiles.removeIf(supportingFile ->
+            supportingFile.getTemplateFile().equals("__init__.mustache")
+                    &&
+            supportingFile.getFolder().equals(StringUtils.substringAfter(apiImplFileFolder(), outputFolder))
+        );
 
         // Remove API test templates
         apiTestTemplateFiles.clear();
