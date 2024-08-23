@@ -2,22 +2,12 @@
 
 from pydantic import BaseModel
 
-from fastapi import (  # noqa: F401
+from fastapi import (
     APIRouter,
-    Body,
-    Cookie,
-    Depends,
-    Form,
-    Header,
-    HTTPException,
-    Path,
-    Query,
-    Response,
-    Security,
     status,
 )
 
-router = APIRouter(prefix="/api/v1")
+router = APIRouter()
 
 
 class HealthCheck(BaseModel):
