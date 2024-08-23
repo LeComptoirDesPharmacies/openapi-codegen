@@ -24,7 +24,7 @@ except ImportError:
 
 {{#discriminator.mappedModels}}{{#explicitMapping}}
 class {{modelName}}Oneof({{modelName}}):
-    {{propertyBaseName}}: Literal['{{mappingName}}']
+    {{discriminatorName}}: Literal['{{mappingName}}']
     pass
 {{/explicitMapping}}{{/discriminator.mappedModels}}
 
