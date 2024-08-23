@@ -78,6 +78,10 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         return "Generates a python-lcdp-server.";
     }
 
+    public String getCommonPackage(){
+        return "api" + File.separatorChar + "provide" +  + File.separatorChar + "gen"  + File.separatorChar + "common";
+    }
+
     @Override
     public void processOpts() {
         super.processOpts();
@@ -85,6 +89,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
         supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", "api/provide/gen", "health.py"));
 
+package()
 //         supportingFiles.add(new SupportingFile("healthcheck.mustache", String.join(File.separator, new String[]{sourceFolder, packageName.replace('.', File.separatorChar)}), "healthcheck.py"));
 
         // Remove useless files
