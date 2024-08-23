@@ -90,7 +90,9 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 //         supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", getCommonPackage(), "health.py"));
 //         supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", apiFileFolder(), "health.py"));
 
-        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", packageName, "health2.py"));
+        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", packageName, "health1.py"));
+        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", getCommonPackageName(), "health2.py"));
+        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", commonPackageName, "health3.py"));
 
 
 
