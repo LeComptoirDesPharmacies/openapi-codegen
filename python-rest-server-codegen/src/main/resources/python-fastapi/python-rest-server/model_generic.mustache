@@ -24,6 +24,9 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
 {{#vars}}
     {{name}}: {{#isDiscriminator}}toto{{discriminatorValue}}{{/isDiscriminator}}{{^isDiscriminator}}{{vendorExtensions.x-py-typing}}{{/isDiscriminator}}
 {{/vars}}
+{{#discriminator}}
+    test
+{{/discriminator}}
 {{#isAdditionalPropertiesTrue}}
     additional_properties: Dict[str, Any] = {}
 {{/isAdditionalPropertiesTrue}}
