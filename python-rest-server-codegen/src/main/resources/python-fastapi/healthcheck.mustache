@@ -1,10 +1,23 @@
 """Entrypoint to invoke the FastAPI application service with."""
 
-from fastapi import FastAPI, status
 from pydantic import BaseModel
-import uvicorn
 
-app = FastAPI()
+from fastapi import (  # noqa: F401
+    APIRouter,
+    Body,
+    Cookie,
+    Depends,
+    Form,
+    Header,
+    HTTPException,
+    Path,
+    Query,
+    Response,
+    Security,
+    status,
+)
+
+router = APIRouter(prefix="/api/v1")
 
 
 class HealthCheck(BaseModel):
@@ -13,7 +26,7 @@ class HealthCheck(BaseModel):
     status: str = "OK"
 
 
-@app.get(
+@router.get(
     "/actuator/health",
     tags=["healthcheck"],
     summary="Perform a Health Check",
