@@ -96,10 +96,7 @@ def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
     Provider is generated above leaf
   """
   properties = [
-    "--package-name", package_name + "." + api_name,
-    "--common-package", package_name
-     #"--model-package", '.models',
-     #"--api-package", '.controllers',  # api-package is used by client codegen,
+    "--package-name", package_name + "." + api_name
   ]
 
   additional_properties = [
