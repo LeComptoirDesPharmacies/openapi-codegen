@@ -82,8 +82,8 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     public void processOpts() {
         super.processOpts();
 
-        String commonPackage = String.join(File.separator, new String[]{sourceFolder, getCommonPackageName().replace('.', File.separatorChar)});
-        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", commonPackage + File.separatorChar + "common", "health.py"));
+//         String commonPackage = String.join(File.separator, new String[]{sourceFolder, getCommonPackageName().replace('.', File.separatorChar)});
+//         supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", commonPackage + File.separatorChar + "common", "health.py"));
 
         // Remove useless files
         this.removeSupportingFile("gitignore.mustache");
