@@ -118,6 +118,9 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         apiTemplateFiles.remove("api.mustache");
         apiTemplateFiles.put("python-rest-server/api.mustache", ".py");
 
+        modelTemplateFiles.remove("model.mustache");
+        modelTemplateFiles.put("python-rest-server/model.mustache", ".py");
+
     }
 
     private void removeSupportingFile(String templateName)
