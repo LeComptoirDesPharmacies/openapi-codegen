@@ -78,15 +78,12 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         return "Generates a python-lcdp-server.";
     }
 
-    public String getCommonPackage(){
-        return "api" + File.separatorChar + "provide" +  + File.separatorChar + "gen"  + File.separatorChar + "common";
-    }
-
     @Override
     public void processOpts() {
         super.processOpts();
 
-        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", getCommonPackageName() + File.separatorChar + "common", "health.py"));
+        String commonPackage = String.join(File.separator, new String[]{sourceFolder, getCommonPackageName().replace('.', File.separatorChar)});
+        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", commonPackage + File.separatorChar + "common", "health.py"));
 
         // Remove useless files
         this.removeSupportingFile("gitignore.mustache");
