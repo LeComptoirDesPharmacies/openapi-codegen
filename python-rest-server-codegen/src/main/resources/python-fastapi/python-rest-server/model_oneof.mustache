@@ -30,7 +30,7 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}RootModel{{/parent}}
     """
     {{{description}}}{{^description}}{{{classname}}}{{/description}}
     """
-    root: Union[{{#oneOf}}{{{.}}}Oneof{{^-last}}, {{/-last}}{{/oneOf}}]] = Field(discriminator="{{discriminatorName}}")
+    root: Union[{{#oneOf}}{{{.}}}Oneof{{^-last}}, {{/-last}}{{/oneOf}}] = Field(discriminator="{{discriminatorName}}")
 
     model_config = {
         "validate_assignment": True,

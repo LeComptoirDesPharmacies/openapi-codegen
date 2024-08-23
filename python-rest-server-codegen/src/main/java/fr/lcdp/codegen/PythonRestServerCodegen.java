@@ -126,27 +126,31 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         });
     }
 
-    /*@Override
+    @Override
     public Map<String, ModelsMap> postProcessAllModels(Map<String, ModelsMap> objs) {
         Map<String, ModelsMap> processed = super.postProcessAllModels(objs);
+
+        LOGGER.info("DUUUUUMP ################################");
+        LOGGER.info(ToStringBuilder.reflectionToString(objs, new MultilineRecursiveToStringStyle()));
 
         for (Map.Entry<String, ModelsMap> entry : processed.entrySet()) {
 
             for (ModelMap m : entry.getValue().getModels()) {
                 CodegenModel model = m.getModel();
 
-                Set<String> modelsToImport = (Set)model.getVendorExtensions().get("x-py-model-imports");
-                if (Objects.nonNull(modelsToImport)) {
-                    Set<String> correctedValue = modelsToImport.stream()
-                            .map(value -> value.replace(packageName + ".models.", modelPackage))
-                            .collect(Collectors.toSet());
-                    model.getVendorExtensions().put("x-py-model-imports", correctedValue);
+                if (!model.oneOf.isEmpty()) {
+                    Set<String> modelsToImport = (Set)model.getVendorExtensions().get("x-py-pydantic-imports");
+                    if (Objects.nonNull(modelsToImport)) {
+                        modelsToImport.remove("BaseModel");
+                        modelsToImport.add("RootModel");
+                    }
                 }
+
             }
         }
 
         return processed;
-    }*/
+    }
 
     public String getPackageNameImpl(){
         return (String) additionalProperties.get(PACKAGE_NAME_IMPL);
@@ -154,7 +158,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     public String getCommonPackageName() { return (String) additionalProperties.get(COMMMON_PACKAGE_NAME);}
 
-    @Override
+    /*@Override
     public Map<String, ModelsMap> postProcessAllModels(Map<String, ModelsMap> objs) {
         Map<String, ModelsMap>  processed = super.postProcessAllModels(objs);
 
@@ -162,7 +166,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         LOGGER.info(ToStringBuilder.reflectionToString(objs, new MultilineRecursiveToStringStyle()));
 
         return processed;
-    }
+    }*/
 
    /* @Override
     protected void addSupportingFiles() {
