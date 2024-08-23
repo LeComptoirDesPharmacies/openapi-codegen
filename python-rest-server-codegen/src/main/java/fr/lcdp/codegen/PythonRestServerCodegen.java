@@ -154,6 +154,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     public String getCommonPackageName() { return (String) additionalProperties.get(COMMMON_PACKAGE_NAME);}
 
+    @Override
     public Map<String, ModelsMap> postProcessAllModels(Map<String, ModelsMap> objs) {
         Map<String, ModelsMap>  processed = super.postProcessAllModels(objs);
 
