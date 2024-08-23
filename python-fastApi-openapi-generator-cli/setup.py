@@ -11,8 +11,8 @@ setup(
   install_requires=[
     "importlib-resources==5.2.1; python_version < '3.9'",
     "python-openapi-generator-cli-jar==7.8.0",
-    "python-rest-server-codegen",
-    "python-rest-client-codegen",
+    "python-fastApi-rest-server-codegen",
+    "python-fastApi-rest-client-codegen",
     "lcdp-api",
   ],
   setup_requires=['setuptools-git-versioning==1.4.0'],

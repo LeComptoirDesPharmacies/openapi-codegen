@@ -59,7 +59,7 @@ public class PythonRestClientCodegenTest {
                 .toAbsolutePath();
 
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("python-rest-client-codegen")
+                .setGeneratorName("python-flask-rest-client-codegen")
                 .setPackageName("gen.client")
                 .setApiPackage("controllers")
                 .setAdditionalProperties(properties)

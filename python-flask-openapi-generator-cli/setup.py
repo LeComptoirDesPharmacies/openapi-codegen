@@ -1,7 +1,7 @@
 import re
 from setuptools import setup
 
-TOP_LEVEL_PACKAGE_NAME = "python_openapi_generator_cli"
+TOP_LEVEL_PACKAGE_NAME = "python_flask_openapi_generator_cli"
 
 setup(
   name='python-flask-openapi-generator-cli',
@@ -11,8 +11,8 @@ setup(
   install_requires=[
     "importlib-resources==5.2.1; python_version < '3.9'",
     "python-openapi-generator-cli-jar==5.3rc1",
-    "python-rest-server-codegen",
-    "python-rest-client-codegen",
+    "python-flask-rest-server-codegen",
+    "python-flask-rest-client-codegen",
     "lcdp-api",
   ],
   setup_requires=['setuptools-git-versioning==1.4.0'],

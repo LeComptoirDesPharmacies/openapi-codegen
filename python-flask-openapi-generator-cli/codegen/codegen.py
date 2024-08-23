@@ -19,8 +19,8 @@ CURRENT_DIR = os.path.dirname(os.path.realpath(__file__))
 OPENAPI_CODEGEN_CLASS = "org.openapitools.codegen.OpenAPIGenerator"
 
 OPENAPI_GENERATOR_NAME = "openapi-generator-cli"
-CLIENT_CODEGEN_NAME = "python-rest-client-codegen"
-SERVER_CODEGEN_NAME = "python-rest-server-codegen"
+CLIENT_CODEGEN_NAME = "python-flask-rest-client-codegen"
+SERVER_CODEGEN_NAME = "python-flask-rest-server-codegen"
 
 
 def get_api_path(api_filename):
@@ -80,14 +80,14 @@ def get_server_codegen_jar_path():
   python_rest_server_codegen_namespace_path = python_rest_server_codegen.__path__
   python_rest_server_codegen_path = python_rest_server_codegen_namespace_path[0]
   return os.path.join(python_rest_server_codegen_path, "jar",
-                      "python-rest-server-codegen.jar")
+                      "python-flask-rest-server-codegen.jar")
 
 
 def get_client_codegen_jar_path():
   python_rest_client_codegen_namespace_path = python_rest_client_codegen.__path__
   python_rest_client_codegen_path = python_rest_client_codegen_namespace_path[0]
   return os.path.join(python_rest_client_codegen_path, "jar",
-                      "python-rest-client-codegen.jar")
+                      "python-flask-rest-client-codegen.jar")
 
 def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
                               api_spec_file_path, outdir,
