@@ -27,6 +27,8 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     public static final String PACKAGE_NAME_IMPL = "packageNameImpl";
 
+    public static final String COMMMON_PACKAGE_NAME = "commonPackageName";
+
     public static final String API_DOC_PATH= "apiDocPath";
     public static final String MODEL_DOC_PATH= "modelDocPath";
 
@@ -146,6 +148,8 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     public String getPackageNameImpl(){
         return (String) additionalProperties.get(PACKAGE_NAME_IMPL);
     }
+
+    public String getCommonPackageName() { return (String) additionalProperties.get(COMMMON_PACKAGE_NAME);}
 
    /* @Override
     protected void addSupportingFiles() {
