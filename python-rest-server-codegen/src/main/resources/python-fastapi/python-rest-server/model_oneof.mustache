@@ -121,6 +121,7 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
         {{#useOneOfDiscriminatorLookup}}
         {{#discriminator}}
         {{#mappedModels}}
+        {{#explicitMapping}}
         {{#-first}}
         # use oneOf discriminator to lookup the data type
         _data_type = json.loads(json_str).get("{{{propertyBaseName}}}")
@@ -133,6 +134,7 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
             instance.actual_instance = {{{modelName}}}.from_json(json_str)
             return instance
 
+        {{/explicitMapping}}
         {{/mappedModels}}
         {{/discriminator}}
         {{/useOneOfDiscriminatorLookup}}
