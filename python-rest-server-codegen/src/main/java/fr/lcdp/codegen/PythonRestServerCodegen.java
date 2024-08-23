@@ -79,7 +79,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     }
 
     public String getCommonPackage(){
-        return "api" + File.separator + "provide" +  + File.separator + "gen"  + File.separator + "common";
+        return "api" + File.separatorChar + "provide" +  + File.separatorChar + "gen"  + File.separatorChar + "common";
     }
 
     @Override
