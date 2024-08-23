@@ -79,7 +79,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     }
 
     public String getCommonPackage(){
-        return "api" + File.separatorChar + "provide" +  + File.separatorChar + "gen"  + File.separatorChar + "common";
+        return "api" + File.separator + "provide" +  + File.separator + "gen"  + File.separator + "common";
     }
 
     @Override
@@ -88,7 +88,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
 
         supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", getCommonPackage(), "health.py"));
-        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", getCommonPackageName() + File.separatorChar + "toto", "health.py"));
+        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", apiFileFolder(), "health.py"));
 
 //         supportingFiles.add(new SupportingFile("healthcheck.mustache", String.join(File.separator, new String[]{sourceFolder, packageName.replace('.', File.separatorChar)}), "healthcheck.py"));
 
