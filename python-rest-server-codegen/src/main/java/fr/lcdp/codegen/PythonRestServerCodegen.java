@@ -131,15 +131,15 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         Map<String, ModelsMap> processed = super.postProcessAllModels(objs);
 
         LOGGER.info("DUUUUUMP ################################");
-        LOGGER.info(ToStringBuilder.reflectionToString(objs, new MultilineRecursiveToStringStyle()));
+        //LOGGER.info(ToStringBuilder.reflectionToString(objs, new MultilineRecursiveToStringStyle()));
 
-        for (Map.Entry<String, ModelsMap> entry : processed.entrySet()) {
+        /*for (Map.Entry<String, ModelsMap> entry : processed.entrySet()) {
 
             for (ModelMap m : entry.getValue().getModels()) {
                 CodegenModel model = m.getModel();
 
                 if (!model.oneOf.isEmpty()) {
-                    Set<String> modelsToImport = (Set)model.getVendorExtensions().get("x-py-pydantic-imports");
+                    Set<String> modelsToImport = (Set)model.getVendorExtensions().get("x-py-other-imports");
                     if (Objects.nonNull(modelsToImport)) {
                         modelsToImport.remove("BaseModel");
                         modelsToImport.add("RootModel");
@@ -147,7 +147,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
                 }
 
             }
-        }
+        }*/
 
         return processed;
     }
