@@ -120,14 +120,17 @@ def execute_consumer_codegen(openapi_codegen_java_classpath, codegen_name,
     Consumer is generated in leaf
   """
   properties = [
-    "--package-name", package_name + '.' + api_name,
-     "--model-package", 'models',
-     "--api-package", 'controllers',
+    "--package-name", package_name,
+     "--model-package", api_name + '.models',
+     "--api-package", api_name + '.controllers',  # api-package is used by client codegen
   ]
 
   additional_properties = [
-    "generateSourceCodeOnly=true", # Used on client generation to not build setup.py, etc...
-    "useOneOfDiscriminatorLookup=true"
+    "controllerPackage=" + api_name + '.controllers',
+    "packageNameImpl=" + package_name + "." + api_name + ".controllers",
+    "testPackage=" + api_name + '.tests',
+    "apiDocPath=" + api_name + '/docs',
+    "modelDocPath=" + api_name + '/docs',
   ]
 
   execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_spec_file_path, outdir, properties,
