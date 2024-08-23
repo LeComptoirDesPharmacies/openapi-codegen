@@ -3,6 +3,9 @@ package fr.lcdp.codegen;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.builder.MultilineRecursiveToStringStyle;
+import org.apache.commons.lang3.builder.RecursiveToStringStyle;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.openapitools.codegen.CodegenModel;
 import org.openapitools.codegen.CodegenSecurity;
 import org.openapitools.codegen.CodegenType;
@@ -150,6 +153,15 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     }
 
     public String getCommonPackageName() { return (String) additionalProperties.get(COMMMON_PACKAGE_NAME);}
+
+    public Map<String, ModelsMap> postProcessAllModels(Map<String, ModelsMap> objs) {
+        Map<String, ModelsMap>  processed = super.postProcessAllModels(objs);
+
+        LOGGER.info("DUUUUUMP ################################");
+        LOGGER.info(ToStringBuilder.reflectionToString(objs, new MultilineRecursiveToStringStyle()));
+
+        return processed;
+    }
 
    /* @Override
     protected void addSupportingFiles() {
