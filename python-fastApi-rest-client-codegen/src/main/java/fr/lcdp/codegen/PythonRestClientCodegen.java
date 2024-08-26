@@ -1,12 +1,12 @@
 package fr.lcdp.codegen;
 
 import org.openapitools.codegen.*;
-import org.openapitools.codegen.languages.PythonFastAPIClientCodegen;
+import org.openapitools.codegen.languages.PythonPydanticV1ClientCodegen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
-public class PythonRestClientCodegen extends PythonFastAPIClientCodegen {
+public class PythonRestClientCodegen extends PythonPydanticV1ClientCodegen {
 
     private final Logger LOGGER = LoggerFactory.getLogger(PythonRestClientCodegen.class);
 

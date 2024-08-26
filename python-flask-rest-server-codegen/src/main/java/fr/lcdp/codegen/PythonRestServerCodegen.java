@@ -7,7 +7,6 @@ import org.openapitools.codegen.CodegenModel;
 import org.openapitools.codegen.CodegenSecurity;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
-import org.openapitools.codegen.languages.PythonFastAPIServerCodegen;
 import org.openapitools.codegen.languages.PythonFlaskConnexionServerCodegen;
 import org.openapitools.codegen.model.ModelMap;
 import org.openapitools.codegen.model.ModelsMap;
@@ -21,7 +20,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
+public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PythonRestServerCodegen.class);
 
