@@ -68,7 +68,7 @@ public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
         super.processOpts();
 
         // Remove useless files
-        this.removeSupportingFile("gitignore.mustache");
+        this.removeSupportingFile(".gitignore.mustache");
         this.removeSupportingFile(".flake8.mustache");
         this.removeSupportingFile("docker-compose.mustache");
         this.removeSupportingFile("openapi.mustache");
