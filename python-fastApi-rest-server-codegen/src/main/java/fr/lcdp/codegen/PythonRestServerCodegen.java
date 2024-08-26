@@ -146,10 +146,27 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     }*/
 
     public String getPackageNameImpl(){
+        LOGGER.info("---------------------------------------------------")
+        LOGGER.info("PACKAGE_NAME_IMPL: ")
+        LOGGER.info("---------------------------------------------------")
         return (String) additionalProperties.get(PACKAGE_NAME_IMPL);
     }
 
-    public String getCommonPackageName() { return (String) additionalProperties.get(COMMMON_PACKAGE_NAME);}
+    public String getCommonPackageName() {
+        LOGGER.info("---------------------------------------------------")
+        LOGGER.info("COMMMON_PACKAGE_NAME: ")
+        LOGGER.info(COMMMON_PACKAGE_NAME)
+        LOGGER.info("---------------------------------------------------")
+
+        LOGGER.info("---------------------------------------------------")
+        LOGGER.info("additionalProperties: ");
+        for(int i=0; i < additionalProperties.size(); i++){
+
+            LOGGER.info(i);
+            LOGGER.info(additionalProperties[i]);
+        }
+        return (String) additionalProperties.get(COMMMON_PACKAGE_NAME);
+    }
 
    /* @Override
     protected void addSupportingFiles() {
