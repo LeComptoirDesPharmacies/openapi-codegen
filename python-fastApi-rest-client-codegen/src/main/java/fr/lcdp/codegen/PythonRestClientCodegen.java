@@ -85,7 +85,7 @@ public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
         modelTestTemplateFiles.clear();
 
         // api client utils
-        supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", commonPackage + File.separatorChar + "common", "api_client_utils.py"));
+        supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", "", "api_client_utils.py"));
     }
 
     private void removeSupportingFile(String templateName)
