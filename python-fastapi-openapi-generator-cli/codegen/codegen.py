@@ -19,7 +19,7 @@ CURRENT_DIR = os.path.dirname(os.path.realpath(__file__))
 OPENAPI_CODEGEN_CLASS = "org.openapitools.codegen.OpenAPIGenerator"
 
 OPENAPI_GENERATOR_NAME = "openapi-generator-cli"
-CLIENT_CODEGEN_NAME = "python-fastapi-rest-client-codegen"
+CLIENT_CODEGEN_NAME = "python-rest-client-codegen"
 SERVER_CODEGEN_NAME = "python-fastapi-rest-server-codegen"
 
 
