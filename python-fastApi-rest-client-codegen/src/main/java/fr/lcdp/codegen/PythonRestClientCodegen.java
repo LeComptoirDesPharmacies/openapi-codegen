@@ -63,7 +63,7 @@ public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
         return "Generates a python-lcdp-client.";
     }
 
-        @Override
+    @Override
     public void processOpts() {
         super.processOpts();
 
@@ -83,6 +83,9 @@ public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
         // Remove API test templates
         apiTestTemplateFiles.clear();
         modelTestTemplateFiles.clear();
+
+        // api client utils
+        supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
     }
 
     private void removeSupportingFile(String templateName)
@@ -106,13 +109,15 @@ public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
         this.modelDocPath = this.additionalProperties.get(MODEL_DOC_PATH).toString();
     }*/
 
+/*
+
     @Override
     public void processOpts() {
         this.preProcessOpts();
 
         super.processOpts();
 
-/*
+
         // remove unused files
         this.removeSupportingFile("gitlab-ci.mustache");
 
@@ -126,16 +131,17 @@ public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
 
         // move configuration.mustache and add configuration builder
         this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", this.packagePath(), "configuration_builder.py"));
-*/
+
         // api client utils
         supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
     }
 
-/*
+
     private void removeSupportingFile(String templateName)
     {
         supportingFiles.removeIf(supportingFile -> {
             return supportingFile.getTemplateFile().equals(templateName);
         });
-    }*/
+    }
+    */
 }
