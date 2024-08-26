@@ -94,6 +94,13 @@ public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
         modelTestTemplateFiles.clear();
     }
 
+    private void removeSupportingFile(String templateName)
+    {
+        supportingFiles.removeIf(supportingFile -> {
+            return supportingFile.getTemplateFile().equals(templateName);
+        });
+    }
+
 
     /*public void preProcessOpts() {
         // Doc package
