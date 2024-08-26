@@ -161,8 +161,6 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         LOGGER.info("---------------------------------------------------");
         LOGGER.info("additionalProperties: ");
         for(int i=0; i < additionalProperties.size(); i++){
-
-            LOGGER.info(i);
             LOGGER.info(additionalProperties[i]);
         }
         return (String) additionalProperties.get(COMMMON_PACKAGE_NAME);
