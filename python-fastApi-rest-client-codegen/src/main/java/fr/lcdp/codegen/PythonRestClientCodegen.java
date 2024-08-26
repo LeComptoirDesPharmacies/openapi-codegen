@@ -67,9 +67,6 @@ public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
     public void processOpts() {
         super.processOpts();
 
-        String commonPackage = String.join(File.separator, new String[]{sourceFolder, getCommonPackageName().replace('.', File.separatorChar)});
-        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", commonPackage + File.separatorChar + "common", "health.py"));
-
         // Remove useless files
         this.removeSupportingFile("gitignore.mustache");
         this.removeSupportingFile(".flake8.mustache");
@@ -82,12 +79,6 @@ public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
         this.removeSupportingFile("Dockerfile.mustache");
         this.removeSupportingFile("pyproject_toml.mustache");
         this.removeSupportingFile("README.mustache");
-
-        supportingFiles.removeIf(supportingFile ->
-            supportingFile.getTemplateFile().equals("__init__.mustache")
-                    &&
-            supportingFile.getFolder().equals(StringUtils.substringAfter(apiImplFileFolder(), outputFolder))
-        );
 
         // Remove API test templates
         apiTestTemplateFiles.clear();
