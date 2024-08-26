@@ -109,7 +109,7 @@ def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
     "modelDocPath=" + api_name + '/docs',
     "fastapiImplementationPackage=" + package_name_impl + "." + api_name + ".controllers",
     "legacyDiscriminatorBehavior=false",
-    "commonPackageName=", package_name,
+    "commonPackageName=" + package_name,
     "useOneOfDiscriminatorLookup=true"
   ]
 
