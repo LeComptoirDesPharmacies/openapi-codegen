@@ -85,7 +85,7 @@ public class PythonRestClientCodegen extends PythonPydanticV1ClientCodegen {
         modelTestTemplateFiles.clear();
 
         // api client utils
-        supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
+        supportingFiles.add(new SupportingFile("python/lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
     }
 
     private void removeSupportingFile(String templateName)
