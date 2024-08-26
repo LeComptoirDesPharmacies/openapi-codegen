@@ -6,7 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
-public class PythonRestClientCodegen extends PythonClientCodegen {
+public class PythonRestClientCodegen extends PythonFlaskClientCodegen {
 
     private final Logger LOGGER = LoggerFactory.getLogger(PythonRestClientCodegen.class);
 
