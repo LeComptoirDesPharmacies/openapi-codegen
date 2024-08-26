@@ -1,7 +1,7 @@
 package fr.lcdp.codegen;
 
 import org.openapitools.codegen.*;
-import org.openapitools.codegen.languages.PythonClientCodegen;
+import org.openapitools.codegen.languages.PythonFastAPIServerCodegen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
