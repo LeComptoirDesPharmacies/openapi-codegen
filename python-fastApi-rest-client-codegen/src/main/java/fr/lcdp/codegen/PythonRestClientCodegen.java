@@ -6,7 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
-public class PythonRestClientCodegen extends PythonClientCodegen {
+public class PythonRestClientCodegen extends PythonFastAPIServerCodegen {
 
     private final Logger LOGGER = LoggerFactory.getLogger(PythonRestClientCodegen.class);
 
@@ -49,7 +49,7 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         return "Generates a python-lcdp-client.";
     }
 
-    public void preProcessOpts() {
+    /*public void preProcessOpts() {
         // Doc package
         if (!this.additionalProperties.containsKey(API_DOC_PATH)) {
             this.additionalProperties.put(API_DOC_PATH, "/docs");
@@ -91,5 +91,5 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         supportingFiles.removeIf(supportingFile -> {
             return supportingFile.getTemplateFile().equals(templateName);
         });
-    }
+    }*/
 }
