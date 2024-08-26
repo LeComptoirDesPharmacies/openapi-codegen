@@ -12,7 +12,7 @@ setup(
     "importlib-resources==5.2.1; python_version < '3.9'",
     "python-openapi-generator-cli-jar==7.8.0",
     "python-fastapi-rest-server-codegen",
-    "python-fastapi-rest-client-codegen",
+    "python-rest-client-codegen",
     "lcdp-api",
   ],
   setup_requires=['setuptools-git-versioning==1.4.0'],

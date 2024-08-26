@@ -206,7 +206,7 @@ pipelines:
             name: Build & Deploy the Python FastApi Rest Client And Server Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-server-codegen
-              - cd ../python-fastapi-rest-server-codegen
+              - cd python-fastapi-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
             artifacts:

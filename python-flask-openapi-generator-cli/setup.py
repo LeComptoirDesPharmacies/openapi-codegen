@@ -12,7 +12,7 @@ setup(
     "importlib-resources==5.2.1; python_version < '3.9'",
     "python-openapi-generator-cli-jar==5.3rc1",
     "python-flask-rest-server-codegen",
-    "python-flask-rest-client-codegen",
+    "python-rest-client-codegen",
     "lcdp-api",
   ],
   setup_requires=['setuptools-git-versioning==1.4.0'],
