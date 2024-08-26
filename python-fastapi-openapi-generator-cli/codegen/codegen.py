@@ -87,7 +87,7 @@ def get_client_codegen_jar_path():
   python_rest_client_codegen_namespace_path = python_rest_client_codegen.__path__
   python_rest_client_codegen_path = python_rest_client_codegen_namespace_path[0]
   return os.path.join(python_rest_client_codegen_path, "jar",
-                      "python-fastapi-rest-client-codegen.jar")
+                      "python-rest-client-codegen.jar")
 
 def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
                               api_spec_file_path, outdir,

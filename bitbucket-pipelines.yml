@@ -91,7 +91,7 @@ pipelines:
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
         - step:
-            name: Build & Deploy the Python Rest Client And Flask Server Codegen to PyPI Artifactory repo
+            name: Build & Deploy the Python Client And Flask Server Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-client-codegen
               - cd python-rest-client-codegen
@@ -106,7 +106,7 @@ pipelines:
             artifacts:
               - versions/*
         - step:
-            name: Build & Deploy the Python FastApi Rest Client And Server Codegen to PyPI Artifactory repo
+            name: Build & Deploy the Python FastApi Server Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-server-codegen
               - cd python-fastapi-rest-server-codegen
@@ -188,7 +188,7 @@ pipelines:
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
         - step:
-            name: Build & Deploy the Python Rest Client And Flask Server Codegen to PyPI Artifactory repo
+            name: Build & Deploy the Python Client And Flask Server Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-client-codegen
               - cd python-rest-client-codegen
@@ -203,7 +203,7 @@ pipelines:
             artifacts:
               - versions/*
         - step:
-            name: Build & Deploy the Python FastApi Rest Client And Server Codegen to PyPI Artifactory repo
+            name: Build & Deploy the Python FastApi Server Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-server-codegen
               - cd python-fastapi-rest-server-codegen
