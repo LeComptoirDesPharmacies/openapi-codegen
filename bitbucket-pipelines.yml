@@ -77,6 +77,13 @@ pipelines:
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "jsonCodegenVersion")' ./package.json > ../versions/json.json
               - npm publish
         - step:
+            name: Build & Deploy the Client OPENAPI CUSTOM CODEGEN to PyPI Artifactory repo
+            script:
+              # build and deploy PyPi python-openapi-generator-cli
+              - cd python-client-generator-cli
+              - python3 setup.py sdist bdist_wheel
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
+        - step:
             name: Build & Deploy the Flask OPENAPI CUSTOM CODEGEN to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-openapi-generator-cli
@@ -91,25 +98,25 @@ pipelines:
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
         - step:
-            name: Build & Deploy the Python Client And Flask Server Codegen to PyPI Artifactory repo
+            name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-client-codegen
               - cd python-rest-client-codegen
+              - python3 setup.py sdist bdist_wheel
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
+            artifacts:
+              - versions/*
+        - step:
+            name: Build & Deploy Python FastApi & Flask Server Codegen to PyPI Artifactory repo
+            script:
+              # build and deploy PyPi python-rest-server-codegen
+              - cd python-fastapi-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiCodegenVersion": $version }' > ../versions/pypi.json
               # build and deploy PyPi python-rest-server-codegen
               - cd ../python-flask-rest-server-codegen
-              - python3 setup.py sdist bdist_wheel
-              - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
-            artifacts:
-              - versions/*
-        - step:
-            name: Build & Deploy the Python FastApi Server Codegen to PyPI Artifactory repo
-            script:
-              # build and deploy PyPi python-rest-server-codegen
-              - cd python-fastapi-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PROD_PUSH_GEMFURY_TOKEN} -p ""  dist/*
             artifacts:
@@ -174,6 +181,13 @@ pipelines:
               - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
               - npm publish
         - step:
+            name: Build & Deploy the Client OPENAPI CUSTOM CODEGEN to PyPI Artifactory repo
+            script:
+              # build and deploy PyPi python-openapi-generator-cli
+              - cd python-client-generator-cli
+              - python3 setup.py sdist bdist_wheel
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
+        - step:
             name: Build & Deploy the Flask OPENAPI CUSTOM CODEGEN to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-openapi-generator-cli
@@ -188,25 +202,25 @@ pipelines:
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
         - step:
-            name: Build & Deploy the Python Client And Flask Server Codegen to PyPI Artifactory repo
+            name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-client-codegen
               - cd python-rest-client-codegen
+              - python3 setup.py sdist bdist_wheel
+              - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
+            artifacts:
+              - versions/*
+        - step:
+            name: Build & Deploy Python FastApi & Flask Server Codegen to PyPI Artifactory repo
+            script:
+              # build and deploy PyPi python-rest-server-codegen
+              - cd python-fastapi-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiCodegenVersion": $version }' > ../versions/pypi.json
               # build and deploy PyPi python-rest-server-codegen
               - cd ../python-flask-rest-server-codegen
-              - python3 setup.py sdist bdist_wheel
-              - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
-            artifacts:
-              - versions/*
-        - step:
-            name: Build & Deploy the Python FastApi Server Codegen to PyPI Artifactory repo
-            script:
-              # build and deploy PyPi python-rest-server-codegen
-              - cd python-fastapi-rest-server-codegen
               - python3 setup.py sdist bdist_wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp-dev -u ${DEV_PUSH_GEMFURY_TOKEN} -p ""  dist/*
             artifacts:
