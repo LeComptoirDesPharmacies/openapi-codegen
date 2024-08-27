@@ -1,5 +1,4 @@
-import connexion
-from werkzeug.exceptions import Unauthorized, NotImplemented
+from starlette.exceptions import HTTPException
 from openapi_server.token import decode_jwt, validate_roles_and_capabilities
 
 
@@ -12,7 +11,7 @@ def info_from_bearerAuth(token, required_scopes, request):
         # Return decoded token
         return decode_jwt(token)
     except Exception as ex:
-        raise Unauthorized(str(ex))
+        raise HTTPException(401, detail="Unauthorized")
 
 
 
