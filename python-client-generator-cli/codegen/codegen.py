@@ -65,6 +65,12 @@ def execute_consumer_codegen(openapi_codegen_java_classpath, codegen_name,
   """
     Consumer is generated in leaf
   """
+
+  print("Generating consumer for api spec file: " + api_spec_file_path)
+  print("Output directory: " + outdir)
+  print("Package name: " + package_name)
+  print("API name: " + api_name)
+
   properties = [
     "--package-name", package_name + '.' + api_name,
      "--model-package", 'models',
