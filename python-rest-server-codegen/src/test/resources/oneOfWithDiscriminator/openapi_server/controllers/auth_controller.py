@@ -9,7 +9,7 @@ from impl import auth_controller
 
 
 
-def login(body):  # noqa: E501
+def login(context_, body):  # noqa: E501
     """Create a new session
 
      # noqa: E501
@@ -19,7 +19,7 @@ def login(body):  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
     any_authentication_credential = body
     if connexion.request.is_json:

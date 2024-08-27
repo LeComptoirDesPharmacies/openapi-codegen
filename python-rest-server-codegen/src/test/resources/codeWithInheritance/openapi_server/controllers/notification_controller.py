@@ -9,7 +9,7 @@ from impl import notification_controller
 
 
 
-def get_notifications(authorization=None, number=None, page=None):  # noqa: E501
+def get_notifications(context_, authorization=None, number=None, page=None):  # noqa: E501
     """Request all notifications
 
      # noqa: E501
@@ -23,7 +23,7 @@ def get_notifications(authorization=None, number=None, page=None):  # noqa: E501
 
     :rtype: List[NotificationSending]
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return notification_controller.get_notifications(context, authorization, number, page)

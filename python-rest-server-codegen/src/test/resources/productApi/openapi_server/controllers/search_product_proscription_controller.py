@@ -10,7 +10,7 @@ from impl import search_product_proscription_controller
 
 
 
-def get_product_proscriptions(product_id, order_by=None, p=None, pp=None):  # noqa: E501
+def get_product_proscriptions(context_, product_id, order_by=None, p=None, pp=None):  # noqa: E501
     """Get product proscriptions
 
      # noqa: E501
@@ -26,7 +26,7 @@ def get_product_proscriptions(product_id, order_by=None, p=None, pp=None):  # no
 
     :rtype: PaginatedProductProscriptions
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return search_product_proscription_controller.get_product_proscriptions(context, product_id, order_by, p, pp)

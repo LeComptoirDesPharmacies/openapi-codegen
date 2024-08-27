@@ -11,7 +11,7 @@ from impl import manage_product_proscription_controller
 
 
 
-def create_product_proscription(product_id, body=None):  # noqa: E501
+def create_product_proscription(context_, product_id, body=None):  # noqa: E501
     """Create a product proscription
 
     **! WARNING !** this method can change the status of one or more sales-offers  # noqa: E501
@@ -23,7 +23,7 @@ def create_product_proscription(product_id, body=None):  # noqa: E501
 
     :rtype: ProductProscription
     """
-    context = create_context()
+    context = create_context(context_)
 
     product_proscription_creation_parameters = body
     if connexion.request.is_json:
@@ -35,7 +35,7 @@ def create_product_proscription(product_id, body=None):  # noqa: E501
 
 
 
-def delete_product_proscription(product_id, proscription_id):  # noqa: E501
+def delete_product_proscription(context_, product_id, proscription_id):  # noqa: E501
     """Delete this product proscription
 
      # noqa: E501
@@ -47,7 +47,7 @@ def delete_product_proscription(product_id, proscription_id):  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return manage_product_proscription_controller.delete_product_proscription(context, product_id, proscription_id)

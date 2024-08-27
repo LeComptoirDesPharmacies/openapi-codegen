@@ -9,7 +9,7 @@ from impl import search_sale_offer_controller
 
 
 
-def get_sale_offers_by_status(sale_offer_status):  # noqa: E501
+def get_sale_offers_by_status(context_, sale_offer_status):  # noqa: E501
     """Search sale offers by status
 
      # noqa: E501
@@ -19,7 +19,7 @@ def get_sale_offers_by_status(sale_offer_status):  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
     if connexion.request.is_json:
         sale_offer_status =  SaleOfferStatus.from_dict(connexion.request.get_json())  # noqa: E501

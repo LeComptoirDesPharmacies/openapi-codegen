@@ -8,7 +8,7 @@ from impl import manage_rfi_controller
 
 
 
-def create_rfi():  # noqa: E501
+def create_rfi(context_):  # noqa: E501
     """Contact form
 
      # noqa: E501
@@ -16,7 +16,7 @@ def create_rfi():  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return manage_rfi_controller.create_rfi(context)

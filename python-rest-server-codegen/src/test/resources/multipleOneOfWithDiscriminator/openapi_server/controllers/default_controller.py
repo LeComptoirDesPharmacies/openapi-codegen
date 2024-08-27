@@ -9,7 +9,7 @@ from impl import default_controller
 
 
 
-def get_mode():  # noqa: E501
+def get_mode(context_):  # noqa: E501
     """get_mode
 
      # noqa: E501
@@ -17,7 +17,7 @@ def get_mode():  # noqa: E501
 
     :rtype: AnyMode
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return default_controller.get_mode(context)

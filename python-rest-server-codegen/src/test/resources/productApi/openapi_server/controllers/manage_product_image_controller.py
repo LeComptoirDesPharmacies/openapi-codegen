@@ -8,7 +8,7 @@ from impl import manage_product_image_controller
 
 
 
-def create_product_image(product_id, images=None):  # noqa: E501
+def create_product_image(context_, product_id, images=None):  # noqa: E501
     """Upload one or more images
 
      # noqa: E501
@@ -20,7 +20,7 @@ def create_product_image(product_id, images=None):  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return manage_product_image_controller.create_product_image(context, product_id, images)
@@ -29,7 +29,7 @@ def create_product_image(product_id, images=None):  # noqa: E501
 
 
 
-def delete_product_image(product_id, image_id):  # noqa: E501
+def delete_product_image(context_, product_id, image_id):  # noqa: E501
     """Remove product&#39;s image
 
      # noqa: E501
@@ -41,7 +41,7 @@ def delete_product_image(product_id, image_id):  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return manage_product_image_controller.delete_product_image(context, product_id, image_id)

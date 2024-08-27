@@ -12,7 +12,7 @@ from impl import manage_product_controller
 
 
 
-def create_product(body):  # noqa: E501
+def create_product(context_, body):  # noqa: E501
     """Create product from product form
 
     Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId  # noqa: E501
@@ -22,7 +22,7 @@ def create_product(body):  # noqa: E501
 
     :rtype: Product
     """
-    context = create_context()
+    context = create_context(context_)
 
     product_creation_or_update_parameters = body
     if connexion.request.is_json:
@@ -34,7 +34,7 @@ def create_product(body):  # noqa: E501
 
 
 
-def set_product_vidal_package(product_id, body=None):  # noqa: E501
+def set_product_vidal_package(context_, product_id, body=None):  # noqa: E501
     """Synchronize product against vidal id
 
      # noqa: E501
@@ -46,7 +46,7 @@ def set_product_vidal_package(product_id, body=None):  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
     update_vidal_package_parameters = body
     if connexion.request.is_json:
@@ -58,7 +58,7 @@ def set_product_vidal_package(product_id, body=None):  # noqa: E501
 
 
 
-def update_product(product_id, body):  # noqa: E501
+def update_product(context_, product_id, body):  # noqa: E501
     """Update product from product form
 
     Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type  # noqa: E501
@@ -70,7 +70,7 @@ def update_product(product_id, body):  # noqa: E501
 
     :rtype: Product
     """
-    context = create_context()
+    context = create_context(context_)
 
     product_creation_or_update_parameters = body
     if connexion.request.is_json:

@@ -9,7 +9,7 @@ from impl import auth_controller
 
 
 
-def get_session(session_id):  # noqa: E501
+def get_session(context_, session_id):  # noqa: E501
     """get_session
 
      # noqa: E501
@@ -19,7 +19,7 @@ def get_session(session_id):  # noqa: E501
 
     :rtype: Session
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return auth_controller.get_session(context, session_id)

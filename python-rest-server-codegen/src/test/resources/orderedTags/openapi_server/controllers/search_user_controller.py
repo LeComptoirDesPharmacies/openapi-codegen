@@ -8,7 +8,7 @@ from impl import search_user_controller
 
 
 
-def get_user(user_id):  # noqa: E501
+def get_user(context_, user_id):  # noqa: E501
     """Retrieve one user
 
      # noqa: E501
@@ -18,7 +18,7 @@ def get_user(user_id):  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return search_user_controller.get_user(context, user_id)
