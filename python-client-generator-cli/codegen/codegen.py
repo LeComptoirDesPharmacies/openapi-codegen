@@ -78,7 +78,7 @@ def execute_consumer_codegen(openapi_codegen_java_classpath, codegen_name,
   ]
 
   additional_properties = [
-    # "generateSourceCodeOnly=true", # Used on client generation to not build setup.py, etc...
+    "generateSourceCodeOnly=true", # Used on client generation to not build setup.py, etc...
   ]
 
   execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_spec_file_path, outdir, properties,
