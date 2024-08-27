@@ -1,7 +1,7 @@
 import re
 from setuptools import setup
 
-TOP_LEVEL_PACKAGE_NAME = "python_openapi_generator_cli"
+TOP_LEVEL_PACKAGE_NAME = "python_fastapi_openapi_generator_cli"
 
 setup(
   name='python-fastapi-openapi-generator-cli',
