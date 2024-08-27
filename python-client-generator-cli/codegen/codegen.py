@@ -74,7 +74,7 @@ def execute_consumer_codegen(openapi_codegen_java_classpath, codegen_name,
   properties = [
     "--package-name", package_name + '.' + api_name,
      "--model-package", 'models',
-     "--api-package", package_name + '.controllers',
+     "--api-package", package_name + '.' + api_name + '.controllers',
   ]
 
   additional_properties = [
