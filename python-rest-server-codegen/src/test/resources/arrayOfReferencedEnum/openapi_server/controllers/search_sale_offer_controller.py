@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.sale_offer_status import SaleOfferStatus  # noqa: E501
@@ -21,8 +21,8 @@ def get_sale_offers(context_, st_eq=None):  # noqa: E501
     """
     context = create_context(context_)
 
-    if connexion.request.is_json:
-        st_eq = [SaleOfferStatus.from_dict(d) for d in connexion.request.get_json()]  # noqa: E501
+    if request.is_json:
+        st_eq = [SaleOfferStatus.from_dict(d) for d in request.get_json()]  # noqa: E501
 
 
     return search_sale_offer_controller.get_sale_offers(context, st_eq)
@@ -43,8 +43,8 @@ def get_sale_offers_by_status(context_, sale_offer_status):  # noqa: E501
     """
     context = create_context(context_)
 
-    if connexion.request.is_json:
-        sale_offer_status =  SaleOfferStatus.from_dict(connexion.request.get_json())  # noqa: E501
+    if request.is_json:
+        sale_offer_status =  SaleOfferStatus.from_dict(request.get_json())  # noqa: E501
 
     return search_sale_offer_controller.get_sale_offers_by_status(context, sale_offer_status)
 

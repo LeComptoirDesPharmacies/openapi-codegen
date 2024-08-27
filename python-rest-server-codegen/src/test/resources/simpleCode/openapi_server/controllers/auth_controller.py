@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.credential import Credential  # noqa: E501
@@ -22,8 +22,8 @@ def login(context_, body):  # noqa: E501
     context = create_context(context_)
 
     credential = body
-    if connexion.request.is_json:
-        credential = Credential.from_dict(connexion.request.get_json())  # noqa: E501
+    if request.is_json:
+        credential = Credential.from_dict(request.get_json())  # noqa: E501
 
     return auth_controller.login(context, credential)
 

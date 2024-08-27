@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.product_proscription import ProductProscription  # noqa: E501
@@ -26,8 +26,8 @@ def create_product_proscription(context_, product_id, body=None):  # noqa: E501
     context = create_context(context_)
 
     product_proscription_creation_parameters = body
-    if connexion.request.is_json:
-        product_proscription_creation_parameters = ProductProscriptionCreationParameters.from_dict(connexion.request.get_json())  # noqa: E501
+    if request.is_json:
+        product_proscription_creation_parameters = ProductProscriptionCreationParameters.from_dict(request.get_json())  # noqa: E501
 
     return manage_product_proscription_controller.create_product_proscription(context, product_id, product_proscription_creation_parameters)
 

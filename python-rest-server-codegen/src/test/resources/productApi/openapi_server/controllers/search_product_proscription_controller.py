@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.paginated_product_proscriptions import PaginatedProductProscriptions  # noqa: E501

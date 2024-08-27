@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.product import Product  # noqa: E501
@@ -25,8 +25,8 @@ def create_product(context_, body):  # noqa: E501
     context = create_context(context_)
 
     product_creation_or_update_parameters = body
-    if connexion.request.is_json:
-        product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(connexion.request.get_json())  # noqa: E501
+    if request.is_json:
+        product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(request.get_json())  # noqa: E501
 
     return manage_product_controller.create_product(context, product_creation_or_update_parameters)
 
@@ -49,8 +49,8 @@ def set_product_vidal_package(context_, product_id, body=None):  # noqa: E501
     context = create_context(context_)
 
     update_vidal_package_parameters = body
-    if connexion.request.is_json:
-        update_vidal_package_parameters = UpdateVidalPackageParameters.from_dict(connexion.request.get_json())  # noqa: E501
+    if request.is_json:
+        update_vidal_package_parameters = UpdateVidalPackageParameters.from_dict(request.get_json())  # noqa: E501
 
     return manage_product_controller.set_product_vidal_package(context, product_id, update_vidal_package_parameters)
 
@@ -73,8 +73,8 @@ def update_product(context_, product_id, body):  # noqa: E501
     context = create_context(context_)
 
     product_creation_or_update_parameters = body
-    if connexion.request.is_json:
-        product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(connexion.request.get_json())  # noqa: E501
+    if request.is_json:
+        product_creation_or_update_parameters = ProductCreationOrUpdateParameters.from_dict(request.get_json())  # noqa: E501
 
     return manage_product_controller.update_product(context, product_id, product_creation_or_update_parameters)
 

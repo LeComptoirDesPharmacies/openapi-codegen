@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.notification_sending import NotificationSending  # noqa: E501

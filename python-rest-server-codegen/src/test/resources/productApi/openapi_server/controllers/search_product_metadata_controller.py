@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.product_secondary_type import ProductSecondaryType  # noqa: E501

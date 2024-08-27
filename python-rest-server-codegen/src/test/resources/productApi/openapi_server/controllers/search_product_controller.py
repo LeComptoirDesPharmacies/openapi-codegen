@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.paginated_products import PaginatedProducts  # noqa: E501
@@ -61,8 +61,8 @@ def get_products(context_, q=None, vidal_package_eq=None, st_eq=None, pt_eq=None
     """
     context = create_context(context_)
 
-    if connexion.request.is_json:
-        st_eq = [ProductStatus.from_dict(d) for d in connexion.request.get_json()]  # noqa: E501
+    if request.is_json:
+        st_eq = [ProductStatus.from_dict(d) for d in request.get_json()]  # noqa: E501
 
 
     return search_product_controller.get_products(context, q, vidal_package_eq, st_eq, pt_eq, spt_eq, lab_eq, s_waiting_sale_offer_count_gte, order_by, p, pp)
