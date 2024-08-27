@@ -36,7 +36,7 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
      * @return the friendly name for the generator
      */
     public String getName() {
-        return "python-flask-rest-client-codegen";
+        return "python-rest-client-codegen";
     }
 
     /**
