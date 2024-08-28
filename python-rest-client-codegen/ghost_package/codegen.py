@@ -21,10 +21,10 @@ def get_api_path(api_filename):
   return pkg_resources.path(lcdp_api.rest, api_filename)
 
 def get_codegen_cli_path():
-  return pkg_resources.path(sys.modules[__name__], "openapi-generator-cli.jar")
+  return pkg_resources.path(__package__, "openapi-generator-cli.jar")
 
 def get_codegen_path():
-    return pkg_resources.path(sys.modules[__name__], __name__ + ".jar")
+    return pkg_resources.path(__package__, __package__ + ".jar")
 
 
 def generate_consumer(api_spec_file_name, out_dir):
