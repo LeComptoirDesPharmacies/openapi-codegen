@@ -6,6 +6,12 @@ import os
 from setuptools import setup
 from setuptools.command.build_py import build_py
 
+try:
+  import importlib.resources as pkg_resources
+except ImportError:
+  # Try backported to PY<37 `importlib_resources`.
+  import importlib_resources as pkg_resources
+
 TOP_LEVEL_PACKAGE_NAME = "python_rest_client_codegen"
 
 class CustomBuild(build_py):
