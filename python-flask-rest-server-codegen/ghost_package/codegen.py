@@ -23,17 +23,17 @@ def get_api_path(api_filename):
 def get_codegen_cli_path():
   return pkg_resources.path(sys.modules[__name__], "openapi-generator-cli.jar")
 
-def get_codegen_path(pkg):
+def get_codegen_path():
     return pkg_resources.path(sys.modules[__name__], __name__ + ".jar")
 
-def generate_provider(pkg, api_spec_file_name, out_dir):
+def generate_provider(api_spec_file_name, out_dir):
   with get_api_path(api_spec_file_name) as api_spec_file_path:
     api_name = get_api_name_from_spec_file_path(api_spec_file_path)
 
     api_spec_file_abs_path = os.path.join(CURRENT_DIR, "..", api_spec_file_path)
 
     # Compute generator path
-    with get_codegen_path(pkg) as server_codegen_jar_path, get_codegen_cli_path() as cli_jar_path:
+    with get_codegen_path() as server_codegen_jar_path, get_codegen_cli_path() as cli_jar_path:
       openapi_codegen_java_classpath = compute_codegen_java_classpath(cli_jar_path, server_codegen_jar_path)
 
       execute_provider_codegen(openapi_codegen_java_classpath, server_codegen_jar_path.stem, api_spec_file_abs_path,
