@@ -10,7 +10,7 @@ TOP_LEVEL_PACKAGE_NAME = "python_rest_server_codegen"
 class CustomBuild(build_py):
   def run(self):
     # Build target jar
-    subprocess.check_call(["mvn", "clean", "package", "-DskipTests"])
+    subprocess.check_call(["mvn", "clean", "package"])
 
     # Run classic build that will convert ghost_package to toplevel
     build_py.run(self)
@@ -27,10 +27,9 @@ setup(
   },
   install_requires=[
     'python-openapi-generator-cli-jar==5.3rc1',
-    'connexion==3.1.0',
+    'connexion==2.12.0',
     'python_dateutil >= 2.6.0',
-    'Flask == 2.2.5',
-    'Werkzeug == 2.2.2',
+    'Flask == 2.1.2',
     'pyjwt==2.8.0',
   ],
   setup_requires=['setuptools-git-versioning==1.4.0'],
