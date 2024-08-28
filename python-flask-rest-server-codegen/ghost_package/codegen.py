@@ -21,7 +21,9 @@ def get_api_path(api_filename):
   return pkg_resources.path(lcdp_api.rest, api_filename)
 
 def get_codegen_cli_path():
-  return pkg_resources.path(sys.modules[__name__], "openapi-generator-cli.jar")
+  print("python_flask_rest_server")
+  print(__package__)
+  return pkg_resources.path("python_flask_rest_server", "openapi-generator-cli.jar")
 
 def get_codegen_path():
     return pkg_resources.path(sys.modules[__name__], __name__ + ".jar")
