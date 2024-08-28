@@ -28,7 +28,8 @@ class CustomBuild(build_py):
       shutil.copy(file, toplevel_package)
 
     import openapi_generator_cli
-    shutil.copy(pkg_resources.path(openapi_generator_cli, "openapi-generator-cli.jar"), toplevel_package)
+    with pkg_resources.path(openapi_generator_cli, "openapi-generator-cli.jar") as openapi_generator_cli_jar:
+      shutil.copy(str(openapi_generator_cli_jar), toplevel_package)
 
 setup(
   name="python-flask-rest-server-codegen",

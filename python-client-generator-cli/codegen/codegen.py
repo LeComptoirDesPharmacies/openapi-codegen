@@ -21,14 +21,14 @@ def get_api_path(api_filename):
 
 
 def get_codegen_cli_path():
-  for resource in files(openapi_generator_cli).iterdir():
-    if resource.suffix == '.jar':
+  for resource in pkg_resources.contents(openapi_generator_cli):
+    if resource.endswith('.jar'):
       return resource
   return None
 
 def get_codegen_path(pkg, codegen_name):
-  for resource in files(pkg).iterdir():
-    if resource.suffix == '.jar':
+  for resource in pkg_resources.contents(pkg):
+    if resource.endswith('.jar'):
       return resource
   return None
 
