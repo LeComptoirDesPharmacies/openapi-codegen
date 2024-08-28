@@ -24,7 +24,7 @@ def get_codegen_cli_path():
   return pkg_resources.path(__package__, "openapi-generator-cli.jar")
 
 def get_codegen_path():
-    return pkg_resources.path(__package__, __package__ + ".jar")
+    return pkg_resources.path(__package__, "python-rest-client-codegen.jar")
 
 
 def generate_consumer(api_spec_file_name, out_dir):
