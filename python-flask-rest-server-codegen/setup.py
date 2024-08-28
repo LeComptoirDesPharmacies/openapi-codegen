@@ -26,6 +26,7 @@ setup(
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
   install_requires=[
+    'python-openapi-generator-cli-jar==5.3rc1',
     'connexion==3.1.0',
     'python_dateutil >= 2.6.0',
     'Flask == 2.2.5',

@@ -27,6 +27,7 @@ setup(
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
   setup_requires=['setuptools-git-versioning==1.4.0'],
+  install_requires=['python-openapi-generator-cli-jar==5.3rc1'],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data = {
     # If any package contains *.jar, include them:
