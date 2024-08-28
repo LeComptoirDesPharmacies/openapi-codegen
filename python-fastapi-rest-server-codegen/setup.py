@@ -5,6 +5,12 @@ import os
 from setuptools import setup
 from setuptools.command.build_py import build_py
 
+try:
+  import importlib.resources as pkg_resources
+except ImportError:
+  # Try backported to PY<37 `importlib_resources`.
+  import importlib_resources as pkg_resources
+
 TOP_LEVEL_PACKAGE_NAME = "python_rest_server_codegen"
 
 class CustomBuild(build_py):
@@ -20,6 +26,10 @@ class CustomBuild(build_py):
     for file in glob.glob("target/*.jar"):
       shutil.copy(file, toplevel_package)
 
+    import openapi_generator_cli
+    with pkg_resources.path(openapi_generator_cli, "openapi-generator-cli.jar") as openapi_generator_cli_jar:
+      shutil.copy(str(openapi_generator_cli_jar), toplevel_package)
+
 setup(
   name="python-fastapi-rest-server-codegen",
   version_config={
@@ -32,7 +42,10 @@ setup(
     'Werkzeug == 2.2.2',
     'pyjwt==2.8.0',
   ],
-  setup_requires=['setuptools-git-versioning==1.4.0'],
+  setup_requires=[
+    'setuptools-git-versioning==1.4.0',
+    'python-openapi-generator-cli-jar==7.8.0'
+  ],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data={
     # If any package contains *.jar files, include them:
