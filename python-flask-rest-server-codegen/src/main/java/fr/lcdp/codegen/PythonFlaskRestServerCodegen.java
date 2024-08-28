@@ -1,9 +1,7 @@
 package fr.lcdp.codegen;
 
-import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.openapitools.codegen.CodegenSecurity;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.PythonFlaskConnexionServerCodegen;
@@ -11,13 +9,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
-public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
+public class PythonFlaskRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(PythonRestServerCodegen.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(PythonFlaskRestServerCodegen.class);
 
     public static final String PACKAGE_NAME_IMPL = "packageNameImpl";
 
@@ -31,10 +26,10 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
     /**
      * Constructor
      */
-    public PythonRestServerCodegen(){
+    public PythonFlaskRestServerCodegen(){
         super();
 
-        LOGGER.info("Start PythonRestServerCodegen");
+        LOGGER.info("Start PythonFlaskRestServerCodegen");
     }
 
     /**
@@ -77,15 +72,15 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
         // Fix model to_dict
         this.modelTemplateFiles.remove("model.mustache");
-        this.modelTemplateFiles.put("python-rest-server/model.mustache", ".py");
+        this.modelTemplateFiles.put("python-flask-rest-server/model.mustache", ".py");
 
-        supportingFiles.add(new SupportingFile("python-rest-server/context.mustache", packagePath(), "context.py"));
-        supportingFiles.add(new SupportingFile("python-rest-server/api_resolver.mustache", packagePath(), "api_resolver.py"));
-        supportingFiles.add(new SupportingFile("python-rest-server/token.mustache", packagePath(), "token.py"));
-        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", packagePath(), "health.py"));
+        supportingFiles.add(new SupportingFile("python-flask-rest-server/context.mustache", packagePath(), "context.py"));
+        supportingFiles.add(new SupportingFile("python-flask-rest-server/api_resolver.mustache", packagePath(), "api_resolver.py"));
+        supportingFiles.add(new SupportingFile("python-flask-rest-server/token.mustache", packagePath(), "token.py"));
+        supportingFiles.add(new SupportingFile("python-flask-rest-server/health.mustache", packagePath(), "health.py"));
 
         this.removeSupportingFile("security_controller_.mustache");
-        supportingFiles.add(new SupportingFile("python-rest-server/security_controller_.mustache", packagePath() + File.separatorChar + packageToPath(controllerPackage), "security_controller_.py"));
+        supportingFiles.add(new SupportingFile("python-flask-rest-server/security_controller_.mustache", packagePath() + File.separatorChar + packageToPath(controllerPackage), "security_controller_.py"));
 
         this.removeSupportingFile("openapi.mustache");
         supportingFiles.add(new SupportingFile("openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
@@ -122,7 +117,7 @@ public class PythonRestServerCodegen extends PythonFlaskConnexionServerCodegen {
 
         // Modify controller mustache to fix 'body' naming problem (See : https://github.com/OpenAPITools/openapi-generator/issues/1666)
         apiTemplateFiles.remove("controller.mustache");
-        apiTemplateFiles.put("python-rest-server/controller.mustache", ".py");
+        apiTemplateFiles.put("python-flask-rest-server/controller.mustache", ".py");
 
         // Assign package prefix for imports
         if (!this.additionalProperties.containsKey(PACKAGE_NAME_IMPL)) {

@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RunWith(Parameterized.class)
-public class PythonRestServerCodegenTest {
+public class PythonFlaskRestServerCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
@@ -39,7 +39,7 @@ public class PythonRestServerCodegenTest {
     private final String filePath;
     private final String yamlName;
 
-    public PythonRestServerCodegenTest(String filePath, String yamlName) {
+    public PythonFlaskRestServerCodegenTest(String filePath, String yamlName) {
         this.filePath = filePath;
         this.yamlName = yamlName;
     }
@@ -59,7 +59,7 @@ public class PythonRestServerCodegenTest {
                 .toAbsolutePath();
 
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("python-rest-server-codegen")
+                .setGeneratorName("python-flask-rest-server-codegen")
                 .setAdditionalProperties(properties)
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));

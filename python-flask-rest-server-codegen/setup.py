@@ -5,6 +5,12 @@ import os
 from setuptools import setup
 from setuptools.command.build_py import build_py
 
+try:
+  import importlib.resources as pkg_resources
+except ImportError:
+  # Try backported to PY<37 `importlib_resources`.
+  import importlib_resources as pkg_resources
+
 TOP_LEVEL_PACKAGE_NAME = "python_rest_server_codegen"
 
 class CustomBuild(build_py):
@@ -17,8 +23,12 @@ class CustomBuild(build_py):
 
     # Find toplevel and add files in it
     toplevel_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME)
+
     for file in glob.glob("target/*.jar"):
       shutil.copy(file, toplevel_package)
+
+    import openapi_generator_cli
+    shutil.copy(pkg_resources.path(openapi_generator_cli, "openapi-generator-cli.jar"), toplevel_package)
 
 setup(
   name="python-flask-rest-server-codegen",
@@ -26,13 +36,15 @@ setup(
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
   install_requires=[
-    'python-openapi-generator-cli-jar==5.3rc1',
     'connexion==2.12.0',
     'python_dateutil >= 2.6.0',
     'Flask == 2.1.2',
     'pyjwt==2.8.0',
   ],
-  setup_requires=['setuptools-git-versioning==1.4.0'],
+  setup_requires=[
+    'setuptools-git-versioning==1.4.0',
+    'python-openapi-generator-cli-jar==5.3rc1'
+  ],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data={
     # If any package contains *.jar files, include them:
