@@ -1,4 +1,4 @@
-from connexion.frameworks import flask
+from connexion.apis import flask_utils
 
 import openapi_server.token as token_manager
 from connexion.resolver import RestyResolver, Resolver
@@ -15,7 +15,7 @@ class ApiResolver(RestyResolver):
         :param default_module_name: Default module name for operations
         :type default_module_name: str
         """
-        RestyResolver.__init__(self, default_module_name, collection_endpoint_name=collection_endpoint_name)
+        RestyResolver.__init__(self, default_module_name, collection_endpoint_name)
 
     def resolve_operation_id(self, operation):
         """
@@ -27,7 +27,7 @@ class ApiResolver(RestyResolver):
 
             camel_case_operation_id = "{}".format(Resolver.resolve_operation_id(self, operation))
             python_operation_id = re.sub(r'(?<!^)(?=[A-Z])', '_', camel_case_operation_id).lower()
-            flask_endpoint = operation.api.blueprint.url_prefix + '.' + flask.flaskify_endpoint(
+            flask_endpoint = operation.api.blueprint.url_prefix + '.' + flask_utils.flaskify_endpoint(
                 python_operation_id)
             token_manager.flask_endpoint_to_restrict[flask_endpoint] = operation._operation.get("x-restrict")
             return python_operation_id

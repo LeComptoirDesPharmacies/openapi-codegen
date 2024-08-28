@@ -58,6 +58,14 @@ public class PythonFlaskRestServerCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
+        boolean setupTestResults = false;
+        if (setupTestResults) {
+            outputPath = FileSystems.getDefault().getPath(".")
+                    .toAbsolutePath()
+                    .getParent()
+                    .resolve("src/" + this.filePath);
+        }
+
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("python-flask-rest-server-codegen")
                 .setAdditionalProperties(properties)
