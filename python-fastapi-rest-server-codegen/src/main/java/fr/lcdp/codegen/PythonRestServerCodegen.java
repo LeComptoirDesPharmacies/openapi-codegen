@@ -3,10 +3,7 @@ package fr.lcdp.codegen;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.openapitools.codegen.CodegenModel;
-import org.openapitools.codegen.CodegenSecurity;
-import org.openapitools.codegen.CodegenType;
-import org.openapitools.codegen.SupportingFile;
+import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.PythonFastAPIServerCodegen;
 import org.openapitools.codegen.model.ModelMap;
 import org.openapitools.codegen.model.ModelsMap;
@@ -24,16 +21,9 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PythonRestServerCodegen.class);
 
-    public static final String PACKAGE_NAME_IMPL = "packageNameImpl";
+    public static final String COMMON_PACKAGE_NAME = "commonPackageName";
 
-    public static final String COMMMON_PACKAGE_NAME = "commonPackageName";
-
-    public static final String API_DOC_PATH= "apiDocPath";
-    public static final String MODEL_DOC_PATH= "modelDocPath";
-
-    public static final String TEST_PACKAGE = "testPackage";
-
-    private static final String LCDP_API_KEY_NAME = "apiKeyAuth";
+    private static String commonPackage = "common";
 
     /**
      * Constructor
@@ -81,8 +71,14 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     public void processOpts() {
         super.processOpts();
 
-        String commonPackage = String.join(File.separator, new String[]{sourceFolder, getCommonPackageName().replace('.', File.separatorChar)});
-        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", commonPackage + File.separatorChar + "common", "health.py"));
+        if (additionalProperties.containsKey(COMMON_PACKAGE_NAME)) {
+            commonPackage = (String) additionalProperties.get(COMMON_PACKAGE_NAME);
+        }
+
+        commonPackage = packageName + "." + commonPackage;
+
+
+        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/health.mustache", StringUtils.substringAfter(commonPackageFileFolder(), outputFolder), "health.py"));
 
         // Remove useless files
         this.removeSupportingFile("gitignore.mustache");
@@ -107,11 +103,12 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         apiTestTemplateFiles.clear();
         modelTestTemplateFiles.clear();
 
-        //supportingFiles.add(new SupportingFile("python-rest-server/api.mustache", packagePath(), "health.py"));
-        //this.removeSupportingFile("api.mustache");
-
         apiTemplateFiles.remove("api.mustache");
-        apiTemplateFiles.put("python-rest-server/api.mustache", ".py");
+        apiTemplateFiles.put("python-fastapi-rest-server/api.mustache", ".py");
+
+
+        modelTemplateFiles.remove("model.mustache");
+        modelTemplateFiles.put("python-fastapi-rest-server/model.mustache", ".py");
 
     }
 
@@ -122,115 +119,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         });
     }
 
-    /*@Override
-    public Map<String, ModelsMap> postProcessAllModels(Map<String, ModelsMap> objs) {
-        Map<String, ModelsMap> processed = super.postProcessAllModels(objs);
-
-        for (Map.Entry<String, ModelsMap> entry : processed.entrySet()) {
-
-            for (ModelMap m : entry.getValue().getModels()) {
-                CodegenModel model = m.getModel();
-
-                Set<String> modelsToImport = (Set)model.getVendorExtensions().get("x-py-model-imports");
-                if (Objects.nonNull(modelsToImport)) {
-                    Set<String> correctedValue = modelsToImport.stream()
-                            .map(value -> value.replace(packageName + ".models.", modelPackage))
-                            .collect(Collectors.toSet());
-                    model.getVendorExtensions().put("x-py-model-imports", correctedValue);
-                }
-            }
-        }
-
-        return processed;
-    }*/
-
-    public String getPackageNameImpl(){
-        return (String) additionalProperties.get(PACKAGE_NAME_IMPL);
+    public String commonPackageFileFolder() {
+        return String.join(File.separator, new String[]{outputFolder, sourceFolder, commonPackage.replace('.', File.separatorChar)});
     }
-
-    public String getCommonPackageName() {
-        return (String) additionalProperties.get(COMMMON_PACKAGE_NAME);
-    }
-
-   /* @Override
-    protected void addSupportingFiles() {
-
-        // Fix model to_dict
-        this.modelTemplateFiles.remove("model.mustache");
-        this.modelTemplateFiles.put("python-rest-server/model.mustache", ".py");
-
-        supportingFiles.add(new SupportingFile("python-rest-server/context.mustache", packagePath(), "context.py"));
-        supportingFiles.add(new SupportingFile("python-rest-server/api_resolver.mustache", packagePath(), "api_resolver.py"));
-        supportingFiles.add(new SupportingFile("python-rest-server/token.mustache", packagePath(), "token.py"));
-        supportingFiles.add(new SupportingFile("python-rest-server/health.mustache", packagePath(), "health.py"));
-
-        this.removeSupportingFile("security_controller_.mustache");
-        supportingFiles.add(new SupportingFile("python-rest-server/security_controller_.mustache", packagePath() + File.separatorChar + packageToPath(controllerPackage), "security_controller_.py"));
-
-        this.removeSupportingFile("openapi.mustache");
-        supportingFiles.add(new SupportingFile("openapi.mustache", packagePath() + File.separatorChar + "openapi", getModuleName() + ".yaml"));
-    }
-
-    private static String packageToPath(String pkg) {
-        return pkg.replace(".", File.separator);
-    }
-
-    private String getModuleName(){
-        return FilenameUtils.getBaseName(this.getInputSpec());
-    }
-
-
-    @Override
-    public void processOpts() {
-        super.processOpts();
-
-       // Remove useless files
-        this.removeSupportingFile("__main__.mustache");
-        this.removeSupportingFile("dockerignore.mustache");
-        this.removeSupportingFile("gitignore.mustache");
-        this.removeSupportingFile("Dockerfile.mustache");
-        this.removeSupportingFile("README.mustache");
-        this.removeSupportingFile("requirements.mustache");
-        this.removeSupportingFile("setup.mustache");
-        this.removeSupportingFile("test-requirements.mustache");
-        this.removeSupportingFile("git_push.sh.mustache");
-        this.removeSupportingFile("gitlab-ci.mustache");
-        this.removeSupportingFile("tox.mustache");
-        this.removeSupportingFile("travis.mustache");
-
-        this.removeSupportingFile("docker-compose.yaml");
-
-        // Remove API test templates
-        apiTestTemplateFiles.clear();
-    }
-
-
-    private void removeSupportingFile(String templateName)
-    {
-        supportingFiles.removeIf(supportingFile -> {
-            return supportingFile.getTemplateFile().equals(templateName);
-        });
-    }
-
-    @Override
-    public String apiDocFileFolder() {
-        return outputFolder + File.separator + this.additionalProperties.get(API_DOC_PATH);
-    }
-
-    @Override
-    public String modelDocFileFolder() {
-        return outputFolder + File.separator + this.additionalProperties.get(MODEL_DOC_PATH);
-    }
-
-    @Override
-    public String toRegularExpression(String pattern) {
-        pattern = super.toRegularExpression(pattern);
-
-        if (StringUtils.isEmpty(pattern)) {
-            return pattern;
-        } else {
-            // Default method to not replace '"' with '\"' which is required for ECMA 262 -> Python
-            return pattern.replaceAll("\"", "\\\\\"");
-        }
-    }*/
 }

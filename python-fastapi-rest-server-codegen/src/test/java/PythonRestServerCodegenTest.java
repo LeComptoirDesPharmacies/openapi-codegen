@@ -44,7 +44,7 @@ public class PythonRestServerCodegenTest {
         this.yamlName = yamlName;
     }
 
-    
+    @Test
     public void generateCodegen() throws IOException {
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
@@ -58,8 +58,16 @@ public class PythonRestServerCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
+        boolean setupTestResults = true;
+        if (setupTestResults) {
+            outputPath = FileSystems.getDefault().getPath(".")
+                    .toAbsolutePath()
+                    .getParent()
+                    .resolve("src/" + this.filePath);
+        }
+
         final CodegenConfigurator configurator = new CodegenConfigurator()
-                .setGeneratorName("python-rest-server-codegen")
+                .setGeneratorName("python-fastapi-rest-server-codegen")
                 .setAdditionalProperties(properties)
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));

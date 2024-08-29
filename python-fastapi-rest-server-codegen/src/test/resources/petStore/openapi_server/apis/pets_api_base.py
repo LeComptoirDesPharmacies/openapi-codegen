@@ -1,0 +1,32 @@
+# coding: utf-8
+
+from typing import ClassVar, Dict, List, Tuple  # noqa: F401
+
+from openapi_server.models.error import Error
+from openapi_server.models.pet import Pet
+
+
+class BasePetsApi:
+    subclasses: ClassVar[Tuple] = ()
+
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+        BasePetsApi.subclasses = BasePetsApi.subclasses + (cls,)
+    async def create_pets(
+        self,
+    ) -> None:
+        ...
+
+
+    async def list_pets(
+        self,
+        limit: int,
+    ) -> List[Pet]:
+        ...
+
+
+    async def show_pet_by_id(
+        self,
+        petId: str,
+    ) -> Pet:
+        ...
