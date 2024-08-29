@@ -23,7 +23,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     public static final String COMMON_PACKAGE_NAME = "commonPackageName";
 
-    private static String commonPackage = "common";
+    private String commonPackage = "common";
 
     /**
      * Constructor
