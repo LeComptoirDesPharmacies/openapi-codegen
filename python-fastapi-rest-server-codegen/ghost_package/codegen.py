@@ -36,7 +36,7 @@ def generate_provider(api_spec_file_name, out_dir):
     with get_codegen_path() as server_codegen_jar_path, get_codegen_cli_path() as cli_jar_path:
       openapi_codegen_java_classpath = compute_codegen_java_classpath(cli_jar_path, server_codegen_jar_path)
 
-      execute_provider_codegen(openapi_codegen_java_classpath, SERVER_CODEGEN_NAME, api_spec_file_abs_path,
+      execute_provider_codegen(openapi_codegen_java_classpath, server_codegen_jar_path.stem, api_spec_file_abs_path,
                               out_dir, "api.provide.gen", "api.provide.impl", api_name)
 
 def get_api_name_from_spec_file_path(api_spec_file_path):
