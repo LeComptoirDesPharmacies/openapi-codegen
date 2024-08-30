@@ -11,7 +11,7 @@ except ImportError:
   # Try backported to PY<37 `importlib_resources`.
   import importlib_resources as pkg_resources
 
-TOP_LEVEL_PACKAGE_NAME = "python_rest_server_codegen"
+TOP_LEVEL_PACKAGE_NAME = "python_fastapi_rest_server_codegen"
 
 class CustomBuild(build_py):
   def run(self):

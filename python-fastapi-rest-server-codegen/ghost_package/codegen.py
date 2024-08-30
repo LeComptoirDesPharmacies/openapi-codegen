@@ -1,7 +1,6 @@
 import subprocess
 import os
 import lcdp_api.rest
-import python_rest_server_codegen
 import openapi_generator_cli
 from pathlib import Path
 
