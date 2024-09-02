@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.image import Image  # noqa: E501
@@ -10,7 +10,7 @@ from impl import search_product_image_controller
 
 
 
-def get_product_image(product_id, image_id):  # noqa: E501
+def get_product_image(context_, product_id, image_id):  # noqa: E501
     """Return product&#39;s images
 
      # noqa: E501
@@ -22,7 +22,7 @@ def get_product_image(product_id, image_id):  # noqa: E501
 
     :rtype: Image
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return search_product_image_controller.get_product_image(context, product_id, image_id)
@@ -31,7 +31,7 @@ def get_product_image(product_id, image_id):  # noqa: E501
 
 
 
-def get_product_images(product_id):  # noqa: E501
+def get_product_images(context_, product_id):  # noqa: E501
     """Return product&#39;s images
 
      # noqa: E501
@@ -41,7 +41,7 @@ def get_product_images(product_id):  # noqa: E501
 
     :rtype: List[Image]
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return search_product_image_controller.get_product_images(context, product_id)

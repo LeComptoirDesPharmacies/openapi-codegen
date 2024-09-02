@@ -1,8 +1,8 @@
-import connexion
+from flask import request
 
-def create_context():
+def create_context(context_):
     # Get decoded token from request
-    token_info = connexion.context['token_info']
+    token_info = context_.get('token_info', None)
 
     security_context = None
     if token_info:
@@ -14,7 +14,7 @@ def create_context():
         )
 
     # Return context according token
-    return Context(security_context, connexion.request)
+    return Context(security_context, request)
 
 class Context:
     def __init__(self, security_context, request):

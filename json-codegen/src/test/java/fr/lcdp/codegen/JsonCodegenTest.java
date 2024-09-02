@@ -23,20 +23,22 @@ import java.util.Map;
 public class JsonCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
+
         return Arrays.asList(new Object[][] {
-            {"test/resources/petStore", "petstore"},
-            {"test/resources/codeWithInheritance", "openapi"},
-            {"test/resources/enumPathParam", "openapi"},
-            {"test/resources/simpleCode", "openapi"},
-            {"test/resources/apiKey", "openapi"},
-            {"test/resources/arrayOfReferencedEnum", "openapi"},
-            {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
-            {"test/resources/nullableRef", "openapi"},
-            {"test/resources/oneOfWithDiscriminator", "openapi"},
-            {"test/resources/orderedTags", "openapi"},
-            {"test/resources/xRestrict", "openapi"},
-            {"test/resources/productApi", "product"},
+                {"test/resources/petStore", "petstore"},
+                {"test/resources/codeWithInheritance", "openapi"},
+                {"test/resources/enumPathParam", "openapi"},
+                {"test/resources/simpleCode", "openapi"},
+                {"test/resources/apiKey", "openapi"},
+                {"test/resources/arrayOfReferencedEnum", "openapi"},
+                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
+                {"test/resources/nullableRef", "openapi"},
+                {"test/resources/oneOfWithDiscriminator", "openapi"},
+                {"test/resources/orderedTags", "openapi"},
+                {"test/resources/xRestrict", "openapi"},
+                {"test/resources/productApi", "product"},
         });
+        
     }
 
     private final String filePath;

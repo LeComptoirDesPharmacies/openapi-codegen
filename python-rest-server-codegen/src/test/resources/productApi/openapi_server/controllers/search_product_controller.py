@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.paginated_products import PaginatedProducts  # noqa: E501
@@ -12,7 +12,7 @@ from impl import search_product_controller
 
 
 
-def get_product(product_id):  # noqa: E501
+def get_product(context_, product_id):  # noqa: E501
     """Retrieve a product with ID
 
      # noqa: E501
@@ -22,7 +22,7 @@ def get_product(product_id):  # noqa: E501
 
     :rtype: Product
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return search_product_controller.get_product(context, product_id)
@@ -31,7 +31,7 @@ def get_product(product_id):  # noqa: E501
 
 
 
-def get_products(q=None, vidal_package_eq=None, st_eq=None, pt_eq=None, spt_eq=None, lab_eq=None, s_waiting_sale_offer_count_gte=None, order_by=None, p=None, pp=None):  # noqa: E501
+def get_products(context_, q=None, vidal_package_eq=None, st_eq=None, pt_eq=None, spt_eq=None, lab_eq=None, s_waiting_sale_offer_count_gte=None, order_by=None, p=None, pp=None):  # noqa: E501
     """Search for products with his name or status
 
      # noqa: E501
@@ -59,10 +59,10 @@ def get_products(q=None, vidal_package_eq=None, st_eq=None, pt_eq=None, spt_eq=N
 
     :rtype: PaginatedProducts
     """
-    context = create_context()
+    context = create_context(context_)
 
-    if connexion.request.is_json:
-        st_eq = [ProductStatus.from_dict(d) for d in connexion.request.get_json()]  # noqa: E501
+    if request.is_json:
+        st_eq = [ProductStatus.from_dict(d) for d in request.get_json()]  # noqa: E501
 
 
     return search_product_controller.get_products(context, q, vidal_package_eq, st_eq, pt_eq, spt_eq, lab_eq, s_waiting_sale_offer_count_gte, order_by, p, pp)
@@ -71,7 +71,7 @@ def get_products(q=None, vidal_package_eq=None, st_eq=None, pt_eq=None, spt_eq=N
 
 
 
-def test_free_access():  # noqa: E501
+def test_free_access(context_):  # noqa: E501
     """Test generation without bearer
 
      # noqa: E501
@@ -79,7 +79,7 @@ def test_free_access():  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return search_product_controller.test_free_access(context)

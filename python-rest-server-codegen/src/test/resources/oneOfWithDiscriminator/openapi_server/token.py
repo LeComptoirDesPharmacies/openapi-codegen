@@ -1,6 +1,6 @@
 import jwt
 import os
-from werkzeug.exceptions import Unauthorized, Forbidden
+from starlette.exceptions import HTTPException
 
 # Authentication constants
 PUBLIC_KEY_ENV_VAR = 'LCDP_RSA_PUBLIC_KEY'
@@ -21,7 +21,7 @@ def decode_jwt(token):
     try:
         return jwt.decode(str.encode(token), PUBLIC_KEY, algorithms=JWT_ALGORITHM)
     except Exception as ex:
-        raise Unauthorized(str(ex))
+        raise HTTPException(401, detail="Unauthorized")
 
 
 def validate_roles_and_capabilities(token, end_point):
@@ -32,8 +32,8 @@ def validate_roles_and_capabilities(token, end_point):
         expected_roles = flask_endpoint_to_restrict[end_point].get("roles", [])
         expected_capabilities = flask_endpoint_to_restrict[end_point].get("capabilities", [])
         if expected_roles and not decoded_token['role'] in expected_roles:
-            raise Forbidden(exception_msg.format("roles", end_point))
+            raise HTTPException(403, detail=exception_msg.format("roles", end_point))
 
         # Using '&' operator allow to check if two set have at least one common element. (See : https://www.geeksforgeeks.org/python-check-two-lists-least-one-element-common/)
         if expected_capabilities and not (set(expected_capabilities) & set(decoded_token['capabilities'])):
-            raise Forbidden(exception_msg.format("capabilities", end_point))
+            raise HTTPException(403, detail=exception_msg.format("capabilities", end_point))

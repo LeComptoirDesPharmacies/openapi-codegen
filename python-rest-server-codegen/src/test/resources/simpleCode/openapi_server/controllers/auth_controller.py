@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.credential import Credential  # noqa: E501
@@ -9,7 +9,7 @@ from impl import auth_controller
 
 
 
-def login(body):  # noqa: E501
+def login(context_, body):  # noqa: E501
     """Create a new session
 
      # noqa: E501
@@ -19,11 +19,11 @@ def login(body):  # noqa: E501
 
     :rtype: str
     """
-    context = create_context()
+    context = create_context(context_)
 
     credential = body
-    if connexion.request.is_json:
-        credential = Credential.from_dict(connexion.request.get_json())  # noqa: E501
+    if request.is_json:
+        credential = Credential.from_dict(request.get_json())  # noqa: E501
 
     return auth_controller.login(context, credential)
 
@@ -31,7 +31,7 @@ def login(body):  # noqa: E501
 
 
 
-def logout(session_id, authorization=None):  # noqa: E501
+def logout(context_, session_id, authorization=None):  # noqa: E501
     """Delete an existing session
 
      # noqa: E501
@@ -43,7 +43,7 @@ def logout(session_id, authorization=None):  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
 
     return auth_controller.logout(context, session_id, authorization)
