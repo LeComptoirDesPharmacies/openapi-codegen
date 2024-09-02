@@ -123,13 +123,13 @@
         <dependency>
             <groupId>org.openapitools</groupId>
             <artifactId>openapi-generator</artifactId>
-            <version>7.6.0</version>
+            <version>${openapi-generator-version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.openapitools</groupId>
             <artifactId>openapi-generator</artifactId>
-            <version>7.6.0</version>
+            <version>${openapi-generator-version}</version>
             <type>test-jar</type>
             <scope>test</scope>
         </dependency>

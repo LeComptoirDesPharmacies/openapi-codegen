@@ -1,5 +1,4 @@
-import connexion
-from werkzeug.exceptions import Unauthorized, NotImplemented
+from starlette.exceptions import HTTPException
 from openapi_server.token import decode_jwt, validate_roles_and_capabilities
 
 def info_from_apiKeyAuth(api_key, required_scopes):
@@ -28,16 +27,16 @@ def resole_api_key_auth(name, api_key, required_scopes):
     raise NotImplemented()
 
 
-def info_from_bearerAuth(token):
+def info_from_bearerAuth(token, required_scopes, request):
 
     # Check for roles and capabilities
-    validate_roles_and_capabilities(token, connexion.request.endpoint)
+    validate_roles_and_capabilities(token, request._starlette_request.scope['extensions']['connexion_routing']['operation_id'])
 
     try:
         # Return decoded token
         return decode_jwt(token)
     except Exception as ex:
-        raise Unauthorized(str(ex))
+        raise HTTPException(401, detail="Unauthorized")
 
 
 

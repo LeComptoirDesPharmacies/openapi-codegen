@@ -1,4 +1,4 @@
-import connexion
+from flask import request
 import six
 
 from openapi_server.models.any_authentication_credential import AnyAuthenticationCredential  # noqa: E501
@@ -9,7 +9,7 @@ from impl import auth_controller
 
 
 
-def login(body):  # noqa: E501
+def login(context_, body):  # noqa: E501
     """Create a new session
 
      # noqa: E501
@@ -19,11 +19,11 @@ def login(body):  # noqa: E501
 
     :rtype: None
     """
-    context = create_context()
+    context = create_context(context_)
 
     any_authentication_credential = body
-    if connexion.request.is_json:
-        any_authentication_credential = AnyAuthenticationCredential.from_dict(connexion.request.get_json())  # noqa: E501
+    if request.is_json:
+        any_authentication_credential = AnyAuthenticationCredential.from_dict(request.get_json())  # noqa: E501
 
     return auth_controller.login(context, any_authentication_credential)
 
