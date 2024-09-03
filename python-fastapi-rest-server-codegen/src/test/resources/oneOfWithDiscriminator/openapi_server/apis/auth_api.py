@@ -17,10 +17,12 @@ from fastapi import (  # noqa: F401
     HTTPException,
     Path,
     Query,
+    Request,
     Response,
     Security,
     status,
 )
+from openapi_server.context import create_context
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
 from openapi_server.models.any_authentication_credential import AnyAuthenticationCredential
@@ -43,9 +45,11 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def login(
+    request: Request,
     any_authentication_credential: AnyAuthenticationCredential = Body(None, description="Credentials to use in order to create the session"),
 ) -> None:
     """"""
     if not BaseAuthApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseAuthApi.subclasses[0]().login(any_authentication_credential)
+    context = create_context(request, )
+    return await BaseAuthApi.subclasses[0]().login(context, any_authentication_credential)

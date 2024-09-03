@@ -17,10 +17,12 @@ from fastapi import (  # noqa: F401
     HTTPException,
     Path,
     Query,
+    Request,
     Response,
     Security,
     status,
 )
+from openapi_server.context import create_context
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
 from openapi_server.models.product_proscription import ProductProscription
@@ -49,6 +51,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def create_product_proscription(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     product_proscription_creation_parameters: ProductProscriptionCreationParameters = Body(None, description=""),
     token_bearerAuth: TokenModel = Security(
@@ -58,7 +61,8 @@ async def create_product_proscription(
     """**! WARNING !** this method can change the status of one or more sales-offers """
     if not BaseManageProductProscriptionApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseManageProductProscriptionApi.subclasses[0]().create_product_proscription(productId, product_proscription_creation_parameters)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseManageProductProscriptionApi.subclasses[0]().create_product_proscription(context, productId, product_proscription_creation_parameters)
 
 
 @router.delete(
@@ -74,6 +78,7 @@ async def create_product_proscription(
     response_model_by_alias=True,
 )
 async def delete_product_proscription(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     proscriptionId: int = Path(..., description="The id of the product proscription"),
     token_bearerAuth: TokenModel = Security(
@@ -82,4 +87,5 @@ async def delete_product_proscription(
 ) -> None:
     if not BaseManageProductProscriptionApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseManageProductProscriptionApi.subclasses[0]().delete_product_proscription(productId, proscriptionId)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseManageProductProscriptionApi.subclasses[0]().delete_product_proscription(context, productId, proscriptionId)

@@ -17,10 +17,12 @@ from fastapi import (  # noqa: F401
     HTTPException,
     Path,
     Query,
+    Request,
     Response,
     Security,
     status,
 )
+from openapi_server.context import create_context
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
 from openapi_server.models.product import Product
@@ -49,6 +51,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def create_product(
+    request: Request,
     product_creation_or_update_parameters: ProductCreationOrUpdateParameters = Body(None, description="Product to add"),
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
@@ -57,7 +60,8 @@ async def create_product(
     """Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId """
     if not BaseManageProductApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseManageProductApi.subclasses[0]().create_product(product_creation_or_update_parameters)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseManageProductApi.subclasses[0]().create_product(context, product_creation_or_update_parameters)
 
 
 @router.put(
@@ -73,6 +77,7 @@ async def create_product(
     response_model_by_alias=True,
 )
 async def set_product_vidal_package(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     update_vidal_package_parameters: UpdateVidalPackageParameters = Body(None, description=""),
     token_bearerAuth: TokenModel = Security(
@@ -81,7 +86,8 @@ async def set_product_vidal_package(
 ) -> None:
     if not BaseManageProductApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseManageProductApi.subclasses[0]().set_product_vidal_package(productId, update_vidal_package_parameters)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseManageProductApi.subclasses[0]().set_product_vidal_package(context, productId, update_vidal_package_parameters)
 
 
 @router.patch(
@@ -98,6 +104,7 @@ async def set_product_vidal_package(
     response_model_by_alias=True,
 )
 async def update_product(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     product_creation_or_update_parameters: ProductCreationOrUpdateParameters = Body(None, description="Modifications to apply"),
     token_bearerAuth: TokenModel = Security(
@@ -107,4 +114,5 @@ async def update_product(
     """Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type """
     if not BaseManageProductApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseManageProductApi.subclasses[0]().update_product(productId, product_creation_or_update_parameters)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseManageProductApi.subclasses[0]().update_product(context, productId, product_creation_or_update_parameters)
