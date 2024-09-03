@@ -67,15 +67,6 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
             commonPackage = (String) additionalProperties.get(COMMON_PACKAGE_NAME);
         }
 
-        System.out.println("commonPackage: " + commonPackage);
-        System.out.println(packageName);
-        System.out.println(String.join(File.separator, outputFolder, this.sourceFolder, this.packageName.replace('.', File.separatorChar)));
-        System.out.println(commonPackageFileFolder());
-        System.out.println(outputFolder);
-        System.out.println(StringUtils.substringAfter(commonPackageFileFolder(), outputFolder));
-        System.out.println(StringUtils.substringAfter(commonPackageFileFolder(), packageName));
-        System.out.println(packageFileFolder());
-
         supportingFiles.add(new SupportingFile("python-fastapi-rest-server/health.mustache", StringUtils.substringAfter(commonPackageFileFolder(), outputFolder), "health.py"));
 
         this.removeSupportingFile("security_api.mustache");
