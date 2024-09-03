@@ -59,10 +59,9 @@ from openapi_server.token import decode_jwt, validate_roles_and_capabilities
             :rtype: TokenModel | None
             """
 
-            if token_api_key_header is None:
-                return None
+            if token_api_key_header is not None:
+                raise NotImplemented()
 
-            return info_from_apiKeyAuth(token_api_key_header, None)
 
 
         def get_token_captchaApiKey(
@@ -81,8 +80,7 @@ from openapi_server.token import decode_jwt, validate_roles_and_capabilities
             :rtype: TokenModel | None
             """
 
-            if token_api_key_header is None:
-                return None
+            if token_api_key_header is not None:
+                raise NotImplemented()
 
-            return info_from_apiKeyAuth(token_api_key_header, None)
 
