@@ -22,6 +22,7 @@ from fastapi import (  # noqa: F401
     Security,
     status,
 )
+from openapi_server.context import create_context
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
 
