@@ -1,21 +1,13 @@
 package fr.lcdp.codegen;
 
-import io.swagger.v3.oas.models.security.SecurityScheme;
-import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.openapitools.codegen.*;
+import org.openapitools.codegen.CodegenType;
+import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.PythonFastAPIServerCodegen;
-import org.openapitools.codegen.model.ModelMap;
-import org.openapitools.codegen.model.ModelsMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
@@ -75,7 +67,10 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
             commonPackage = (String) additionalProperties.get(COMMON_PACKAGE_NAME);
         }
 
-        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/health.mustache", StringUtils.substringAfter(commonPackageFileFolder(), outputFolder), "health.py"));
+        String folder = StringUtils.substringAfter(commonPackageFileFolder(), outputFolder);
+
+        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/health.mustache", folder, "health.py"));
+        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/token.mustache", folder, "token_fastapi.py"));
 
         // Remove useless files
         this.removeSupportingFile("gitignore.mustache");
@@ -103,9 +98,11 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         apiTemplateFiles.remove("api.mustache");
         apiTemplateFiles.put("python-fastapi-rest-server/api.mustache", ".py");
 
-
         modelTemplateFiles.remove("model.mustache");
         modelTemplateFiles.put("python-fastapi-rest-server/model.mustache", ".py");
+
+        modelTemplateFiles.remove("security_api.mustache");
+        modelTemplateFiles.put("python-fastapi-rest-server/security_api.mustache", ".py");
 
     }
 
