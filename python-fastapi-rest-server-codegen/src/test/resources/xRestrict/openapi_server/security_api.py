@@ -21,24 +21,24 @@ from openapi_server.models.extra_models import TokenModel
 from openapi_server.token import decode_jwt, validate_roles_and_capabilities
 
 
-        bearer_auth = HTTPBearer()
+bearer_auth = HTTPBearer()
 
 
-        def get_token_bearerAuth(request: Request, credentials: HTTPAuthorizationCredentials = Depends(bearer_auth)) -> TokenModel:
-            """
-            Check and retrieve authentication information from custom bearer token.
+def get_token_bearerAuth(request: Request, credentials: HTTPAuthorizationCredentials = Depends(bearer_auth)) -> TokenModel:
+    """
+    Check and retrieve authentication information from custom bearer token.
 
-            :param credentials Credentials provided by Authorization header
-            :type credentials: HTTPAuthorizationCredentials
-            :return: Decoded token information or None if token is invalid
-            :rtype: TokenModel | None
-            """
+    :param credentials Credentials provided by Authorization header
+    :type credentials: HTTPAuthorizationCredentials
+    :return: Decoded token information or None if token is invalid
+    :rtype: TokenModel | None
+    """
 
-            validate_roles_and_capabilities(credentials.credentials, request.scope.get('route').name)
+    validate_roles_and_capabilities(credentials.credentials, request.scope.get('route').name)
 
-            try:
-                # Return decoded token
-                return decode_jwt(credentials.credentials)
-            except Exception as ex:
-                raise HTTPException(401, str(ex))
+    try:
+        # Return decoded token
+        return decode_jwt(credentials.credentials)
+    except Exception as ex:
+        raise HTTPException(401, str(ex))
 

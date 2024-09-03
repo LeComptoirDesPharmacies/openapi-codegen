@@ -1,6 +1,6 @@
 import jwt
 import os
-from fastapi.security import (  # noqa: F401
+from fastapi import (  # noqa: F401
 HTTPException
 )
 
