@@ -72,6 +72,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         this.removeSupportingFile("security_api.mustache");
         supportingFiles.add(new SupportingFile("python-fastapi-rest-server/security_api.mustache", StringUtils.substringAfter(packageFileFolder(), outputFolder), "security_api.py"));
         supportingFiles.add(new SupportingFile("python-fastapi-rest-server/token.mustache", StringUtils.substringAfter(packageFileFolder(), outputFolder), "token.py"));
+        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/context.mustache", StringUtils.substringAfter(packageFileFolder(), outputFolder), "context.py"));
 
         // Remove useless files
         this.removeSupportingFile("gitignore.mustache");
@@ -98,6 +99,9 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
         apiTemplateFiles.remove("api.mustache");
         apiTemplateFiles.put("python-fastapi-rest-server/api.mustache", ".py");
+
+        apiTemplateFiles.remove("base_api.mustache");
+        apiTemplateFiles.put("python-fastapi-rest-server/base_api.mustache", ".py");
 
         modelTemplateFiles.remove("model.mustache");
         modelTemplateFiles.put("python-fastapi-rest-server/model.mustache", ".py");

@@ -17,10 +17,12 @@ from fastapi import (  # noqa: F401
     HTTPException,
     Path,
     Query,
+    Request,
     Response,
     Security,
     status,
 )
+from openapi_server.context import create_context
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
 from openapi_server.models.image import Image
@@ -47,6 +49,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def get_product_image(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     imageId: int = Path(..., description="The id of the product image concerned by the request"),
     token_bearerAuth: TokenModel = Security(
@@ -55,7 +58,8 @@ async def get_product_image(
 ) -> Image:
     if not BaseSearchProductImageApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseSearchProductImageApi.subclasses[0]().get_product_image(productId, imageId)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseSearchProductImageApi.subclasses[0]().get_product_image(context, productId, imageId)
 
 
 @router.get(
@@ -71,6 +75,7 @@ async def get_product_image(
     response_model_by_alias=True,
 )
 async def get_product_images(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
@@ -78,4 +83,5 @@ async def get_product_images(
 ) -> List[Image]:
     if not BaseSearchProductImageApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseSearchProductImageApi.subclasses[0]().get_product_images(productId)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseSearchProductImageApi.subclasses[0]().get_product_images(context, productId)

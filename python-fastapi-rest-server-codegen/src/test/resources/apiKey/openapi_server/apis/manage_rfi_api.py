@@ -17,10 +17,12 @@ from fastapi import (  # noqa: F401
     HTTPException,
     Path,
     Query,
+    Request,
     Response,
     Security,
     status,
 )
+from openapi_server.context import create_context
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
 from openapi_server.security_api import get_token_apiKeyAuth, get_token_captchaApiKey, get_token_bearerAuth
@@ -43,6 +45,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def create_rfi(
+    request: Request,
     token_apiKeyAuth: TokenModel = Security(
         get_token_apiKeyAuth
     ),
@@ -55,4 +58,5 @@ async def create_rfi(
 ) -> None:
     if not BaseManageRfiApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseManageRfiApi.subclasses[0]().create_rfi()
+    context = create_context(request, token_apiKeyAuth=token_apiKeyAuth,token_captchaApiKey=token_captchaApiKey,token_bearerAuth=token_bearerAuth,)
+    return await BaseManageRfiApi.subclasses[0]().create_rfi(context, )

@@ -17,10 +17,12 @@ from fastapi import (  # noqa: F401
     HTTPException,
     Path,
     Query,
+    Request,
     Response,
     Security,
     status,
 )
+from openapi_server.context import create_context
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
 from openapi_server.models.notification_sending import NotificationSending
@@ -46,6 +48,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def get_notifications(
+    request: Request,
     authorization: str = Header(None, description=""),
     number: int = Query(None, description="Number of notifications", alias="number", ge=1, le=10),
     page: int = Query(None, description="Page number to search for", alias="page", ge=1, le=10),
@@ -53,4 +56,5 @@ async def get_notifications(
     """"""
     if not BaseNotificationApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseNotificationApi.subclasses[0]().get_notifications(authorization, number, page)
+    context = create_context(request, )
+    return await BaseNotificationApi.subclasses[0]().get_notifications(context, authorization, number, page)
