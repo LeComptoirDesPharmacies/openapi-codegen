@@ -46,6 +46,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def create_product_image(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     images: List[file] = Form(None, description="File to upload related to image type (Max 10 Mo)"),
     token_bearerAuth: TokenModel = Security(
@@ -54,7 +55,8 @@ async def create_product_image(
 ) -> None:
     if not BaseManageProductImageApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseManageProductImageApi.subclasses[0]().create_product_image(productId, images)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseManageProductImageApi.subclasses[0]().create_product_image(context, productId, images)
 
 
 @router.delete(
@@ -70,6 +72,7 @@ async def create_product_image(
     response_model_by_alias=True,
 )
 async def delete_product_image(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     imageId: int = Path(..., description="The id of the product image concerned by the request"),
     token_bearerAuth: TokenModel = Security(
@@ -78,4 +81,5 @@ async def delete_product_image(
 ) -> None:
     if not BaseManageProductImageApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseManageProductImageApi.subclasses[0]().delete_product_image(productId, imageId)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseManageProductImageApi.subclasses[0]().delete_product_image(context, productId, imageId)

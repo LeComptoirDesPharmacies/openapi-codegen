@@ -49,6 +49,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def get_product(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
@@ -56,7 +57,8 @@ async def get_product(
 ) -> Product:
     if not BaseSearchProductApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseSearchProductApi.subclasses[0]().get_product(productId)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseSearchProductApi.subclasses[0]().get_product(context, productId)
 
 
 @router.get(
@@ -71,6 +73,7 @@ async def get_product(
     response_model_by_alias=True,
 )
 async def get_products(
+    request: Request,
     q: str = Query(None, description="Any field in the product contains &#39;q&#39;", alias="q"),
     vidal_package_eq: int = Query(None, description="Vidal package equal this one", alias="vidalPackage[eq]"),
     st_eq: List[ProductStatus] = Query(None, description="Filter on status to include in the search (can be given multiple time which result in a OR condition)", alias="st[eq]"),
@@ -87,7 +90,8 @@ async def get_products(
 ) -> PaginatedProducts:
     if not BaseSearchProductApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseSearchProductApi.subclasses[0]().get_products(q, vidal_package_eq, st_eq, pt_eq, spt_eq, lab_eq, s_waiting_sale_offer_count_gte, order_by, p, pp)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseSearchProductApi.subclasses[0]().get_products(context, q, vidal_package_eq, st_eq, pt_eq, spt_eq, lab_eq, s_waiting_sale_offer_count_gte, order_by, p, pp)
 
 
 @router.get(
@@ -101,7 +105,9 @@ async def get_products(
     response_model_by_alias=True,
 )
 async def test_free_access(
+    request: Request,
 ) -> None:
     if not BaseSearchProductApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseSearchProductApi.subclasses[0]().test_free_access()
+    context = create_context(request, )
+    return await BaseSearchProductApi.subclasses[0]().test_free_access(context, )

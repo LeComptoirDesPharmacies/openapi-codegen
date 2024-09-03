@@ -43,6 +43,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def delete_route(
+    request: Request,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),
@@ -50,7 +51,8 @@ async def delete_route(
     """"""
     if not BaseAuthApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseAuthApi.subclasses[0]().delete_route()
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseAuthApi.subclasses[0]().delete_route(context, )
 
 
 @router.get(
@@ -64,6 +66,7 @@ async def delete_route(
     response_model_by_alias=True,
 )
 async def get_route(
+    request: Request,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),
@@ -71,7 +74,8 @@ async def get_route(
     """"""
     if not BaseAuthApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseAuthApi.subclasses[0]().get_route()
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseAuthApi.subclasses[0]().get_route(context, )
 
 
 @router.post(
@@ -85,6 +89,7 @@ async def get_route(
     response_model_by_alias=True,
 )
 async def post_route(
+    request: Request,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),
@@ -92,4 +97,5 @@ async def post_route(
     """"""
     if not BaseAuthApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseAuthApi.subclasses[0]().post_route()
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseAuthApi.subclasses[0]().post_route(context, )

@@ -47,6 +47,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def get_product_proscriptions(
+    request: Request,
     productId: int = Path(..., description="The id of the product concerned by the request"),
     order_by: str = Query('BATCH:asc', description="Sort by", alias="orderBy"),
     p: int = Query(None, description="Page number to search for (start at 0)", alias="p", ge=0),
@@ -57,4 +58,5 @@ async def get_product_proscriptions(
 ) -> PaginatedProductProscriptions:
     if not BaseSearchProductProscriptionApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseSearchProductProscriptionApi.subclasses[0]().get_product_proscriptions(productId, order_by, p, pp)
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseSearchProductProscriptionApi.subclasses[0]().get_product_proscriptions(context, productId, order_by, p, pp)

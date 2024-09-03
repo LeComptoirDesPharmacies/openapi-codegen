@@ -47,13 +47,15 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def get_product_secondary_types(
+    request: Request,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),
 ) -> List[ProductSecondaryType]:
     if not BaseSearchProductMetadataApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseSearchProductMetadataApi.subclasses[0]().get_product_secondary_types()
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseSearchProductMetadataApi.subclasses[0]().get_product_secondary_types(context, )
 
 
 @router.get(
@@ -68,10 +70,12 @@ async def get_product_secondary_types(
     response_model_by_alias=True,
 )
 async def get_product_types(
+    request: Request,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),
 ) -> List[ProductType]:
     if not BaseSearchProductMetadataApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseSearchProductMetadataApi.subclasses[0]().get_product_types()
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseSearchProductMetadataApi.subclasses[0]().get_product_types(context, )

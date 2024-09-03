@@ -45,8 +45,10 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     response_model_by_alias=True,
 )
 async def get_sale_offers_by_status(
+    request: Request,
     saleOfferStatus:  = Path(..., description=""),
 ) -> None:
     if not BaseSearchSaleOfferApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
-    return await BaseSearchSaleOfferApi.subclasses[0]().get_sale_offers_by_status(saleOfferStatus)
+    context = create_context(request, )
+    return await BaseSearchSaleOfferApi.subclasses[0]().get_sale_offers_by_status(context, saleOfferStatus)
