@@ -1,4 +1,4 @@
-def create_context(request, token_bearerAuth=None):
+def create_context(request, token_bearerAuth=None, **kwargs):
     security_context = None
     if token_bearerAuth:
         str_id = token_bearerAuth.get('id', None)
