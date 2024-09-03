@@ -67,10 +67,20 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
             commonPackage = (String) additionalProperties.get(COMMON_PACKAGE_NAME);
         }
 
-        String folder = StringUtils.substringAfter(commonPackageFileFolder(), outputFolder);
+        System.out.println("commonPackage: " + commonPackage);
+        System.out.println(packageName);
+        System.out.println(String.join(File.separator, outputFolder, this.sourceFolder, this.packageName.replace('.', File.separatorChar)));
+        System.out.println(commonPackageFileFolder());
+        System.out.println(outputFolder);
+        System.out.println(StringUtils.substringAfter(commonPackageFileFolder(), outputFolder));
+        System.out.println(StringUtils.substringAfter(commonPackageFileFolder(), packageName));
+        System.out.println(packageFileFolder());
 
-        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/health.mustache", folder, "health.py"));
-        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/token.mustache", folder, "token_fastapi.py"));
+        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/health.mustache", StringUtils.substringAfter(commonPackageFileFolder(), outputFolder), "health.py"));
+
+        this.removeSupportingFile("security_api.mustache");
+        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/security_api.mustache", StringUtils.substringAfter(packageFileFolder(), outputFolder), "security_api.py"));
+        supportingFiles.add(new SupportingFile("python-fastapi-rest-server/token.mustache", StringUtils.substringAfter(packageFileFolder(), outputFolder), "token.py"));
 
         // Remove useless files
         this.removeSupportingFile("gitignore.mustache");
@@ -100,10 +110,6 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
         modelTemplateFiles.remove("model.mustache");
         modelTemplateFiles.put("python-fastapi-rest-server/model.mustache", ".py");
-
-        modelTemplateFiles.remove("security_api.mustache");
-        modelTemplateFiles.put("python-fastapi-rest-server/security_api.mustache", ".py");
-
     }
 
     private void removeSupportingFile(String templateName)
@@ -115,5 +121,9 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     public String commonPackageFileFolder() {
         return String.join(File.separator, new String[]{outputFolder, sourceFolder, commonPackage.replace('.', File.separatorChar)});
+    }
+
+    public String packageFileFolder() {
+        return String.join(File.separator, new String[]{outputFolder, sourceFolder, packageName.replace('.', File.separatorChar)});
     }
 }
