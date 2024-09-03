@@ -15,6 +15,8 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     public static final String COMMON_PACKAGE_NAME = "commonPackageName";
 
+    private static final String BASE_CLASS_SUFFIX = "base";
+
     private String commonPackage = "common";
 
     /**
@@ -101,7 +103,7 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
         apiTemplateFiles.put("python-fastapi-rest-server/api.mustache", ".py");
 
         apiTemplateFiles.remove("base_api.mustache");
-        apiTemplateFiles.put("python-fastapi-rest-server/base_api.mustache", ".py");
+        apiTemplateFiles.put("python-fastapi-rest-server/base_api.mustache", "_".concat(BASE_CLASS_SUFFIX).concat(".py"));
 
         modelTemplateFiles.remove("model.mustache");
         modelTemplateFiles.put("python-fastapi-rest-server/model.mustache", ".py");
