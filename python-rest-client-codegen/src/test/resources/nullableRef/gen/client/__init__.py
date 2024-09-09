@@ -32,7 +32,5 @@ from gen.client.exceptions import ApiAttributeError
 from gen.client.exceptions import ApiException
 
 # import models into sdk package
-from gen.client.models.http_link import HttpLink
-from gen.client.models.sale_offer_statistic_link import SaleOfferStatisticLink
 from gen.client.models.session import Session
 from gen.client.models.user import User

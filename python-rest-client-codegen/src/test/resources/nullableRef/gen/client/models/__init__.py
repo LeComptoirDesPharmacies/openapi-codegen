@@ -15,7 +15,5 @@
 
 
 # import models into model package
-from gen.client.models.http_link import HttpLink
-from gen.client.models.sale_offer_statistic_link import SaleOfferStatisticLink
 from gen.client.models.session import Session
 from gen.client.models.user import User

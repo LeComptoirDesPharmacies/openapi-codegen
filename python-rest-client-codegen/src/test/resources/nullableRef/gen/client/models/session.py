@@ -18,9 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
-from gen.client.models.sale_offer_statistic_link import SaleOfferStatisticLink
 from gen.client.models.user import User
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,10 +28,8 @@ class Session(BaseModel):
     """
     Session
     """ # noqa: E501
-    titi: Optional[StrictStr] = None
-    user: Optional[User]
-    statistic: Optional[SaleOfferStatisticLink] = None
-    __properties: ClassVar[List[str]] = ["titi", "user", "statistic"]
+    user: Optional[User] = None
+    __properties: ClassVar[List[str]] = ["user"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -76,18 +73,10 @@ class Session(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of user
         if self.user:
             _dict['user'] = self.user.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of statistic
-        if self.statistic:
-            _dict['statistic'] = self.statistic.to_dict()
         # set to None if user (nullable) is None
         # and model_fields_set contains the field
         if self.user is None and "user" in self.model_fields_set:
             _dict['user'] = None
-
-        # set to None if statistic (nullable) is None
-        # and model_fields_set contains the field
-        if self.statistic is None and "statistic" in self.model_fields_set:
-            _dict['statistic'] = None
 
         return _dict
 
@@ -101,9 +90,7 @@ class Session(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "titi": obj.get("titi"),
-            "user": User.from_dict(obj["user"]) if obj.get("user") is not None else None,
-            "statistic": SaleOfferStatisticLink.from_dict(obj["statistic"]) if obj.get("statistic") is not None else None
+            "user": User.from_dict(obj["user"]) if obj.get("user") is not None else None
         })
         return _obj
 

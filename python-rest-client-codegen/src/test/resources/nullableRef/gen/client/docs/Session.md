@@ -5,9 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**titi** | **str** |  | [optional] 
-**user** | [**User**](User.md) |  | 
-**statistic** | [**SaleOfferStatisticLink**](SaleOfferStatisticLink.md) |  | [optional] 
+**user** | [**User**](User.md) |  | [optional] 
 
 ## Example
 
