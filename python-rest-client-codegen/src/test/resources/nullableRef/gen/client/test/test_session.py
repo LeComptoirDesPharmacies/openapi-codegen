@@ -36,17 +36,12 @@ class TestSession(unittest.TestCase):
         model = Session()
         if include_optional:
             return Session(
-                titi = '',
                 user = gen.client.models.user.User(
                     login = '', 
-                    password = '', ),
-                statistic = None
+                    password = '', )
             )
         else:
             return Session(
-                user = gen.client.models.user.User(
-                    login = '', 
-                    password = '', ),
         )
         """
 
