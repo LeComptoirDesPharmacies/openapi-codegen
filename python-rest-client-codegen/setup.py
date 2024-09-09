@@ -40,7 +40,6 @@ setup(
     'setuptools-git-versioning==1.4.0',
     'python-openapi-generator-cli-jar==7.8.0'
   ],
-  install_requires=['python-openapi-generator-cli-jar==5.3rc1'],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data = {
     # If any package contains *.jar, include them:

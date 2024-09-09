@@ -1,3 +1,11 @@
-# do not import all apis into this module because that uses a lot of memory and stack frames
-# if you need the ability to import all apis from one package, import them with
-# from gen.client.apis import ManageProductApi
+# flake8: noqa
+
+# import apis into api package
+from controllers.manage_product_api import ManageProductApi
+from controllers.manage_product_image_api import ManageProductImageApi
+from controllers.manage_product_proscription_api import ManageProductProscriptionApi
+from controllers.search_product_api import SearchProductApi
+from controllers.search_product_image_api import SearchProductImageApi
+from controllers.search_product_metadata_api import SearchProductMetadataApi
+from controllers.search_product_proscription_api import SearchProductProscriptionApi
+
