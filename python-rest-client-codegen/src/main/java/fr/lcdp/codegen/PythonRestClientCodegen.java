@@ -50,6 +50,7 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
     }
 
     public void preProcessOpts() {
+        this.additionalProperties.put(CodegenConstants.SOURCECODEONLY_GENERATION, "true");
         // Doc package
         if (!this.additionalProperties.containsKey(API_DOC_PATH)) {
             this.additionalProperties.put(API_DOC_PATH, "/docs");
@@ -60,6 +61,7 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
             this.additionalProperties.put(MODEL_DOC_PATH, "/docs");
         }
         this.modelDocPath = this.additionalProperties.get(MODEL_DOC_PATH).toString();
+
     }
 
     @Override
@@ -72,12 +74,6 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         this.removeSupportingFile("gitlab-ci.mustache");
 
         this.removeSupportingFile("README_onlypackage.mustache");
-
-        this.apiTemplateFiles.remove("api.mustache");
-        this.apiTemplateFiles.put("lcdp/api.mustache", ".py");
-
-        this.removeSupportingFile("api_client.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", this.packagePath(), "api_client.py"));
 
         // move configuration.mustache and add configuration builder
         this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", this.packagePath(), "configuration_builder.py"));
