@@ -59,8 +59,7 @@ APIKeyHeader(name="x-api-key", auto_error=False)
     :rtype: TokenModel | None
     """
 
-    if token_api_key_header is not None:
-        raise NotImplemented()
+    return None
 
 
 
@@ -80,7 +79,6 @@ APIKeyHeader(name="x-recaptcha-token", auto_error=False)
     :rtype: TokenModel | None
     """
 
-    if token_api_key_header is not None:
-        raise NotImplemented()
+    return None
 
 

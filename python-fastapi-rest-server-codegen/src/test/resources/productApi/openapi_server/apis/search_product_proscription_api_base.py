@@ -14,6 +14,7 @@ class BaseSearchProductProscriptionApi:
         BaseSearchProductProscriptionApi.subclasses = BaseSearchProductProscriptionApi.subclasses + (cls,)
     async def get_product_proscriptions(
         self,
+        context,
         productId: int,
         order_by: str,
         p: int,

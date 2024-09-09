@@ -12,6 +12,7 @@ class BaseSearchUserApi:
         BaseSearchUserApi.subclasses = BaseSearchUserApi.subclasses + (cls,)
     async def get_user(
         self,
+        context,
         userId: int,
     ) -> None:
         """"""

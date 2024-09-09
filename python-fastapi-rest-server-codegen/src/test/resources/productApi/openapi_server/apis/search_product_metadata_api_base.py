@@ -15,11 +15,13 @@ class BaseSearchProductMetadataApi:
         BaseSearchProductMetadataApi.subclasses = BaseSearchProductMetadataApi.subclasses + (cls,)
     async def get_product_secondary_types(
         self,
+        context,
     ) -> List[ProductSecondaryType]:
         ...
 
 
     async def get_product_types(
         self,
+        context,
     ) -> List[ProductType]:
         ...

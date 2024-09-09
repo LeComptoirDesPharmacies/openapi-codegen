@@ -13,6 +13,7 @@ class BaseNotificationApi:
         BaseNotificationApi.subclasses = BaseNotificationApi.subclasses + (cls,)
     async def get_notifications(
         self,
+        context,
         authorization: str,
         number: int,
         page: int,

@@ -15,6 +15,7 @@ class BaseManageProductProscriptionApi:
         BaseManageProductProscriptionApi.subclasses = BaseManageProductProscriptionApi.subclasses + (cls,)
     async def create_product_proscription(
         self,
+        context,
         productId: int,
         product_proscription_creation_parameters: ProductProscriptionCreationParameters,
     ) -> ProductProscription:
@@ -24,6 +25,7 @@ class BaseManageProductProscriptionApi:
 
     async def delete_product_proscription(
         self,
+        context,
         productId: int,
         proscriptionId: int,
     ) -> None:

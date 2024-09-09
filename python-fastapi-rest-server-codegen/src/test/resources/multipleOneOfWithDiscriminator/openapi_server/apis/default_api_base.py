@@ -13,5 +13,6 @@ class BaseDefaultApi:
         BaseDefaultApi.subclasses = BaseDefaultApi.subclasses + (cls,)
     async def get_mode(
         self,
+        context,
     ) -> AnyMode:
         ...

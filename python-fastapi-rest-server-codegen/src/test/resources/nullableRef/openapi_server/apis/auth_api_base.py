@@ -13,6 +13,7 @@ class BaseAuthApi:
         BaseAuthApi.subclasses = BaseAuthApi.subclasses + (cls,)
     async def get_session(
         self,
+        context,
         sessionId: str,
     ) -> Session:
         ...

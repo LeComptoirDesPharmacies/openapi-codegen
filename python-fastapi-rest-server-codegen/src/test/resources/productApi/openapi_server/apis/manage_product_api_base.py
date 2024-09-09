@@ -16,6 +16,7 @@ class BaseManageProductApi:
         BaseManageProductApi.subclasses = BaseManageProductApi.subclasses + (cls,)
     async def create_product(
         self,
+        context,
         product_creation_or_update_parameters: ProductCreationOrUpdateParameters,
     ) -> Product:
         """Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId """
@@ -24,6 +25,7 @@ class BaseManageProductApi:
 
     async def set_product_vidal_package(
         self,
+        context,
         productId: int,
         update_vidal_package_parameters: UpdateVidalPackageParameters,
     ) -> None:
@@ -32,6 +34,7 @@ class BaseManageProductApi:
 
     async def update_product(
         self,
+        context,
         productId: int,
         product_creation_or_update_parameters: ProductCreationOrUpdateParameters,
     ) -> Product:

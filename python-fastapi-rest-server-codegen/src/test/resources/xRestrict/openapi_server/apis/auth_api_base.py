@@ -12,6 +12,7 @@ class BaseAuthApi:
         BaseAuthApi.subclasses = BaseAuthApi.subclasses + (cls,)
     async def delete_route(
         self,
+        context,
     ) -> None:
         """"""
         ...
@@ -19,6 +20,7 @@ class BaseAuthApi:
 
     async def get_route(
         self,
+        context,
     ) -> str:
         """"""
         ...
@@ -26,6 +28,7 @@ class BaseAuthApi:
 
     async def post_route(
         self,
+        context,
     ) -> str:
         """"""
         ...

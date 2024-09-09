@@ -16,6 +16,7 @@ class BaseSearchProductApi:
         BaseSearchProductApi.subclasses = BaseSearchProductApi.subclasses + (cls,)
     async def get_product(
         self,
+        context,
         productId: int,
     ) -> Product:
         ...
@@ -23,6 +24,7 @@ class BaseSearchProductApi:
 
     async def get_products(
         self,
+        context,
         q: str,
         vidal_package_eq: int,
         st_eq: List[ProductStatus],
@@ -39,5 +41,6 @@ class BaseSearchProductApi:
 
     async def test_free_access(
         self,
+        context,
     ) -> None:
         ...

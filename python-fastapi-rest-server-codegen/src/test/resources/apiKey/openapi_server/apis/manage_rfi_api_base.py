@@ -12,5 +12,6 @@ class BaseManageRfiApi:
         BaseManageRfiApi.subclasses = BaseManageRfiApi.subclasses + (cls,)
     async def create_rfi(
         self,
+        context,
     ) -> None:
         ...

@@ -14,6 +14,7 @@ class BaseSearchProductImageApi:
         BaseSearchProductImageApi.subclasses = BaseSearchProductImageApi.subclasses + (cls,)
     async def get_product_image(
         self,
+        context,
         productId: int,
         imageId: int,
     ) -> Image:
@@ -22,6 +23,7 @@ class BaseSearchProductImageApi:
 
     async def get_product_images(
         self,
+        context,
         productId: int,
     ) -> List[Image]:
         ...

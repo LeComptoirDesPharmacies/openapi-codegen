@@ -13,6 +13,7 @@ class BaseAuthApi:
         BaseAuthApi.subclasses = BaseAuthApi.subclasses + (cls,)
     async def login(
         self,
+        context,
         credential: Credential,
     ) -> str:
         """"""
@@ -21,6 +22,7 @@ class BaseAuthApi:
 
     async def logout(
         self,
+        context,
         sessionId: int,
         authorization: str,
     ) -> None:

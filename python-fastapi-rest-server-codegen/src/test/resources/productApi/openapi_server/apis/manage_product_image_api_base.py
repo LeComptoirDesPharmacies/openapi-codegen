@@ -12,6 +12,7 @@ class BaseManageProductImageApi:
         BaseManageProductImageApi.subclasses = BaseManageProductImageApi.subclasses + (cls,)
     async def create_product_image(
         self,
+        context,
         productId: int,
         images: List[file],
     ) -> None:
@@ -20,6 +21,7 @@ class BaseManageProductImageApi:
 
     async def delete_product_image(
         self,
+        context,
         productId: int,
         imageId: int,
     ) -> None:

@@ -14,12 +14,14 @@ class BasePetsApi:
         BasePetsApi.subclasses = BasePetsApi.subclasses + (cls,)
     async def create_pets(
         self,
+        context,
     ) -> None:
         ...
 
 
     async def list_pets(
         self,
+        context,
         limit: int,
     ) -> List[Pet]:
         ...
@@ -27,6 +29,7 @@ class BasePetsApi:
 
     async def show_pet_by_id(
         self,
+        context,
         petId: str,
     ) -> Pet:
         ...

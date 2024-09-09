@@ -12,5 +12,6 @@ class BaseSearchUserFeatureApi:
         BaseSearchUserFeatureApi.subclasses = BaseSearchUserFeatureApi.subclasses + (cls,)
     async def get_user_features(
         self,
+        context,
     ) -> None:
         ...

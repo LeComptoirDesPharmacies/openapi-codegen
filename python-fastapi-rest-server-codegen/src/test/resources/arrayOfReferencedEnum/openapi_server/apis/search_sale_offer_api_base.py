@@ -13,6 +13,7 @@ class BaseSearchSaleOfferApi:
         BaseSearchSaleOfferApi.subclasses = BaseSearchSaleOfferApi.subclasses + (cls,)
     async def get_sale_offers(
         self,
+        context,
         st_eq: List[SaleOfferStatus],
     ) -> str:
         """"""
@@ -21,6 +22,7 @@ class BaseSearchSaleOfferApi:
 
     async def get_sale_offers_by_status(
         self,
+        context,
         saleOfferStatus: ,
     ) -> None:
         ...

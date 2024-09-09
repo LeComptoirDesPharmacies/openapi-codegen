@@ -13,6 +13,7 @@ class BaseAuthApi:
         BaseAuthApi.subclasses = BaseAuthApi.subclasses + (cls,)
     async def login(
         self,
+        context,
         any_authentication_credential: AnyAuthenticationCredential,
     ) -> None:
         """"""
