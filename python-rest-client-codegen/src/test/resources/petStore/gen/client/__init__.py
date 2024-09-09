@@ -17,7 +17,7 @@
 __version__ = "1.0.0"
 
 # import apis into sdk package
-from controllers.pets_api import PetsApi
+from gen.client.controllers.pets_api import PetsApi
 
 # import ApiClient
 from gen.client.api_response import ApiResponse

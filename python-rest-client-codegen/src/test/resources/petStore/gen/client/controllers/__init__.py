@@ -1,5 +1,5 @@
 # flake8: noqa
 
 # import apis into api package
-from controllers.pets_api import PetsApi
+from gen.client.controllers.pets_api import PetsApi
 

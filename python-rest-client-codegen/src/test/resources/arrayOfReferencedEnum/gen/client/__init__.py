@@ -18,7 +18,7 @@
 __version__ = "1.0.0"
 
 # import apis into sdk package
-from controllers.search_sale_offer_api import SearchSaleOfferApi
+from gen.client.controllers.search_sale_offer_api import SearchSaleOfferApi
 
 # import ApiClient
 from gen.client.api_response import ApiResponse

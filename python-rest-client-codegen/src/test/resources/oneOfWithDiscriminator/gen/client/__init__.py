@@ -18,7 +18,7 @@
 __version__ = "1.0.0"
 
 # import apis into sdk package
-from controllers.auth_api import AuthApi
+from gen.client.controllers.auth_api import AuthApi
 
 # import ApiClient
 from gen.client.api_response import ApiResponse

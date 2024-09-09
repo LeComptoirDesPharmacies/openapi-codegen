@@ -18,8 +18,8 @@
 __version__ = "1.0.0"
 
 # import apis into sdk package
-from controllers.search_user_api import SearchUserApi
-from controllers.search_user_feature_api import SearchUserFeatureApi
+from gen.client.controllers.search_user_api import SearchUserApi
+from gen.client.controllers.search_user_feature_api import SearchUserFeatureApi
 
 # import ApiClient
 from gen.client.api_response import ApiResponse

@@ -18,7 +18,7 @@
 __version__ = "1.0.0"
 
 # import apis into sdk package
-from controllers.notification_api import NotificationApi
+from gen.client.controllers.notification_api import NotificationApi
 
 # import ApiClient
 from gen.client.api_response import ApiResponse

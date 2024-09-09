@@ -18,7 +18,7 @@
 __version__ = "1.0.0"
 
 # import apis into sdk package
-from controllers.manage_rfi_api import ManageRfiApi
+from gen.client.controllers.manage_rfi_api import ManageRfiApi
 
 # import ApiClient
 from gen.client.api_response import ApiResponse
