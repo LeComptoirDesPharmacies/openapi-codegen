@@ -63,15 +63,6 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
             this.additionalProperties.put(MODEL_DOC_PATH, "/docs");
         }
         this.modelDocPath = this.additionalProperties.get(MODEL_DOC_PATH).toString();
-
-
-        // Fix for https://github.com/OpenAPITools/openapi-generator/issues/3285
-        String apiPath = packagePath() + File.separatorChar + apiPackage.replace('.', File.separatorChar);
-        this.removeSupportingFile("__init__api.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/__init__api.mustache", apiPath, "__init__.py"));
-        this.removeSupportingFile("__init__package.mustache");
-        supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
-
     }
 
     @Override
@@ -90,6 +81,13 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
 
         // api client utils
         supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
+
+        // Fix for https://github.com/OpenAPITools/openapi-generator/issues/3285
+        String apiPath = apiPackage.replace('.', File.separatorChar);
+        this.removeSupportingFile("__init__api.mustache");
+        this.supportingFiles.add(new SupportingFile("lcdp/__init__api.mustache", apiPath, "__init__.py"));
+        this.removeSupportingFile("__init__package.mustache");
+        supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
     }
 
     private void removeSupportingFile(String templateName)
