@@ -14,18 +14,18 @@ class CustomApiClient(ApiClient):
     # ManageRfiApi
     CREATE_RFI_URI = {'uri': '/api/v1/rfis', 'method': 'POST'}
 
-    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
-        super().__init__(configuration, header_name, header_value, cookie, pool_threads)
+    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
+        super().__init__(configuration, header_name, header_value, cookie)
 
     def forward_auths(self, headers):
         auth_headers = []
-        if 'x-api-key' in headers:
-            auth_headers.append(self.create_auth_settings('apiKeyAuth', headers.get('x-api-key')))
-        
         
         if 'Authorization' in headers:
             bearer, _, token = headers.get('Authorization').partition(' ')
             auth_headers.append(self.create_auth_settings('bearerAuth', token))
+        
+        if 'x-api-key' in headers:
+            auth_headers.append(self.create_auth_settings('apiKeyAuth', headers.get('x-api-key')))
         
         if 'x-recaptcha-token' in headers:
             auth_headers.append(self.create_auth_settings('captchaApiKey', headers.get('x-recaptcha-token')))
@@ -33,16 +33,16 @@ class CustomApiClient(ApiClient):
         return auth_headers
 
     def create_auth_settings(self, scheme, value):
-        if 'apiKeyAuth' == scheme:
-          conf = Configuration()
-          conf.api_key['apiKeyAuth'] = value
-          return conf.auth_settings()['apiKeyAuth']
-        
         
         if 'bearerAuth' == scheme:
             conf = Configuration()
             conf.access_token = value
             return conf.auth_settings()['bearerAuth']
+        
+        if 'apiKeyAuth' == scheme:
+          conf = Configuration()
+          conf.api_key['apiKeyAuth'] = value
+          return conf.auth_settings()['apiKeyAuth']
         
         if 'captchaApiKey' == scheme:
           conf = Configuration()

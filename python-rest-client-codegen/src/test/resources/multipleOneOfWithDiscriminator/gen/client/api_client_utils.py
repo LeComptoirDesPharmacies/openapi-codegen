@@ -14,8 +14,8 @@ class CustomApiClient(ApiClient):
     # DefaultApi
     GET_MODE_URI = {'uri': '/modes', 'method': 'GET'}
 
-    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
-        super().__init__(configuration, header_name, header_value, cookie, pool_threads)
+    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
+        super().__init__(configuration, header_name, header_value, cookie)
 
     def forward_auths(self, headers):
         auth_headers = []
