@@ -2,7 +2,6 @@ import subprocess
 import os
 import sys
 import lcdp_api.rest
-import openapi_generator_cli
 from pathlib import Path
 
 try:
