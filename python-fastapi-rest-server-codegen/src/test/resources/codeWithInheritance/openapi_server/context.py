@@ -1,3 +1,14 @@
+
+def create_service_context(db_manager):
+    security_context = SecurityContext(
+        None,
+        None,
+        None
+    )
+
+    # Return context according token
+    return Context(security_context, db_manager=db_manager)
+
 def create_context(request, token_bearerAuth=None, **kwargs):
     security_context = None
     if token_bearerAuth:
@@ -9,18 +20,22 @@ def create_context(request, token_bearerAuth=None, **kwargs):
         )
 
     # Return context according token
-    return Context(security_context, request)
+    return Context(security_context, request=request)
 
 class Context:
-    def __init__(self, security_context, request):
+    def __init__(self, security_context, request=None, db_manager=None):
         self.security_context = security_context
         self.request = request
+        self.db_manager = db_manager if db_manager else request.state.db_manager
 
     def get_http_request(self):
         return self.request
 
     def get_security_context(self):
         return self.security_context
+
+    def get_db_session(self):
+        return self.db_manager.get_session()
 
 class SecurityContext:
     def __init__(self, id, role, capabilities):
