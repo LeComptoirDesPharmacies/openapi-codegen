@@ -34,7 +34,7 @@ class Context:
     def get_security_context(self):
         return self.security_context
 
-    def get_session(self):
+    def get_db_session(self):
         return self.db_manager.get_session()
 
 class SecurityContext:
