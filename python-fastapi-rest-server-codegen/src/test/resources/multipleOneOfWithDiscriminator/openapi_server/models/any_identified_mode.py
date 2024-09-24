@@ -57,4 +57,9 @@ class AnyIdentifiedMode(RootModel):
         """Returns the string representation of the actual instance"""
         return pprint.pformat(self.model_dump())
 
+    @classmethod
+    def from_dict(cls, obj: Dict) -> Self:
+        """Create an instance of AnyIdentifiedMode from a dictionary"""
+        return cls(obj)
+
 
