@@ -58,20 +58,6 @@ class AnyIdentifiedMode(RootModel):
         """Create an instance of AnyIdentifiedMode from a dictionary"""
         return cls(obj)
 
-    def to_dict(self) -> Dict[str, Any]:
-        """
-        Convert the object to a dictionary representation.
-        This method uses the to_dict() method of the underlying object if available,
-        otherwise it falls back to the model_dump() method.
-        """
-        if hasattr(self.root, 'to_dict') and callable(getattr(self.root, 'to_dict')):
-            return self.root.to_dict()
-        else:
-            return self.root.model_dump(
-                by_alias=True,
-                exclude_none=True,
-            )
-
     def to_str(self) -> str:
         """Returns the string representation of the actual instance"""
         return pprint.pformat(self.model_dump())
