@@ -69,6 +69,9 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
     public void processOpts() {
         this.preProcessOpts();
 
+        // Use discriminator value for class lookup
+        this.setUseOneOfDiscriminatorLookup(true);
+
         super.processOpts();
 
         // remove unused files
@@ -88,9 +91,6 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         this.supportingFiles.add(new SupportingFile("lcdp/__init__api.mustache", apiPath, "__init__.py"));
         this.removeSupportingFile("__init__package.mustache");
         supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
-
-        // Use discriminator value for class lookup
-        this.setUseOneOfDiscriminatorLookup(true);
     }
 
     private void removeSupportingFile(String templateName)
