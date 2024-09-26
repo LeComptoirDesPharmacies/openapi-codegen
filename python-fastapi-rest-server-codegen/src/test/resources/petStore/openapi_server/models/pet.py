@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 
@@ -42,7 +42,7 @@ class Pet(BaseModel):
         "validate_assignment": True,
         "protected_namespaces": (),
         "json_encoders": {
-            datetime: lambda dt: dt.isoformat(timespec='milliseconds')
+            datetime: lambda dt: dt.astimezone(timezone.utc).isoformat(timespec='milliseconds')
         }
     }
 
