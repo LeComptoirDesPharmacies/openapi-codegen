@@ -69,6 +69,9 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
     public void processOpts() {
         this.preProcessOpts();
 
+        // Use discriminator value for class lookup
+        this.setUseOneOfDiscriminatorLookup(true);
+
         super.processOpts();
 
         // remove unused files

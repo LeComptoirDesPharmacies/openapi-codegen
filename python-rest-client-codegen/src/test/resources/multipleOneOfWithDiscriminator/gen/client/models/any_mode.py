@@ -90,6 +90,31 @@ class AnyMode(BaseModel):
         error_messages = []
         match = 0
 
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("distributionType")
+        if not _data_type:
+            raise ValueError("Failed to lookup data type from the field `distributionType` in the input.")
+
+        # check if data type is `ModeA`
+        if _data_type == "A":
+            instance.actual_instance = ModeA.from_json(json_str)
+            return instance
+
+        # check if data type is `ModeB`
+        if _data_type == "B":
+            instance.actual_instance = ModeB.from_json(json_str)
+            return instance
+
+        # check if data type is `ModeA`
+        if _data_type == "ModeA":
+            instance.actual_instance = ModeA.from_json(json_str)
+            return instance
+
+        # check if data type is `ModeB`
+        if _data_type == "ModeB":
+            instance.actual_instance = ModeB.from_json(json_str)
+            return instance
+
         # deserialize data into ModeA
         try:
             instance.actual_instance = ModeA.from_json(json_str)

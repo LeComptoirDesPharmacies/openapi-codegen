@@ -54,6 +54,11 @@ class AnyAuthenticationCredential(RootModel):
         "protected_namespaces": (),
     }
 
+    @classmethod
+    def from_dict(cls, obj: Dict) -> Self:
+        """Create an instance of AnyAuthenticationCredential from a dictionary"""
+        return cls(obj)
+
     def to_str(self) -> str:
         """Returns the string representation of the actual instance"""
         return pprint.pformat(self.model_dump())
