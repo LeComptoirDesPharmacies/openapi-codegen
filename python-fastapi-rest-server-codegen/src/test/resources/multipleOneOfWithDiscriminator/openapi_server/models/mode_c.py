@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 
 
 
@@ -47,6 +48,9 @@ class ModeC(BaseModel):
         "populate_by_name": True,
         "validate_assignment": True,
         "protected_namespaces": (),
+        "json_encoders": {
+            datetime: lambda dt: dt.isoformat(timespec='milliseconds')
+        }
     }
 
 
