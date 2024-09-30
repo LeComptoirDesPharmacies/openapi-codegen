@@ -43,7 +43,7 @@ class Mode(BaseModel):
         validate_assignment=True,
         protected_namespaces=(),
         json_encoders={
-            datetime: lambda dt: dt.astimezone(timezone.utc).isoformat(timespec='milliseconds')
+            datetime: lambda dt: dt.isoformat(timespec='milliseconds')
         }
     )
 
