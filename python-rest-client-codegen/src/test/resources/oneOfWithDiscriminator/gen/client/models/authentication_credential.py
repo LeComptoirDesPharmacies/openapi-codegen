@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime, timezone
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
@@ -42,6 +43,9 @@ class AuthenticationCredential(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        json_encoders={
+            datetime: lambda dt: dt.astimezone(timezone.utc).isoformat(timespec='milliseconds')
+        }
     )
 
 

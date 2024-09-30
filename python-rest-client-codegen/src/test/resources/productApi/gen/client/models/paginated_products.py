@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime, timezone
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
 from gen.client.models.paging_metadata import PagingMetadata
@@ -37,6 +38,9 @@ class PaginatedProducts(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        json_encoders={
+            datetime: lambda dt: dt.astimezone(timezone.utc).isoformat(timespec='milliseconds')
+        }
     )
 
 
