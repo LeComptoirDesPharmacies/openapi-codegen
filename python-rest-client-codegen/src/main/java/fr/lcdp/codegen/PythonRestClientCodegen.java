@@ -92,6 +92,8 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         // Override model.mustache to serialize ISO8601 in milliseconds instead of microseconds
         modelTemplateFiles.remove("model.mustache");
         modelTemplateFiles.put("lcdp/model.mustache", ".py");
+        this.removeSupportingFile("api_client.mustache");
+        supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", packagePath(), "api_client.py"));
     }
 
     private void removeSupportingFile(String templateName)

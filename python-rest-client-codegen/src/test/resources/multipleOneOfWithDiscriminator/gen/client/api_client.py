@@ -365,7 +365,7 @@ class ApiClient:
                 self.sanitize_for_serialization(sub_obj) for sub_obj in obj
             )
         elif isinstance(obj, (datetime.datetime, datetime.date)):
-            return obj.isoformat()
+            return obj.astimezone(datetime.timezone.utc).isoformat(timespec='milliseconds')
         elif isinstance(obj, decimal.Decimal):
             return str(obj)
 
