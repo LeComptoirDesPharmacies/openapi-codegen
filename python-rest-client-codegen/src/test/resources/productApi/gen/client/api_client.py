@@ -365,8 +365,10 @@ class ApiClient:
             return tuple(
                 self.sanitize_for_serialization(sub_obj) for sub_obj in obj
             )
-        elif isinstance(obj, (datetime.datetime, datetime.date)):
+        elif isinstance(obj, datetime.datetime):
             return obj.isoformat(timespec='milliseconds')
+        elif isinstance(obj, datetime.date):
+            return obj.isoformat()
         elif isinstance(obj, decimal.Decimal):
             return str(obj)
 
