@@ -1,13 +1,18 @@
 package fr.lcdp.codegen;
 
+import io.swagger.v3.oas.models.media.Schema;
 import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.PythonFastAPIServerCodegen;
+import org.openapitools.codegen.model.ModelMap;
+import org.openapitools.codegen.model.OperationsMap;
+import org.openapitools.codegen.utils.ModelUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.util.List;
 
 public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
@@ -122,5 +127,18 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     public String packageFileFolder() {
         return String.join(File.separator, new String[]{outputFolder, sourceFolder, packageName.replace('.', File.separatorChar)});
+    }
+
+    @Override
+    public String getTypeDeclaration(Schema p) {
+        /**
+         * LDS-3925 : Fix Error on response null by allowing optional
+         */
+        String typeDeclaration = super.getTypeDeclaration(p);
+        if (Boolean.TRUE.equals(p.getNullable())) {
+            typeDeclaration = "Optional[" + typeDeclaration + "]";
+        }
+        return typeDeclaration;
+
     }
 }
