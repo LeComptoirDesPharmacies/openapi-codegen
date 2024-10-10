@@ -1,13 +1,20 @@
 package fr.lcdp.codegen;
 
+import io.swagger.v3.oas.models.media.Schema;
 import org.apache.commons.lang3.StringUtils;
+import org.openapitools.codegen.CodegenProperty;
+import org.openapitools.codegen.CodegenResponse;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.PythonFastAPIServerCodegen;
+import org.openapitools.codegen.model.ModelMap;
+import org.openapitools.codegen.model.OperationsMap;
+import org.openapitools.codegen.utils.ModelUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.util.List;
 
 public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
@@ -122,5 +129,19 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     public String packageFileFolder() {
         return String.join(File.separator, new String[]{outputFolder, sourceFolder, packageName.replace('.', File.separatorChar)});
+    }
+
+
+
+    @Override
+    public void postProcessResponseWithProperty(CodegenResponse response, CodegenProperty property) {
+        /**
+         * LDS-3925 : By default nullable response is not taken into account resulting in missing Optional.
+         * If response is nullable, then wrap in optional
+         */
+        if (property.isNullable) {
+            property.setDataType("Optional[" + property.getDataType() + "]");
+            response.setDataType("Optional[" + response.getDataType() + "]");
+        }
     }
 }

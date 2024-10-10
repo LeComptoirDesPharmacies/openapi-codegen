@@ -1,6 +1,7 @@
 # coding: utf-8
 
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
+from typing import Optional
 
 from openapi_server.models.paginated_product_proscriptions import PaginatedProductProscriptions
 from openapi_server.models.rest_error import RestError

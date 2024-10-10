@@ -1,6 +1,7 @@
 # coding: utf-8
 
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
+from typing import Optional
 
 from openapi_server.models.product_proscription import ProductProscription
 from openapi_server.models.product_proscription_creation_parameters import ProductProscriptionCreationParameters
