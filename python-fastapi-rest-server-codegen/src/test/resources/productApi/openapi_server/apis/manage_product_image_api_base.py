@@ -1,6 +1,7 @@
 # coding: utf-8
 
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
+from typing import Optional
 
 from openapi_server.security_api import get_token_bearerAuth
 
