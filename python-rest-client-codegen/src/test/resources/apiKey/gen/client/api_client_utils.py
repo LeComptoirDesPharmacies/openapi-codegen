@@ -17,20 +17,18 @@ class CustomApiClient(ApiClient):
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
         super().__init__(configuration, header_name, header_value, cookie)
 
-    def forward_auths(self, headers):
-        auth_headers = []
+    def forward_auth(self, headers):
         
         if 'Authorization' in headers:
             bearer, _, token = headers.get('Authorization').partition(' ')
-            auth_headers.append(self.create_auth_settings('bearerAuth', token))
+            return self.create_auth_settings('bearerAuth', token)
         
         if 'x-api-key' in headers:
-            auth_headers.append(self.create_auth_settings('apiKeyAuth', headers.get('x-api-key')))
+            return self.create_auth_settings('apiKeyAuth', headers.get('x-api-key'))
         
         if 'x-recaptcha-token' in headers:
-            auth_headers.append(self.create_auth_settings('captchaApiKey', headers.get('x-recaptcha-token')))
+            return self.create_auth_settings('captchaApiKey', headers.get('x-recaptcha-token'))
         
-        return auth_headers
 
     def create_auth_settings(self, scheme, value):
         
