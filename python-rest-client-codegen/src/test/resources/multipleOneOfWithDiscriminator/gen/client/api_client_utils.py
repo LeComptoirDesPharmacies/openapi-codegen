@@ -17,9 +17,7 @@ class CustomApiClient(ApiClient):
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
         super().__init__(configuration, header_name, header_value, cookie)
 
-    def forward_auths(self, headers):
-        auth_headers = []
-        return auth_headers
+    def forward_auth(self, headers):
 
     def create_auth_settings(self, scheme, value):
         return None

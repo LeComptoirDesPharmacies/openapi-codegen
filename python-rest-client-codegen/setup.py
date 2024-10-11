@@ -36,6 +36,9 @@ setup(
   version_config={
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
+  install_requires=[
+    'pydantic==2.9.2'
+  ],
   setup_requires=[
     'setuptools-git-versioning==1.4.0',
     'python-openapi-generator-cli-jar==7.8.0'
