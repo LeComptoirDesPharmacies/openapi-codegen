@@ -1,9 +1,9 @@
 
-def create_service_context(db_manager):
+def create_service_context(user, db_manager):
     security_context = SecurityContext(
-        None,
-        None,
-        None
+        user.id,
+        user.role,
+        [] # TODO : User DTO do not provide capabilities yet
     )
 
     # Return context according token
