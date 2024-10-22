@@ -4,6 +4,7 @@ from gen.client.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
+import os
 from gen.client.controllers.search_user_api import SearchUserApi
 from gen.client.controllers.search_user_feature_api import SearchUserFeatureApi
 
@@ -119,7 +120,10 @@ def create_search_user_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return SearchUserApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+    custom_api_client.set_default_header("x-version", os.getenv("SERVICE_VERSION"))
+
+    return SearchUserApi(custom_api_client)
 
 
 def create_search_user_feature_api(configurations=None, client_settings=None):
@@ -140,6 +144,9 @@ def create_search_user_feature_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return SearchUserFeatureApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+    custom_api_client.set_default_header("x-version", os.getenv("SERVICE_VERSION"))
+
+    return SearchUserFeatureApi(custom_api_client)
 
 
