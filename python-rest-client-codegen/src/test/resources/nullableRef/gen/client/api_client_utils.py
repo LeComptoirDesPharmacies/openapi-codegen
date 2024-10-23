@@ -13,7 +13,7 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
     
     # AuthApi
-    GET_SESSION_URI = {'uri': '/v1/session/{sessionId}', 'method': 'GET'}
+    GET_SESSIONS_URI = {'uri': '/v1/sessions', 'method': 'GET'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
         super().__init__(configuration, header_name, header_value, cookie)

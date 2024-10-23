@@ -12,9 +12,8 @@ class BaseAuthApi:
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
         BaseAuthApi.subclasses = BaseAuthApi.subclasses + (cls,)
-    async def get_session(
+    async def get_sessions(
         self,
         context,
-        sessionId: str,
-    ) -> Session:
+    ) -> Optional[List[Session]]:
         ...

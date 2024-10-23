@@ -76,7 +76,7 @@ public class AuthApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result getSession(Http.Request request, String sessionId) throws IOException {
+    public Result getSessions(Http.Request request) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)
@@ -86,11 +86,13 @@ public class AuthApiController extends Controller {
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
-            JavaResponse<Session> obj = imp.getSession(request, sessionId);
+            JavaResponse<List<Session>> obj = imp.getSessions(request);
 
         if (configuration.getBoolean("useOutputBeanValidation")) {
 
-            OpenAPIUtils.validate(obj.getContent());
+            for (Session curItem : obj.getContent()) {
+                OpenAPIUtils.validate(curItem);
+            }
         }
 
             return this.buildResult(obj);
