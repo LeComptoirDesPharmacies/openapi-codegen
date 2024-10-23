@@ -13,6 +13,6 @@ import javax.validation.constraints.*;
 
 @SuppressWarnings("RedundantThrows")
 public interface AuthApiControllerImpInterface {
-    JavaResponse<Session> getSession(Http.Request request, String sessionId);
+    JavaResponse<List<Session>> getSessions(Http.Request request);
 
 }

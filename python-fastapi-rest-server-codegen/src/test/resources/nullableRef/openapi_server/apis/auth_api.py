@@ -37,18 +37,17 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 
 
 @router.get(
-    "/session/{sessionId}",
+    "/sessions",
     responses={
-        200: {"model": Session, "description": "Session"},
+        200: {"model": Optional[List], "description": "Session"},
     },
     tags=["auth"],
     response_model_by_alias=True,
 )
-async def get_session(
+async def get_sessions(
     request: Request,
-    sessionId: str = Path(..., description="The id of the session to retrieve"),
-) -> Session:
+) -> Optional[List[Session]]:
     if not BaseAuthApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")
     context = create_context(request, )
-    return await BaseAuthApi.subclasses[0]().get_session(context, sessionId)
+    return await BaseAuthApi.subclasses[0]().get_sessions(context, )

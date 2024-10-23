@@ -17,8 +17,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
-from typing_extensions import Annotated
+from typing import List
 from gen.client.models.session import Session
 
 from gen.client.api_client import ApiClient, RequestSerialized
@@ -40,9 +39,8 @@ class AuthApi:
 
 
     @validate_call
-    def get_session(
+    def get_sessions(
         self,
-        session_id: Annotated[StrictStr, Field(description="The id of the session to retrieve")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -55,12 +53,10 @@ class AuthApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Session:
-        """get_session
+    ) -> List[Session]:
+        """get_sessions
 
 
-        :param session_id: The id of the session to retrieve (required)
-        :type session_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -83,8 +79,7 @@ class AuthApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_session_serialize(
-            session_id=session_id,
+        _param = self._get_sessions_serialize(
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -92,7 +87,7 @@ class AuthApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Session",
+            '200': "List[Session]",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -106,9 +101,8 @@ class AuthApi:
 
 
     @validate_call
-    def get_session_with_http_info(
+    def get_sessions_with_http_info(
         self,
-        session_id: Annotated[StrictStr, Field(description="The id of the session to retrieve")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -121,12 +115,10 @@ class AuthApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Session]:
-        """get_session
+    ) -> ApiResponse[List[Session]]:
+        """get_sessions
 
 
-        :param session_id: The id of the session to retrieve (required)
-        :type session_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -149,8 +141,7 @@ class AuthApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_session_serialize(
-            session_id=session_id,
+        _param = self._get_sessions_serialize(
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -158,7 +149,7 @@ class AuthApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Session",
+            '200': "List[Session]",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -172,9 +163,8 @@ class AuthApi:
 
 
     @validate_call
-    def get_session_without_preload_content(
+    def get_sessions_without_preload_content(
         self,
-        session_id: Annotated[StrictStr, Field(description="The id of the session to retrieve")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -188,11 +178,9 @@ class AuthApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_session
+        """get_sessions
 
 
-        :param session_id: The id of the session to retrieve (required)
-        :type session_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -215,8 +203,7 @@ class AuthApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_session_serialize(
-            session_id=session_id,
+        _param = self._get_sessions_serialize(
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -224,7 +211,7 @@ class AuthApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Session",
+            '200': "List[Session]",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -233,9 +220,8 @@ class AuthApi:
         return response_data.response
 
 
-    def _get_session_serialize(
+    def _get_sessions_serialize(
         self,
-        session_id,
         _request_auth,
         _content_type,
         _headers,
@@ -255,8 +241,6 @@ class AuthApi:
         _body_params: Optional[bytes] = None
 
         # process the path parameters
-        if session_id is not None:
-            _path_params['sessionId'] = session_id
         # process the query parameters
         # process the header parameters
         # process the form parameters
@@ -278,7 +262,7 @@ class AuthApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/session/{sessionId}',
+            resource_path='/sessions',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

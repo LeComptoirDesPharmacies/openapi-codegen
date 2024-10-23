@@ -4,11 +4,11 @@ All URIs are relative to *https://lecomptoirdespharmacies.fr/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_session**](AuthApi.md#get_session) | **GET** /session/{sessionId} | 
+[**get_sessions**](AuthApi.md#get_sessions) | **GET** /sessions | 
 
 
-# **get_session**
-> Session get_session(session_id)
+# **get_sessions**
+> List[Session] get_sessions()
 
 
 
@@ -32,28 +32,24 @@ configuration = gen.client.Configuration(
 with gen.client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gen.client.AuthApi(api_client)
-    session_id = 'session_id_example' # str | The id of the session to retrieve
 
     try:
-        api_response = api_instance.get_session(session_id)
-        print("The response of AuthApi->get_session:\n")
+        api_response = api_instance.get_sessions()
+        print("The response of AuthApi->get_sessions:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling AuthApi->get_session: %s\n" % e)
+        print("Exception when calling AuthApi->get_sessions: %s\n" % e)
 ```
 
 
 
 ### Parameters
 
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **session_id** | **str**| The id of the session to retrieve | 
+This endpoint does not need any parameter.
 
 ### Return type
 
-[**Session**](Session.md)
+[**List[Session]**](Session.md)
 
 ### Authorization
 

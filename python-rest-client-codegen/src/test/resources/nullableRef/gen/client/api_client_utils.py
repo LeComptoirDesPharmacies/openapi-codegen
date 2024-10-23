@@ -13,7 +13,7 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
     
     # AuthApi
-    GET_SESSION_URI = {'uri': '/v1/session/{sessionId}', 'method': 'GET'}
+    GET_SESSIONS_URI = {'uri': '/v1/sessions', 'method': 'GET'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
         super().__init__(configuration, header_name, header_value, cookie)
@@ -118,7 +118,10 @@ def create_auth_api(configurations=None, client_settings=None):
         custom_client_settings=client_settings
 
     custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
-    custom_api_client.set_default_header("x-version", os.getenv("SERVICE_VERSION"))
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
 
     return AuthApi(custom_api_client)
 
