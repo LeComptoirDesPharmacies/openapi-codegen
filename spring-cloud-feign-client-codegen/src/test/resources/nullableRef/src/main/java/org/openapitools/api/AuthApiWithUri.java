@@ -41,7 +41,7 @@ public interface AuthApiWithUri {
     @RequestMapping(method = RequestMethod.GET)
 
     
-    ResponseEntity<Session> getSession(
+    ResponseEntity<List<Session>> getSessions(
     	URI baseUri
         
     );

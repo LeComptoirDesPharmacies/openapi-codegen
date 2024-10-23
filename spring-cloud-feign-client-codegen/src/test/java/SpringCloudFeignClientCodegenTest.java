@@ -48,6 +48,14 @@ public class SpringCloudFeignClientCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
+        boolean setupTestResults = false;
+        if (setupTestResults) {
+            outputPath = FileSystems.getDefault().getPath(".")
+                    .toAbsolutePath()
+                    .getParent()
+                    .resolve("src/" + pair.getLeft());
+        }
+
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
