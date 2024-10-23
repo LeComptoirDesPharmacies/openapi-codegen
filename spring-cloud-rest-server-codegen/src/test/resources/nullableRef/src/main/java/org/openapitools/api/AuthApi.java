@@ -39,13 +39,12 @@ import javax.annotation.Generated;
 public interface AuthApi {
 
     /**
-     * GET /session/{sessionId}
+     * GET /sessions
      *
-     * @param sessionId The id of the session to retrieve (required)
      * @return Session (status code 200)
      */
     @Operation(
-        operationId = "getSession",
+        operationId = "getSessions",
         tags = { "auth" },
         responses = {
             @ApiResponse(responseCode = "200", description = "Session", content = {
@@ -55,12 +54,12 @@ public interface AuthApi {
     )
     @RequestMapping(
         method = RequestMethod.GET,
-        value = "/session/{sessionId}",
+        value = "/sessions",
         produces = { "application/json" }
     )
     
-    ResponseEntity<Session> getSession(
-        @Parameter(name = "sessionId", description = "The id of the session to retrieve", required = true, in = ParameterIn.PATH) @PathVariable("sessionId") String sessionId
+    ResponseEntity<List<Session>> getSessions(
+        
     );
 
 }

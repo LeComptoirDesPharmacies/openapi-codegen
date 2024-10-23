@@ -29,7 +29,7 @@ public class AuthApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainAuthApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/v1/session/{sessionId}")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/v1/sessions")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -37,7 +37,7 @@ public class AuthApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.GET, "/v1/session/{sessionId}")
+                    .requestMatchers(HttpMethod.GET, "/v1/sessions")
                         .permitAll()
                 )
             ;
