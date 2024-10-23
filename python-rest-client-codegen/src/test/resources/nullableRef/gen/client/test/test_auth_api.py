@@ -27,8 +27,8 @@ class TestAuthApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
-    def test_get_session(self) -> None:
-        """Test case for get_session
+    def test_get_sessions(self) -> None:
+        """Test case for get_sessions
 
         """
         pass
