@@ -63,7 +63,7 @@ public class JsonCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
-        boolean setupTestResults = true;
+        boolean setupTestResults = false;
         if (setupTestResults) {
             outputPath = FileSystems.getDefault().getPath(".")
                     .toAbsolutePath()
