@@ -118,7 +118,10 @@ def create_default_api(configurations=None, client_settings=None):
         custom_client_settings=client_settings
 
     custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
-    custom_api_client.set_default_header("x-version", os.getenv("SERVICE_VERSION"))
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
 
     return DefaultApi(custom_api_client)
 
