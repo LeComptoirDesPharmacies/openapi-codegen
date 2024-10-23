@@ -1,3 +1,4 @@
+.openapi-generator-ignore
 README.md
 org/openapitools/client/ApiClient.java
 org/openapitools/client/ApiClientConfiguration.java
@@ -9,6 +10,7 @@ org/openapitools/client/RFC3339DateFormat.java
 org/openapitools/client/StringUtil.java
 org/openapitools/client/VersionRequestInterceptor.java
 org/openapitools/client/api/AuthApi.java
+org/openapitools/client/api/AuthApiTest.java
 org/openapitools/client/api/AuthApiWithUri.java
 org/openapitools/client/auth/ApiKeyAuth.java
 org/openapitools/client/auth/HttpBasicAuth.java
