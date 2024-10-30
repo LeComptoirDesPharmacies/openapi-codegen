@@ -5,6 +5,8 @@ import org.openapitools.codegen.languages.PythonClientCodegen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
+
 
 public class PythonRestClientCodegen extends PythonClientCodegen {
 
@@ -50,6 +52,7 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
     }
 
     public void preProcessOpts() {
+        this.additionalProperties.put(CodegenConstants.SOURCECODEONLY_GENERATION, "true");
         // Doc package
         if (!this.additionalProperties.containsKey(API_DOC_PATH)) {
             this.additionalProperties.put(API_DOC_PATH, "/docs");
@@ -66,6 +69,9 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
     public void processOpts() {
         this.preProcessOpts();
 
+        // Use discriminator value for class lookup
+        this.setUseOneOfDiscriminatorLookup(true);
+
         super.processOpts();
 
         // remove unused files
@@ -73,17 +79,27 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
 
         this.removeSupportingFile("README_onlypackage.mustache");
 
-        this.apiTemplateFiles.remove("api.mustache");
-        this.apiTemplateFiles.put("lcdp/api.mustache", ".py");
-
-        this.removeSupportingFile("api_client.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", this.packagePath(), "api_client.py"));
-
         // move configuration.mustache and add configuration builder
         this.supportingFiles.add(new SupportingFile("lcdp/configuration_builder.mustache", this.packagePath(), "configuration_builder.py"));
 
         // api client utils
         supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
+
+        // Fix for https://github.com/OpenAPITools/openapi-generator/issues/3285
+        String apiPath = apiPackage.replace('.', File.separatorChar);
+        this.removeSupportingFile("__init__api.mustache");
+        this.supportingFiles.add(new SupportingFile("lcdp/__init__api.mustache", apiPath, "__init__.py"));
+        this.removeSupportingFile("__init__package.mustache");
+        supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
+
+        // Override model.mustache to serialize ISO8601 in milliseconds instead of microseconds
+        modelTemplateFiles.remove("model.mustache");
+        modelTemplateFiles.put("lcdp/model.mustache", ".py");
+        this.removeSupportingFile("api_client.mustache");
+        supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", packagePath(), "api_client.py"));
+
+        apiTemplateFiles.remove("api.mustache");
+        apiTemplateFiles.put("lcdp/api.mustache", ".py");
     }
 
     private void removeSupportingFile(String templateName)

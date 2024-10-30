@@ -4,6 +4,7 @@ from gen.client.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
+import os
 from gen.client.controllers.manage_product_api import ManageProductApi
 from gen.client.controllers.manage_product_image_api import ManageProductImageApi
 from gen.client.controllers.manage_product_proscription_api import ManageProductProscriptionApi
@@ -40,17 +41,15 @@ class CustomApiClient(ApiClient):
     # SearchProductProscriptionApi
     GET_PRODUCT_PROSCRIPTIONS_URI = {'uri': '/api/v1/products/{productId}/proscriptions', 'method': 'GET'}
 
-    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
-        super().__init__(configuration, header_name, header_value, cookie, pool_threads)
+    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
+        super().__init__(configuration, header_name, header_value, cookie)
 
-    def forward_auths(self, headers):
-        auth_headers = []
+    def forward_auth(self, headers):
         
         if 'Authorization' in headers:
             bearer, _, token = headers.get('Authorization').partition(' ')
-            auth_headers.append(self.create_auth_settings('bearerAuth', token))
+            return self.create_auth_settings('bearerAuth', token)
         
-        return auth_headers
 
     def create_auth_settings(self, scheme, value):
         
@@ -155,7 +154,13 @@ def create_manage_product_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return ManageProductApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return ManageProductApi(custom_api_client)
 
 
 def create_manage_product_image_api(configurations=None, client_settings=None):
@@ -176,7 +181,13 @@ def create_manage_product_image_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return ManageProductImageApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return ManageProductImageApi(custom_api_client)
 
 
 def create_manage_product_proscription_api(configurations=None, client_settings=None):
@@ -197,7 +208,13 @@ def create_manage_product_proscription_api(configurations=None, client_settings=
     if client_settings:
         custom_client_settings=client_settings
 
-    return ManageProductProscriptionApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return ManageProductProscriptionApi(custom_api_client)
 
 
 def create_search_product_api(configurations=None, client_settings=None):
@@ -218,7 +235,13 @@ def create_search_product_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return SearchProductApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return SearchProductApi(custom_api_client)
 
 
 def create_search_product_image_api(configurations=None, client_settings=None):
@@ -239,7 +262,13 @@ def create_search_product_image_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return SearchProductImageApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return SearchProductImageApi(custom_api_client)
 
 
 def create_search_product_metadata_api(configurations=None, client_settings=None):
@@ -260,7 +289,13 @@ def create_search_product_metadata_api(configurations=None, client_settings=None
     if client_settings:
         custom_client_settings=client_settings
 
-    return SearchProductMetadataApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return SearchProductMetadataApi(custom_api_client)
 
 
 def create_search_product_proscription_api(configurations=None, client_settings=None):
@@ -281,6 +316,12 @@ def create_search_product_proscription_api(configurations=None, client_settings=
     if client_settings:
         custom_client_settings=client_settings
 
-    return SearchProductProscriptionApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return SearchProductProscriptionApi(custom_api_client)
 
 

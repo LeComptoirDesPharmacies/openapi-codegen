@@ -31,9 +31,8 @@ class AuthApiTest {
      * 
      */
     @Test
-    void getSessionTest() {
-        String sessionId = null;
-        // Session response = api.getSession(sessionId);
+    void getSessionsTest() {
+        // List<Session> response = api.getSessions();
 
         // TODO: test validations
     }

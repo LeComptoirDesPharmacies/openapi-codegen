@@ -1,3 +1,6 @@
-# do not import all apis into this module because that uses a lot of memory and stack frames
-# if you need the ability to import all apis from one package, import them with
-# from gen.client.apis import SearchUserApi
+# flake8: noqa
+
+# import apis into api package
+from gen.client.controllers.search_user_api import SearchUserApi
+from gen.client.controllers.search_user_feature_api import SearchUserFeatureApi
+

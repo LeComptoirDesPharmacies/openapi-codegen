@@ -4,6 +4,7 @@ from gen.client.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
+import os
 from gen.client.controllers.pets_api import PetsApi
 
 
@@ -16,12 +17,10 @@ class CustomApiClient(ApiClient):
     LIST_PETS_URI = {'uri': '/v1/pets', 'method': 'GET'}
     SHOW_PET_BY_ID_URI = {'uri': '/v1/pets/{petId}', 'method': 'GET'}
 
-    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
-        super().__init__(configuration, header_name, header_value, cookie, pool_threads)
+    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
+        super().__init__(configuration, header_name, header_value, cookie)
 
-    def forward_auths(self, headers):
-        auth_headers = []
-        return auth_headers
+    def forward_auth(self, headers):
 
     def create_auth_settings(self, scheme, value):
         return None
@@ -120,6 +119,12 @@ def create_pets_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return PetsApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return PetsApi(custom_api_client)
 
 

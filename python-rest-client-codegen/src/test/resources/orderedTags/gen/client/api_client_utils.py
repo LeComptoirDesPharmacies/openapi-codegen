@@ -4,6 +4,7 @@ from gen.client.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
+import os
 from gen.client.controllers.search_user_api import SearchUserApi
 from gen.client.controllers.search_user_feature_api import SearchUserFeatureApi
 
@@ -17,12 +18,10 @@ class CustomApiClient(ApiClient):
     # SearchUserFeatureApi
     GET_USER_FEATURES_URI = {'uri': '/v1/users/features', 'method': 'GET'}
 
-    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
-        super().__init__(configuration, header_name, header_value, cookie, pool_threads)
+    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
+        super().__init__(configuration, header_name, header_value, cookie)
 
-    def forward_auths(self, headers):
-        auth_headers = []
-        return auth_headers
+    def forward_auth(self, headers):
 
     def create_auth_settings(self, scheme, value):
         return None
@@ -121,7 +120,13 @@ def create_search_user_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return SearchUserApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return SearchUserApi(custom_api_client)
 
 
 def create_search_user_feature_api(configurations=None, client_settings=None):
@@ -142,6 +147,12 @@ def create_search_user_feature_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return SearchUserFeatureApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return SearchUserFeatureApi(custom_api_client)
 
 

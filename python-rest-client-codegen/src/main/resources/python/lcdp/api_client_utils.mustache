@@ -4,6 +4,7 @@ from {{packageName}}.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
+import os
 {{#apiInfo}}{{#apis}}from {{packageName}}.{{apiPackage}}.{{classVarName}} import {{classname}}
 {{/apis}}{{/apiInfo}}
 
@@ -14,23 +15,21 @@ class CustomApiClient(ApiClient):
     # {{classname}}{{#operations}}{{#operation}}
     {{#lambda.uppercase}}{{operationId}}_URI{{/lambda.uppercase}} = {'uri': '{{contextPath}}{{{path}}}', 'method': '{{httpMethod}}'}{{/operation}}{{/operations}}{{/apis}}{{/apiInfo}}
 
-    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
-        super().__init__(configuration, header_name, header_value, cookie, pool_threads)
+    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
+        super().__init__(configuration, header_name, header_value, cookie)
 
-    def forward_auths(self, headers):
-        auth_headers = []
+    def forward_auth(self, headers):
         {{#authMethods}}
         {{#isApiKey}}
         if '{{keyParamName}}' in headers:
-            auth_headers.append(self.create_auth_settings('{{name}}', headers.get('{{keyParamName}}')))
+            return self.create_auth_settings('{{name}}', headers.get('{{keyParamName}}'))
         {{/isApiKey}}
         {{#isBasic}}{{#isBasicBearer}}
         if 'Authorization' in headers:
             bearer, _, token = headers.get('Authorization').partition(' ')
-            auth_headers.append(self.create_auth_settings('{{name}}', token))
+            return self.create_auth_settings('{{name}}', token)
         {{/isBasicBearer}}{{/isBasic}}
         {{/authMethods}}
-        return auth_headers
 
     def create_auth_settings(self, scheme, value):
         {{#authMethods}}
@@ -143,6 +142,12 @@ def create_{{classVarName}}(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return {{classname}}(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return {{classname}}(custom_api_client)
 
 {{/apis}}{{/apiInfo}}

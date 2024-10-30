@@ -4,6 +4,7 @@ from gen.client.api_client import ApiClient
 from six.moves.urllib.parse import urlencode
 from six.moves.urllib.parse import urlunsplit
 from six.moves.urllib.parse import quote
+import os
 from gen.client.controllers.manage_rfi_api import ManageRfiApi
 
 
@@ -14,35 +15,33 @@ class CustomApiClient(ApiClient):
     # ManageRfiApi
     CREATE_RFI_URI = {'uri': '/api/v1/rfis', 'method': 'POST'}
 
-    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None, pool_threads=1):
-        super().__init__(configuration, header_name, header_value, cookie, pool_threads)
+    def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
+        super().__init__(configuration, header_name, header_value, cookie)
 
-    def forward_auths(self, headers):
-        auth_headers = []
-        if 'x-api-key' in headers:
-            auth_headers.append(self.create_auth_settings('apiKeyAuth', headers.get('x-api-key')))
-        
+    def forward_auth(self, headers):
         
         if 'Authorization' in headers:
             bearer, _, token = headers.get('Authorization').partition(' ')
-            auth_headers.append(self.create_auth_settings('bearerAuth', token))
+            return self.create_auth_settings('bearerAuth', token)
+        
+        if 'x-api-key' in headers:
+            return self.create_auth_settings('apiKeyAuth', headers.get('x-api-key'))
         
         if 'x-recaptcha-token' in headers:
-            auth_headers.append(self.create_auth_settings('captchaApiKey', headers.get('x-recaptcha-token')))
+            return self.create_auth_settings('captchaApiKey', headers.get('x-recaptcha-token'))
         
-        return auth_headers
 
     def create_auth_settings(self, scheme, value):
-        if 'apiKeyAuth' == scheme:
-          conf = Configuration()
-          conf.api_key['apiKeyAuth'] = value
-          return conf.auth_settings()['apiKeyAuth']
-        
         
         if 'bearerAuth' == scheme:
             conf = Configuration()
             conf.access_token = value
             return conf.auth_settings()['bearerAuth']
+        
+        if 'apiKeyAuth' == scheme:
+          conf = Configuration()
+          conf.api_key['apiKeyAuth'] = value
+          return conf.auth_settings()['apiKeyAuth']
         
         if 'captchaApiKey' == scheme:
           conf = Configuration()
@@ -145,6 +144,12 @@ def create_manage_rfi_api(configurations=None, client_settings=None):
     if client_settings:
         custom_client_settings=client_settings
 
-    return ManageRfiApi(CustomApiClient(configuration=conf, **custom_client_settings))
+    custom_api_client = CustomApiClient(configuration=conf, **custom_client_settings)
+
+    service_version = os.getenv("SERVICE_VERSION")
+    if service_version:
+        custom_api_client.set_default_header("x-version", service_version)
+
+    return ManageRfiApi(custom_api_client)
 
 

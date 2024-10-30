@@ -21,27 +21,25 @@ public interface AuthApi extends ApiClient.Api {
   /**
    * 
    * 
-   * @param sessionId The id of the session to retrieve (required)
-   * @return Session
+   * @return List&lt;Session&gt;
    */
-  @RequestLine("GET /session/{sessionId}")
+  @RequestLine("GET /sessions")
   @Headers({
     "Accept: application/json",
   })
-  Session getSession(@Param("sessionId") String sessionId);
+  List<Session> getSessions();
 
   /**
    * 
-   * Similar to <code>getSession</code> but it also returns the http response headers .
+   * Similar to <code>getSessions</code> but it also returns the http response headers .
    * 
-   * @param sessionId The id of the session to retrieve (required)
    * @return A ApiResponse that wraps the response boyd and the http headers.
    */
-  @RequestLine("GET /session/{sessionId}")
+  @RequestLine("GET /sessions")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Session> getSessionWithHttpInfo(@Param("sessionId") String sessionId);
+  ApiResponse<List<Session>> getSessionsWithHttpInfo();
 
 
 }

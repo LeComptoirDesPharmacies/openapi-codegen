@@ -22,15 +22,6 @@ import {
     BlobWithMeta, instanceOfBlobWithMeta,
 } from '../runtime';
 
-import {
-    Session,
-    SessionFromJSON,
-    SessionToJSON,
-} from '../models';
-
-export interface GetSessionRequest {
-    sessionId: string;
-}
 
 /**
  * no description
@@ -39,18 +30,14 @@ export class AuthApi extends BaseAPI {
 
     /**
      */
-    async getSessionRaw(requestParameters: GetSessionRequest): Promise<ApiResponse<Session | BlobWithMeta>> {
-        if (requestParameters.sessionId === null || requestParameters.sessionId === undefined) {
-            throw new RequiredError('sessionId','Required parameter requestParameters.sessionId was null or undefined when calling getSession.');
-        }
-
+    async getSessionsRaw(): Promise<ApiResponse<Array | BlobWithMeta>> {
         const queryParameters: HTTPQuery = {};
 
         const headerParameters: HTTPHeaders = {};
 
         try {
             const response = await this.request({
-                path: `/session/{sessionId}`.replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters.sessionId))),
+                path: `/sessions`,
                 method: 'GET',
                 headers: headerParameters,
                 query: queryParameters,
@@ -58,7 +45,7 @@ export class AuthApi extends BaseAPI {
 
             const contentType = response.headers.get("content-type");
             if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => SessionFromJSON(jsonValue));
+                return new TextApiResponse(response) as any;
             } else if (contentType && contentType.indexOf("text/plain") !== -1){
                 return new TextApiResponse(response) as any;
             } else {
@@ -73,8 +60,8 @@ export class AuthApi extends BaseAPI {
 
     /**
      */
-    async getSession(requestParameters: GetSessionRequest): Promise<Session | BlobWithMeta> {
-        const response = await this.getSessionRaw(requestParameters);
+    async getSessions(): Promise<Array | BlobWithMeta> {
+        const response = await this.getSessionsRaw();
         return await response.value();
     }
 

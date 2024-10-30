@@ -21,13 +21,12 @@ public interface AuthApiWithUri extends ApiClient.Api {
   /**
    * 
    * 
-   * @param sessionId The id of the session to retrieve (required)
-   * @return Session
+   * @return List&lt;Session&gt;
    */
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  Session getSession(URI baseUri, String sessionId);
+  List<Session> getSessions(URI baseUri);
 
 }

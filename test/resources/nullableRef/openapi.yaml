@@ -15,25 +15,20 @@ tags:
 - name: "auth"
   description: "Authentication/Authorization of users"
 paths:
-  /session/{sessionId}:
+  /sessions:
     get:
       tags:
       - "auth"
-      operationId: "getSession"
-      parameters:
-        - name: sessionId
-          in: path
-          required: true
-          description: The id of the session to retrieve
-          schema:
-            type: string
+      operationId: "getSessions"
       responses:
         200:
           description: "Session"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Session"
+                nullable: true
+                allOf:
+                  - $ref: "#/components/schemas/Sessions"
 
 components:
   schemas:
@@ -45,6 +40,10 @@ components:
           allOf:
             - $ref: "#/components/schemas/User"
 
+    Sessions:
+      type: array
+      items:
+        $ref: "#/components/schemas/Session"
 
     User:
       type: object
