@@ -44,20 +44,14 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   public ReactRestClientCodegen() {
     super();
 
-    this.customizeExtraReservedWords();
   }
 
   @Override
   public void processOpts() {
     super.processOpts();
 
-    this.modelTemplateFiles.remove("models.mustache");
-    this.modelTemplateFiles.put("custom-rrcc/models.mustache", ".ts");
 
-    this.apiTemplateFiles.remove("apis.mustache");
-    this.apiTemplateFiles.put("custom-rrcc/apis.mustache", ".ts");
-
-    supportingFiles.removeIf(supportingFile -> {
+    /*supportingFiles.removeIf(supportingFile -> {
       return supportingFile.templateFile.equals("runtime.mustache");
     });
     this.supportingFiles.add(new SupportingFile("custom-rrcc/runtime.mustache", "src", "runtime.ts"));
@@ -67,9 +61,10 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
       return supportingFile.templateFile.equals("gitignore");
     });
     this.supportingFiles.add(new SupportingFile("custom-rrcc/gitignore.mustache", "", ".gitignore"));
+  */
   }
 
-  @Override
+  /*@Override
   public List<CodegenParameter> fromRequestBodyToFormParameters(RequestBody body, Set<String> imports) {
     List<CodegenParameter> parameters = super.fromRequestBodyToFormParameters(body, imports);
     //Voir : https://github.com/OpenAPITools/openapi-generator/blob/master/modules/openapi-generator/src/main/resources/typescript-fetch/apis.mustache#L180
@@ -85,22 +80,7 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
       }
     }
     return parameters;
-  }
+  }*/
 
-  @Override
-  public String getTypeDeclaration(Schema p) {
-    /**
-     * Override Blob with BlobWithMeta
-     */
-    String typeDeclaration = super.getTypeDeclaration(p);
-    if (typeDeclaration == "Blob") {
-      return "BlobWithMeta";
-    }
-    return typeDeclaration;
-  }
 
-  private void customizeExtraReservedWords() {
-    this.reservedWords.remove("BlobApiResponse");
-    this.reservedWords.add("BlobWithMetaApiResponse");
-  }
 }

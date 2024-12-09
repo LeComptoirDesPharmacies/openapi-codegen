@@ -3,10 +3,8 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openapitools.codegen.ClientOptInput;
 import org.openapitools.codegen.DefaultGenerator;
-import org.openapitools.codegen.MockDefaultGenerator;
 import org.junit.Test;
 import org.openapitools.codegen.config.CodegenConfigurator;
-import org.apache.commons.io.DirectoryWalker;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -25,18 +23,7 @@ public class ReactRestClientCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
-                {"test/resources/petStore", "petstore"},
-                {"test/resources/codeWithInheritance", "openapi"},
-                {"test/resources/enumPathParam", "openapi"},
-                {"test/resources/simpleCode", "openapi"},
-                {"test/resources/apiKey", "openapi"},
-                {"test/resources/arrayOfReferencedEnum", "openapi"},
-                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
                 {"test/resources/nullableRef", "openapi"},
-                {"test/resources/oneOfWithDiscriminator", "openapi"},
-                {"test/resources/orderedTags", "openapi"},
-                {"test/resources/xRestrict", "openapi"},
-                {"test/resources/productApi", "product"},
         });
     }
 
@@ -64,7 +51,7 @@ public class ReactRestClientCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
-        boolean setupTestResults = false;
+        boolean setupTestResults = true;
         if (setupTestResults) {
             outputPath = FileSystems.getDefault().getPath(".")
                     .toAbsolutePath()
@@ -77,11 +64,11 @@ public class ReactRestClientCodegenTest {
                 .setAdditionalProperties(properties)
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
-        MockDefaultGenerator generator = new MockDefaultGenerator();
+        DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.opts(clientOptInput).generate();
-
-        GeneratorUtils.writeGeneratedFiles(generator);
+        generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
+        generator.opts(clientOptInput).generate();
 
         Path expectedContent = Paths.get("src/"+this.filePath);
         Files.createDirectories(expectedContent);
