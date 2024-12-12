@@ -1,0 +1,16 @@
+.gitignore
+.npmignore
+README.md
+package.json
+src/apis/DefaultApi.ts
+src/apis/index.ts
+src/index.ts
+src/models/AnyIdentifiedMode.ts
+src/models/AnyMode.ts
+src/models/Mode.ts
+src/models/ModeA.ts
+src/models/ModeB.ts
+src/models/ModeC.ts
+src/models/index.ts
+src/runtime.ts
+tsconfig.json

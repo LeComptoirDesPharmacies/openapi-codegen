@@ -1,0 +1,16 @@
+.gitignore
+.npmignore
+README.md
+package.json
+src/apis/NotificationApi.ts
+src/apis/index.ts
+src/index.ts
+src/models/Ad.ts
+src/models/AdNotificationSending.ts
+src/models/LOrder.ts
+src/models/LOrderNotificationSending.ts
+src/models/Notification.ts
+src/models/NotificationSending.ts
+src/models/index.ts
+src/runtime.ts
+tsconfig.json

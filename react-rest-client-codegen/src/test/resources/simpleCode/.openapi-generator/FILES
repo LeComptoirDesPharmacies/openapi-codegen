@@ -1,0 +1,11 @@
+.gitignore
+.npmignore
+README.md
+package.json
+src/apis/AuthApi.ts
+src/apis/index.ts
+src/index.ts
+src/models/Credential.ts
+src/models/index.ts
+src/runtime.ts
+tsconfig.json

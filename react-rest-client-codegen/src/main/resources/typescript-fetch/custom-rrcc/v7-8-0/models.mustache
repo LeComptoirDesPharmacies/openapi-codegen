@@ -1,0 +1,20 @@
+/* tslint:disable */
+/* eslint-disable */
+{{>licenseInfo}}
+{{#models}}
+{{#model}}
+{{#isEnum}}
+{{>modelEnum}}
+{{/isEnum}}
+{{^isEnum}}
+{{#oneOf}}
+{{#-first}}
+{{>custom-rrcc/modelOneOf}}
+{{/-first}}
+{{/oneOf}}
+{{^oneOf}}
+{{>custom-rrcc/modelGeneric}}
+{{/oneOf}}
+{{/isEnum}}
+{{/model}}
+{{/models}}
