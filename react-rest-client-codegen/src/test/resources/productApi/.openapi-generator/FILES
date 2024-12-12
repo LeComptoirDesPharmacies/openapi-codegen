@@ -1,4 +1,5 @@
 .gitignore
+.gitignore
 .npmignore
 README.md
 package.json
@@ -35,5 +36,6 @@ src/models/UpdateVidalPackageParameters.ts
 src/models/Vat.ts
 src/models/VidalPackageLink.ts
 src/models/index.ts
+src/runtime.ts
 src/runtime.ts
 tsconfig.json

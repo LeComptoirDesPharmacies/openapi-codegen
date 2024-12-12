@@ -1,4 +1,5 @@
 .gitignore
+.gitignore
 .npmignore
 README.md
 package.json
@@ -12,5 +13,6 @@ src/models/ModeA.ts
 src/models/ModeB.ts
 src/models/ModeC.ts
 src/models/index.ts
+src/runtime.ts
 src/runtime.ts
 tsconfig.json

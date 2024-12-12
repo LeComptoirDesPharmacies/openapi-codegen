@@ -1,4 +1,5 @@
 .gitignore
+.gitignore
 .npmignore
 README.md
 package.json
@@ -7,5 +8,6 @@ src/apis/index.ts
 src/index.ts
 src/models/SaleOfferStatus.ts
 src/models/index.ts
+src/runtime.ts
 src/runtime.ts
 tsconfig.json

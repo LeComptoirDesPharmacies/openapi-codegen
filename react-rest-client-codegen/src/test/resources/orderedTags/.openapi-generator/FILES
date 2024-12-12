@@ -1,4 +1,5 @@
 .gitignore
+.gitignore
 .npmignore
 README.md
 package.json
@@ -6,5 +7,6 @@ src/apis/SearchUserApi.ts
 src/apis/SearchUserFeatureApi.ts
 src/apis/index.ts
 src/index.ts
+src/runtime.ts
 src/runtime.ts
 tsconfig.json

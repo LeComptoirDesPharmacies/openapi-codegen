@@ -26,6 +26,7 @@ export interface ConfigurationParameters {
     accessToken?: string | Promise<string> | ((name?: string, scopes?: string[]) => string | Promise<string>); // parameter for oauth2 security
     headers?: HTTPHeaders; //header params we want to use on every request
     credentials?: RequestCredentials; //value for the credentials param we want to use on each request
+    referrerPolicy?: ReferrerPolicy; //value for the referrerPolicy param we want to use on each request
 }
 
 export class Configuration {
@@ -40,7 +41,7 @@ export class Configuration {
     }
 
     get fetchApi(): FetchAPI | undefined {
-        return this.configuration.fetchApi;
+        return this.configuration.fetchApi || window.fetch.bind(window);
     }
 
     get middleware(): Middleware[] {
@@ -59,7 +60,7 @@ export class Configuration {
         return this.configuration.password;
     }
 
-    get apiKey(): ((name: string) => string | Promise<string>) | undefined {
+    get apiKey(): ((name: string) => (string | Promise<string>)) | (() => string | Promise<string> | ((name: string) => (string | Promise<string>))) {
         const apiKey = this.configuration.apiKey;
         if (apiKey) {
             return typeof apiKey === 'function' ? apiKey : () => apiKey;
@@ -80,7 +81,11 @@ export class Configuration {
     }
 
     get credentials(): RequestCredentials | undefined {
-        return this.configuration.credentials;
+        return this.configuration.credentials ?? "omit";
+    }
+
+    get referrerPolicy(): ReferrerPolicy | undefined {
+        return this.configuration.referrerPolicy ?? "origin";
     }
 }
 
@@ -148,7 +153,9 @@ export class BaseAPI {
             // do not handle correctly sometimes.
             url += '?' + this.configuration.queryParamsStringify(context.query);
         }
-
+        let body = (context.body instanceof FormData || context.body instanceof URLSearchParams || isBlob(context.body))
+	    ? context.body
+	    : JSON.stringify(context.body);
         const headers = Object.assign({}, this.configuration.headers, context.headers);
         Object.keys(headers).forEach(key => headers[key] === undefined ? delete headers[key] : {});
 
@@ -160,8 +167,9 @@ export class BaseAPI {
         const initParams = {
             method: context.method,
             headers,
-            body: context.body,
+            body,
             credentials: this.configuration.credentials,
+	    referrerPolicy: this.configuration.referrerPolicy,
         };
 
         const overriddenInit: RequestInit = {
@@ -172,7 +180,6 @@ export class BaseAPI {
             }))
         };
 
-        let body: any;
         if (isFormData(overriddenInit.body)
             || (overriddenInit.body instanceof URLSearchParams)
             || isBlob(overriddenInit.body)) {
@@ -353,6 +360,24 @@ export function canConsumeForm(consumes: Consume[]): boolean {
     return false;
 }
 
+export function toDateISOString(date: Date): string {
+    if (date === undefined) {
+        return undefined;
+    }
+    if (date === null) {
+        return null;
+    }
+
+    return date.toLocaleDateString(
+        'ja-JP',
+        {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }
+    ).replace(/\//gi,'-');
+}
+
 export interface Consume {
     contentType: string;
 }
@@ -407,6 +432,43 @@ export class VoidApiResponse {
     async value(): Promise<void> {
         return undefined;
     }
+}
+
+export interface BlobWithMeta {
+  blob: Blob;
+  filename: string;
+}
+export function instanceOfBlobWithMeta(object: any): object is BlobWithMeta {
+  return 'filename' in object && 'blob' in object;
+}
+
+
+export class BlobWithMetaApiResponse {
+  constructor(public raw: Response) {
+  }
+
+  async value(): Promise<BlobWithMeta> {
+    return {
+      blob: await this.raw.blob(),
+      filename: this.extractFilename(this.raw.headers),
+    };
+  };
+
+  private extractFilename(headers: Headers) : string {
+    const headerName = 'Content-Disposition';
+    if (headers.has(headerName)) {
+      const headerValue = headers.get(headerName);
+      const filenameRegex = /filename\*?=['"]?(?:UTF-\d['"]*)?([^;\r\n"']*)['"]?;?/;
+      const matches = filenameRegex.exec(headerValue);
+      if (matches != null && matches[1]) {
+        return matches[1];
+      } else {
+        return undefined;
+      }
+    } else {
+      return undefined;
+    }
+  }
 }
 
 export class BlobApiResponse {
