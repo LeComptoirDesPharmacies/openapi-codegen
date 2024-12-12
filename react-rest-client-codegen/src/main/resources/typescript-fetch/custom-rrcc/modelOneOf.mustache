@@ -1,19 +1,17 @@
 {{#hasImports}}
-
-{{#imports}}
-import {
-    {{{.}}},
-} from './{{{.}}}';
-{{/imports}}
-
 {{#oneOf}}
+import type { {{{.}}} } from './{{.}}{{importFileExtension}}';
 import {
+    instanceOf{{{.}}},
+    {{{.}}}FromJSON,
     {{{.}}}FromJSONTyped,
     {{{.}}}ToJSON,
-} from './{{{.}}}';
+} from './{{.}}{{importFileExtension}}';
 {{/oneOf}}
 
 {{/hasImports}}
+{{>modelOneOfInterfaces}}
+
 /**
  * @type {{classname}}{{#description}}
  * {{{description}}}{{/description}}
@@ -33,35 +31,48 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
     switch (json['{{discriminator.propertyName}}']) {
 {{#discriminator.mappedModels}}
         case '{{mappingName}}':
-            return {...{{modelName}}FromJSONTyped(json, true), {{discriminator.propertyName}}: '{{mappingName}}'};
+            return Object.assign({}, {{modelName}}FromJSONTyped(json, true), { {{discriminator.propertyName}}: '{{mappingName}}' } as const);
 {{/discriminator.mappedModels}}
         default:
             throw new Error(`No variant of {{classname}} exists with '{{discriminator.propertyName}}=${json['{{discriminator.propertyName}}']}'`);
     }
 {{/discriminator}}
 {{^discriminator}}
-    return { {{#oneOf}}...{{{.}}}FromJSONTyped(json, true){{^-last}}, {{/-last}}{{/oneOf}} };
+    {{#oneOf}}
+    if (instanceOf{{{.}}}(json)) {
+        return {{{.}}}FromJSONTyped(json, true);
+    }
+    {{/oneOf}}
+
+    return {} as any;
 {{/discriminator}}
 }
 
 export function {{classname}}ToJSON(value?: {{classname}} | null): any {
     if (value === undefined) {
-        return undefined;
+        return value;
     }
     if (value === null) {
-        return null;
+        return value;
     }
 {{#discriminator}}
     switch (value['{{discriminator.propertyName}}']) {
 {{#discriminator.mappedModels}}
         case '{{mappingName}}':
-            return {{modelName}}ToJSON(<{{modelName}}>value);
+            return {{modelName}}ToJSON(value);
 {{/discriminator.mappedModels}}
         default:
             throw new Error(`No variant of {{classname}} exists with '{{discriminator.propertyName}}=${value['{{discriminator.propertyName}}']}'`);
     }
 {{/discriminator}}
+
 {{^discriminator}}
-    return { {{#oneOf}}...{{{.}}}ToJSON(value){{^-last}}, {{/-last}}{{/oneOf}} };
+    {{#oneOf}}
+    if (instanceOf{{{.}}}(value)) {
+        return {{{.}}}ToJSON(value as {{{.}}});
+    }
+    {{/oneOf}}
+
+    return {};
 {{/discriminator}}
 }
