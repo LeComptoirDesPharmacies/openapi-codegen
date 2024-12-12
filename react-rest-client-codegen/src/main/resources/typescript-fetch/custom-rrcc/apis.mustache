@@ -11,6 +11,7 @@ import type {
 } from '../models/index{{importFileExtension}}';
 {{^withoutRuntimeChecks}}
 import {
+    toDateISOString,
     {{#imports}}
     {{className}}FromJSON,
     {{className}}ToJSON,

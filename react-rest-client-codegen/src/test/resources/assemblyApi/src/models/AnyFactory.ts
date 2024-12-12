@@ -61,7 +61,7 @@ export function AnyFactoryFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
 }
 
-export function AnyFactoryToJSON(value?: AnyFactory | null): any {
+export function AnyFactoryToJSON(value?: any | null): any {
     if (value == null) {
         return value;
     }

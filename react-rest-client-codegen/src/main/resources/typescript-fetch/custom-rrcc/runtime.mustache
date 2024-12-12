@@ -49,7 +49,7 @@ export class Configuration {
         return this.configuration.password;
     }
 
-    get apiKey(): ((name: string) => string | Promise<string>) | undefined {
+    get apiKey(): ((name: string) => (string | Promise<string>)) | (() => string | Promise<string> | ((name: string) => (string | Promise<string>))) {
         const apiKey = this.configuration.apiKey;
         if (apiKey) {
             return typeof apiKey === 'function' ? apiKey : () => apiKey;
