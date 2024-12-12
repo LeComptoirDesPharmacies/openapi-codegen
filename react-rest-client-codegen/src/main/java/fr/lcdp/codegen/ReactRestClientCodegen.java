@@ -52,13 +52,13 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
 
 
     supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.templateFile.equals("runtime.mustache");
+      return supportingFile.getTemplateFile().equals("runtime.mustache");
     });
     this.supportingFiles.add(new SupportingFile("custom-rrcc/runtime.mustache", "src", "runtime.ts"));
 
     // Fix : gitignore will contain "INPUT STREAM CONTENT: from template 'typescript-fetch\gitignore'" without this fix
     supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.templateFile.equals("gitignore");
+      return supportingFile.getTemplateFile().equals("gitignore");
     });
     this.supportingFiles.add(new SupportingFile("custom-rrcc/gitignore.mustache", "", ".gitignore"));
   }
@@ -72,7 +72,7 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
       boolean isMultipart = contentType.toLowerCase(Locale.ROOT).startsWith("multipart");
       if (isMultipart) {
         for (CodegenParameter parameter : parameters) {
-          if (parameter.isListContainer && parameter.baseType.equals("Blob")) {
+          if (parameter.getIsArray() && parameter.baseType.equals("Blob")) {
             parameter.isCollectionFormatMulti = true;
           }
         }
