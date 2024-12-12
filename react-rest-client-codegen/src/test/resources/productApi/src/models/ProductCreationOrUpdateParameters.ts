@@ -12,33 +12,31 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues } from '../runtime';
+import type { ProductMarketStatus } from './ProductMarketStatus';
 import {
-    Barcodes,
-    BarcodesFromJSON,
-    BarcodesFromJSONTyped,
-    BarcodesToJSON,
-} from './Barcodes';
-import {
-    ProductDispensationPlace,
-    ProductDispensationPlaceFromJSON,
-    ProductDispensationPlaceFromJSONTyped,
-    ProductDispensationPlaceToJSON,
-} from './ProductDispensationPlace';
-import {
-    ProductMarketStatus,
     ProductMarketStatusFromJSON,
     ProductMarketStatusFromJSONTyped,
     ProductMarketStatusToJSON,
 } from './ProductMarketStatus';
+import type { ProductStatus } from './ProductStatus';
 import {
-    ProductStatus,
     ProductStatusFromJSON,
     ProductStatusFromJSONTyped,
     ProductStatusToJSON,
 } from './ProductStatus';
+import type { Barcodes } from './Barcodes';
+import {
+    BarcodesFromJSON,
+    BarcodesFromJSONTyped,
+    BarcodesToJSON,
+} from './Barcodes';
+import type { ProductDispensationPlace } from './ProductDispensationPlace';
+import {
+    ProductDispensationPlaceFromJSON,
+    ProductDispensationPlaceFromJSONTyped,
+    ProductDispensationPlaceToJSON,
+} from './ProductDispensationPlace';
 
 /**
  * 
@@ -47,13 +45,29 @@ import {
  */
 export interface ProductCreationOrUpdateParameters {
     /**
-     * Set vidal package id of product. If vidalPackageId is set:   - Product will be created/synchronized from vidal data.   - More fields can be added to override data (after sync) If vidalPackageId is not set:   - Given product is created/updated without vidal sync Restrictions :   - You should be from role \'ADMINISTRATOR\' to update it. 
+     * Set vidal package id of product.
+     * If vidalPackageId is set:
+     *   - Product will be created/synchronized from vidal data.
+     *   - More fields can be added to override data (after sync)
+     * If vidalPackageId is not set:
+     *   - Given product is created/updated without vidal sync
+     * Restrictions :
+     *   - You should be from role 'ADMINISTRATOR' to update it.
+     * 
      * @type {number}
      * @memberof ProductCreationOrUpdateParameters
      */
     vidalPackageId?: number | null;
     /**
-     * Set automatic synchronization to vidal enabled or not. Automatic does not mean periodic here. It means sync can be done without it\'s clearly asked (Ex: When product is selected in the front end, or when product details export is requested). Triggers (single) synchronization to vidal if set to true. Restrictions :   - You should be from role \'ADMINISTRATOR\' to change its value. Otherwise,     you can just set it from true to true to trigger a (single) vidal synchronization. 
+     * Set automatic synchronization to vidal enabled or not.
+     * Automatic does not mean periodic here. It means sync can be
+     * done without it's clearly asked (Ex: When product is selected
+     * in the front end, or when product details export is requested).
+     * Triggers (single) synchronization to vidal if set to true.
+     * Restrictions :
+     *   - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,
+     *     you can just set it from true to true to trigger a (single) vidal synchronization.
+     * 
      * @type {boolean}
      * @memberof ProductCreationOrUpdateParameters
      */
@@ -174,71 +188,76 @@ export interface ProductCreationOrUpdateParameters {
     isDrugInSport?: boolean | null;
 }
 
+
+
+/**
+ * Check if a given object implements the ProductCreationOrUpdateParameters interface.
+ */
+export function instanceOfProductCreationOrUpdateParameters(value: object): value is ProductCreationOrUpdateParameters {
+    return true;
+}
+
 export function ProductCreationOrUpdateParametersFromJSON(json: any): ProductCreationOrUpdateParameters {
     return ProductCreationOrUpdateParametersFromJSONTyped(json, false);
 }
 
 export function ProductCreationOrUpdateParametersFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProductCreationOrUpdateParameters {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'vidalPackageId': !exists(json, 'vidalPackageId') ? json['vidalPackageId'] : json['vidalPackageId'],
-        'isAutomaticVidalSyncEnabled': !exists(json, 'isAutomaticVidalSyncEnabled') ? undefined : json['isAutomaticVidalSyncEnabled'],
-        'barcodes': !exists(json, 'barcodes') ? undefined : BarcodesFromJSON(json['barcodes']),
-        'name': !exists(json, 'name') ? undefined : json['name'],
-        'shortName': !exists(json, 'shortName') ? json['shortName'] : json['shortName'],
-        'dci': !exists(json, 'dci') ? json['dci'] : json['dci'],
-        'unitWeight': !exists(json, 'unitWeight') ? json['unitWeight'] : json['unitWeight'],
-        'unitPrice': !exists(json, 'unitPrice') ? json['unitPrice'] : json['unitPrice'],
-        'manufacturerPrice': !exists(json, 'manufacturerPrice') ? json['manufacturerPrice'] : json['manufacturerPrice'],
-        'typeId': !exists(json, 'typeId') ? json['typeId'] : json['typeId'],
-        'secondaryTypeId': !exists(json, 'secondaryTypeId') ? json['secondaryTypeId'] : json['secondaryTypeId'],
-        'refundRate': !exists(json, 'refundRate') ? json['refundRate'] : json['refundRate'],
-        'laboratoryId': !exists(json, 'laboratoryId') ? json['laboratoryId'] : json['laboratoryId'],
-        'vatId': !exists(json, 'vatId') ? json['vatId'] : json['vatId'],
-        'narcoticPrescription': !exists(json, 'narcoticPrescription') ? json['narcoticPrescription'] : json['narcoticPrescription'],
-        'storageType': !exists(json, 'storageType') ? json['storageType'] : json['storageType'],
-        'marketStatus': !exists(json, 'marketStatus') ? json['marketStatus'] : ProductMarketStatusFromJSON(json['marketStatus']),
-        'status': !exists(json, 'status') ? undefined : ProductStatusFromJSON(json['status']),
-        'dispensationPlace': !exists(json, 'dispensationPlace') ? json['dispensationPlace'] : ProductDispensationPlaceFromJSON(json['dispensationPlace']),
-        'isOtc': !exists(json, 'isOtc') ? undefined : json['isOtc'],
-        'isDrugInSport': !exists(json, 'isDrugInSport') ? json['isDrugInSport'] : json['isDrugInSport'],
+        'vidalPackageId': json['vidalPackageId'] == null ? undefined : json['vidalPackageId'],
+        'isAutomaticVidalSyncEnabled': json['isAutomaticVidalSyncEnabled'] == null ? undefined : json['isAutomaticVidalSyncEnabled'],
+        'barcodes': json['barcodes'] == null ? undefined : BarcodesFromJSON(json['barcodes']),
+        'name': json['name'] == null ? undefined : json['name'],
+        'shortName': json['shortName'] == null ? undefined : json['shortName'],
+        'dci': json['dci'] == null ? undefined : json['dci'],
+        'unitWeight': json['unitWeight'] == null ? undefined : json['unitWeight'],
+        'unitPrice': json['unitPrice'] == null ? undefined : json['unitPrice'],
+        'manufacturerPrice': json['manufacturerPrice'] == null ? undefined : json['manufacturerPrice'],
+        'typeId': json['typeId'] == null ? undefined : json['typeId'],
+        'secondaryTypeId': json['secondaryTypeId'] == null ? undefined : json['secondaryTypeId'],
+        'refundRate': json['refundRate'] == null ? undefined : json['refundRate'],
+        'laboratoryId': json['laboratoryId'] == null ? undefined : json['laboratoryId'],
+        'vatId': json['vatId'] == null ? undefined : json['vatId'],
+        'narcoticPrescription': json['narcoticPrescription'] == null ? undefined : json['narcoticPrescription'],
+        'storageType': json['storageType'] == null ? undefined : json['storageType'],
+        'marketStatus': json['marketStatus'] == null ? undefined : ProductMarketStatusFromJSON(json['marketStatus']),
+        'status': json['status'] == null ? undefined : ProductStatusFromJSON(json['status']),
+        'dispensationPlace': json['dispensationPlace'] == null ? undefined : ProductDispensationPlaceFromJSON(json['dispensationPlace']),
+        'isOtc': json['isOtc'] == null ? undefined : json['isOtc'],
+        'isDrugInSport': json['isDrugInSport'] == null ? undefined : json['isDrugInSport'],
     };
 }
 
 export function ProductCreationOrUpdateParametersToJSON(value?: ProductCreationOrUpdateParameters | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'vidalPackageId': value.vidalPackageId,
-        'isAutomaticVidalSyncEnabled': value.isAutomaticVidalSyncEnabled,
-        'barcodes': BarcodesToJSON(value.barcodes),
-        'name': value.name,
-        'shortName': value.shortName,
-        'dci': value.dci,
-        'unitWeight': value.unitWeight,
-        'unitPrice': value.unitPrice,
-        'manufacturerPrice': value.manufacturerPrice,
-        'typeId': value.typeId,
-        'secondaryTypeId': value.secondaryTypeId,
-        'refundRate': value.refundRate,
-        'laboratoryId': value.laboratoryId,
-        'vatId': value.vatId,
-        'narcoticPrescription': value.narcoticPrescription,
-        'storageType': value.storageType,
-        'marketStatus': ProductMarketStatusToJSON(value.marketStatus),
-        'status': ProductStatusToJSON(value.status),
-        'dispensationPlace': ProductDispensationPlaceToJSON(value.dispensationPlace),
-        'isOtc': value.isOtc,
-        'isDrugInSport': value.isDrugInSport,
+        'vidalPackageId': value['vidalPackageId'],
+        'isAutomaticVidalSyncEnabled': value['isAutomaticVidalSyncEnabled'],
+        'barcodes': BarcodesToJSON(value['barcodes']),
+        'name': value['name'],
+        'shortName': value['shortName'],
+        'dci': value['dci'],
+        'unitWeight': value['unitWeight'],
+        'unitPrice': value['unitPrice'],
+        'manufacturerPrice': value['manufacturerPrice'],
+        'typeId': value['typeId'],
+        'secondaryTypeId': value['secondaryTypeId'],
+        'refundRate': value['refundRate'],
+        'laboratoryId': value['laboratoryId'],
+        'vatId': value['vatId'],
+        'narcoticPrescription': value['narcoticPrescription'],
+        'storageType': value['storageType'],
+        'marketStatus': ProductMarketStatusToJSON(value['marketStatus']),
+        'status': ProductStatusToJSON(value['status']),
+        'dispensationPlace': ProductDispensationPlaceToJSON(value['dispensationPlace']),
+        'isOtc': value['isOtc'],
+        'isDrugInSport': value['isDrugInSport'],
     };
 }
-
 

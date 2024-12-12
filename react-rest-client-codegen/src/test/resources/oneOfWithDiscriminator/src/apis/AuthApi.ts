@@ -13,65 +13,59 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  AnyAuthenticationCredential,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    AnyAuthenticationCredential,
     AnyAuthenticationCredentialFromJSON,
     AnyAuthenticationCredentialToJSON,
-} from '../models';
+} from '../models/index';
 
 export interface LoginRequest {
     anyAuthenticationCredential: AnyAuthenticationCredential;
 }
 
 /**
- * no description
+ * 
  */
-export class AuthApi extends BaseAPI {
+export class AuthApi extends runtime.BaseAPI {
 
     /**
+     * 
      * Create a new session
      */
-    async loginRaw(requestParameters: LoginRequest): Promise<ApiResponse<void>> {
-        if (requestParameters.anyAuthenticationCredential === null || requestParameters.anyAuthenticationCredential === undefined) {
-            throw new RequiredError('anyAuthenticationCredential','Required parameter requestParameters.anyAuthenticationCredential was null or undefined when calling login.');
+    async loginRaw(requestParameters: LoginRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters['anyAuthenticationCredential'] == null) {
+            throw new runtime.RequiredError(
+                'anyAuthenticationCredential',
+                'Required parameter "anyAuthenticationCredential" was null or undefined when calling login().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
 
-        try {
-            const response = await this.request({
-                path: `/token`,
-                method: 'POST',
-                headers: headerParameters,
-                query: queryParameters,
-                body: AnyAuthenticationCredentialToJSON(requestParameters.anyAuthenticationCredential),
-            });
+        const response = await this.request({
+            path: `/token`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: AnyAuthenticationCredentialToJSON(requestParameters['anyAuthenticationCredential']),
+        }, initOverrides);
 
-            return new VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
+     * 
      * Create a new session
      */
-    async login(requestParameters: LoginRequest): Promise<void> {
-        await this.loginRaw(requestParameters);
+    async login(requestParameters: LoginRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.loginRaw(requestParameters, initOverrides);
     }
 
 }

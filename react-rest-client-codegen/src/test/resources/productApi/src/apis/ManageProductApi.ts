@@ -13,29 +13,23 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  Product,
+  ProductCreationOrUpdateParameters,
+  RestError,
+  UpdateVidalPackageParameters,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    Product,
     ProductFromJSON,
     ProductToJSON,
-    ProductCreationOrUpdateParameters,
     ProductCreationOrUpdateParametersFromJSON,
     ProductCreationOrUpdateParametersToJSON,
-    RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-    UpdateVidalPackageParameters,
     UpdateVidalPackageParametersFromJSON,
     UpdateVidalPackageParametersToJSON,
-} from '../models';
+} from '../models/index';
 
 export interface CreateProductRequest {
     productCreationOrUpdateParameters: ProductCreationOrUpdateParameters;
@@ -52,168 +46,149 @@ export interface UpdateProductRequest {
 }
 
 /**
- * no description
+ * 
  */
-export class ManageProductApi extends BaseAPI {
+export class ManageProductApi extends runtime.BaseAPI {
 
     /**
      * Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId 
      * Create product from product form
      */
-    async createProductRaw(requestParameters: CreateProductRequest): Promise<ApiResponse<Product | BlobWithMeta>> {
-        if (requestParameters.productCreationOrUpdateParameters === null || requestParameters.productCreationOrUpdateParameters === undefined) {
-            throw new RequiredError('productCreationOrUpdateParameters','Required parameter requestParameters.productCreationOrUpdateParameters was null or undefined when calling createProduct.');
+    async createProductRaw(requestParameters: CreateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Product>> {
+        if (requestParameters['productCreationOrUpdateParameters'] == null) {
+            throw new runtime.RequiredError(
+                'productCreationOrUpdateParameters',
+                'Required parameter "productCreationOrUpdateParameters" was null or undefined when calling createProduct().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/products`,
-                method: 'POST',
-                headers: headerParameters,
-                query: queryParameters,
-                body: ProductCreationOrUpdateParametersToJSON(requestParameters.productCreationOrUpdateParameters),
-            });
+        const response = await this.request({
+            path: `/products`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ProductCreationOrUpdateParametersToJSON(requestParameters['productCreationOrUpdateParameters']),
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
     }
 
     /**
      * Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId 
      * Create product from product form
      */
-    async createProduct(requestParameters: CreateProductRequest): Promise<Product | BlobWithMeta> {
-        const response = await this.createProductRaw(requestParameters);
+    async createProduct(requestParameters: CreateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Product> {
+        const response = await this.createProductRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
      * Synchronize product against vidal id
      */
-    async setProductVidalPackageRaw(requestParameters: SetProductVidalPackageRequest): Promise<ApiResponse<void>> {
-        if (requestParameters.productId === null || requestParameters.productId === undefined) {
-            throw new RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling setProductVidalPackage.');
+    async setProductVidalPackageRaw(requestParameters: SetProductVidalPackageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters['productId'] == null) {
+            throw new runtime.RequiredError(
+                'productId',
+                'Required parameter "productId" was null or undefined when calling setProductVidalPackage().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/products/{productId}/vidal-package`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters.productId))),
-                method: 'PUT',
-                headers: headerParameters,
-                query: queryParameters,
-                body: UpdateVidalPackageParametersToJSON(requestParameters.updateVidalPackageParameters),
-            });
+        const response = await this.request({
+            path: `/products/{productId}/vidal-package`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateVidalPackageParametersToJSON(requestParameters['updateVidalPackageParameters']),
+        }, initOverrides);
 
-            return new VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
      * Synchronize product against vidal id
      */
-    async setProductVidalPackage(requestParameters: SetProductVidalPackageRequest): Promise<void> {
-        await this.setProductVidalPackageRaw(requestParameters);
+    async setProductVidalPackage(requestParameters: SetProductVidalPackageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.setProductVidalPackageRaw(requestParameters, initOverrides);
     }
 
     /**
      * Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type 
      * Update product from product form
      */
-    async updateProductRaw(requestParameters: UpdateProductRequest): Promise<ApiResponse<Product | BlobWithMeta>> {
-        if (requestParameters.productId === null || requestParameters.productId === undefined) {
-            throw new RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling updateProduct.');
+    async updateProductRaw(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Product>> {
+        if (requestParameters['productId'] == null) {
+            throw new runtime.RequiredError(
+                'productId',
+                'Required parameter "productId" was null or undefined when calling updateProduct().'
+            );
         }
 
-        if (requestParameters.productCreationOrUpdateParameters === null || requestParameters.productCreationOrUpdateParameters === undefined) {
-            throw new RequiredError('productCreationOrUpdateParameters','Required parameter requestParameters.productCreationOrUpdateParameters was null or undefined when calling updateProduct.');
+        if (requestParameters['productCreationOrUpdateParameters'] == null) {
+            throw new runtime.RequiredError(
+                'productCreationOrUpdateParameters',
+                'Required parameter "productCreationOrUpdateParameters" was null or undefined when calling updateProduct().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/merge-patch+json';
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/products/{productId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters.productId))),
-                method: 'PATCH',
-                headers: headerParameters,
-                query: queryParameters,
-                body: ProductCreationOrUpdateParametersToJSON(requestParameters.productCreationOrUpdateParameters),
-            });
+        const response = await this.request({
+            path: `/products/{productId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ProductCreationOrUpdateParametersToJSON(requestParameters['productCreationOrUpdateParameters']),
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
     }
 
     /**
      * Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type 
      * Update product from product form
      */
-    async updateProduct(requestParameters: UpdateProductRequest): Promise<Product | BlobWithMeta> {
-        const response = await this.updateProductRaw(requestParameters);
+    async updateProduct(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Product> {
+        const response = await this.updateProductRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

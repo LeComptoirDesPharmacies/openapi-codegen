@@ -13,62 +13,54 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  SaleOfferStatus,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    SaleOfferStatus,
     SaleOfferStatusFromJSON,
     SaleOfferStatusToJSON,
-} from '../models';
+} from '../models/index';
 
 export interface GetSaleOffersByStatusRequest {
     saleOfferStatus: SaleOfferStatus;
 }
 
 /**
- * no description
+ * 
  */
-export class SearchSaleOfferApi extends BaseAPI {
+export class SearchSaleOfferApi extends runtime.BaseAPI {
 
     /**
      * Search sale offers by status
      */
-    async getSaleOffersByStatusRaw(requestParameters: GetSaleOffersByStatusRequest): Promise<ApiResponse<void>> {
-        if (requestParameters.saleOfferStatus === null || requestParameters.saleOfferStatus === undefined) {
-            throw new RequiredError('saleOfferStatus','Required parameter requestParameters.saleOfferStatus was null or undefined when calling getSaleOffersByStatus.');
+    async getSaleOffersByStatusRaw(requestParameters: GetSaleOffersByStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters['saleOfferStatus'] == null) {
+            throw new runtime.RequiredError(
+                'saleOfferStatus',
+                'Required parameter "saleOfferStatus" was null or undefined when calling getSaleOffersByStatus().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
-        try {
-            const response = await this.request({
-                path: `/sale-offers/{saleOfferStatus}`.replace(`{${"saleOfferStatus"}}`, encodeURIComponent(String(requestParameters.saleOfferStatus))),
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/sale-offers/{saleOfferStatus}`.replace(`{${"saleOfferStatus"}}`, encodeURIComponent(String(requestParameters['saleOfferStatus']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            return new VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
      * Search sale offers by status
      */
-    async getSaleOffersByStatus(requestParameters: GetSaleOffersByStatusRequest): Promise<void> {
-        await this.getSaleOffersByStatusRaw(requestParameters);
+    async getSaleOffersByStatus(requestParameters: GetSaleOffersByStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.getSaleOffersByStatusRaw(requestParameters, initOverrides);
     }
 
 }

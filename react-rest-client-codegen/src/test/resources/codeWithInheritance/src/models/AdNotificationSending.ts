@@ -12,40 +12,32 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues } from '../runtime';
+import type { Ad } from './Ad';
 import {
-    Ad,
     AdFromJSON,
     AdFromJSONTyped,
     AdToJSON,
 } from './Ad';
+import type { Notification } from './Notification';
 import {
-    AdNotificationSendingAllOf,
-    AdNotificationSendingAllOfFromJSON,
-    AdNotificationSendingAllOfFromJSONTyped,
-    AdNotificationSendingAllOfToJSON,
-} from './AdNotificationSendingAllOf';
-import {
-    Notification,
     NotificationFromJSON,
     NotificationFromJSONTyped,
     NotificationToJSON,
 } from './Notification';
-import {
-    NotificationSending,
-    NotificationSendingFromJSON,
-    NotificationSendingFromJSONTyped,
-    NotificationSendingToJSON,
-} from './NotificationSending';
 
 /**
  * 
  * @export
  * @interface AdNotificationSending
  */
-export interface AdNotificationSending extends NotificationSending {
+export interface AdNotificationSending {
+    /**
+     * 
+     * @type {Notification}
+     * @memberof AdNotificationSending
+     */
+    notification?: Notification;
     /**
      * 
      * @type {Ad}
@@ -54,31 +46,36 @@ export interface AdNotificationSending extends NotificationSending {
     ad?: Ad;
 }
 
+/**
+ * Check if a given object implements the AdNotificationSending interface.
+ */
+export function instanceOfAdNotificationSending(value: object): value is AdNotificationSending {
+    return true;
+}
+
 export function AdNotificationSendingFromJSON(json: any): AdNotificationSending {
     return AdNotificationSendingFromJSONTyped(json, false);
 }
 
 export function AdNotificationSendingFromJSONTyped(json: any, ignoreDiscriminator: boolean): AdNotificationSending {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
-        ...NotificationSendingFromJSONTyped(json, ignoreDiscriminator),
-        'ad': !exists(json, 'ad') ? undefined : AdFromJSON(json['ad']),
+        
+        'notification': json['notification'] == null ? undefined : NotificationFromJSON(json['notification']),
+        'ad': json['ad'] == null ? undefined : AdFromJSON(json['ad']),
     };
 }
 
 export function AdNotificationSendingToJSON(value?: AdNotificationSending | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
-        ...NotificationSendingToJSON(value),
-        'ad': AdToJSON(value.ad),
+        
+        'notification': NotificationToJSON(value['notification']),
+        'ad': AdToJSON(value['ad']),
     };
 }
-
 

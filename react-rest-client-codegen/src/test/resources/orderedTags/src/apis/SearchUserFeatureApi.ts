@@ -13,49 +13,36 @@
  */
 
 
-import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
+import * as runtime from '../runtime';
 
 /**
- * no description
+ * 
  */
-export class SearchUserFeatureApi extends BaseAPI {
+export class SearchUserFeatureApi extends runtime.BaseAPI {
 
     /**
      * Get features relatives to an user
      */
-    async getUserFeaturesRaw(): Promise<ApiResponse<void>> {
-        const queryParameters: HTTPQuery = {};
+    async getUserFeaturesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
-        try {
-            const response = await this.request({
-                path: `/users/features`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/users/features`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            return new VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
      * Get features relatives to an user
      */
-    async getUserFeatures(): Promise<void> {
-        await this.getUserFeaturesRaw();
+    async getUserFeatures(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.getUserFeaturesRaw(initOverrides);
     }
 
 }

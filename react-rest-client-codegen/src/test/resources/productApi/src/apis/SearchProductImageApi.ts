@@ -13,23 +13,17 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  Image,
+  RestError,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    Image,
     ImageFromJSON,
     ImageToJSON,
-    RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models';
+} from '../models/index';
 
 export interface GetProductImageRequest {
     productId: number;
@@ -41,113 +35,96 @@ export interface GetProductImagesRequest {
 }
 
 /**
- * no description
+ * 
  */
-export class SearchProductImageApi extends BaseAPI {
+export class SearchProductImageApi extends runtime.BaseAPI {
 
     /**
      * Return product\'s images
      */
-    async getProductImageRaw(requestParameters: GetProductImageRequest): Promise<ApiResponse<Image | BlobWithMeta>> {
-        if (requestParameters.productId === null || requestParameters.productId === undefined) {
-            throw new RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling getProductImage.');
+    async getProductImageRaw(requestParameters: GetProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Image>> {
+        if (requestParameters['productId'] == null) {
+            throw new runtime.RequiredError(
+                'productId',
+                'Required parameter "productId" was null or undefined when calling getProductImage().'
+            );
         }
 
-        if (requestParameters.imageId === null || requestParameters.imageId === undefined) {
-            throw new RequiredError('imageId','Required parameter requestParameters.imageId was null or undefined when calling getProductImage.');
+        if (requestParameters['imageId'] == null) {
+            throw new runtime.RequiredError(
+                'imageId',
+                'Required parameter "imageId" was null or undefined when calling getProductImage().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/products/{productId}/images/{imageId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters.productId))).replace(`{${"imageId"}}`, encodeURIComponent(String(requestParameters.imageId))),
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/products/{productId}/images/{imageId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"imageId"}}`, encodeURIComponent(String(requestParameters['imageId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => ImageFromJSON(jsonValue));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => ImageFromJSON(jsonValue));
     }
 
     /**
      * Return product\'s images
      */
-    async getProductImage(requestParameters: GetProductImageRequest): Promise<Image | BlobWithMeta> {
-        const response = await this.getProductImageRaw(requestParameters);
+    async getProductImage(requestParameters: GetProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Image> {
+        const response = await this.getProductImageRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
      * Return product\'s images
      */
-    async getProductImagesRaw(requestParameters: GetProductImagesRequest): Promise<ApiResponse<Array<Image> | BlobWithMeta>> {
-        if (requestParameters.productId === null || requestParameters.productId === undefined) {
-            throw new RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling getProductImages.');
+    async getProductImagesRaw(requestParameters: GetProductImagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Image>>> {
+        if (requestParameters['productId'] == null) {
+            throw new runtime.RequiredError(
+                'productId',
+                'Required parameter "productId" was null or undefined when calling getProductImages().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/products/{productId}/images`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters.productId))),
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/products/{productId}/images`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => jsonValue.map(ImageFromJSON));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ImageFromJSON));
     }
 
     /**
      * Return product\'s images
      */
-    async getProductImages(requestParameters: GetProductImagesRequest): Promise<Array<Image> | BlobWithMeta> {
-        const response = await this.getProductImagesRaw(requestParameters);
+    async getProductImages(requestParameters: GetProductImagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Image>> {
+        const response = await this.getProductImagesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

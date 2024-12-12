@@ -12,28 +12,19 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-import {
-    AuthenticationCredential,
-    AuthenticationCredentialFromJSON,
-    AuthenticationCredentialFromJSONTyped,
-    AuthenticationCredentialToJSON,
-} from './AuthenticationCredential';
-import {
-    RefreshSessionCredentialAllOf,
-    RefreshSessionCredentialAllOfFromJSON,
-    RefreshSessionCredentialAllOfFromJSONTyped,
-    RefreshSessionCredentialAllOfToJSON,
-} from './RefreshSessionCredentialAllOf';
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
  * @interface RefreshSessionCredential
  */
-export interface RefreshSessionCredential extends AuthenticationCredential {
+export interface RefreshSessionCredential {
+    /**
+     * Action allowed by the request
+     * @type {string}
+     * @memberof RefreshSessionCredential
+     */
+    grantType: string;
     /**
      * 
      * @type {string}
@@ -42,31 +33,38 @@ export interface RefreshSessionCredential extends AuthenticationCredential {
     refreshToken: string;
 }
 
+/**
+ * Check if a given object implements the RefreshSessionCredential interface.
+ */
+export function instanceOfRefreshSessionCredential(value: object): value is RefreshSessionCredential {
+    if (!('grantType' in value) || value['grantType'] === undefined) return false;
+    if (!('refreshToken' in value) || value['refreshToken'] === undefined) return false;
+    return true;
+}
+
 export function RefreshSessionCredentialFromJSON(json: any): RefreshSessionCredential {
     return RefreshSessionCredentialFromJSONTyped(json, false);
 }
 
 export function RefreshSessionCredentialFromJSONTyped(json: any, ignoreDiscriminator: boolean): RefreshSessionCredential {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
-        ...AuthenticationCredentialFromJSONTyped(json, ignoreDiscriminator),
+        
+        'grantType': json['grantType'],
         'refreshToken': json['refreshToken'],
     };
 }
 
 export function RefreshSessionCredentialToJSON(value?: RefreshSessionCredential | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
-        ...AuthenticationCredentialToJSON(value),
-        'refreshToken': value.refreshToken,
+        
+        'grantType': value['grantType'],
+        'refreshToken': value['refreshToken'],
     };
 }
-
 

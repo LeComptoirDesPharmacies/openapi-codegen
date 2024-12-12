@@ -12,28 +12,19 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-import {
-    Mode,
-    ModeFromJSON,
-    ModeFromJSONTyped,
-    ModeToJSON,
-} from './Mode';
-import {
-    ModeCAllOf,
-    ModeCAllOfFromJSON,
-    ModeCAllOfFromJSONTyped,
-    ModeCAllOfToJSON,
-} from './ModeCAllOf';
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
  * @interface ModeC
  */
-export interface ModeC extends Mode {
+export interface ModeC {
+    /**
+     * Type of distribution
+     * @type {string}
+     * @memberof ModeC
+     */
+    distributionType: string;
     /**
      * 
      * @type {string}
@@ -42,31 +33,38 @@ export interface ModeC extends Mode {
     anyPropB: string;
 }
 
+/**
+ * Check if a given object implements the ModeC interface.
+ */
+export function instanceOfModeC(value: object): value is ModeC {
+    if (!('distributionType' in value) || value['distributionType'] === undefined) return false;
+    if (!('anyPropB' in value) || value['anyPropB'] === undefined) return false;
+    return true;
+}
+
 export function ModeCFromJSON(json: any): ModeC {
     return ModeCFromJSONTyped(json, false);
 }
 
 export function ModeCFromJSONTyped(json: any, ignoreDiscriminator: boolean): ModeC {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
-        ...ModeFromJSONTyped(json, ignoreDiscriminator),
+        
+        'distributionType': json['distributionType'],
         'anyPropB': json['anyPropB'],
     };
 }
 
 export function ModeCToJSON(value?: ModeC | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
-        ...ModeToJSON(value),
-        'anyPropB': value.anyPropB,
+        
+        'distributionType': value['distributionType'],
+        'anyPropB': value['anyPropB'],
     };
 }
-
 

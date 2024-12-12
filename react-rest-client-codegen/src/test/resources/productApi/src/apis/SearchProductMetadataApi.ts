@@ -13,123 +13,91 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  ProductSecondaryType,
+  ProductType,
+  RestError,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    ProductSecondaryType,
     ProductSecondaryTypeFromJSON,
     ProductSecondaryTypeToJSON,
-    ProductType,
     ProductTypeFromJSON,
     ProductTypeToJSON,
-    RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models';
+} from '../models/index';
 
 /**
- * no description
+ * 
  */
-export class SearchProductMetadataApi extends BaseAPI {
+export class SearchProductMetadataApi extends runtime.BaseAPI {
 
     /**
      * Get product secondary types
      */
-    async getProductSecondaryTypesRaw(): Promise<ApiResponse<Array<ProductSecondaryType> | BlobWithMeta>> {
-        const queryParameters: HTTPQuery = {};
+    async getProductSecondaryTypesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProductSecondaryType>>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/products/secondary-types`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/products/secondary-types`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => jsonValue.map(ProductSecondaryTypeFromJSON));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ProductSecondaryTypeFromJSON));
     }
 
     /**
      * Get product secondary types
      */
-    async getProductSecondaryTypes(): Promise<Array<ProductSecondaryType> | BlobWithMeta> {
-        const response = await this.getProductSecondaryTypesRaw();
+    async getProductSecondaryTypes(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProductSecondaryType>> {
+        const response = await this.getProductSecondaryTypesRaw(initOverrides);
         return await response.value();
     }
 
     /**
      * Get product types
      */
-    async getProductTypesRaw(): Promise<ApiResponse<Array<ProductType> | BlobWithMeta>> {
-        const queryParameters: HTTPQuery = {};
+    async getProductTypesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProductType>>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/products/types`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/products/types`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => jsonValue.map(ProductTypeFromJSON));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ProductTypeFromJSON));
     }
 
     /**
      * Get product types
      */
-    async getProductTypes(): Promise<Array<ProductType> | BlobWithMeta> {
-        const response = await this.getProductTypesRaw();
+    async getProductTypes(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProductType>> {
+        const response = await this.getProductTypesRaw(initOverrides);
         return await response.value();
     }
 

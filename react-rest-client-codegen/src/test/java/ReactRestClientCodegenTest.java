@@ -3,8 +3,10 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openapitools.codegen.ClientOptInput;
 import org.openapitools.codegen.DefaultGenerator;
+//import org.openapitools.codegen.MockDefaultGenerator;
 import org.junit.Test;
 import org.openapitools.codegen.config.CodegenConfigurator;
+import org.apache.commons.io.DirectoryWalker;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -23,7 +25,18 @@ public class ReactRestClientCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
+                {"test/resources/petStore", "petstore"},
+                {"test/resources/codeWithInheritance", "openapi"},
+                {"test/resources/enumPathParam", "openapi"},
+                {"test/resources/simpleCode", "openapi"},
+                {"test/resources/apiKey", "openapi"},
+                {"test/resources/arrayOfReferencedEnum", "openapi"},
+                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
                 {"test/resources/nullableRef", "openapi"},
+                {"test/resources/oneOfWithDiscriminator", "openapi"},
+                {"test/resources/orderedTags", "openapi"},
+                {"test/resources/xRestrict", "openapi"},
+                {"test/resources/productApi", "product"},
         });
     }
 
@@ -38,6 +51,7 @@ public class ReactRestClientCodegenTest {
     @Test
     public void generateCodegen() throws IOException
     {
+        System.out.println("\n\n");
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
 
@@ -58,6 +72,9 @@ public class ReactRestClientCodegenTest {
                     .getParent()
                     .resolve("src/" + this.filePath);
         }
+
+        System.out.println("Input: " + inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml");
+        System.out.println("Output: " + outputPath.toString().replace("\\", "/"));
 
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("react-rest-client")

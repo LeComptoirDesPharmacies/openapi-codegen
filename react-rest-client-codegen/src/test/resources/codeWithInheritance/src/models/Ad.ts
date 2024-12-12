@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -30,31 +27,34 @@ export interface Ad {
     reference?: string;
 }
 
+/**
+ * Check if a given object implements the Ad interface.
+ */
+export function instanceOfAd(value: object): value is Ad {
+    return true;
+}
+
 export function AdFromJSON(json: any): Ad {
     return AdFromJSONTyped(json, false);
 }
 
 export function AdFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ad {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'reference': !exists(json, 'reference') ? undefined : json['reference'],
+        'reference': json['reference'] == null ? undefined : json['reference'],
     };
 }
 
 export function AdToJSON(value?: Ad | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'reference': value.reference,
+        'reference': value['reference'],
     };
 }
-
 

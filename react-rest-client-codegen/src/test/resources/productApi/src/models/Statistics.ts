@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -30,31 +27,34 @@ export interface Statistics {
     waitingSaleOfferCount?: number;
 }
 
+/**
+ * Check if a given object implements the Statistics interface.
+ */
+export function instanceOfStatistics(value: object): value is Statistics {
+    return true;
+}
+
 export function StatisticsFromJSON(json: any): Statistics {
     return StatisticsFromJSONTyped(json, false);
 }
 
 export function StatisticsFromJSONTyped(json: any, ignoreDiscriminator: boolean): Statistics {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'waitingSaleOfferCount': !exists(json, 'waitingSaleOfferCount') ? undefined : json['waitingSaleOfferCount'],
+        'waitingSaleOfferCount': json['waitingSaleOfferCount'] == null ? undefined : json['waitingSaleOfferCount'],
     };
 }
 
 export function StatisticsToJSON(value?: Statistics | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'waitingSaleOfferCount': value.waitingSaleOfferCount,
+        'waitingSaleOfferCount': value['waitingSaleOfferCount'],
     };
 }
-
 

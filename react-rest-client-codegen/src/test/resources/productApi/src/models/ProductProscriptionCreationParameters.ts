@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -30,31 +27,34 @@ export interface ProductProscriptionCreationParameters {
     batch?: string;
 }
 
+/**
+ * Check if a given object implements the ProductProscriptionCreationParameters interface.
+ */
+export function instanceOfProductProscriptionCreationParameters(value: object): value is ProductProscriptionCreationParameters {
+    return true;
+}
+
 export function ProductProscriptionCreationParametersFromJSON(json: any): ProductProscriptionCreationParameters {
     return ProductProscriptionCreationParametersFromJSONTyped(json, false);
 }
 
 export function ProductProscriptionCreationParametersFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProductProscriptionCreationParameters {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'batch': !exists(json, 'batch') ? undefined : json['batch'],
+        'batch': json['batch'] == null ? undefined : json['batch'],
     };
 }
 
 export function ProductProscriptionCreationParametersToJSON(value?: ProductProscriptionCreationParameters | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'batch': value.batch,
+        'batch': value['batch'],
     };
 }
-
 

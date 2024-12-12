@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -42,35 +39,40 @@ export interface Pet {
     tag?: string;
 }
 
+/**
+ * Check if a given object implements the Pet interface.
+ */
+export function instanceOfPet(value: object): value is Pet {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('name' in value) || value['name'] === undefined) return false;
+    return true;
+}
+
 export function PetFromJSON(json: any): Pet {
     return PetFromJSONTyped(json, false);
 }
 
 export function PetFromJSONTyped(json: any, ignoreDiscriminator: boolean): Pet {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
         'id': json['id'],
         'name': json['name'],
-        'tag': !exists(json, 'tag') ? undefined : json['tag'],
+        'tag': json['tag'] == null ? undefined : json['tag'],
     };
 }
 
 export function PetToJSON(value?: Pet | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'id': value.id,
-        'name': value.name,
-        'tag': value.tag,
+        'id': value['id'],
+        'name': value['name'],
+        'tag': value['tag'],
     };
 }
-
 

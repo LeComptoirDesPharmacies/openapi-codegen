@@ -12,25 +12,24 @@
  * Do not edit the class manually.
  */
 
-
+import type { ModeA } from './ModeA';
 import {
-    ModeA,
-} from './ModeA';
-import {
-    ModeB,
-} from './ModeB';
-
-import {
+    instanceOfModeA,
+    ModeAFromJSON,
     ModeAFromJSONTyped,
     ModeAToJSON,
 } from './ModeA';
+import type { ModeB } from './ModeB';
 import {
+    instanceOfModeB,
+    ModeBFromJSON,
     ModeBFromJSONTyped,
     ModeBToJSON,
 } from './ModeB';
 
 /**
  * @type AnyMode
+ * 
  * @export
  */
 export type AnyMode = { distributionType: 'A' } & ModeA | { distributionType: 'B' } & ModeB;
@@ -40,33 +39,31 @@ export function AnyModeFromJSON(json: any): AnyMode {
 }
 
 export function AnyModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): AnyMode {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     switch (json['distributionType']) {
         case 'A':
-            return {...ModeAFromJSONTyped(json, true), distributionType: 'A'};
+            return Object.assign({}, ModeAFromJSONTyped(json, true), { distributionType: 'A' } as const);
         case 'B':
-            return {...ModeBFromJSONTyped(json, true), distributionType: 'B'};
+            return Object.assign({}, ModeBFromJSONTyped(json, true), { distributionType: 'B' } as const);
         default:
             throw new Error(`No variant of AnyMode exists with 'distributionType=${json['distributionType']}'`);
     }
 }
 
 export function AnyModeToJSON(value?: AnyMode | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     switch (value['distributionType']) {
         case 'A':
-            return ModeAToJSON(<ModeA>value);
+            return ModeAToJSON(value);
         case 'B':
-            return ModeBToJSON(<ModeB>value);
+            return ModeBToJSON(value);
         default:
             throw new Error(`No variant of AnyMode exists with 'distributionType=${value['distributionType']}'`);
     }
+
 }
 

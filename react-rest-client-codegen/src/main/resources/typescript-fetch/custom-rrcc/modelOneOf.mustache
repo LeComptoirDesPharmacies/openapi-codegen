@@ -12,6 +12,13 @@ import {
 {{/hasImports}}
 {{>modelOneOfInterfaces}}
 
+/**
+ * @type {{classname}}{{#description}}
+ * {{{description}}}{{/description}}
+ * @export
+ */
+export type {{classname}} = {{#discriminator}}{{#mappedModels}}{ {{discriminator.propertyName}}: '{{mappingName}}' } & {{modelName}}{{^-last}} | {{/-last}}{{/mappedModels}}{{/discriminator}}{{^discriminator}}{{#oneOf}}{{{.}}}{{^-last}} | {{/-last}}{{/oneOf}}{{/discriminator}};
+
 export function {{classname}}FromJSON(json: any): {{classname}} {
     return {{classname}}FromJSONTyped(json, false);
 }
@@ -21,7 +28,7 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
         return json;
     }
 {{#discriminator}}
-    switch (json['{{discriminator.propertyBaseName}}']) {
+    switch (json['{{discriminator.propertyName}}']) {
 {{#discriminator.mappedModels}}
         case '{{mappingName}}':
             return Object.assign({}, {{modelName}}FromJSONTyped(json, true), { {{discriminator.propertyName}}: '{{mappingName}}' } as const);
@@ -43,18 +50,16 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
 
 export function {{classname}}ToJSON(value?: {{classname}} | null): any {
     if (value === undefined) {
-        return undefined;
+        return value;
     }
-
     if (value === null) {
-        return null;
+        return value;
     }
 {{#discriminator}}
     switch (value['{{discriminator.propertyName}}']) {
 {{#discriminator.mappedModels}}
         case '{{mappingName}}':
-            return {{modelName}}ToJSON(<{{modelName}}>value);
-
+            return {{modelName}}ToJSON(value);
 {{/discriminator.mappedModels}}
         default:
             throw new Error(`No variant of {{classname}} exists with '{{discriminator.propertyName}}=${value['{{discriminator.propertyName}}']}'`);

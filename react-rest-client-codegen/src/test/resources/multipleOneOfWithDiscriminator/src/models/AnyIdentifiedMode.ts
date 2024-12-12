@@ -12,25 +12,24 @@
  * Do not edit the class manually.
  */
 
-
+import type { ModeB } from './ModeB';
 import {
-    ModeB,
-} from './ModeB';
-import {
-    ModeC,
-} from './ModeC';
-
-import {
+    instanceOfModeB,
+    ModeBFromJSON,
     ModeBFromJSONTyped,
     ModeBToJSON,
 } from './ModeB';
+import type { ModeC } from './ModeC';
 import {
+    instanceOfModeC,
+    ModeCFromJSON,
     ModeCFromJSONTyped,
     ModeCToJSON,
 } from './ModeC';
 
 /**
  * @type AnyIdentifiedMode
+ * 
  * @export
  */
 export type AnyIdentifiedMode = { distributionType: 'A' } & ModeC | { distributionType: 'B' } & ModeB;
@@ -40,33 +39,31 @@ export function AnyIdentifiedModeFromJSON(json: any): AnyIdentifiedMode {
 }
 
 export function AnyIdentifiedModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): AnyIdentifiedMode {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     switch (json['distributionType']) {
         case 'A':
-            return {...ModeCFromJSONTyped(json, true), distributionType: 'A'};
+            return Object.assign({}, ModeCFromJSONTyped(json, true), { distributionType: 'A' } as const);
         case 'B':
-            return {...ModeBFromJSONTyped(json, true), distributionType: 'B'};
+            return Object.assign({}, ModeBFromJSONTyped(json, true), { distributionType: 'B' } as const);
         default:
             throw new Error(`No variant of AnyIdentifiedMode exists with 'distributionType=${json['distributionType']}'`);
     }
 }
 
 export function AnyIdentifiedModeToJSON(value?: AnyIdentifiedMode | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     switch (value['distributionType']) {
         case 'A':
-            return ModeCToJSON(<ModeC>value);
+            return ModeCToJSON(value);
         case 'B':
-            return ModeBToJSON(<ModeB>value);
+            return ModeBToJSON(value);
         default:
             throw new Error(`No variant of AnyIdentifiedMode exists with 'distributionType=${value['distributionType']}'`);
     }
+
 }
 

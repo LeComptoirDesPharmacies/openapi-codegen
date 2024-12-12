@@ -12,29 +12,15 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues } from '../runtime';
+import type { PagingMetadata } from './PagingMetadata';
 import {
-    PaginatedObject,
-    PaginatedObjectFromJSON,
-    PaginatedObjectFromJSONTyped,
-    PaginatedObjectToJSON,
-} from './PaginatedObject';
-import {
-    PaginatedProductsAllOf,
-    PaginatedProductsAllOfFromJSON,
-    PaginatedProductsAllOfFromJSONTyped,
-    PaginatedProductsAllOfToJSON,
-} from './PaginatedProductsAllOf';
-import {
-    PagingMetadata,
     PagingMetadataFromJSON,
     PagingMetadataFromJSONTyped,
     PagingMetadataToJSON,
 } from './PagingMetadata';
+import type { Product } from './Product';
 import {
-    Product,
     ProductFromJSON,
     ProductFromJSONTyped,
     ProductToJSON,
@@ -45,7 +31,13 @@ import {
  * @export
  * @interface PaginatedProducts
  */
-export interface PaginatedProducts extends PaginatedObject {
+export interface PaginatedProducts {
+    /**
+     * 
+     * @type {PagingMetadata}
+     * @memberof PaginatedProducts
+     */
+    metadata: PagingMetadata;
     /**
      * 
      * @type {Array<Product>}
@@ -54,31 +46,38 @@ export interface PaginatedProducts extends PaginatedObject {
     records: Array<Product>;
 }
 
+/**
+ * Check if a given object implements the PaginatedProducts interface.
+ */
+export function instanceOfPaginatedProducts(value: object): value is PaginatedProducts {
+    if (!('metadata' in value) || value['metadata'] === undefined) return false;
+    if (!('records' in value) || value['records'] === undefined) return false;
+    return true;
+}
+
 export function PaginatedProductsFromJSON(json: any): PaginatedProducts {
     return PaginatedProductsFromJSONTyped(json, false);
 }
 
 export function PaginatedProductsFromJSONTyped(json: any, ignoreDiscriminator: boolean): PaginatedProducts {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
-        ...PaginatedObjectFromJSONTyped(json, ignoreDiscriminator),
+        
+        'metadata': PagingMetadataFromJSON(json['metadata']),
         'records': ((json['records'] as Array<any>).map(ProductFromJSON)),
     };
 }
 
 export function PaginatedProductsToJSON(value?: PaginatedProducts | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
-        ...PaginatedObjectToJSON(value),
-        'records': ((value.records as Array<any>).map(ProductToJSON)),
+        
+        'metadata': PagingMetadataToJSON(value['metadata']),
+        'records': ((value['records'] as Array<any>).map(ProductToJSON)),
     };
 }
-
 

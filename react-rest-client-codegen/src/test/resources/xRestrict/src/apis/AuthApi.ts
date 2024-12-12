@@ -13,150 +13,125 @@
  */
 
 
-import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
+import * as runtime from '../runtime';
 
 /**
- * no description
+ * 
  */
-export class AuthApi extends BaseAPI {
+export class AuthApi extends runtime.BaseAPI {
 
     /**
+     * 
      * Delete route
      */
-    async deleteRouteRaw(): Promise<ApiResponse<void>> {
-        const queryParameters: HTTPQuery = {};
+    async deleteRouteRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/route`,
-                method: 'DELETE',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/route`,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            return new VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
+     * 
      * Delete route
      */
-    async deleteRoute(): Promise<void> {
-        await this.deleteRouteRaw();
+    async deleteRoute(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteRouteRaw(initOverrides);
     }
 
     /**
+     * 
      * Get route
      */
-    async getRouteRaw(): Promise<ApiResponse<string | BlobWithMeta>> {
-        const queryParameters: HTTPQuery = {};
+    async getRouteRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/route`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/route`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new TextApiResponse(response) as any;
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        if (this.isJsonMime(response.headers.get('content-type'))) {
+            return new runtime.JSONApiResponse<string>(response);
+        } else {
+            return new runtime.TextApiResponse(response) as any;
         }
     }
 
     /**
+     * 
      * Get route
      */
-    async getRoute(): Promise<string | BlobWithMeta> {
-        const response = await this.getRouteRaw();
+    async getRoute(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
+        const response = await this.getRouteRaw(initOverrides);
         return await response.value();
     }
 
     /**
+     * 
      * Create route
      */
-    async postRouteRaw(): Promise<ApiResponse<string | BlobWithMeta>> {
-        const queryParameters: HTTPQuery = {};
+    async postRouteRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/route`,
-                method: 'POST',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/route`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new TextApiResponse(response) as any;
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        if (this.isJsonMime(response.headers.get('content-type'))) {
+            return new runtime.JSONApiResponse<string>(response);
+        } else {
+            return new runtime.TextApiResponse(response) as any;
         }
     }
 
     /**
+     * 
      * Create route
      */
-    async postRoute(): Promise<string | BlobWithMeta> {
-        const response = await this.postRouteRaw();
+    async postRoute(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
+        const response = await this.postRouteRaw(initOverrides);
         return await response.value();
     }
 

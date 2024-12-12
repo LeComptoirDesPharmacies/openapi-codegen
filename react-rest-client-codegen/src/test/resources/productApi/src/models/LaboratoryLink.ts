@@ -12,28 +12,19 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-import {
-    HttpLink,
-    HttpLinkFromJSON,
-    HttpLinkFromJSONTyped,
-    HttpLinkToJSON,
-} from './HttpLink';
-import {
-    LaboratoryLinkAllOf,
-    LaboratoryLinkAllOfFromJSON,
-    LaboratoryLinkAllOfFromJSONTyped,
-    LaboratoryLinkAllOfToJSON,
-} from './LaboratoryLinkAllOf';
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
  * @interface LaboratoryLink
  */
-export interface LaboratoryLink extends HttpLink {
+export interface LaboratoryLink {
+    /**
+     * Any URI that is using http or https protocol
+     * @type {string}
+     * @memberof LaboratoryLink
+     */
+    href: string;
     /**
      * Identifier of the laboratory
      * @type {number}
@@ -48,33 +39,39 @@ export interface LaboratoryLink extends HttpLink {
     name?: string;
 }
 
+/**
+ * Check if a given object implements the LaboratoryLink interface.
+ */
+export function instanceOfLaboratoryLink(value: object): value is LaboratoryLink {
+    if (!('href' in value) || value['href'] === undefined) return false;
+    return true;
+}
+
 export function LaboratoryLinkFromJSON(json: any): LaboratoryLink {
     return LaboratoryLinkFromJSONTyped(json, false);
 }
 
 export function LaboratoryLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): LaboratoryLink {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
-        ...HttpLinkFromJSONTyped(json, ignoreDiscriminator),
-        'id': !exists(json, 'id') ? undefined : json['id'],
-        'name': !exists(json, 'name') ? undefined : json['name'],
+        
+        'href': json['href'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'name': json['name'] == null ? undefined : json['name'],
     };
 }
 
 export function LaboratoryLinkToJSON(value?: LaboratoryLink | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
-        ...HttpLinkToJSON(value),
-        'id': value.id,
-        'name': value.name,
+        
+        'href': value['href'],
+        'id': value['id'],
+        'name': value['name'],
     };
 }
-
 

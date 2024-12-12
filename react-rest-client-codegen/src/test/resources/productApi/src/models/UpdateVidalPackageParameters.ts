@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -30,31 +27,34 @@ export interface UpdateVidalPackageParameters {
     vidalPackageId?: number;
 }
 
+/**
+ * Check if a given object implements the UpdateVidalPackageParameters interface.
+ */
+export function instanceOfUpdateVidalPackageParameters(value: object): value is UpdateVidalPackageParameters {
+    return true;
+}
+
 export function UpdateVidalPackageParametersFromJSON(json: any): UpdateVidalPackageParameters {
     return UpdateVidalPackageParametersFromJSONTyped(json, false);
 }
 
 export function UpdateVidalPackageParametersFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateVidalPackageParameters {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'vidalPackageId': !exists(json, 'vidalPackageId') ? undefined : json['vidalPackageId'],
+        'vidalPackageId': json['vidalPackageId'] == null ? undefined : json['vidalPackageId'],
     };
 }
 
 export function UpdateVidalPackageParametersToJSON(value?: UpdateVidalPackageParameters | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'vidalPackageId': value.vidalPackageId,
+        'vidalPackageId': value['vidalPackageId'],
     };
 }
-
 

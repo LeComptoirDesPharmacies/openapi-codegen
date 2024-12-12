@@ -13,29 +13,23 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  PaginatedProducts,
+  Product,
+  ProductStatus,
+  RestError,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    PaginatedProducts,
     PaginatedProductsFromJSON,
     PaginatedProductsToJSON,
-    Product,
     ProductFromJSON,
     ProductToJSON,
-    ProductStatus,
     ProductStatusFromJSON,
     ProductStatusToJSON,
-    RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models';
+} from '../models/index';
 
 export interface GetProductRequest {
     productId: number;
@@ -55,201 +49,173 @@ export interface GetProductsRequest {
 }
 
 /**
- * no description
+ * 
  */
-export class SearchProductApi extends BaseAPI {
+export class SearchProductApi extends runtime.BaseAPI {
 
     /**
      * Retrieve a product with ID
      */
-    async getProductRaw(requestParameters: GetProductRequest): Promise<ApiResponse<Product | BlobWithMeta>> {
-        if (requestParameters.productId === null || requestParameters.productId === undefined) {
-            throw new RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling getProduct.');
+    async getProductRaw(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Product>> {
+        if (requestParameters['productId'] == null) {
+            throw new runtime.RequiredError(
+                'productId',
+                'Required parameter "productId" was null or undefined when calling getProduct().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/products/{productId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters.productId))),
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/products/{productId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a product with ID
      */
-    async getProduct(requestParameters: GetProductRequest): Promise<Product | BlobWithMeta> {
-        const response = await this.getProductRaw(requestParameters);
+    async getProduct(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Product> {
+        const response = await this.getProductRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
      * Search for products with his name or status
      */
-    async getProductsRaw(requestParameters: GetProductsRequest): Promise<ApiResponse<PaginatedProducts | BlobWithMeta>> {
-        const queryParameters: HTTPQuery = {};
+    async getProductsRaw(requestParameters: GetProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedProducts>> {
+        const queryParameters: any = {};
 
-        if (requestParameters.q !== undefined) {
-            queryParameters['q'] = requestParameters.q;
+        if (requestParameters['q'] != null) {
+            queryParameters['q'] = requestParameters['q'];
         }
 
-        if (requestParameters.vidalPackageEq !== undefined) {
-            queryParameters['vidalPackage[eq]'] = requestParameters.vidalPackageEq;
+        if (requestParameters['vidalPackageEq'] != null) {
+            queryParameters['vidalPackage[eq]'] = requestParameters['vidalPackageEq'];
         }
 
-        if (requestParameters.stEq) {
-            queryParameters['st[eq]'] = requestParameters.stEq;
+        if (requestParameters['stEq'] != null) {
+            queryParameters['st[eq]'] = requestParameters['stEq'];
         }
 
-        if (requestParameters.ptEq !== undefined) {
-            queryParameters['pt[eq]'] = requestParameters.ptEq;
+        if (requestParameters['ptEq'] != null) {
+            queryParameters['pt[eq]'] = requestParameters['ptEq'];
         }
 
-        if (requestParameters.sptEq !== undefined) {
-            queryParameters['spt[eq]'] = requestParameters.sptEq;
+        if (requestParameters['sptEq'] != null) {
+            queryParameters['spt[eq]'] = requestParameters['sptEq'];
         }
 
-        if (requestParameters.labEq) {
-            queryParameters['lab[eq]'] = requestParameters.labEq;
+        if (requestParameters['labEq'] != null) {
+            queryParameters['lab[eq]'] = requestParameters['labEq'];
         }
 
-        if (requestParameters.sWaitingSaleOfferCountGte !== undefined) {
-            queryParameters['sWaitingSaleOfferCount[gte]'] = requestParameters.sWaitingSaleOfferCountGte;
+        if (requestParameters['sWaitingSaleOfferCountGte'] != null) {
+            queryParameters['sWaitingSaleOfferCount[gte]'] = requestParameters['sWaitingSaleOfferCountGte'];
         }
 
-        if (requestParameters.orderBy !== undefined) {
-            queryParameters['orderBy'] = requestParameters.orderBy;
+        if (requestParameters['orderBy'] != null) {
+            queryParameters['orderBy'] = requestParameters['orderBy'];
         }
 
-        if (requestParameters.p !== undefined) {
-            queryParameters['p'] = requestParameters.p;
+        if (requestParameters['p'] != null) {
+            queryParameters['p'] = requestParameters['p'];
         }
 
-        if (requestParameters.pp !== undefined) {
-            queryParameters['pp'] = requestParameters.pp;
+        if (requestParameters['pp'] != null) {
+            queryParameters['pp'] = requestParameters['pp'];
         }
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-            const response = await this.request({
-                path: `/products`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/products`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => PaginatedProductsFromJSON(jsonValue));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedProductsFromJSON(jsonValue));
     }
 
     /**
      * Search for products with his name or status
      */
-    async getProducts(requestParameters: GetProductsRequest): Promise<PaginatedProducts | BlobWithMeta> {
-        const response = await this.getProductsRaw(requestParameters);
+    async getProducts(requestParameters: GetProductsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedProducts> {
+        const response = await this.getProductsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
      * Test generation without bearer
      */
-    async testFreeAccessRaw(): Promise<ApiResponse<void>> {
-        const queryParameters: HTTPQuery = {};
+    async testFreeAccessRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
-        try {
-            const response = await this.request({
-                path: `/products/testFreeAccess`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+        const response = await this.request({
+            path: `/products/testFreeAccess`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-            return new VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
      * Test generation without bearer
      */
-    async testFreeAccess(): Promise<void> {
-        await this.testFreeAccessRaw();
+    async testFreeAccess(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.testFreeAccessRaw(initOverrides);
     }
 
 }
 
 /**
-    * @export
-    * @enum {string}
-    */
-export enum GetProductsOrderByEnum {
-    NAMEasc = 'NAME:asc',
-    NAMEdesc = 'NAME:desc',
-    BARCODESasc = 'BARCODES:asc',
-    BARCODESdesc = 'BARCODES:desc',
-    UNITPRICEasc = 'UNIT_PRICE:asc',
-    UNITPRICEdesc = 'UNIT_PRICE:desc',
-    TYPEasc = 'TYPE:asc',
-    TYPEdesc = 'TYPE:desc',
-    VATVALUEasc = 'VAT_VALUE:asc',
-    VATVALUEdesc = 'VAT_VALUE:desc',
-    LABORATORYNAMEasc = 'LABORATORY_NAME:asc',
-    LABORATORYNAMEdesc = 'LABORATORY_NAME:desc',
-    UNITWEIGHTasc = 'UNIT_WEIGHT:asc',
-    UNITWEIGHTdesc = 'UNIT_WEIGHT:desc',
-    STATUSasc = 'STATUS:asc',
-    STATUSdesc = 'STATUS:desc',
-    CREATEDATdesc = 'CREATED_AT:desc',
-    CREATEDATasc = 'CREATED_AT:asc'
-}
+ * @export
+ */
+export const GetProductsOrderByEnum = {
+    NamEasc: 'NAME:asc',
+    NamEdesc: 'NAME:desc',
+    BarcodeSasc: 'BARCODES:asc',
+    BarcodeSdesc: 'BARCODES:desc',
+    UnitPricEasc: 'UNIT_PRICE:asc',
+    UnitPricEdesc: 'UNIT_PRICE:desc',
+    TypEasc: 'TYPE:asc',
+    TypEdesc: 'TYPE:desc',
+    VatValuEasc: 'VAT_VALUE:asc',
+    VatValuEdesc: 'VAT_VALUE:desc',
+    LaboratoryNamEasc: 'LABORATORY_NAME:asc',
+    LaboratoryNamEdesc: 'LABORATORY_NAME:desc',
+    UnitWeighTasc: 'UNIT_WEIGHT:asc',
+    UnitWeighTdesc: 'UNIT_WEIGHT:desc',
+    StatuSasc: 'STATUS:asc',
+    StatuSdesc: 'STATUS:desc',
+    CreatedATdesc: 'CREATED_AT:desc',
+    CreatedATasc: 'CREATED_AT:asc'
+} as const;
+export type GetProductsOrderByEnum = typeof GetProductsOrderByEnum[keyof typeof GetProductsOrderByEnum];

@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "OpenAPI client for openApiClient",
   "author": "OpenAPI-Generator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GIT_USER_ID/GIT_REPO_ID.git"
+  },
   "main": "./dist/index.js",
   "typings": "./dist/index.d.ts",
   "scripts": {
@@ -10,6 +14,6 @@
     "prepare": "npm run build"
   },
   "devDependencies": {
-    "typescript": "^2.4"
+    "typescript": "^4.0 || ^5.0"
   }
 }

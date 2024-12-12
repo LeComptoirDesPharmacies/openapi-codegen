@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -42,35 +39,38 @@ export interface Barcodes {
     ean?: string | null;
 }
 
+/**
+ * Check if a given object implements the Barcodes interface.
+ */
+export function instanceOfBarcodes(value: object): value is Barcodes {
+    return true;
+}
+
 export function BarcodesFromJSON(json: any): Barcodes {
     return BarcodesFromJSONTyped(json, false);
 }
 
 export function BarcodesFromJSONTyped(json: any, ignoreDiscriminator: boolean): Barcodes {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'cip': !exists(json, 'cip') ? json['cip'] : json['cip'],
-        'cip13': !exists(json, 'cip13') ? json['cip13'] : json['cip13'],
-        'ean': !exists(json, 'ean') ? json['ean'] : json['ean'],
+        'cip': json['cip'] == null ? undefined : json['cip'],
+        'cip13': json['cip13'] == null ? undefined : json['cip13'],
+        'ean': json['ean'] == null ? undefined : json['ean'],
     };
 }
 
 export function BarcodesToJSON(value?: Barcodes | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'cip': value.cip,
-        'cip13': value.cip13,
-        'ean': value.ean,
+        'cip': value['cip'],
+        'cip13': value['cip13'],
+        'ean': value['ean'],
     };
 }
-
 

@@ -1,3 +1,5 @@
+/* tslint:disable */
+/* eslint-disable */
 export * from './ManageProductApi';
 export * from './ManageProductImageApi';
 export * from './ManageProductProscriptionApi';

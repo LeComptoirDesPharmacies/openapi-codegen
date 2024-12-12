@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -60,41 +57,44 @@ export interface ImageVersions {
     original?: string;
 }
 
+/**
+ * Check if a given object implements the ImageVersions interface.
+ */
+export function instanceOfImageVersions(value: object): value is ImageVersions {
+    return true;
+}
+
 export function ImageVersionsFromJSON(json: any): ImageVersions {
     return ImageVersionsFromJSONTyped(json, false);
 }
 
 export function ImageVersionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageVersions {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'xsmall': !exists(json, 'xsmall') ? undefined : json['xsmall'],
-        'small': !exists(json, 'small') ? undefined : json['small'],
-        'medium': !exists(json, 'medium') ? undefined : json['medium'],
-        'large': !exists(json, 'large') ? undefined : json['large'],
-        'xlarge': !exists(json, 'xlarge') ? undefined : json['xlarge'],
-        'original': !exists(json, 'original') ? undefined : json['original'],
+        'xsmall': json['xsmall'] == null ? undefined : json['xsmall'],
+        'small': json['small'] == null ? undefined : json['small'],
+        'medium': json['medium'] == null ? undefined : json['medium'],
+        'large': json['large'] == null ? undefined : json['large'],
+        'xlarge': json['xlarge'] == null ? undefined : json['xlarge'],
+        'original': json['original'] == null ? undefined : json['original'],
     };
 }
 
 export function ImageVersionsToJSON(value?: ImageVersions | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'xsmall': value.xsmall,
-        'small': value.small,
-        'medium': value.medium,
-        'large': value.large,
-        'xlarge': value.xlarge,
-        'original': value.original,
+        'xsmall': value['xsmall'],
+        'small': value['small'],
+        'medium': value['medium'],
+        'large': value['large'],
+        'xlarge': value['xlarge'],
+        'original': value['original'],
     };
 }
-
 

@@ -12,28 +12,19 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-import {
-    HttpLink,
-    HttpLinkFromJSON,
-    HttpLinkFromJSONTyped,
-    HttpLinkToJSON,
-} from './HttpLink';
-import {
-    VidalPackageLinkAllOf,
-    VidalPackageLinkAllOfFromJSON,
-    VidalPackageLinkAllOfFromJSONTyped,
-    VidalPackageLinkAllOfToJSON,
-} from './VidalPackageLinkAllOf';
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
  * @interface VidalPackageLink
  */
-export interface VidalPackageLink extends HttpLink {
+export interface VidalPackageLink {
+    /**
+     * Any URI that is using http or https protocol
+     * @type {string}
+     * @memberof VidalPackageLink
+     */
+    href: string;
     /**
      * Identifier of the vidal package
      * @type {number}
@@ -42,31 +33,37 @@ export interface VidalPackageLink extends HttpLink {
     id?: number;
 }
 
+/**
+ * Check if a given object implements the VidalPackageLink interface.
+ */
+export function instanceOfVidalPackageLink(value: object): value is VidalPackageLink {
+    if (!('href' in value) || value['href'] === undefined) return false;
+    return true;
+}
+
 export function VidalPackageLinkFromJSON(json: any): VidalPackageLink {
     return VidalPackageLinkFromJSONTyped(json, false);
 }
 
 export function VidalPackageLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): VidalPackageLink {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
-        ...HttpLinkFromJSONTyped(json, ignoreDiscriminator),
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        
+        'href': json['href'],
+        'id': json['id'] == null ? undefined : json['id'],
     };
 }
 
 export function VidalPackageLinkToJSON(value?: VidalPackageLink | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
-        ...HttpLinkToJSON(value),
-        'id': value.id,
+        
+        'href': value['href'],
+        'id': value['id'],
     };
 }
-
 
