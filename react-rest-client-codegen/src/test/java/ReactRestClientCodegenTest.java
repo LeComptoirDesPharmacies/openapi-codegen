@@ -52,6 +52,7 @@ public class ReactRestClientCodegenTest {
     public void generateCodegen() throws IOException
     {
         System.out.println("\n\n");
+        System.out.println("API " + this.yamlName+".yaml");
         File tempDirectory = Files.createTempDirectory("test").toFile();
         Path outputPath = Files.createDirectory(tempDirectory.toPath().resolve("myModule"));
 
