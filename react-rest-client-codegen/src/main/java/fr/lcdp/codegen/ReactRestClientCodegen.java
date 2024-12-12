@@ -63,23 +63,23 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
     this.supportingFiles.add(new SupportingFile("custom-rrcc/gitignore.mustache", "", ".gitignore"));
   }
 
-  @Override
-  public List<CodegenParameter> fromRequestBodyToFormParameters(RequestBody body, Set<String> imports) {
-    List<CodegenParameter> parameters = super.fromRequestBodyToFormParameters(body, imports);
-    //Voir : https://github.com/OpenAPITools/openapi-generator/blob/master/modules/openapi-generator/src/main/resources/typescript-fetch/apis.mustache#L180
-    if (body != null) {
-      String contentType = this.getContentType(body);
-      boolean isMultipart = contentType.toLowerCase(Locale.ROOT).startsWith("multipart");
-      if (isMultipart) {
-        for (CodegenParameter parameter : parameters) {
-          if (parameter.getIsArray() && parameter.baseType.equals("Blob")) {
-            parameter.isCollectionFormatMulti = true;
-          }
-        }
-      }
-    }
-    return parameters;
-  }
+//  @Override
+//  public List<CodegenParameter> fromRequestBodyToFormParameters(RequestBody body, Set<String> imports) {
+//    List<CodegenParameter> parameters = super.fromRequestBodyToFormParameters(body, imports);
+//    //Voir : https://github.com/OpenAPITools/openapi-generator/blob/master/modules/openapi-generator/src/main/resources/typescript-fetch/apis.mustache#L180
+//    if (body != null) {
+//      String contentType = this.getContentType(body);
+//      boolean isMultipart = contentType.toLowerCase(Locale.ROOT).startsWith("multipart");
+//      if (isMultipart) {
+//        for (CodegenParameter parameter : parameters) {
+//          if (parameter.getIsArray() && parameter.baseType.equals("Blob")) {
+//            parameter.isCollectionFormatMulti = true;
+//          }
+//        }
+//      }
+//    }
+//    return parameters;
+//  }
 
 
 }
