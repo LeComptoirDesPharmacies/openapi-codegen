@@ -13,6 +13,8 @@
  */
 
 
+BUGGGG
+
 export const BASE_PATH = "https://lecomptoirdespharmacies.fr/v1".replace(/\/+$/, "");
 
 export interface ConfigurationParameters {
@@ -315,6 +317,11 @@ export interface RequestOpts {
     headers: HTTPHeaders;
     query?: HTTPQuery;
     body?: HTTPBody;
+}
+
+export function exists(json: any, key: string) {
+    const value = json[key];
+    return value !== null && value !== undefined;
 }
 
 export function querystring(params: HTTPQuery, prefix: string = ''): string {

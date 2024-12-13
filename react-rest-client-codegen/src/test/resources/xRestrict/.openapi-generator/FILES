@@ -3,9 +3,13 @@
 .npmignore
 README.md
 package.json
+src/apis.ts
 src/apis/AuthApi.ts
 src/apis/index.ts
 src/index.ts
+src/modelGeneric.ts
+src/modelOneOf.ts
+src/models.ts
 src/runtime.ts
 src/runtime.ts
 tsconfig.json

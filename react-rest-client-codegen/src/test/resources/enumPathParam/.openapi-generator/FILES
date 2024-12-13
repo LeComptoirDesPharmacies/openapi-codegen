@@ -3,9 +3,13 @@
 .npmignore
 README.md
 package.json
+src/apis.ts
 src/apis/SearchSaleOfferApi.ts
 src/apis/index.ts
 src/index.ts
+src/modelGeneric.ts
+src/modelOneOf.ts
+src/models.ts
 src/models/SaleOfferStatus.ts
 src/models/index.ts
 src/runtime.ts
