@@ -13,6 +13,8 @@
  */
 
 
+BUGGGG
+
 export const BASE_PATH = "https://www.lcdp.ovh/api/v1".replace(/\/+$/, "");
 
 export interface ConfigurationParameters {

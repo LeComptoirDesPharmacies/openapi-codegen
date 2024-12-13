@@ -13,7 +13,6 @@ src/apis/SearchProductMetadataApi.ts
 src/apis/SearchProductProscriptionApi.ts
 src/apis/index.ts
 src/index.ts
-src/modelGeneric.ts
 src/modelOneOf.ts
 src/models.ts
 src/models/Barcodes.ts

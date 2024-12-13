@@ -8,7 +8,6 @@ src/apis/SearchUserApi.ts
 src/apis/SearchUserFeatureApi.ts
 src/apis/index.ts
 src/index.ts
-src/modelGeneric.ts
 src/modelOneOf.ts
 src/models.ts
 src/runtime.ts

@@ -56,9 +56,9 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
 //    });
     this.supportingFiles.add(new SupportingFile("custom-rrcc/runtime.mustache", "src", "runtime.ts"));
     this.supportingFiles.add(new SupportingFile("custom-rrcc/apis.mustache", "src", "apis.ts"));
-    this.supportingFiles.add(new SupportingFile("custom-rrcc/modelGeneric.mustache", "src", "modelGeneric.ts"));
-    this.supportingFiles.add(new SupportingFile("custom-rrcc/models.mustache", "src", "models.ts"));
-    this.supportingFiles.add(new SupportingFile("custom-rrcc/modelOneOf.mustache", "src", "modelOneOf.ts"));
+//    this.supportingFiles.add(new SupportingFile("custom-rrcc/modelGeneric.mustache", "src", "modelGeneric.ts"));
+//    this.supportingFiles.add(new SupportingFile("custom-rrcc/models.mustache", "src", "models.ts"));
+//    this.supportingFiles.add(new SupportingFile("custom-rrcc/modelOneOf.mustache", "src", "modelOneOf.ts"));
 
     // Fix : gitignore will contain "INPUT STREAM CONTENT: from template 'typescript-fetch\gitignore'" without this fix
 //    supportingFiles.removeIf(supportingFile -> {
