@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * title
  * This is the REST API
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 /**
  * 
  * @export
@@ -47,7 +52,7 @@ export function ModeCFromJSON(json: any): ModeC {
 }
 
 export function ModeCFromJSONTyped(json: any, ignoreDiscriminator: boolean): ModeC {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -58,6 +63,9 @@ export function ModeCFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mod
 }
 
 export function ModeCToJSON(value?: ModeC | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -67,4 +75,5 @@ export function ModeCToJSON(value?: ModeC | null): any {
         'anyPropB': value['anyPropB'],
     };
 }
+
 

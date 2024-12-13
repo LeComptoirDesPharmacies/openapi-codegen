@@ -40,12 +40,9 @@ export class AuthApi extends runtime.BaseAPI {
      * 
      * Create a new session
      */
-    async loginRaw(requestParameters: LoginRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
-        if (requestParameters['credential'] == null) {
-            throw new runtime.RequiredError(
-                'credential',
-                'Required parameter "credential" was null or undefined when calling login().'
-            );
+     async loginRaw(requestParameters: LoginRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
+        if (requestParameters.credential === null || requestParameters.credential === undefined) {
+            throw new runtime.RequiredError('credential','Required parameter requestParameters.credential was null or undefined when calling login.');
         }
 
         const queryParameters: any = {};
@@ -54,18 +51,32 @@ export class AuthApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
-        const response = await this.request({
-            path: `/session`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CredentialToJSON(requestParameters['credential']),
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/session`,
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: CredentialToJSON(requestParameters['credential']),
+            }, initOverrides);
 
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse<string>(response);
-        } else {
-            return new runtime.TextApiResponse(response) as any;
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+	        if (this.isJsonMime(response.headers.get('content-type'))) {
+	            return new runtime.JSONApiResponse<string>(response);
+	        } else {
+	            return new runtime.TextApiResponse(response) as any;
+	        }
+
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new runtime.TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new runtime.BlobWithMetaApiResponse(response) as any;
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
         }
     }
 
@@ -82,12 +93,9 @@ export class AuthApi extends runtime.BaseAPI {
      * 
      * Delete an existing session
      */
-    async logoutRaw(requestParameters: LogoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        if (requestParameters['sessionId'] == null) {
-            throw new runtime.RequiredError(
-                'sessionId',
-                'Required parameter "sessionId" was null or undefined when calling logout().'
-            );
+     async logoutRaw(requestParameters: LogoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters.sessionId === null || requestParameters.sessionId === undefined) {
+            throw new runtime.RequiredError('sessionId','Required parameter requestParameters.sessionId was null or undefined when calling logout.');
         }
 
         const queryParameters: any = {};
@@ -98,14 +106,19 @@ export class AuthApi extends runtime.BaseAPI {
             headerParameters['authorization'] = String(requestParameters['authorization']);
         }
 
-        const response = await this.request({
-            path: `/session/{sessionId}`.replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
-            method: 'DELETE',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/session/{sessionId}`.replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
+                method: 'DELETE',
+                headers: headerParameters,
+                query: queryParameters,
+            }, initOverrides);
 
-        return new runtime.VoidApiResponse(response);
+            return new runtime.VoidApiResponse(response);
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

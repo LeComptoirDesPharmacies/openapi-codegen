@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * lcdp-monolith-service
  * This is the REST API of LCDP products
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 /**
  * 
  * @export
@@ -46,7 +51,7 @@ export function VidalPackageLinkFromJSON(json: any): VidalPackageLink {
 }
 
 export function VidalPackageLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): VidalPackageLink {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -57,6 +62,9 @@ export function VidalPackageLinkFromJSONTyped(json: any, ignoreDiscriminator: bo
 }
 
 export function VidalPackageLinkToJSON(value?: VidalPackageLink | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -66,4 +74,5 @@ export function VidalPackageLinkToJSON(value?: VidalPackageLink | null): any {
         'id': value['id'],
     };
 }
+
 

@@ -13,7 +13,6 @@
  */
 
 
-import * as runtime from '../runtime';
 
 export interface CreateProductImageRequest {
     productId: number;
@@ -33,12 +32,9 @@ export class ManageProductImageApi extends runtime.BaseAPI {
     /**
      * Upload one or more images
      */
-    async createProductImageRaw(requestParameters: CreateProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        if (requestParameters['productId'] == null) {
-            throw new runtime.RequiredError(
-                'productId',
-                'Required parameter "productId" was null or undefined when calling createProductImage().'
-            );
+     async createProductImageRaw(requestParameters: CreateProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters.productId === null || requestParameters.productId === undefined) {
+            throw new runtime.RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling createProductImage.');
         }
 
         const queryParameters: any = {};
@@ -47,7 +43,7 @@ export class ManageProductImageApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("bearerAuth", []);
+            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -59,7 +55,7 @@ export class ManageProductImageApi extends runtime.BaseAPI {
         // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
-        let formParams: { append(param: string, value: any): any };
+        let formParams: { append(param: string, value: any, filename?: string): any };
         let useForm = false;
         // use FormData to transmit files using content-type "multipart/form-data"
         useForm = canConsumeForm;
@@ -69,21 +65,31 @@ export class ManageProductImageApi extends runtime.BaseAPI {
             formParams = new URLSearchParams();
         }
 
-        if (requestParameters['images'] != null) {
-            requestParameters['images'].forEach((element) => {
-                formParams.append('images', element as any);
+        if (requestParameters.images) {
+            requestParameters.images.forEach((element) => {
+                if (useForm && instanceOfBlobWithMeta(element)) {
+                    formParams.append('images', element.blob as any, element.filename);
+                } else {
+                    formParams.append('images', element as any);
+                }
             })
+
         }
 
-        const response = await this.request({
-            path: `/products/{productId}/images`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: formParams,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/products/{productId}/images`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: formParams,
+            }, initOverrides);
 
-        return new runtime.VoidApiResponse(response);
+            return new runtime.VoidApiResponse(response);
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**
@@ -96,19 +102,13 @@ export class ManageProductImageApi extends runtime.BaseAPI {
     /**
      * Remove product\'s image
      */
-    async deleteProductImageRaw(requestParameters: DeleteProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        if (requestParameters['productId'] == null) {
-            throw new runtime.RequiredError(
-                'productId',
-                'Required parameter "productId" was null or undefined when calling deleteProductImage().'
-            );
+     async deleteProductImageRaw(requestParameters: DeleteProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters.productId === null || requestParameters.productId === undefined) {
+            throw new runtime.RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling deleteProductImage.');
         }
 
-        if (requestParameters['imageId'] == null) {
-            throw new runtime.RequiredError(
-                'imageId',
-                'Required parameter "imageId" was null or undefined when calling deleteProductImage().'
-            );
+        if (requestParameters.imageId === null || requestParameters.imageId === undefined) {
+            throw new runtime.RequiredError('imageId','Required parameter requestParameters.imageId was null or undefined when calling deleteProductImage.');
         }
 
         const queryParameters: any = {};
@@ -117,20 +117,25 @@ export class ManageProductImageApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("bearerAuth", []);
+            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        const response = await this.request({
-            path: `/products/{productId}/images/{imageId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"imageId"}}`, encodeURIComponent(String(requestParameters['imageId']))),
-            method: 'DELETE',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/products/{productId}/images/{imageId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"imageId"}}`, encodeURIComponent(String(requestParameters['imageId']))),
+                method: 'DELETE',
+                headers: headerParameters,
+                query: queryParameters,
+            }, initOverrides);
 
-        return new runtime.VoidApiResponse(response);
+            return new runtime.VoidApiResponse(response);
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

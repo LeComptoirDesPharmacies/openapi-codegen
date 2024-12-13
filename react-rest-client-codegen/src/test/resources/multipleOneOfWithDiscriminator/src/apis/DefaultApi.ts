@@ -29,19 +29,33 @@ export class DefaultApi extends runtime.BaseAPI {
 
     /**
      */
-    async getModeRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnyMode>> {
+     async getModeRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnyMode>> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        const response = await this.request({
-            path: `/modes`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/modes`,
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => AnyModeFromJSON(jsonValue));
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+	        return new runtime.JSONApiResponse(response, (jsonValue) => AnyModeFromJSON(jsonValue));
+
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new runtime.TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new runtime.BlobWithMetaApiResponse(response) as any;
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

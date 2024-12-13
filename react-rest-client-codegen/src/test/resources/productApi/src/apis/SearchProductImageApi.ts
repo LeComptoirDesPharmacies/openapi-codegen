@@ -42,19 +42,13 @@ export class SearchProductImageApi extends runtime.BaseAPI {
     /**
      * Return product\'s images
      */
-    async getProductImageRaw(requestParameters: GetProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Image>> {
-        if (requestParameters['productId'] == null) {
-            throw new runtime.RequiredError(
-                'productId',
-                'Required parameter "productId" was null or undefined when calling getProductImage().'
-            );
+     async getProductImageRaw(requestParameters: GetProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Image>> {
+        if (requestParameters.productId === null || requestParameters.productId === undefined) {
+            throw new runtime.RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling getProductImage.');
         }
 
-        if (requestParameters['imageId'] == null) {
-            throw new runtime.RequiredError(
-                'imageId',
-                'Required parameter "imageId" was null or undefined when calling getProductImage().'
-            );
+        if (requestParameters.imageId === null || requestParameters.imageId === undefined) {
+            throw new runtime.RequiredError('imageId','Required parameter requestParameters.imageId was null or undefined when calling getProductImage.');
         }
 
         const queryParameters: any = {};
@@ -63,20 +57,34 @@ export class SearchProductImageApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("bearerAuth", []);
+            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        const response = await this.request({
-            path: `/products/{productId}/images/{imageId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"imageId"}}`, encodeURIComponent(String(requestParameters['imageId']))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/products/{productId}/images/{imageId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"imageId"}}`, encodeURIComponent(String(requestParameters['imageId']))),
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageFromJSON(jsonValue));
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+	        return new runtime.JSONApiResponse(response, (jsonValue) => ImageFromJSON(jsonValue));
+
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new runtime.TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new runtime.BlobWithMetaApiResponse(response) as any;
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**
@@ -90,12 +98,9 @@ export class SearchProductImageApi extends runtime.BaseAPI {
     /**
      * Return product\'s images
      */
-    async getProductImagesRaw(requestParameters: GetProductImagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Image>>> {
-        if (requestParameters['productId'] == null) {
-            throw new runtime.RequiredError(
-                'productId',
-                'Required parameter "productId" was null or undefined when calling getProductImages().'
-            );
+     async getProductImagesRaw(requestParameters: GetProductImagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Image>>> {
+        if (requestParameters.productId === null || requestParameters.productId === undefined) {
+            throw new runtime.RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling getProductImages.');
         }
 
         const queryParameters: any = {};
@@ -104,20 +109,34 @@ export class SearchProductImageApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("bearerAuth", []);
+            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        const response = await this.request({
-            path: `/products/{productId}/images`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/products/{productId}/images`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ImageFromJSON));
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+	        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ImageFromJSON));
+
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new runtime.TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new runtime.BlobWithMetaApiResponse(response) as any;
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

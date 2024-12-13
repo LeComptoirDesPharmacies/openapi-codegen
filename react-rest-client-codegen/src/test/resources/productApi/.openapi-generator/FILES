@@ -3,7 +3,6 @@
 .npmignore
 README.md
 package.json
-src/apis.ts
 src/apis/ManageProductApi.ts
 src/apis/ManageProductImageApi.ts
 src/apis/ManageProductProscriptionApi.ts
@@ -13,8 +12,6 @@ src/apis/SearchProductMetadataApi.ts
 src/apis/SearchProductProscriptionApi.ts
 src/apis/index.ts
 src/index.ts
-src/modelOneOf.ts
-src/models.ts
 src/models/Barcodes.ts
 src/models/HttpLink.ts
 src/models/Image.ts

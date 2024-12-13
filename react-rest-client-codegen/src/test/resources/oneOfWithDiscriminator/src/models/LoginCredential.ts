@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 /**
  * 
  * @export
@@ -54,7 +59,7 @@ export function LoginCredentialFromJSON(json: any): LoginCredential {
 }
 
 export function LoginCredentialFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoginCredential {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -66,6 +71,9 @@ export function LoginCredentialFromJSONTyped(json: any, ignoreDiscriminator: boo
 }
 
 export function LoginCredentialToJSON(value?: LoginCredential | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -76,4 +84,5 @@ export function LoginCredentialToJSON(value?: LoginCredential | null): any {
         'password': value['password'],
     };
 }
+
 

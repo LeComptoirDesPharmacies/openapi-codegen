@@ -35,12 +35,9 @@ export class AuthApi extends runtime.BaseAPI {
      * 
      * Create a new session
      */
-    async loginRaw(requestParameters: LoginRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        if (requestParameters['anyAuthenticationCredential'] == null) {
-            throw new runtime.RequiredError(
-                'anyAuthenticationCredential',
-                'Required parameter "anyAuthenticationCredential" was null or undefined when calling login().'
-            );
+     async loginRaw(requestParameters: LoginRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters.anyAuthenticationCredential === null || requestParameters.anyAuthenticationCredential === undefined) {
+            throw new runtime.RequiredError('anyAuthenticationCredential','Required parameter requestParameters.anyAuthenticationCredential was null or undefined when calling login.');
         }
 
         const queryParameters: any = {};
@@ -49,15 +46,20 @@ export class AuthApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
-        const response = await this.request({
-            path: `/token`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: AnyAuthenticationCredentialToJSON(requestParameters['anyAuthenticationCredential']),
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/token`,
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: AnyAuthenticationCredentialToJSON(requestParameters['anyAuthenticationCredential']),
+            }, initOverrides);
 
-        return new runtime.VoidApiResponse(response);
+            return new runtime.VoidApiResponse(response);
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

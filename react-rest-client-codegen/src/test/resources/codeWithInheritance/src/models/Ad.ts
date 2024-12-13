@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 /**
  * 
  * @export
@@ -39,7 +44,7 @@ export function AdFromJSON(json: any): Ad {
 }
 
 export function AdFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ad {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -49,6 +54,9 @@ export function AdFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ad {
 }
 
 export function AdToJSON(value?: Ad | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -57,4 +65,5 @@ export function AdToJSON(value?: Ad | null): any {
         'reference': value['reference'],
     };
 }
+
 

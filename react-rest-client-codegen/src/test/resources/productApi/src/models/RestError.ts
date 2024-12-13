@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * lcdp-monolith-service
  * This is the REST API of LCDP products
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 /**
  * 
  * @export
@@ -99,7 +104,7 @@ export function RestErrorFromJSON(json: any): RestError {
 }
 
 export function RestErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean): RestError {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -110,6 +115,9 @@ export function RestErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 }
 
 export function RestErrorToJSON(value?: RestError | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -119,4 +127,52 @@ export function RestErrorToJSON(value?: RestError | null): any {
         'message': value['message'],
     };
 }
+
+/**
+* @export
+* @enum {string}
+*/
+export enum RestErrorCodeEnum {
+    Code000 = 'CODE000',
+    Code001 = 'CODE001',
+    Code002 = 'CODE002',
+    Code003 = 'CODE003',
+    Code004 = 'CODE004',
+    Code005 = 'CODE005',
+    Code006 = 'CODE006',
+    Code007 = 'CODE007',
+    Code008 = 'CODE008',
+    Code009 = 'CODE009',
+    Code010 = 'CODE010',
+    Code011 = 'CODE011',
+    Code012 = 'CODE012',
+    Code013 = 'CODE013',
+    Code014 = 'CODE014',
+    Code015 = 'CODE015',
+    Code016 = 'CODE016'
+}
+/**
+* @export
+* @enum {string}
+*/
+export enum RestErrorMessageEnum {
+    MESSAGE000 = 'Using outdated resource',
+    MESSAGE001 = 'Login failed',
+    MESSAGE002 = 'Cannot renew token',
+    MESSAGE003 = 'Invalid User CGV',
+    MESSAGE004 = 'Resource already exists',
+    MESSAGE005 = 'User account is disabled',
+    MESSAGE006 = 'Invalid schedule',
+    MESSAGE007 = 'Wrong Address according CHRONOPOST',
+    MESSAGE008 = 'Invalid Mangopay Mandate',
+    MESSAGE009 = 'Invalid Status',
+    MESSAGE010 = 'Empty Meta-Order',
+    MESSAGE011 = 'Empty User Address',
+    MESSAGE012 = 'Empty User Legal Name',
+    MESSAGE013 = 'Invalid quantities',
+    MESSAGE014 = 'Invalid Meta-Order',
+    MESSAGE015 = 'Can not release quantity greater than claimed',
+    MESSAGE016 = 'Can not release a negative quantity of items'
+}
+
 

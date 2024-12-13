@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * title
  * This is the REST API
@@ -34,12 +37,18 @@ import {
  */
 export type AnyIdentifiedMode = { distributionType: 'A' } & ModeC | { distributionType: 'B' } & ModeB;
 
+/**
+ * @type AnyIdentifiedMode
+ * @export
+ */
+export type AnyIdentifiedMode = { distributionType: 'A' } & ModeC | { distributionType: 'B' } & ModeB;
+
 export function AnyIdentifiedModeFromJSON(json: any): AnyIdentifiedMode {
     return AnyIdentifiedModeFromJSONTyped(json, false);
 }
 
 export function AnyIdentifiedModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): AnyIdentifiedMode {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     switch (json['distributionType']) {
@@ -52,8 +61,11 @@ export function AnyIdentifiedModeFromJSONTyped(json: any, ignoreDiscriminator: b
     }
 }
 
-export function AnyIdentifiedModeToJSON(value?: AnyIdentifiedMode | null): any {
-    if (value == null) {
+export function AnyIdentifiedModeToJSON(value?: any | null): any {
+    if (value === undefined) {
+        return value;
+    }
+    if (value === null) {
         return value;
     }
     switch (value['distributionType']) {
@@ -66,4 +78,3 @@ export function AnyIdentifiedModeToJSON(value?: AnyIdentifiedMode | null): any {
     }
 
 }
-

@@ -47,12 +47,9 @@ export class ManageProductProscriptionApi extends runtime.BaseAPI {
      * **! WARNING !** this method can change the status of one or more sales-offers 
      * Create a product proscription
      */
-    async createProductProscriptionRaw(requestParameters: CreateProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProductProscription>> {
-        if (requestParameters['productId'] == null) {
-            throw new runtime.RequiredError(
-                'productId',
-                'Required parameter "productId" was null or undefined when calling createProductProscription().'
-            );
+     async createProductProscriptionRaw(requestParameters: CreateProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProductProscription>> {
+        if (requestParameters.productId === null || requestParameters.productId === undefined) {
+            throw new runtime.RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling createProductProscription.');
         }
 
         const queryParameters: any = {};
@@ -63,21 +60,35 @@ export class ManageProductProscriptionApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("bearerAuth", []);
+            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        const response = await this.request({
-            path: `/products/{productId}/proscriptions`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: ProductProscriptionCreationParametersToJSON(requestParameters['productProscriptionCreationParameters']),
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/products/{productId}/proscriptions`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: ProductProscriptionCreationParametersToJSON(requestParameters['productProscriptionCreationParameters']),
+            }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ProductProscriptionFromJSON(jsonValue));
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+	        return new runtime.JSONApiResponse(response, (jsonValue) => ProductProscriptionFromJSON(jsonValue));
+
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new runtime.TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new runtime.BlobWithMetaApiResponse(response) as any;
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**
@@ -92,19 +103,13 @@ export class ManageProductProscriptionApi extends runtime.BaseAPI {
     /**
      * Delete this product proscription
      */
-    async deleteProductProscriptionRaw(requestParameters: DeleteProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        if (requestParameters['productId'] == null) {
-            throw new runtime.RequiredError(
-                'productId',
-                'Required parameter "productId" was null or undefined when calling deleteProductProscription().'
-            );
+     async deleteProductProscriptionRaw(requestParameters: DeleteProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters.productId === null || requestParameters.productId === undefined) {
+            throw new runtime.RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling deleteProductProscription.');
         }
 
-        if (requestParameters['proscriptionId'] == null) {
-            throw new runtime.RequiredError(
-                'proscriptionId',
-                'Required parameter "proscriptionId" was null or undefined when calling deleteProductProscription().'
-            );
+        if (requestParameters.proscriptionId === null || requestParameters.proscriptionId === undefined) {
+            throw new runtime.RequiredError('proscriptionId','Required parameter requestParameters.proscriptionId was null or undefined when calling deleteProductProscription.');
         }
 
         const queryParameters: any = {};
@@ -113,20 +118,25 @@ export class ManageProductProscriptionApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("bearerAuth", []);
+            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        const response = await this.request({
-            path: `/products/{productId}/proscriptions/{proscriptionId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"proscriptionId"}}`, encodeURIComponent(String(requestParameters['proscriptionId']))),
-            method: 'DELETE',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/products/{productId}/proscriptions/{proscriptionId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"proscriptionId"}}`, encodeURIComponent(String(requestParameters['proscriptionId']))),
+                method: 'DELETE',
+                headers: headerParameters,
+                query: queryParameters,
+            }, initOverrides);
 
-        return new runtime.VoidApiResponse(response);
+            return new runtime.VoidApiResponse(response);
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

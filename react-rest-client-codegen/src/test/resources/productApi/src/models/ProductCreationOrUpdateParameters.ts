@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * lcdp-monolith-service
  * This is the REST API of LCDP products
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 import type { ProductMarketStatus } from './ProductMarketStatus';
 import {
     ProductMarketStatusFromJSON,
@@ -202,7 +207,7 @@ export function ProductCreationOrUpdateParametersFromJSON(json: any): ProductCre
 }
 
 export function ProductCreationOrUpdateParametersFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProductCreationOrUpdateParameters {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -232,6 +237,9 @@ export function ProductCreationOrUpdateParametersFromJSONTyped(json: any, ignore
 }
 
 export function ProductCreationOrUpdateParametersToJSON(value?: ProductCreationOrUpdateParameters | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -260,4 +268,6 @@ export function ProductCreationOrUpdateParametersToJSON(value?: ProductCreationO
         'isDrugInSport': value['isDrugInSport'],
     };
 }
+
+
 

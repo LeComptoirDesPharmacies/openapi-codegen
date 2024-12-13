@@ -3,12 +3,9 @@
 .npmignore
 README.md
 package.json
-src/apis.ts
 src/apis/PetsApi.ts
 src/apis/index.ts
 src/index.ts
-src/modelOneOf.ts
-src/models.ts
 src/models/ModelError.ts
 src/models/Pet.ts
 src/models/index.ts

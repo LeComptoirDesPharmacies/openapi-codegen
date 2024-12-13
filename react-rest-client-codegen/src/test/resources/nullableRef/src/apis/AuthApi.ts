@@ -29,19 +29,33 @@ export class AuthApi extends runtime.BaseAPI {
 
     /**
      */
-    async getSessionsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Session>>> {
+     async getSessionsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Session>>> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        const response = await this.request({
-            path: `/sessions`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/sessions`,
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(SessionFromJSON));
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+	        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(SessionFromJSON));
+
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new runtime.TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new runtime.BlobWithMetaApiResponse(response) as any;
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

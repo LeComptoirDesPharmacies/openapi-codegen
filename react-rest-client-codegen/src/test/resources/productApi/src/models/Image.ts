@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * lcdp-monolith-service
  * This is the REST API of LCDP products
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 import type { ImageVersions } from './ImageVersions';
 import {
     ImageVersionsFromJSON,
@@ -58,7 +63,7 @@ export function ImageFromJSON(json: any): Image {
 }
 
 export function ImageFromJSONTyped(json: any, ignoreDiscriminator: boolean): Image {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -70,6 +75,9 @@ export function ImageFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ima
 }
 
 export function ImageToJSON(value?: Image | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -80,4 +88,5 @@ export function ImageToJSON(value?: Image | null): any {
         'versions': ImageVersionsToJSON(value['versions']),
     };
 }
+
 

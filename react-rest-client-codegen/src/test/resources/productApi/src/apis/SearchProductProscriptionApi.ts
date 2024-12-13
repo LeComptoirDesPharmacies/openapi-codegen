@@ -40,12 +40,9 @@ export class SearchProductProscriptionApi extends runtime.BaseAPI {
     /**
      * Get product proscriptions
      */
-    async getProductProscriptionsRaw(requestParameters: GetProductProscriptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedProductProscriptions>> {
-        if (requestParameters['productId'] == null) {
-            throw new runtime.RequiredError(
-                'productId',
-                'Required parameter "productId" was null or undefined when calling getProductProscriptions().'
-            );
+     async getProductProscriptionsRaw(requestParameters: GetProductProscriptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedProductProscriptions>> {
+        if (requestParameters.productId === null || requestParameters.productId === undefined) {
+            throw new runtime.RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling getProductProscriptions.');
         }
 
         const queryParameters: any = {};
@@ -66,20 +63,34 @@ export class SearchProductProscriptionApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("bearerAuth", []);
+            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        const response = await this.request({
-            path: `/products/{productId}/proscriptions`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/products/{productId}/proscriptions`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedProductProscriptionsFromJSON(jsonValue));
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+	        return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedProductProscriptionsFromJSON(jsonValue));
+
+            } else if (contentType && contentType.indexOf("text/plain") !== -1){
+                return new runtime.TextApiResponse(response) as any;
+            } else {
+                // TODO : Better handling of others application types
+                return new runtime.BlobWithMetaApiResponse(response) as any;
+            }
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

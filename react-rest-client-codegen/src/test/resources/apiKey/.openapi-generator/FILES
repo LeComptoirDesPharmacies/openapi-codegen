@@ -3,12 +3,9 @@
 .npmignore
 README.md
 package.json
-src/apis.ts
 src/apis/ManageRfiApi.ts
 src/apis/index.ts
 src/index.ts
-src/modelOneOf.ts
-src/models.ts
 src/runtime.ts
 src/runtime.ts
 tsconfig.json

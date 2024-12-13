@@ -2,8 +2,8 @@
 /* eslint-disable */
 {{>licenseInfo}}
 
-import * as runtime from '../runtime{{importFileExtension}}';
 {{#imports.0}}
+import * as runtime from '../runtime{{importFileExtension}}';
 import type {
   {{#imports}}
   {{className}},
@@ -11,7 +11,6 @@ import type {
 } from '../models/index{{importFileExtension}}';
 {{^withoutRuntimeChecks}}
 import {
-    toDateISOString,
     {{#imports}}
     {{className}}FromJSON,
     {{className}}ToJSON,
@@ -106,7 +105,7 @@ export class {{classname}} extends runtime.BaseAPI {
      * @deprecated
      {{/isDeprecated}}
      */
-    async {{nickname}}Raw({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request{{/allParams.0}}): Promise<runtime.ApiResponse<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}>> {
+     async {{nickname}}Raw({{#allParams.0}}requestParameters: {{#prefixParameterInterfaces}}{{classname}}{{/prefixParameterInterfaces}}{{operationIdCamelCase}}Request, {{/allParams.0}}initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{{{returnType}}}{{^returnType}}void{{/returnType}}>> {
         {{#allParams}}
         {{#required}}
         if (requestParameters.{{paramName}} === null || requestParameters.{{paramName}} === undefined) {
@@ -136,7 +135,7 @@ export class {{classname}} extends runtime.BaseAPI {
             {{/isDateTimeType}}
             {{^isDateTimeType}}
             {{#isDateType}}
-            queryParameters['{{baseName}}'] = toDateISOString(requestParameters['{{paramName}}'] as any);
+            queryParameters['{{baseName}}'] = runtime.toDateISOString(requestParameters['{{paramName}}'] as any);
             {{/isDateType}}
             {{^isDateType}}
             queryParameters['{{baseName}}'] = requestParameters['{{paramName}}'];
@@ -193,13 +192,13 @@ export class {{classname}} extends runtime.BaseAPI {
         {{#isApiKey}}
         {{#isKeyInHeader}}
         if (this.configuration && this.configuration.apiKey) {
-            headerParameters["{{keyParamName}}"] = <string>await this.configuration.apiKey("{{keyParamName}}"); // {{name}} authentication
+            headerParameters["{{keyParamName}}"] = `${await this.configuration.apiKey("{{keyParamName}}")}`; // {{name}} authentication
         }
 
         {{/isKeyInHeader}}
         {{#isKeyInQuery}}
         if (this.configuration && this.configuration.apiKey) {
-            queryParameters["{{keyParamName}}"] = <string>await this.configuration.apiKey("{{keyParamName}}"); // {{name}} authentication
+            queryParameters["{{keyParamName}}"] = `${await this.configuration.apiKey("{{keyParamName}}")}`; // {{name}} authentication
         }
 
         {{/isKeyInQuery}}
@@ -341,10 +340,10 @@ export class {{classname}} extends runtime.BaseAPI {
 		{{/returnTypeIsPrimitive}}
 
             } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
+                return new runtime.TextApiResponse(response) as any;
             } else {
                 // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
+                return new runtime.BlobWithMetaApiResponse(response) as any;
             }
 	    {{/isResponseFile}}
             {{/returnType}}

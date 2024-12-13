@@ -34,26 +34,28 @@ export class SearchSaleOfferApi extends runtime.BaseAPI {
     /**
      * Search sale offers by status
      */
-    async getSaleOffersByStatusRaw(requestParameters: GetSaleOffersByStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        if (requestParameters['saleOfferStatus'] == null) {
-            throw new runtime.RequiredError(
-                'saleOfferStatus',
-                'Required parameter "saleOfferStatus" was null or undefined when calling getSaleOffersByStatus().'
-            );
+     async getSaleOffersByStatusRaw(requestParameters: GetSaleOffersByStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters.saleOfferStatus === null || requestParameters.saleOfferStatus === undefined) {
+            throw new runtime.RequiredError('saleOfferStatus','Required parameter requestParameters.saleOfferStatus was null or undefined when calling getSaleOffersByStatus.');
         }
 
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        const response = await this.request({
-            path: `/sale-offers/{saleOfferStatus}`.replace(`{${"saleOfferStatus"}}`, encodeURIComponent(String(requestParameters['saleOfferStatus']))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
+        try {
+            const response = await this.request({
+                path: `/sale-offers/{saleOfferStatus}`.replace(`{${"saleOfferStatus"}}`, encodeURIComponent(String(requestParameters['saleOfferStatus']))),
+                method: 'GET',
+                headers: headerParameters,
+                query: queryParameters,
+            }, initOverrides);
 
-        return new runtime.VoidApiResponse(response);
+            return new runtime.VoidApiResponse(response);
+        } catch (response) {
+            console.debug(response);
+            throw response;
+        }
     }
 
     /**

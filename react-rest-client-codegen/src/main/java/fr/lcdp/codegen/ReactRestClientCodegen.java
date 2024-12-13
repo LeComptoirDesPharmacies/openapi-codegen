@@ -50,15 +50,20 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   public void processOpts() {
     super.processOpts();
 
+    this.modelTemplateFiles.remove("models.mustache");
+    this.modelTemplateFiles.put("custom-rrcc/models.mustache", ".ts");
+
+    this.apiTemplateFiles.remove("apis.mustache");
+    this.apiTemplateFiles.put("custom-rrcc/apis.mustache", ".ts");
 
 //    supportingFiles.removeIf(supportingFile -> {
 //      return supportingFile.getTemplateFile().equals("runtime.mustache");
 //    });
     this.supportingFiles.add(new SupportingFile("custom-rrcc/runtime.mustache", "src", "runtime.ts"));
-    this.supportingFiles.add(new SupportingFile("custom-rrcc/apis.mustache", "src", "apis.ts"));
-//    this.supportingFiles.add(new SupportingFile("custom-rrcc/modelGeneric.mustache", "src", "modelGeneric.ts"));
-//    this.supportingFiles.add(new SupportingFile("custom-rrcc/models.mustache", "src", "models.ts"));
-//    this.supportingFiles.add(new SupportingFile("custom-rrcc/modelOneOf.mustache", "src", "modelOneOf.ts"));
+//    this.supportingFiles.add(new SupportingFile("custom-rrcc/apis.mustache", "src", "apis.ts"));
+    //this.supportingFiles.add(new SupportingFile("custom-rrcc/modelGeneric.mustache", "src", "modelGeneric.ts"));
+//     this.supportingFiles.add(new SupportingFile("custom-rrcc/models.mustache", "src", "models.ts"));
+    //this.supportingFiles.add(new SupportingFile("custom-rrcc/modelOneOf.mustache", "src", "modelOneOf.ts"));
 
     // Fix : gitignore will contain "INPUT STREAM CONTENT: from template 'typescript-fetch\gitignore'" without this fix
 //    supportingFiles.removeIf(supportingFile -> {

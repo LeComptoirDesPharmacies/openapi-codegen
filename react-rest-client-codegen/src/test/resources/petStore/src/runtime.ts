@@ -13,8 +13,6 @@
  */
 
 
-BUGGGG
-
 export const BASE_PATH = "http://petstore.swagger.io/v1".replace(/\/+$/, "");
 
 export interface ConfigurationParameters {
@@ -62,10 +60,10 @@ export class Configuration {
         return this.configuration.password;
     }
 
-    get apiKey(): ((name: string) => (string | Promise<string>)) | (() => string | Promise<string> | ((name: string) => (string | Promise<string>))) {
+    get apiKey(): ((name: string) => string | Promise<string>) | undefined {
         const apiKey = this.configuration.apiKey;
         if (apiKey) {
-            return typeof apiKey === 'function' ? apiKey : () => apiKey;
+            return typeof apiKey === 'function' ? apiKey : async () => apiKey;
         }
         return undefined;
     }
@@ -207,12 +205,12 @@ export class BaseAPI {
                 fetchParams = await middleware.pre({
                     fetch: this.fetchApi,
                     ...fetchParams,
-                }) || fetchParams;
+                }) ?? fetchParams;
             }
         }
         let response: Response | undefined = undefined;
         try {
-            response = await (this.configuration.fetchApi || fetch)(fetchParams.url, fetchParams.init);
+            response = await (this.configuration.fetchApi ?? fetch)(fetchParams.url, fetchParams.init);
         } catch (e) {
             for (const middleware of this.middleware) {
                 if (middleware.onError) {
@@ -222,7 +220,7 @@ export class BaseAPI {
                         init: fetchParams.init,
                         error: e,
                         response: response ? response.clone() : undefined,
-                    }) || response;
+                    }) ?? response;
                 }
             }
             if (response === undefined) {
@@ -240,7 +238,7 @@ export class BaseAPI {
                     url: fetchParams.url,
                     init: fetchParams.init,
                     response: response.clone(),
-                }) || response;
+                }) ?? response;
             }
         }
         return response;
@@ -411,9 +409,9 @@ export interface ErrorContext {
 }
 
 export interface Middleware {
-    pre?(context: RequestContext): Promise<FetchParams | void>;
-    post?(context: ResponseContext): Promise<Response | void>;
-    onError?(context: ErrorContext): Promise<Response | void>;
+    pre?(context: RequestContext): Promise<FetchParams | null>;
+    post?(context: ResponseContext): Promise<Response | null>;
+    onError?(context: ErrorContext): Promise<Response | null>;
 }
 
 export interface ApiResponse<T> {

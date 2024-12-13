@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * lcdp-monolith-service
  * This is the REST API of LCDP products
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 import type { PagingMetadata } from './PagingMetadata';
 import {
     PagingMetadataFromJSON,
@@ -60,7 +65,7 @@ export function PaginatedProductProscriptionsFromJSON(json: any): PaginatedProdu
 }
 
 export function PaginatedProductProscriptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): PaginatedProductProscriptions {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -71,6 +76,9 @@ export function PaginatedProductProscriptionsFromJSONTyped(json: any, ignoreDisc
 }
 
 export function PaginatedProductProscriptionsToJSON(value?: PaginatedProductProscriptions | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -80,4 +88,5 @@ export function PaginatedProductProscriptionsToJSON(value?: PaginatedProductPros
         'records': ((value['records'] as Array<any>).map(ProductProscriptionToJSON)),
     };
 }
+
 

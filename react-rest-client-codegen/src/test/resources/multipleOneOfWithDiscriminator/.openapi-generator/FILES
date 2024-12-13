@@ -3,12 +3,9 @@
 .npmignore
 README.md
 package.json
-src/apis.ts
 src/apis/DefaultApi.ts
 src/apis/index.ts
 src/index.ts
-src/modelOneOf.ts
-src/models.ts
 src/models/AnyIdentifiedMode.ts
 src/models/AnyMode.ts
 src/models/Mode.ts

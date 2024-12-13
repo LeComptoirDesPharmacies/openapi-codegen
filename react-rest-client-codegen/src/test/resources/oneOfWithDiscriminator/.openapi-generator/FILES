@@ -3,12 +3,9 @@
 .npmignore
 README.md
 package.json
-src/apis.ts
 src/apis/AuthApi.ts
 src/apis/index.ts
 src/index.ts
-src/modelOneOf.ts
-src/models.ts
 src/models/AnyAuthenticationCredential.ts
 src/models/AuthenticationCredential.ts
 src/models/LoginCredential.ts

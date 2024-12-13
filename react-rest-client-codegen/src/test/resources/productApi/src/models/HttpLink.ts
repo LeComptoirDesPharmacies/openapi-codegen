@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * lcdp-monolith-service
  * This is the REST API of LCDP products
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 /**
  * A base type of objects representing links to resources.
  * @export
@@ -40,7 +45,7 @@ export function HttpLinkFromJSON(json: any): HttpLink {
 }
 
 export function HttpLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): HttpLink {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -50,6 +55,9 @@ export function HttpLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 }
 
 export function HttpLinkToJSON(value?: HttpLink | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -58,4 +66,5 @@ export function HttpLinkToJSON(value?: HttpLink | null): any {
         'href': value['href'],
     };
 }
+
 

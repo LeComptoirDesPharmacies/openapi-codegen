@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+
+
+
 /**
  * lcdp-monolith-service
  * This is the REST API of LCDP products
@@ -12,7 +15,9 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+
+
 /**
  * 
  * @export
@@ -52,7 +57,7 @@ export function LaboratoryLinkFromJSON(json: any): LaboratoryLink {
 }
 
 export function LaboratoryLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): LaboratoryLink {
-    if (json == null) {
+    if ((json === undefined) || (json === null)) {
         return json;
     }
     return {
@@ -64,6 +69,9 @@ export function LaboratoryLinkFromJSONTyped(json: any, ignoreDiscriminator: bool
 }
 
 export function LaboratoryLinkToJSON(value?: LaboratoryLink | null): any {
+    if (value === undefined) {
+        return undefined;
+    }
     if (value == null) {
         return value;
     }
@@ -74,4 +82,5 @@ export function LaboratoryLinkToJSON(value?: LaboratoryLink | null): any {
         'name': value['name'],
     };
 }
+
 
