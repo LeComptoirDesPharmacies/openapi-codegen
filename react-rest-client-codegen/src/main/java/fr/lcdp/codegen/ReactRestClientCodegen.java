@@ -50,8 +50,8 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   public void processOpts() {
     super.processOpts();
 
-    this.modelTemplateFiles.remove("models.mustache");
-    this.modelTemplateFiles.put("custom-rrcc/models.mustache", ".ts");
+//    this.modelTemplateFiles.remove("models.mustache");
+//    this.modelTemplateFiles.put("custom-rrcc/models.mustache", ".ts");
 
     this.apiTemplateFiles.remove("apis.mustache");
     this.apiTemplateFiles.put("custom-rrcc/apis.mustache", ".ts");
