@@ -7,8 +7,16 @@ src/apis/AuthApi.ts
 src/apis/index.ts
 src/index.ts
 src/models/AnyAuthenticationCredential.ts
+src/models/AnyAuthenticationCredential.ts
+src/models/AnyAuthenticationCredential.ts
+src/models/AuthenticationCredential.ts
+src/models/AuthenticationCredential.ts
 src/models/AuthenticationCredential.ts
 src/models/LoginCredential.ts
+src/models/LoginCredential.ts
+src/models/LoginCredential.ts
+src/models/RefreshSessionCredential.ts
+src/models/RefreshSessionCredential.ts
 src/models/RefreshSessionCredential.ts
 src/models/index.ts
 src/runtime.ts

@@ -7,6 +7,8 @@ src/apis/AuthApi.ts
 src/apis/index.ts
 src/index.ts
 src/models/Credential.ts
+src/models/Credential.ts
+src/models/Credential.ts
 src/models/index.ts
 src/runtime.ts
 src/runtime.ts

@@ -7,6 +7,10 @@ src/apis/AuthApi.ts
 src/apis/index.ts
 src/index.ts
 src/models/Session.ts
+src/models/Session.ts
+src/models/Session.ts
+src/models/User.ts
+src/models/User.ts
 src/models/User.ts
 src/models/index.ts
 src/runtime.ts

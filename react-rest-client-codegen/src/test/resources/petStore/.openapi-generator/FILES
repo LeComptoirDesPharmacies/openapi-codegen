@@ -7,6 +7,10 @@ src/apis/PetsApi.ts
 src/apis/index.ts
 src/index.ts
 src/models/ModelError.ts
+src/models/ModelError.ts
+src/models/ModelError.ts
+src/models/Pet.ts
+src/models/Pet.ts
 src/models/Pet.ts
 src/models/index.ts
 src/runtime.ts

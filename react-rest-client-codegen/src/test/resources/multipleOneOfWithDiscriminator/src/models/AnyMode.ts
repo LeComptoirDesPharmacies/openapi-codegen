@@ -28,10 +28,10 @@ import {
 } from './ModeB';
 
 /**
- * @type AnyMode
- * 
- * @export
- */
+* @type AnyMode
+* 
+* @export
+*/
 export type AnyMode = { distributionType: 'A' } & ModeA | { distributionType: 'B' } & ModeB;
 
 export function AnyModeFromJSON(json: any): AnyMode {

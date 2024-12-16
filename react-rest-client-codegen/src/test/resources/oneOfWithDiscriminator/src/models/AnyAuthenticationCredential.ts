@@ -28,10 +28,10 @@ import {
 } from './RefreshSessionCredential';
 
 /**
- * @type AnyAuthenticationCredential
- * 
- * @export
- */
+* @type AnyAuthenticationCredential
+* 
+* @export
+*/
 export type AnyAuthenticationCredential = { grantType: 'password' } & LoginCredential | { grantType: 'refresh_token' } & RefreshSessionCredential;
 
 export function AnyAuthenticationCredentialFromJSON(json: any): AnyAuthenticationCredential {
