@@ -188,11 +188,13 @@ export class BaseAPI {
             body = JSON.stringify(overriddenInit.body);
         }
 
-<!--        } else if (this.isJsonMime(headers['Content-Type'])) {-->
-<!--          body = JSON.stringify(overriddenInit.body);-->
-<!--        } else {-->
-<!--          body = overriddenInit.body;-->
-<!--        }-->
+        /*
+            } else if (this.isJsonMime(headers['Content-Type'])) {
+              body = JSON.stringify(overriddenInit.body);
+            } else {
+              body = overriddenInit.body;
+            }
+        */
 
         const init: RequestInit = {
             ...overriddenInit,

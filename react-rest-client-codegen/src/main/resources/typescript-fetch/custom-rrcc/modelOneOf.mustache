@@ -1,76 +1,66 @@
 {{#hasImports}}
-{{#oneOf}}
-import type { {{{.}}} } from './{{.}}{{importFileExtension}}';
-import {
-    instanceOf{{{.}}},
-    {{{.}}}FromJSON,
-    {{{.}}}FromJSONTyped,
-    {{{.}}}ToJSON,
-} from './{{.}}{{importFileExtension}}';
-{{/oneOf}}
+    {{#oneOf}}
+        import type { {{{.}}} } from './{{.}}{{importFileExtension}}';
+        import {
+        instanceOf{{{.}}},
+        {{{.}}}FromJSON,
+        {{{.}}}FromJSONTyped,
+        {{{.}}}ToJSON,
+        } from './{{.}}{{importFileExtension}}';
+    {{/oneOf}}
 
 {{/hasImports}}
 {{>modelOneOfInterfaces}}
 
-/**
- * @type {{classname}}{{#description}}
- * {{{description}}}{{/description}}
- * @export
- */
-export type {{classname}} = {{#discriminator}}{{#mappedModels}}{ {{discriminator.propertyName}}: '{{mappingName}}' } & {{modelName}}{{^-last}} | {{/-last}}{{/mappedModels}}{{/discriminator}}{{^discriminator}}{{#oneOf}}{{{.}}}{{^-last}} | {{/-last}}{{/oneOf}}{{/discriminator}};
-
 export function {{classname}}FromJSON(json: any): {{classname}} {
-    return {{classname}}FromJSONTyped(json, false);
+return {{classname}}FromJSONTyped(json, false);
 }
 
 export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boolean): {{classname}} {
-    if ((json === undefined) || (json === null)) {
-        return json;
-    }
+if (json == null) {
+return json;
+}
 {{#discriminator}}
-    switch (json['{{discriminator.propertyName}}']) {
-{{#discriminator.mappedModels}}
+    switch (json['{{discriminator.propertyBaseName}}']) {
+    {{#discriminator.mappedModels}}
         case '{{mappingName}}':
-            return Object.assign({}, {{modelName}}FromJSONTyped(json, true), { {{discriminator.propertyName}}: '{{mappingName}}' } as const);
-{{/discriminator.mappedModels}}
-        default:
-            throw new Error(`No variant of {{classname}} exists with '{{discriminator.propertyName}}=${json['{{discriminator.propertyName}}']}'`);
+        return Object.assign({}, {{modelName}}FromJSONTyped(json, true), { {{discriminator.propertyName}}: '{{mappingName}}' } as const);
+    {{/discriminator.mappedModels}}
+    default:
+    throw new Error(`No variant of {{classname}} exists with '{{discriminator.propertyName}}=${json['{{discriminator.propertyName}}']}'`);
     }
 {{/discriminator}}
 {{^discriminator}}
     {{#oneOf}}
-    if (instanceOf{{{.}}}(json)) {
+        if (instanceOf{{{.}}}(json)) {
         return {{{.}}}FromJSONTyped(json, true);
-    }
+        }
     {{/oneOf}}
 
     return {} as any;
 {{/discriminator}}
 }
 
-export function {{classname}}ToJSON(value?: any | null): any {
-    if (value === undefined) {
-        return value;
-    }
-    if (value === null) {
-        return value;
-    }
+export function {{classname}}ToJSON(value?: {{classname}} | null): any {
+if (value == null) {
+return value;
+}
 {{#discriminator}}
     switch (value['{{discriminator.propertyName}}']) {
-{{#discriminator.mappedModels}}
+    {{#discriminator.mappedModels}}
         case '{{mappingName}}':
-            return {{modelName}}ToJSON(value);
-{{/discriminator.mappedModels}}
-        default:
-            throw new Error(`No variant of {{classname}} exists with '{{discriminator.propertyName}}=${value['{{discriminator.propertyName}}']}'`);
+        return {{modelName}}ToJSON(value);
+    {{/discriminator.mappedModels}}
+    default:
+    throw new Error(`No variant of {{classname}} exists with '{{discriminator.propertyName}}=${value['{{discriminator.propertyName}}']}'`);
     }
 {{/discriminator}}
 
 {{^discriminator}}
     {{#oneOf}}
-    if (instanceOf{{{.}}}(value)) {
+        if (instanceOf{{{.}}}(value)) {
         return {{{.}}}ToJSON(value as {{{.}}});
-    }
+        }
     {{/oneOf}}
 
     return {};
