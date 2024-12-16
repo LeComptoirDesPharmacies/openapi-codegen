@@ -1,8 +1,5 @@
 /* tslint:disable */
 /* eslint-disable */
-
-
-
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -15,9 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -52,7 +47,7 @@ export function RefreshSessionCredentialFromJSON(json: any): RefreshSessionCrede
 }
 
 export function RefreshSessionCredentialFromJSONTyped(json: any, ignoreDiscriminator: boolean): RefreshSessionCredential {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
@@ -63,9 +58,6 @@ export function RefreshSessionCredentialFromJSONTyped(json: any, ignoreDiscrimin
 }
 
 export function RefreshSessionCredentialToJSON(value?: RefreshSessionCredential | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
     if (value == null) {
         return value;
     }
@@ -75,5 +67,4 @@ export function RefreshSessionCredentialToJSON(value?: RefreshSessionCredential 
         'refreshToken': value['refreshToken'],
     };
 }
-
 

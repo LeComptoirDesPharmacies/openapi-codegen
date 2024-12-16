@@ -173,11 +173,15 @@ export class BaseAPI {
             || (overriddenInit.body instanceof URLSearchParams)
             || isBlob(overriddenInit.body)) {
           body = overriddenInit.body;
-        } else if (this.isJsonMime(headers['Content-Type'])) {
-          body = JSON.stringify(overriddenInit.body);
-        } else {
-          body = overriddenInit.body;
+        }else{
+            body = JSON.stringify(overriddenInit.body);
         }
+
+<!--        } else if (this.isJsonMime(headers['Content-Type'])) {-->
+<!--          body = JSON.stringify(overriddenInit.body);-->
+<!--        } else {-->
+<!--          body = overriddenInit.body;-->
+<!--        }-->
 
         const init: RequestInit = {
             ...overriddenInit,

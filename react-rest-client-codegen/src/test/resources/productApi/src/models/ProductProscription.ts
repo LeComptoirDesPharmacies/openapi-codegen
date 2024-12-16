@@ -1,8 +1,5 @@
 /* tslint:disable */
 /* eslint-disable */
-
-
-
 /**
  * lcdp-monolith-service
  * This is the REST API of LCDP products
@@ -15,9 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -56,7 +51,7 @@ export function ProductProscriptionFromJSON(json: any): ProductProscription {
 }
 
 export function ProductProscriptionFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProductProscription {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
@@ -68,9 +63,6 @@ export function ProductProscriptionFromJSONTyped(json: any, ignoreDiscriminator:
 }
 
 export function ProductProscriptionToJSON(value?: ProductProscription | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
     if (value == null) {
         return value;
     }
@@ -81,5 +73,4 @@ export function ProductProscriptionToJSON(value?: ProductProscription | null): a
         'createdAt': value['createdAt'] == null ? undefined : ((value['createdAt']).toISOString()),
     };
 }
-
 

@@ -1,8 +1,5 @@
 /* tslint:disable */
 /* eslint-disable */
-
-
-
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -37,18 +34,12 @@ import {
  */
 export type AnyAuthenticationCredential = { grantType: 'password' } & LoginCredential | { grantType: 'refresh_token' } & RefreshSessionCredential;
 
-/**
- * @type AnyAuthenticationCredential
- * @export
- */
-export type AnyAuthenticationCredential = { grantType: 'password' } & LoginCredential | { grantType: 'refresh_token' } & RefreshSessionCredential;
-
 export function AnyAuthenticationCredentialFromJSON(json: any): AnyAuthenticationCredential {
     return AnyAuthenticationCredentialFromJSONTyped(json, false);
 }
 
 export function AnyAuthenticationCredentialFromJSONTyped(json: any, ignoreDiscriminator: boolean): AnyAuthenticationCredential {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     switch (json['grantType']) {
@@ -61,11 +52,8 @@ export function AnyAuthenticationCredentialFromJSONTyped(json: any, ignoreDiscri
     }
 }
 
-export function AnyAuthenticationCredentialToJSON(value?: any | null): any {
-    if (value === undefined) {
-        return value;
-    }
-    if (value === null) {
+export function AnyAuthenticationCredentialToJSON(value?: AnyAuthenticationCredential | null): any {
+    if (value == null) {
         return value;
     }
     switch (value['grantType']) {
@@ -78,3 +66,4 @@ export function AnyAuthenticationCredentialToJSON(value?: any | null): any {
     }
 
 }
+

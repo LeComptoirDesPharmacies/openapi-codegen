@@ -1,8 +1,5 @@
 /* tslint:disable */
 /* eslint-disable */
-
-
-
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -15,9 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues } from '../runtime';
 import type { Notification } from './Notification';
 import {
     NotificationFromJSON,
@@ -51,7 +46,7 @@ export function NotificationSendingFromJSON(json: any): NotificationSending {
 }
 
 export function NotificationSendingFromJSONTyped(json: any, ignoreDiscriminator: boolean): NotificationSending {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
@@ -61,9 +56,6 @@ export function NotificationSendingFromJSONTyped(json: any, ignoreDiscriminator:
 }
 
 export function NotificationSendingToJSON(value?: NotificationSending | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
     if (value == null) {
         return value;
     }
@@ -72,5 +64,4 @@ export function NotificationSendingToJSON(value?: NotificationSending | null): a
         'notification': NotificationToJSON(value['notification']),
     };
 }
-
 

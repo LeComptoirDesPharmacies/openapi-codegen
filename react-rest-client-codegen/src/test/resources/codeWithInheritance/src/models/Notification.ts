@@ -1,8 +1,5 @@
 /* tslint:disable */
 /* eslint-disable */
-
-
-
 /**
  * LCDP REST API
  * This is the REST API of LCDP products
@@ -15,9 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues } from '../runtime';
 import type { NotificationSending } from './NotificationSending';
 import {
     NotificationSendingFromJSON,
@@ -122,7 +117,7 @@ export function NotificationFromJSON(json: any): Notification {
 }
 
 export function NotificationFromJSONTyped(json: any, ignoreDiscriminator: boolean): Notification {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
@@ -136,9 +131,6 @@ export function NotificationFromJSONTyped(json: any, ignoreDiscriminator: boolea
 }
 
 export function NotificationToJSON(value?: Notification | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
     if (value == null) {
         return value;
     }
@@ -151,50 +143,4 @@ export function NotificationToJSON(value?: Notification | null): any {
         'notificationSendings': value['notificationSendings'] == null ? undefined : ((value['notificationSendings'] as Array<any>).map(NotificationSendingToJSON)),
     };
 }
-
-/**
-* @export
-* @enum {string}
-*/
-export enum NotificationNameEnum {
-    OrderCreatedSeller = 'ORDER_CREATED_SELLER',
-    OrderCreatedBuyer = 'ORDER_CREATED_BUYER',
-    OrderAccepted = 'ORDER_ACCEPTED',
-    OrderSentBuyer = 'ORDER_SENT_BUYER',
-    OrderReceived = 'ORDER_RECEIVED',
-    OrderArchivedBuyer = 'ORDER_ARCHIVED_BUYER',
-    OrderValidatedSeller = 'ORDER_VALIDATED_SELLER',
-    OrderValidatedBuyer = 'ORDER_VALIDATED_BUYER',
-    OrderCanceledBuyer = 'ORDER_CANCELED_BUYER',
-    AdArchived = 'AD_ARCHIVED',
-    AdArchivedByAdmin = 'AD_ARCHIVED_BY_ADMIN',
-    AdValidated = 'AD_VALIDATED',
-    AdExpired = 'AD_EXPIRED',
-    AdManifestationInteret = 'AD_MANIFESTATION_INTERET',
-    AdSoldOut = 'AD_SOLD_OUT',
-    AdPriceUpdateRefused = 'AD_PRICE_UPDATE_REFUSED',
-    AdPriceUpdateAccepted = 'AD_PRICE_UPDATE_ACCEPTED',
-    AdWishlistLine = 'AD_WISHLIST_LINE',
-    OrderAcceptationDelay = 'ORDER_ACCEPTATION_DELAY',
-    OrderSendingDelay = 'ORDER_SENDING_DELAY',
-    ClientSubscriptionStep4Validated = 'CLIENT_SUBSCRIPTION_STEP_4_VALIDATED',
-    ClientSubscriptionValidated = 'CLIENT_SUBSCRIPTION_VALIDATED',
-    ClientTestAccountExpired = 'CLIENT_TEST_ACCOUNT_EXPIRED',
-    ClientKycLimited = 'CLIENT_KYC_LIMITED',
-    ClientCreditCardExpiration = 'CLIENT_CREDIT_CARD_EXPIRATION',
-    ClientFirstSale = 'CLIENT_FIRST_SALE',
-    ClientFirstBuy = 'CLIENT_FIRST_BUY',
-    ClientFirstAd = 'CLIENT_FIRST_AD',
-    DailyMail = 'DAILY_MAIL',
-    AdDailyMail = 'AD_DAILY_MAIL',
-    OrderDailyMail = 'ORDER_DAILY_MAIL',
-    OrderTwiceDailyMail = 'ORDER_TWICE_DAILY_MAIL',
-    ClientHasARequest = 'CLIENT_HAS_A_REQUEST',
-    DocumentExpire = 'DOCUMENT_EXPIRE',
-    GlobalCommissionInvoice = 'GLOBAL_COMMISSION_INVOICE',
-    PharmaideFirstSubscription = 'PHARMAIDE_FIRST_SUBSCRIPTION',
-    PharmaideTestTestExpiration = 'PHARMAIDE_TEST_TEST_EXPIRATION',
-    PharmaideSbTestExpiration = 'PHARMAIDE_SB_TEST_EXPIRATION'
-}
-
 
