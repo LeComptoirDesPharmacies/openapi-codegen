@@ -222,7 +222,7 @@ export class {{classname}} extends runtime.BaseAPI {
         // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
-        let formParams: { append(param: string, value: any): any };
+        let formParams: { append(param: string, value: any, filename?: string): any };
         let useForm = false;
         {{#formParams}}
         {{#isFile}}
@@ -241,7 +241,7 @@ export class {{classname}} extends runtime.BaseAPI {
         if (requestParameters['{{paramName}}'] != null) {
             {{#isCollectionFormatMulti}}
             requestParameters['{{paramName}}'].forEach((element) => {
-                if (useForm && instanceOfBlobWithMeta(element)) {
+                if (useForm && runtime.instanceOfBlobWithMeta(element)) {
                   formParams.append('{{baseName}}{{#useSquareBracketsInArrayNames}}[]{{/useSquareBracketsInArrayNames}}',  element.blob as any, element.filename);
                 } else {
                   formParams.append('{{baseName}}{{#useSquareBracketsInArrayNames}}[]{{/useSquareBracketsInArrayNames}}', element as any);
