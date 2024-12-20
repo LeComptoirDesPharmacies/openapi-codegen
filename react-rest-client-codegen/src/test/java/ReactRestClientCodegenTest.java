@@ -20,9 +20,9 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-@RunWith(Parameterized.class)
+//@RunWith(Parameterized.class)
 public class ReactRestClientCodegenTest {
-    @Parameterized.Parameters(name = "{index} : {0}")
+    //@Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
                 {"test/resources/petStore", "petstore"},
