@@ -328,7 +328,7 @@ export class {{classname}} extends runtime.BaseAPI {
           {{#returnType}}
           
           const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
+          if (contentType && contentType.indexOf("application/json") !== -1) {
           
 
             {{#returnTypeIsPrimitive}}
@@ -359,15 +359,15 @@ export class {{classname}} extends runtime.BaseAPI {
             {{/isMap}}
             {{/isArray}}
             {{/returnTypeIsPrimitive}}
-            {{/returnType}}
-            {{^returnType}}
-            return new runtime.VoidApiResponse(response);
           } else if (contentType && contentType.indexOf("text/plain") !== -1){
               return new runtime.TextApiResponse(response) as any;
           } else {
               // TODO : Better handling of others application types
               return new runtime.BlobWithMetaApiResponse(response);
           }
+          {{/returnType}}
+          {{^returnType}}
+          return new runtime.VoidApiResponse(response);
           {{/returnType}}
         } catch (response) {
             console.debug(response);
