@@ -3,8 +3,6 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openapitools.codegen.ClientOptInput;
 import org.openapitools.codegen.DefaultGenerator;
-import org.openapitools.codegen.MockDefaultGenerator;
-import org.junit.Test;
 import org.openapitools.codegen.config.CodegenConfigurator;
 import org.apache.commons.io.DirectoryWalker;
 
@@ -77,11 +75,10 @@ public class ReactRestClientCodegenTest {
                 .setAdditionalProperties(properties)
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
-        MockDefaultGenerator generator = new MockDefaultGenerator();
+        DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
         generator.opts(clientOptInput).generate();
-
-        GeneratorUtils.writeGeneratedFiles(generator);
 
         Path expectedContent = Paths.get("src/"+this.filePath);
         Files.createDirectories(expectedContent);
