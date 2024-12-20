@@ -16,9 +16,6 @@
     "openapi",
     "rest"
   ],
-  "bin": {
-    "node-openapi-generator": "./bin/node-openapi-generator"
-  },
   "author": "Le Comptoir Des Pharmacies",
   "repository": {
     "type": "git",
