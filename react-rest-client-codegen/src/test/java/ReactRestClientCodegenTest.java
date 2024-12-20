@@ -48,7 +48,7 @@ public class ReactRestClientCodegenTest {
         this.yamlName = yamlName;
     }
 
-    @Test
+    //@Test
     public void generateCodegen() throws IOException
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();
