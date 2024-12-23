@@ -69,14 +69,14 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
         {{^isPrimitiveType}}
         {{#isArray}}
         {{#uniqueItems}}
-        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : new Set((json['{{baseName}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}FromJSON)),
+        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : new Set((json['{{baseName}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}FromJSON),
         {{/uniqueItems}}
         {{^uniqueItems}}
-        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : (json['{{baseName}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}FromJSON)),
+        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : (json['{{baseName}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}FromJSON),
         {{/uniqueItems}}
         {{/isArray}}
         {{#isMap}}
-        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : mapValues(json['{{baseName}}'], {{#items}}{{datatype}}{{/items}}FromJSON)),
+        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : mapValues(json['{{baseName}}'], {{#items}}{{datatype}}{{/items}}FromJSON),
         {{/isMap}}
         {{^isArray}}
         {{^isMap}}
@@ -111,7 +111,7 @@ export function {{classname}}ToJSON(value?: {{#hasReadOnly}}Omit<{{classname}}, 
         {{^isReadOnly}}
         {{#isPrimitiveType}}
         {{#isDateType}}
-        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : toDateISOString(value['{{name}}']{{#isNullable}} as any{{/isNullable}})),
+        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : toDateISOString(value['{{name}}']{{#isNullable}} as any{{/isNullable}}),
         {{/isDateType}}
         {{#isDateTimeType}}
         '{{baseName}}':(value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : (value['{{name}}']{{#isNullable}} as any{{/isNullable}}).toISOString(),
@@ -130,14 +130,14 @@ export function {{classname}}ToJSON(value?: {{#hasReadOnly}}Omit<{{classname}}, 
         {{^isPrimitiveType}}
         {{#isArray}}
         {{#uniqueItems}}
-        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : Array.from(value['{{name}}'] as Set<any>).map({{#items}}{{datatype}}{{/items}}ToJSON)),
+        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : Array.from(value['{{name}}'] as Set<any>).map({{#items}}{{datatype}}{{/items}}ToJSON),
         {{/uniqueItems}}
         {{^uniqueItems}}
-        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : (value['{{name}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}ToJSON)),
+        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : (value['{{name}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}ToJSON),
         {{/uniqueItems}}
         {{/isArray}}
         {{#isMap}}
-        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : mapValues(value['{{name}}'], {{#items}}{{datatype}}{{/items}}ToJSON)),
+        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : mapValues(value['{{name}}'], {{#items}}{{datatype}}{{/items}}ToJSON),
         {{/isMap}}
         {{^isArray}}
         {{^isMap}}
