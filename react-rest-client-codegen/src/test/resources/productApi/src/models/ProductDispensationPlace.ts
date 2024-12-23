@@ -12,14 +12,27 @@
  * Do not edit the class manually.
  */
 
+
 /**
  * 
  * @export
- * @enum {string}
  */
-export enum ProductDispensationPlace {
-    PHARMACY = 'PHARMACY',
-    HOSPITAL = 'HOSPITAL'
+export const ProductDispensationPlace = {
+    Pharmacy: 'PHARMACY',
+    Hospital: 'HOSPITAL'
+} as const;
+export type ProductDispensationPlace = typeof ProductDispensationPlace[keyof typeof ProductDispensationPlace];
+
+
+export function instanceOfProductDispensationPlace(value: any): boolean {
+    for (const key in ProductDispensationPlace) {
+        if (Object.prototype.hasOwnProperty.call(ProductDispensationPlace, key)) {
+            if (ProductDispensationPlace[key as keyof typeof ProductDispensationPlace] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function ProductDispensationPlaceFromJSON(json: any): ProductDispensationPlace {

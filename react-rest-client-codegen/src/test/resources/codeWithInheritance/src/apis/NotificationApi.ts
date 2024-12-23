@@ -13,20 +13,14 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  NotificationSending,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    NotificationSending,
     NotificationSendingFromJSON,
     NotificationSendingToJSON,
-} from '../models';
+} from '../models/index';
 
 export interface GetNotificationsRequest {
     authorization?: string;
@@ -35,47 +29,51 @@ export interface GetNotificationsRequest {
 }
 
 /**
- * no description
+ * 
  */
-export class NotificationApi extends BaseAPI {
+export class NotificationApi extends runtime.BaseAPI {
 
     /**
+     * 
      * Request all notifications
      */
-    async getNotificationsRaw(requestParameters: GetNotificationsRequest): Promise<ApiResponse<Array<NotificationSending> | BlobWithMeta>> {
-        const queryParameters: HTTPQuery = {};
+    async getNotificationsRaw(requestParameters: GetNotificationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<NotificationSending> | runtime.BlobWithMeta>> {
+        const queryParameters: any = {};
 
-        if (requestParameters.number !== undefined) {
-            queryParameters['number'] = requestParameters.number;
+        if (requestParameters['number'] != null) {
+            queryParameters['number'] = requestParameters['number'];
         }
 
-        if (requestParameters.page !== undefined) {
-            queryParameters['page'] = requestParameters.page;
+        if (requestParameters['page'] != null) {
+            queryParameters['page'] = requestParameters['page'];
         }
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
-        if (requestParameters.authorization !== undefined && requestParameters.authorization !== null) {
-            headerParameters['authorization'] = String(requestParameters.authorization);
+        if (requestParameters['authorization'] != null) {
+            headerParameters['authorization'] = String(requestParameters['authorization']);
         }
 
         try {
-            const response = await this.request({
-                path: `/notification`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+          const response = await this.request({
+              path: `/notification`,
+              method: 'GET',
+              headers: headerParameters,
+              query: queryParameters,
+          }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
+          
+          const contentType = response.headers.get("content-type");
+          if (contentType && contentType.indexOf("application/json") !== -1) {
+          
+
+            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
+          } else if (contentType && contentType.indexOf("text/plain") !== -1){
+              return new runtime.TextApiResponse(response) as any;
+          } else {
+              // TODO : Better handling of others application types
+              return new runtime.BlobWithMetaApiResponse(response);
+          }
         } catch (response) {
             console.debug(response);
             throw response;
@@ -83,10 +81,11 @@ export class NotificationApi extends BaseAPI {
     }
 
     /**
+     * 
      * Request all notifications
      */
-    async getNotifications(requestParameters: GetNotificationsRequest): Promise<Array<NotificationSending> | BlobWithMeta> {
-        const response = await this.getNotificationsRaw(requestParameters);
+    async getNotifications(requestParameters: GetNotificationsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<NotificationSending> | runtime.BlobWithMeta> {
+        const response = await this.getNotificationsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

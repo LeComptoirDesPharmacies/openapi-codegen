@@ -12,11 +12,9 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import type { NotificationSending } from './NotificationSending';
 import {
-    NotificationSending,
     NotificationSendingFromJSON,
     NotificationSendingFromJSONTyped,
     NotificationSendingToJSON,
@@ -60,84 +58,88 @@ export interface Notification {
     notificationSendings?: Array<NotificationSending>;
 }
 
+
+/**
+ * @export
+ */
+export const NotificationNameEnum = {
+    OrderCreatedSeller: 'ORDER_CREATED_SELLER',
+    OrderCreatedBuyer: 'ORDER_CREATED_BUYER',
+    OrderAccepted: 'ORDER_ACCEPTED',
+    OrderSentBuyer: 'ORDER_SENT_BUYER',
+    OrderReceived: 'ORDER_RECEIVED',
+    OrderArchivedBuyer: 'ORDER_ARCHIVED_BUYER',
+    OrderValidatedSeller: 'ORDER_VALIDATED_SELLER',
+    OrderValidatedBuyer: 'ORDER_VALIDATED_BUYER',
+    OrderCanceledBuyer: 'ORDER_CANCELED_BUYER',
+    AdArchived: 'AD_ARCHIVED',
+    AdArchivedByAdmin: 'AD_ARCHIVED_BY_ADMIN',
+    AdValidated: 'AD_VALIDATED',
+    AdExpired: 'AD_EXPIRED',
+    AdManifestationInteret: 'AD_MANIFESTATION_INTERET',
+    AdSoldOut: 'AD_SOLD_OUT',
+    AdPriceUpdateRefused: 'AD_PRICE_UPDATE_REFUSED',
+    AdPriceUpdateAccepted: 'AD_PRICE_UPDATE_ACCEPTED',
+    AdWishlistLine: 'AD_WISHLIST_LINE',
+    OrderAcceptationDelay: 'ORDER_ACCEPTATION_DELAY',
+    OrderSendingDelay: 'ORDER_SENDING_DELAY',
+    ClientSubscriptionStep4Validated: 'CLIENT_SUBSCRIPTION_STEP_4_VALIDATED',
+    ClientSubscriptionValidated: 'CLIENT_SUBSCRIPTION_VALIDATED',
+    ClientTestAccountExpired: 'CLIENT_TEST_ACCOUNT_EXPIRED',
+    ClientKycLimited: 'CLIENT_KYC_LIMITED',
+    ClientCreditCardExpiration: 'CLIENT_CREDIT_CARD_EXPIRATION',
+    ClientFirstSale: 'CLIENT_FIRST_SALE',
+    ClientFirstBuy: 'CLIENT_FIRST_BUY',
+    ClientFirstAd: 'CLIENT_FIRST_AD',
+    DailyMail: 'DAILY_MAIL',
+    AdDailyMail: 'AD_DAILY_MAIL',
+    OrderDailyMail: 'ORDER_DAILY_MAIL',
+    OrderTwiceDailyMail: 'ORDER_TWICE_DAILY_MAIL',
+    ClientHasARequest: 'CLIENT_HAS_A_REQUEST',
+    DocumentExpire: 'DOCUMENT_EXPIRE',
+    GlobalCommissionInvoice: 'GLOBAL_COMMISSION_INVOICE',
+    PharmaideFirstSubscription: 'PHARMAIDE_FIRST_SUBSCRIPTION',
+    PharmaideTestTestExpiration: 'PHARMAIDE_TEST_TEST_EXPIRATION',
+    PharmaideSbTestExpiration: 'PHARMAIDE_SB_TEST_EXPIRATION'
+} as const;
+export type NotificationNameEnum = typeof NotificationNameEnum[keyof typeof NotificationNameEnum];
+
+
+/**
+ * Check if a given object implements the Notification interface.
+ */
+export function instanceOfNotification(value: object): value is Notification {
+    return true;
+}
+
 export function NotificationFromJSON(json: any): Notification {
     return NotificationFromJSONTyped(json, false);
 }
 
 export function NotificationFromJSONTyped(json: any, ignoreDiscriminator: boolean): Notification {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'name': !exists(json, 'name') ? undefined : json['name'],
-        'readableName': !exists(json, 'readableName') ? undefined : json['readableName'],
-        'subject': !exists(json, 'subject') ? undefined : json['subject'],
-        'content': !exists(json, 'content') ? undefined : json['content'],
-        'notificationSendings': !exists(json, 'notificationSendings') ? undefined : ((json['notificationSendings'] as Array<any>).map(NotificationSendingFromJSON)),
+        'name': json['name'],
+        'readableName': json['readableName'],
+        'subject': json['subject'],
+        'content': json['content'],
+        'notificationSendings': (json['notificationSendings'] === null || json['notificationSendings'] === undefined) ? json['notificationSendings'] : (json['notificationSendings'] as Array<any>).map(NotificationSendingFromJSON),
     };
 }
 
 export function NotificationToJSON(value?: Notification | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'name': value.name,
-        'readableName': value.readableName,
-        'subject': value.subject,
-        'content': value.content,
-        'notificationSendings': value.notificationSendings === undefined ? undefined : ((value.notificationSendings as Array<any>).map(NotificationSendingToJSON)),
+        'name': value['name'],
+        'readableName': value['readableName'],
+        'subject': value['subject'],
+        'content': value['content'],
+        'notificationSendings': (value['notificationSendings'] === null || value['notificationSendings'] === undefined) ? value['notificationSendings'] : (value['notificationSendings'] as Array<any>).map(NotificationSendingToJSON),
     };
 }
-
-/**
-* @export
-* @enum {string}
-*/
-export enum NotificationNameEnum {
-    ORDERCREATEDSELLER = 'ORDER_CREATED_SELLER',
-    ORDERCREATEDBUYER = 'ORDER_CREATED_BUYER',
-    ORDERACCEPTED = 'ORDER_ACCEPTED',
-    ORDERSENTBUYER = 'ORDER_SENT_BUYER',
-    ORDERRECEIVED = 'ORDER_RECEIVED',
-    ORDERARCHIVEDBUYER = 'ORDER_ARCHIVED_BUYER',
-    ORDERVALIDATEDSELLER = 'ORDER_VALIDATED_SELLER',
-    ORDERVALIDATEDBUYER = 'ORDER_VALIDATED_BUYER',
-    ORDERCANCELEDBUYER = 'ORDER_CANCELED_BUYER',
-    ADARCHIVED = 'AD_ARCHIVED',
-    ADARCHIVEDBYADMIN = 'AD_ARCHIVED_BY_ADMIN',
-    ADVALIDATED = 'AD_VALIDATED',
-    ADEXPIRED = 'AD_EXPIRED',
-    ADMANIFESTATIONINTERET = 'AD_MANIFESTATION_INTERET',
-    ADSOLDOUT = 'AD_SOLD_OUT',
-    ADPRICEUPDATEREFUSED = 'AD_PRICE_UPDATE_REFUSED',
-    ADPRICEUPDATEACCEPTED = 'AD_PRICE_UPDATE_ACCEPTED',
-    ADWISHLISTLINE = 'AD_WISHLIST_LINE',
-    ORDERACCEPTATIONDELAY = 'ORDER_ACCEPTATION_DELAY',
-    ORDERSENDINGDELAY = 'ORDER_SENDING_DELAY',
-    CLIENTSUBSCRIPTIONSTEP4VALIDATED = 'CLIENT_SUBSCRIPTION_STEP_4_VALIDATED',
-    CLIENTSUBSCRIPTIONVALIDATED = 'CLIENT_SUBSCRIPTION_VALIDATED',
-    CLIENTTESTACCOUNTEXPIRED = 'CLIENT_TEST_ACCOUNT_EXPIRED',
-    CLIENTKYCLIMITED = 'CLIENT_KYC_LIMITED',
-    CLIENTCREDITCARDEXPIRATION = 'CLIENT_CREDIT_CARD_EXPIRATION',
-    CLIENTFIRSTSALE = 'CLIENT_FIRST_SALE',
-    CLIENTFIRSTBUY = 'CLIENT_FIRST_BUY',
-    CLIENTFIRSTAD = 'CLIENT_FIRST_AD',
-    DAILYMAIL = 'DAILY_MAIL',
-    ADDAILYMAIL = 'AD_DAILY_MAIL',
-    ORDERDAILYMAIL = 'ORDER_DAILY_MAIL',
-    ORDERTWICEDAILYMAIL = 'ORDER_TWICE_DAILY_MAIL',
-    CLIENTHASAREQUEST = 'CLIENT_HAS_A_REQUEST',
-    DOCUMENTEXPIRE = 'DOCUMENT_EXPIRE',
-    GLOBALCOMMISSIONINVOICE = 'GLOBAL_COMMISSION_INVOICE',
-    PHARMAIDEFIRSTSUBSCRIPTION = 'PHARMAIDE_FIRST_SUBSCRIPTION',
-    PHARMAIDETESTTESTEXPIRATION = 'PHARMAIDE_TEST_TEST_EXPIRATION',
-    PHARMAIDESBTESTEXPIRATION = 'PHARMAIDE_SB_TEST_EXPIRATION'
-}
-
-

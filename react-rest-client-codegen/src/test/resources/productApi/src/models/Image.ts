@@ -12,11 +12,9 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import type { ImageVersions } from './ImageVersions';
 import {
-    ImageVersions,
     ImageVersionsFromJSON,
     ImageVersionsFromJSONTyped,
     ImageVersionsToJSON,
@@ -48,35 +46,37 @@ export interface Image {
     versions?: ImageVersions;
 }
 
+/**
+ * Check if a given object implements the Image interface.
+ */
+export function instanceOfImage(value: object): value is Image {
+    return true;
+}
+
 export function ImageFromJSON(json: any): Image {
     return ImageFromJSONTyped(json, false);
 }
 
 export function ImageFromJSONTyped(json: any, ignoreDiscriminator: boolean): Image {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
-        'active': !exists(json, 'active') ? undefined : json['active'],
-        'versions': !exists(json, 'versions') ? undefined : ImageVersionsFromJSON(json['versions']),
+        'id': json['id'],
+        'active': json['active'],
+        'versions': (json['versions'] === null || json['versions'] === undefined) ? json['versions'] : ImageVersionsFromJSON(json['versions']),
     };
 }
 
 export function ImageToJSON(value?: Image | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'id': value.id,
-        'active': value.active,
-        'versions': ImageVersionsToJSON(value.versions),
+        'id': value['id'],
+        'active': value['active'],
+        'versions': ImageVersionsToJSON(value['versions']),
     };
 }
-
-

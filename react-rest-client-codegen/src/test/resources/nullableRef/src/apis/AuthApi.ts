@@ -13,45 +13,47 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  Session,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
+    SessionFromJSON,
+    SessionToJSON,
+} from '../models/index';
 
 /**
- * no description
+ * 
  */
-export class AuthApi extends BaseAPI {
+export class AuthApi extends runtime.BaseAPI {
 
     /**
      */
-    async getSessionsRaw(): Promise<ApiResponse<Array | BlobWithMeta>> {
-        const queryParameters: HTTPQuery = {};
+    async getSessionsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Session> | runtime.BlobWithMeta>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         try {
-            const response = await this.request({
-                path: `/sessions`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+          const response = await this.request({
+              path: `/sessions`,
+              method: 'GET',
+              headers: headerParameters,
+              query: queryParameters,
+          }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new TextApiResponse(response) as any;
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
+          
+          const contentType = response.headers.get("content-type");
+          if (contentType && contentType.indexOf("application/json") !== -1) {
+          
+
+            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(SessionFromJSON));
+          } else if (contentType && contentType.indexOf("text/plain") !== -1){
+              return new runtime.TextApiResponse(response) as any;
+          } else {
+              // TODO : Better handling of others application types
+              return new runtime.BlobWithMetaApiResponse(response);
+          }
         } catch (response) {
             console.debug(response);
             throw response;
@@ -60,8 +62,8 @@ export class AuthApi extends BaseAPI {
 
     /**
      */
-    async getSessions(): Promise<Array | BlobWithMeta> {
-        const response = await this.getSessionsRaw();
+    async getSessions(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Session> | runtime.BlobWithMeta> {
+        const response = await this.getSessionsRaw(initOverrides);
         return await response.value();
     }
 

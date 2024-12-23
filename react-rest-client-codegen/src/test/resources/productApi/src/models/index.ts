@@ -1,15 +1,13 @@
+/* tslint:disable */
+/* eslint-disable */
 export * from './Barcodes';
 export * from './HttpLink';
 export * from './Image';
-export * from './ImageCreationParameters';
 export * from './ImageVersions';
 export * from './LaboratoryLink';
-export * from './LaboratoryLinkAllOf';
 export * from './PaginatedObject';
 export * from './PaginatedProductProscriptions';
-export * from './PaginatedProductProscriptionsAllOf';
 export * from './PaginatedProducts';
-export * from './PaginatedProductsAllOf';
 export * from './PagingMetadata';
 export * from './Product';
 export * from './ProductCreationOrUpdateParameters';
@@ -25,4 +23,3 @@ export * from './Statistics';
 export * from './UpdateVidalPackageParameters';
 export * from './Vat';
 export * from './VidalPackageLink';
-export * from './VidalPackageLinkAllOf';

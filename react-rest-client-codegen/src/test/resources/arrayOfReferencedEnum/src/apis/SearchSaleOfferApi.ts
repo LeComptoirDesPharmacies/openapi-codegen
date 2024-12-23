@@ -13,20 +13,14 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  SaleOfferStatus,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    SaleOfferStatus,
     SaleOfferStatusFromJSON,
     SaleOfferStatusToJSON,
-} from '../models';
+} from '../models/index';
 
 export interface GetSaleOffersRequest {
     stEq?: Array<SaleOfferStatus>;
@@ -37,39 +31,47 @@ export interface GetSaleOffersByStatusRequest {
 }
 
 /**
- * no description
+ * 
  */
-export class SearchSaleOfferApi extends BaseAPI {
+export class SearchSaleOfferApi extends runtime.BaseAPI {
 
     /**
+     * 
      * Search sale offers
      */
-    async getSaleOffersRaw(requestParameters: GetSaleOffersRequest): Promise<ApiResponse<string | BlobWithMeta>> {
-        const queryParameters: HTTPQuery = {};
+    async getSaleOffersRaw(requestParameters: GetSaleOffersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string | runtime.BlobWithMeta>> {
+        const queryParameters: any = {};
 
-        if (requestParameters.stEq) {
-            queryParameters['st[eq]'] = requestParameters.stEq;
+        if (requestParameters['stEq'] != null) {
+            queryParameters['st[eq]'] = requestParameters['stEq'];
         }
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         try {
-            const response = await this.request({
-                path: `/sale-offers`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+          const response = await this.request({
+              path: `/sale-offers`,
+              method: 'GET',
+              headers: headerParameters,
+              query: queryParameters,
+          }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new TextApiResponse(response) as any;
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
+          
+          const contentType = response.headers.get("content-type");
+          if (contentType && contentType.indexOf("application/json") !== -1) {
+          
+
+            if (this.isJsonMime(response.headers.get('content-type'))) {
+                return new runtime.JSONApiResponse<string>(response);
             } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
+                return new runtime.TextApiResponse(response) as any;
             }
+          } else if (contentType && contentType.indexOf("text/plain") !== -1){
+              return new runtime.TextApiResponse(response) as any;
+          } else {
+              // TODO : Better handling of others application types
+              return new runtime.BlobWithMetaApiResponse(response);
+          }
         } catch (response) {
             console.debug(response);
             throw response;
@@ -77,34 +79,38 @@ export class SearchSaleOfferApi extends BaseAPI {
     }
 
     /**
+     * 
      * Search sale offers
      */
-    async getSaleOffers(requestParameters: GetSaleOffersRequest): Promise<string | BlobWithMeta> {
-        const response = await this.getSaleOffersRaw(requestParameters);
+    async getSaleOffers(requestParameters: GetSaleOffersRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string | runtime.BlobWithMeta> {
+        const response = await this.getSaleOffersRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
      * Search sale offers by status
      */
-    async getSaleOffersByStatusRaw(requestParameters: GetSaleOffersByStatusRequest): Promise<ApiResponse<void>> {
-        if (requestParameters.saleOfferStatus === null || requestParameters.saleOfferStatus === undefined) {
-            throw new RequiredError('saleOfferStatus','Required parameter requestParameters.saleOfferStatus was null or undefined when calling getSaleOffersByStatus.');
+    async getSaleOffersByStatusRaw(requestParameters: GetSaleOffersByStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters['saleOfferStatus'] == null) {
+            throw new runtime.RequiredError(
+                'saleOfferStatus',
+                'Required parameter "saleOfferStatus" was null or undefined when calling getSaleOffersByStatus().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         try {
-            const response = await this.request({
-                path: `/sale-offers/{saleOfferStatus}`.replace(`{${"saleOfferStatus"}}`, encodeURIComponent(String(requestParameters.saleOfferStatus))),
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+          const response = await this.request({
+              path: `/sale-offers/{saleOfferStatus}`.replace(`{${"saleOfferStatus"}}`, encodeURIComponent(String(requestParameters['saleOfferStatus']))),
+              method: 'GET',
+              headers: headerParameters,
+              query: queryParameters,
+          }, initOverrides);
 
-            return new VoidApiResponse(response);
+          return new runtime.VoidApiResponse(response);
         } catch (response) {
             console.debug(response);
             throw response;
@@ -114,8 +120,8 @@ export class SearchSaleOfferApi extends BaseAPI {
     /**
      * Search sale offers by status
      */
-    async getSaleOffersByStatus(requestParameters: GetSaleOffersByStatusRequest): Promise<void> {
-        await this.getSaleOffersByStatusRaw(requestParameters);
+    async getSaleOffersByStatus(requestParameters: GetSaleOffersByStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.getSaleOffersByStatusRaw(requestParameters, initOverrides);
     }
 
 }

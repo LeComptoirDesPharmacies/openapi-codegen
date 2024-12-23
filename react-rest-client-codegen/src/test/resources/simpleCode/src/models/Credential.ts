@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * 
  * @export
@@ -36,33 +33,35 @@ export interface Credential {
     password?: string;
 }
 
+/**
+ * Check if a given object implements the Credential interface.
+ */
+export function instanceOfCredential(value: object): value is Credential {
+    return true;
+}
+
 export function CredentialFromJSON(json: any): Credential {
     return CredentialFromJSONTyped(json, false);
 }
 
 export function CredentialFromJSONTyped(json: any, ignoreDiscriminator: boolean): Credential {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'login': !exists(json, 'login') ? undefined : json['login'],
-        'password': !exists(json, 'password') ? undefined : json['password'],
+        'login': json['login'],
+        'password': json['password'],
     };
 }
 
 export function CredentialToJSON(value?: Credential | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'login': value.login,
-        'password': value.password,
+        'login': value['login'],
+        'password': value['password'],
     };
 }
-
-

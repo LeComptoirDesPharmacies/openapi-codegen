@@ -13,23 +13,17 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  PaginatedProductProscriptions,
+  RestError,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    PaginatedProductProscriptions,
     PaginatedProductProscriptionsFromJSON,
     PaginatedProductProscriptionsToJSON,
-    RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models';
+} from '../models/index';
 
 export interface GetProductProscriptionsRequest {
     productId: number;
@@ -39,59 +33,65 @@ export interface GetProductProscriptionsRequest {
 }
 
 /**
- * no description
+ * 
  */
-export class SearchProductProscriptionApi extends BaseAPI {
+export class SearchProductProscriptionApi extends runtime.BaseAPI {
 
     /**
      * Get product proscriptions
      */
-    async getProductProscriptionsRaw(requestParameters: GetProductProscriptionsRequest): Promise<ApiResponse<PaginatedProductProscriptions | BlobWithMeta>> {
-        if (requestParameters.productId === null || requestParameters.productId === undefined) {
-            throw new RequiredError('productId','Required parameter requestParameters.productId was null or undefined when calling getProductProscriptions.');
+    async getProductProscriptionsRaw(requestParameters: GetProductProscriptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedProductProscriptions | runtime.BlobWithMeta>> {
+        if (requestParameters['productId'] == null) {
+            throw new runtime.RequiredError(
+                'productId',
+                'Required parameter "productId" was null or undefined when calling getProductProscriptions().'
+            );
         }
 
-        const queryParameters: HTTPQuery = {};
+        const queryParameters: any = {};
 
-        if (requestParameters.orderBy !== undefined) {
-            queryParameters['orderBy'] = requestParameters.orderBy;
+        if (requestParameters['orderBy'] != null) {
+            queryParameters['orderBy'] = requestParameters['orderBy'];
         }
 
-        if (requestParameters.p !== undefined) {
-            queryParameters['p'] = requestParameters.p;
+        if (requestParameters['p'] != null) {
+            queryParameters['p'] = requestParameters['p'];
         }
 
-        if (requestParameters.pp !== undefined) {
-            queryParameters['pp'] = requestParameters.pp;
+        if (requestParameters['pp'] != null) {
+            queryParameters['pp'] = requestParameters['pp'];
         }
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
         try {
-            const response = await this.request({
-                path: `/products/{productId}/proscriptions`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters.productId))),
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+          const response = await this.request({
+              path: `/products/{productId}/proscriptions`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
+              method: 'GET',
+              headers: headerParameters,
+              query: queryParameters,
+          }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => PaginatedProductProscriptionsFromJSON(jsonValue));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
+          
+          const contentType = response.headers.get("content-type");
+          if (contentType && contentType.indexOf("application/json") !== -1) {
+          
+
+            return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedProductProscriptionsFromJSON(jsonValue));
+          } else if (contentType && contentType.indexOf("text/plain") !== -1){
+              return new runtime.TextApiResponse(response) as any;
+          } else {
+              // TODO : Better handling of others application types
+              return new runtime.BlobWithMetaApiResponse(response);
+          }
         } catch (response) {
             console.debug(response);
             throw response;
@@ -101,20 +101,20 @@ export class SearchProductProscriptionApi extends BaseAPI {
     /**
      * Get product proscriptions
      */
-    async getProductProscriptions(requestParameters: GetProductProscriptionsRequest): Promise<PaginatedProductProscriptions | BlobWithMeta> {
-        const response = await this.getProductProscriptionsRaw(requestParameters);
+    async getProductProscriptions(requestParameters: GetProductProscriptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedProductProscriptions | runtime.BlobWithMeta> {
+        const response = await this.getProductProscriptionsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
 }
 
 /**
-    * @export
-    * @enum {string}
-    */
-export enum GetProductProscriptionsOrderByEnum {
-    BATCHasc = 'BATCH:asc',
-    BATCHdesc = 'BATCH:desc',
-    CREATEDATasc = 'CREATED_AT:asc',
-    CREATEDATdesc = 'CREATED_AT:desc'
-}
+ * @export
+ */
+export const GetProductProscriptionsOrderByEnum = {
+    BatcHasc: 'BATCH:asc',
+    BatcHdesc: 'BATCH:desc',
+    CreatedATasc: 'CREATED_AT:asc',
+    CreatedATdesc: 'CREATED_AT:desc'
+} as const;
+export type GetProductProscriptionsOrderByEnum = typeof GetProductProscriptionsOrderByEnum[keyof typeof GetProductProscriptionsOrderByEnum];

@@ -12,25 +12,24 @@
  * Do not edit the class manually.
  */
 
-
+import type { LoginCredential } from './LoginCredential';
 import {
-    LoginCredential,
-} from './LoginCredential';
-import {
-    RefreshSessionCredential,
-} from './RefreshSessionCredential';
-
-import {
+    instanceOfLoginCredential,
+    LoginCredentialFromJSON,
     LoginCredentialFromJSONTyped,
     LoginCredentialToJSON,
 } from './LoginCredential';
+import type { RefreshSessionCredential } from './RefreshSessionCredential';
 import {
+    instanceOfRefreshSessionCredential,
+    RefreshSessionCredentialFromJSON,
     RefreshSessionCredentialFromJSONTyped,
     RefreshSessionCredentialToJSON,
 } from './RefreshSessionCredential';
 
 /**
  * @type AnyAuthenticationCredential
+ * 
  * @export
  */
 export type AnyAuthenticationCredential = { grantType: 'password' } & LoginCredential | { grantType: 'refresh_token' } & RefreshSessionCredential;
@@ -40,33 +39,31 @@ export function AnyAuthenticationCredentialFromJSON(json: any): AnyAuthenticatio
 }
 
 export function AnyAuthenticationCredentialFromJSONTyped(json: any, ignoreDiscriminator: boolean): AnyAuthenticationCredential {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     switch (json['grantType']) {
         case 'password':
-            return {...LoginCredentialFromJSONTyped(json, true), grantType: 'password'};
+            return Object.assign({}, LoginCredentialFromJSONTyped(json, true), { grantType: 'password' } as const);
         case 'refresh_token':
-            return {...RefreshSessionCredentialFromJSONTyped(json, true), grantType: 'refresh_token'};
+            return Object.assign({}, RefreshSessionCredentialFromJSONTyped(json, true), { grantType: 'refresh_token' } as const);
         default:
             throw new Error(`No variant of AnyAuthenticationCredential exists with 'grantType=${json['grantType']}'`);
     }
 }
 
 export function AnyAuthenticationCredentialToJSON(value?: AnyAuthenticationCredential | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     switch (value['grantType']) {
         case 'password':
-            return LoginCredentialToJSON(<LoginCredential>value);
+            return LoginCredentialToJSON(value);
         case 'refresh_token':
-            return RefreshSessionCredentialToJSON(<RefreshSessionCredential>value);
+            return RefreshSessionCredentialToJSON(value);
         default:
             throw new Error(`No variant of AnyAuthenticationCredential exists with 'grantType=${value['grantType']}'`);
     }
+
 }
 

@@ -12,11 +12,9 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import type { User } from './User';
 import {
-    User,
     UserFromJSON,
     UserFromJSONTyped,
     UserToJSON,
@@ -36,31 +34,33 @@ export interface Session {
     user?: User | null;
 }
 
+/**
+ * Check if a given object implements the Session interface.
+ */
+export function instanceOfSession(value: object): value is Session {
+    return true;
+}
+
 export function SessionFromJSON(json: any): Session {
     return SessionFromJSONTyped(json, false);
 }
 
 export function SessionFromJSONTyped(json: any, ignoreDiscriminator: boolean): Session {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'user': !exists(json, 'user') ? json['user'] : UserFromJSON(json['user']),
+        'user': (json['user'] === null || json['user'] === undefined) ? json['user'] : UserFromJSON(json['user']),
     };
 }
 
 export function SessionToJSON(value?: Session | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'user': UserToJSON(value.user),
+        'user': UserToJSON(value['user']),
     };
 }
-
-

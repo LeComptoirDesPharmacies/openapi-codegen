@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * 
  * @export
@@ -30,12 +27,20 @@ export interface Mode {
     distributionType: string;
 }
 
+/**
+ * Check if a given object implements the Mode interface.
+ */
+export function instanceOfMode(value: object): value is Mode {
+    if (!('distributionType' in value) || value['distributionType'] === undefined) return false;
+    return true;
+}
+
 export function ModeFromJSON(json: any): Mode {
     return ModeFromJSONTyped(json, false);
 }
 
 export function ModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mode {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
@@ -45,16 +50,11 @@ export function ModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mode
 }
 
 export function ModeToJSON(value?: Mode | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'distributionType': value.distributionType,
+        'distributionType': value['distributionType'],
     };
 }
-
-

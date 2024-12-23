@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * 
  * @export
@@ -30,31 +27,33 @@ export interface LOrder {
     reference?: string;
 }
 
+/**
+ * Check if a given object implements the LOrder interface.
+ */
+export function instanceOfLOrder(value: object): value is LOrder {
+    return true;
+}
+
 export function LOrderFromJSON(json: any): LOrder {
     return LOrderFromJSONTyped(json, false);
 }
 
 export function LOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): LOrder {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'reference': !exists(json, 'reference') ? undefined : json['reference'],
+        'reference': json['reference'],
     };
 }
 
 export function LOrderToJSON(value?: LOrder | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'reference': value.reference,
+        'reference': value['reference'],
     };
 }
-
-

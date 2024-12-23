@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * 
  * @export
@@ -30,12 +27,20 @@ export interface AuthenticationCredential {
     grantType: string;
 }
 
+/**
+ * Check if a given object implements the AuthenticationCredential interface.
+ */
+export function instanceOfAuthenticationCredential(value: object): value is AuthenticationCredential {
+    if (!('grantType' in value) || value['grantType'] === undefined) return false;
+    return true;
+}
+
 export function AuthenticationCredentialFromJSON(json: any): AuthenticationCredential {
     return AuthenticationCredentialFromJSONTyped(json, false);
 }
 
 export function AuthenticationCredentialFromJSONTyped(json: any, ignoreDiscriminator: boolean): AuthenticationCredential {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
@@ -45,16 +50,11 @@ export function AuthenticationCredentialFromJSONTyped(json: any, ignoreDiscrimin
 }
 
 export function AuthenticationCredentialToJSON(value?: AuthenticationCredential | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'grantType': value.grantType,
+        'grantType': value['grantType'],
     };
 }
-
-

@@ -5,6 +5,8 @@ import org.openapitools.codegen.ClientOptInput;
 import org.openapitools.codegen.DefaultGenerator;
 import org.openapitools.codegen.config.CodegenConfigurator;
 import org.apache.commons.io.DirectoryWalker;
+import org.junit.Test;
+
 
 import java.io.File;
 import java.io.FileWriter;
@@ -18,9 +20,9 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-//@RunWith(Parameterized.class)
+@RunWith(Parameterized.class)
 public class ReactRestClientCodegenTest {
-    //@Parameterized.Parameters(name = "{index} : {0}")
+    @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
                 {"test/resources/petStore", "petstore"},
@@ -46,7 +48,7 @@ public class ReactRestClientCodegenTest {
         this.yamlName = yamlName;
     }
 
-    //@Test
+    @Test
     public void generateCodegen() throws IOException
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();
