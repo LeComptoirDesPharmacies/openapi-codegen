@@ -55,10 +55,10 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
         {{#vars}}
         {{#isPrimitiveType}}
         {{#isDateType}}
-        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : new Date(json['{{baseName}}'])),
+        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : new Date(json['{{baseName}}']),
         {{/isDateType}}
         {{#isDateTimeType}}
-        '{{name}}':(json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : new Date(json['{{baseName}}'])),
+        '{{name}}':(json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : new Date(json['{{baseName}}']),
         {{/isDateTimeType}}
         {{^isDateType}}
         {{^isDateTimeType}}
@@ -111,13 +111,13 @@ export function {{classname}}ToJSON(value?: {{#hasReadOnly}}Omit<{{classname}}, 
         {{^isReadOnly}}
         {{#isPrimitiveType}}
         {{#isDateType}}
-        '{{baseName}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : toDateISOString(value['{{name}}']{{#isNullable}} as any{{/isNullable}})),
+        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : toDateISOString(value['{{name}}']{{#isNullable}} as any{{/isNullable}})),
         {{/isDateType}}
         {{#isDateTimeType}}
-        '{{baseName}}':(json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : (value['{{name}}']{{#isNullable}} as any{{/isNullable}}).toISOString()),
+        '{{baseName}}':(value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : (value['{{name}}']{{#isNullable}} as any{{/isNullable}}).toISOString(),
         {{/isDateTimeType}}
         {{#isArray}}
-        '{{baseName}}': {{#uniqueItems}}(json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : Array.from(value['{{name}}'] as Set<any>){{/uniqueItems}}{{^uniqueItems}}value['{{name}}']{{/uniqueItems}},
+        '{{baseName}}': {{#uniqueItems}}(value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : Array.from(value['{{name}}'] as Set<any>){{/uniqueItems}}{{^uniqueItems}}value['{{name}}']{{/uniqueItems}},
         {{/isArray}}
         {{^isDateType}}
         {{^isDateTimeType}}
@@ -130,14 +130,14 @@ export function {{classname}}ToJSON(value?: {{#hasReadOnly}}Omit<{{classname}}, 
         {{^isPrimitiveType}}
         {{#isArray}}
         {{#uniqueItems}}
-        '{{baseName}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : Array.from(value['{{name}}'] as Set<any>).map({{#items}}{{datatype}}{{/items}}ToJSON)),
+        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : Array.from(value['{{name}}'] as Set<any>).map({{#items}}{{datatype}}{{/items}}ToJSON)),
         {{/uniqueItems}}
         {{^uniqueItems}}
-        '{{baseName}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : (value['{{name}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}ToJSON)),
+        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : (value['{{name}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}ToJSON)),
         {{/uniqueItems}}
         {{/isArray}}
         {{#isMap}}
-        '{{baseName}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : mapValues(value['{{name}}'], {{#items}}{{datatype}}{{/items}}ToJSON)),
+        '{{baseName}}': (value['{{baseName}}'] === null || value['{{baseName}}'] === undefined) ? value['{{baseName}}'] : mapValues(value['{{name}}'], {{#items}}{{datatype}}{{/items}}ToJSON)),
         {{/isMap}}
         {{^isArray}}
         {{^isMap}}
