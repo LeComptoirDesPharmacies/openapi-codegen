@@ -86,5 +86,4 @@ public class ReactRestClientCodegenTest {
         Files.createDirectories(expectedContent);
         Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
-
 }
