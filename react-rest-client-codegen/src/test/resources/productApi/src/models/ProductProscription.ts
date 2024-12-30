@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * 
  * @export
@@ -42,35 +39,37 @@ export interface ProductProscription {
     createdAt?: Date;
 }
 
+/**
+ * Check if a given object implements the ProductProscription interface.
+ */
+export function instanceOfProductProscription(value: object): value is ProductProscription {
+    return true;
+}
+
 export function ProductProscriptionFromJSON(json: any): ProductProscription {
     return ProductProscriptionFromJSONTyped(json, false);
 }
 
 export function ProductProscriptionFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProductProscription {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
-        'batch': !exists(json, 'batch') ? undefined : json['batch'],
-        'createdAt': !exists(json, 'createdAt') ? undefined : (new Date(json['createdAt'])),
+        'id': json['id'],
+        'batch': json['batch'],
+        'createdAt':(json['createdAt'] === null || json['createdAt'] === undefined) ? json['createdAt'] : new Date(json['createdAt']),
     };
 }
 
 export function ProductProscriptionToJSON(value?: ProductProscription | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'id': value.id,
-        'batch': value.batch,
-        'createdAt': value.createdAt === undefined ? undefined : (value.createdAt.toISOString()),
+        'id': value['id'],
+        'batch': value['batch'],
+        'createdAt':(value['createdAt'] === null || value['createdAt'] === undefined) ? value['createdAt'] : (value['createdAt']).toISOString(),
     };
 }
-
-

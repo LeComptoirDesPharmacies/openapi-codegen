@@ -13,54 +13,46 @@
  */
 
 
-import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
+import * as runtime from '../runtime';
 
 /**
- * no description
+ * 
  */
-export class ManageRfiApi extends BaseAPI {
+export class ManageRfiApi extends runtime.BaseAPI {
 
     /**
      * Contact form
      */
-    async createRfiRaw(): Promise<ApiResponse<void>> {
-        const queryParameters: HTTPQuery = {};
+    async createRfiRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.apiKey) {
-            headerParameters["x-api-key"] = this.configuration.apiKey("x-api-key"); // apiKeyAuth authentication
+            headerParameters["x-api-key"] = await this.configuration.apiKey("x-api-key"); // apiKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-recaptcha-token"] = await this.configuration.apiKey("x-recaptcha-token"); // captchaApiKey authentication
         }
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = typeof token === 'function' ? await token("bearerAuth", []) : token;
+            const tokenString = await token("bearerAuth", []);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["x-recaptcha-token"] = this.configuration.apiKey("x-recaptcha-token"); // captchaApiKey authentication
-        }
-
         try {
-            const response = await this.request({
-                path: `/rfis`,
-                method: 'POST',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+          const response = await this.request({
+              path: `/rfis`,
+              method: 'POST',
+              headers: headerParameters,
+              query: queryParameters,
+          }, initOverrides);
 
-            return new VoidApiResponse(response);
+          return new runtime.VoidApiResponse(response);
         } catch (response) {
             console.debug(response);
             throw response;
@@ -70,8 +62,8 @@ export class ManageRfiApi extends BaseAPI {
     /**
      * Contact form
      */
-    async createRfi(): Promise<void> {
-        await this.createRfiRaw();
+    async createRfi(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.createRfiRaw(initOverrides);
     }
 
 }

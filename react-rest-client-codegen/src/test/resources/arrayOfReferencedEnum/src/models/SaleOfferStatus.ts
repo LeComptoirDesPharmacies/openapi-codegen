@@ -12,19 +12,32 @@
  * Do not edit the class manually.
  */
 
+
 /**
  * Is this sale offer enabled or not
  * @export
- * @enum {string}
  */
-export enum SaleOfferStatus {
-    WAITINGFORPRODUCT = 'WAITING_FOR_PRODUCT',
-    ENABLED = 'ENABLED',
-    DISABLED = 'DISABLED',
-    REFUSED = 'REFUSED',
-    ARCHIVED = 'ARCHIVED',
-    HOLIDAY = 'HOLIDAY',
-    ASKINGFORINVOICE = 'ASKING_FOR_INVOICE'
+export const SaleOfferStatus = {
+    WaitingForProduct: 'WAITING_FOR_PRODUCT',
+    Enabled: 'ENABLED',
+    Disabled: 'DISABLED',
+    Refused: 'REFUSED',
+    Archived: 'ARCHIVED',
+    Holiday: 'HOLIDAY',
+    AskingForInvoice: 'ASKING_FOR_INVOICE'
+} as const;
+export type SaleOfferStatus = typeof SaleOfferStatus[keyof typeof SaleOfferStatus];
+
+
+export function instanceOfSaleOfferStatus(value: any): boolean {
+    for (const key in SaleOfferStatus) {
+        if (Object.prototype.hasOwnProperty.call(SaleOfferStatus, key)) {
+            if (SaleOfferStatus[key as keyof typeof SaleOfferStatus] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function SaleOfferStatusFromJSON(json: any): SaleOfferStatus {

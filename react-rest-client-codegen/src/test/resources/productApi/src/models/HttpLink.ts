@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * A base type of objects representing links to resources.
  * @export
@@ -30,12 +27,20 @@ export interface HttpLink {
     href: string;
 }
 
+/**
+ * Check if a given object implements the HttpLink interface.
+ */
+export function instanceOfHttpLink(value: object): value is HttpLink {
+    if (!('href' in value) || value['href'] === undefined) return false;
+    return true;
+}
+
 export function HttpLinkFromJSON(json: any): HttpLink {
     return HttpLinkFromJSONTyped(json, false);
 }
 
 export function HttpLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): HttpLink {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
@@ -45,16 +50,11 @@ export function HttpLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 }
 
 export function HttpLinkToJSON(value?: HttpLink | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'href': value.href,
+        'href': value['href'],
     };
 }
-
-

@@ -12,16 +12,29 @@
  * Do not edit the class manually.
  */
 
+
 /**
  * 
  * @export
- * @enum {string}
  */
-export enum ProductStatus {
-    VALIDATED = 'VALIDATED',
-    WAITINGFORVALIDATION = 'WAITING_FOR_VALIDATION',
-    ARCHIVED = 'ARCHIVED',
-    UNITPRICEUPDATED = 'UNIT_PRICE_UPDATED'
+export const ProductStatus = {
+    Validated: 'VALIDATED',
+    WaitingForValidation: 'WAITING_FOR_VALIDATION',
+    Archived: 'ARCHIVED',
+    UnitPriceUpdated: 'UNIT_PRICE_UPDATED'
+} as const;
+export type ProductStatus = typeof ProductStatus[keyof typeof ProductStatus];
+
+
+export function instanceOfProductStatus(value: any): boolean {
+    for (const key in ProductStatus) {
+        if (Object.prototype.hasOwnProperty.call(ProductStatus, key)) {
+            if (ProductStatus[key as keyof typeof ProductStatus] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function ProductStatusFromJSON(json: any): ProductStatus {

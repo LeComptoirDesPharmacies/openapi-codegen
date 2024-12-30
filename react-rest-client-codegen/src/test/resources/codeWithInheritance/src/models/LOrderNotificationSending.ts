@@ -12,40 +12,32 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import type { LOrder } from './LOrder';
 import {
-    LOrder,
     LOrderFromJSON,
     LOrderFromJSONTyped,
     LOrderToJSON,
 } from './LOrder';
+import type { Notification } from './Notification';
 import {
-    LOrderNotificationSendingAllOf,
-    LOrderNotificationSendingAllOfFromJSON,
-    LOrderNotificationSendingAllOfFromJSONTyped,
-    LOrderNotificationSendingAllOfToJSON,
-} from './LOrderNotificationSendingAllOf';
-import {
-    Notification,
     NotificationFromJSON,
     NotificationFromJSONTyped,
     NotificationToJSON,
 } from './Notification';
-import {
-    NotificationSending,
-    NotificationSendingFromJSON,
-    NotificationSendingFromJSONTyped,
-    NotificationSendingToJSON,
-} from './NotificationSending';
 
 /**
  * 
  * @export
  * @interface LOrderNotificationSending
  */
-export interface LOrderNotificationSending extends NotificationSending {
+export interface LOrderNotificationSending {
+    /**
+     * 
+     * @type {Notification}
+     * @memberof LOrderNotificationSending
+     */
+    notification?: Notification;
     /**
      * 
      * @type {LOrder}
@@ -54,31 +46,35 @@ export interface LOrderNotificationSending extends NotificationSending {
     ad?: LOrder;
 }
 
+/**
+ * Check if a given object implements the LOrderNotificationSending interface.
+ */
+export function instanceOfLOrderNotificationSending(value: object): value is LOrderNotificationSending {
+    return true;
+}
+
 export function LOrderNotificationSendingFromJSON(json: any): LOrderNotificationSending {
     return LOrderNotificationSendingFromJSONTyped(json, false);
 }
 
 export function LOrderNotificationSendingFromJSONTyped(json: any, ignoreDiscriminator: boolean): LOrderNotificationSending {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
-        ...NotificationSendingFromJSONTyped(json, ignoreDiscriminator),
-        'ad': !exists(json, 'ad') ? undefined : LOrderFromJSON(json['ad']),
+        
+        'notification': (json['notification'] === null || json['notification'] === undefined) ? json['notification'] : NotificationFromJSON(json['notification']),
+        'ad': (json['ad'] === null || json['ad'] === undefined) ? json['ad'] : LOrderFromJSON(json['ad']),
     };
 }
 
 export function LOrderNotificationSendingToJSON(value?: LOrderNotificationSending | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
-        ...NotificationSendingToJSON(value),
-        'ad': LOrderToJSON(value.ad),
+        
+        'notification': NotificationToJSON(value['notification']),
+        'ad': LOrderToJSON(value['ad']),
     };
 }
-
-

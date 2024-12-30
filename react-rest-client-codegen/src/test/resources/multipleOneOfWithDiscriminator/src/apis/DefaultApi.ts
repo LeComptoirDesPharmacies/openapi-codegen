@@ -13,50 +13,47 @@
  */
 
 
+import * as runtime from '../runtime';
+import type {
+  AnyMode,
+} from '../models/index';
 import {
-    BaseAPI, RequiredError, HTTPQuery, HTTPHeaders,
-    COLLECTION_FORMATS, toDateISOString,
-    canConsumeForm, Consume,
-    ApiResponse, TextApiResponse, VoidApiResponse, JSONApiResponse,
-    BlobWithMetaApiResponse,
-    BlobWithMeta, instanceOfBlobWithMeta,
-} from '../runtime';
-
-import {
-    AnyMode,
     AnyModeFromJSON,
     AnyModeToJSON,
-} from '../models';
+} from '../models/index';
 
 /**
- * no description
+ * 
  */
-export class DefaultApi extends BaseAPI {
+export class DefaultApi extends runtime.BaseAPI {
 
     /**
      */
-    async getModeRaw(): Promise<ApiResponse<AnyMode | BlobWithMeta>> {
-        const queryParameters: HTTPQuery = {};
+    async getModeRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnyMode | runtime.BlobWithMeta>> {
+        const queryParameters: any = {};
 
-        const headerParameters: HTTPHeaders = {};
+        const headerParameters: runtime.HTTPHeaders = {};
 
         try {
-            const response = await this.request({
-                path: `/modes`,
-                method: 'GET',
-                headers: headerParameters,
-                query: queryParameters,
-            });
+          const response = await this.request({
+              path: `/modes`,
+              method: 'GET',
+              headers: headerParameters,
+              query: queryParameters,
+          }, initOverrides);
 
-            const contentType = response.headers.get("content-type");
-            if (contentType && contentType.indexOf("application/json") !== -1) {
-                return new JSONApiResponse(response, (jsonValue) => AnyModeFromJSON(jsonValue));
-            } else if (contentType && contentType.indexOf("text/plain") !== -1){
-                return new TextApiResponse(response) as any;
-            } else {
-                // TODO : Better handling of others application types
-                return new BlobWithMetaApiResponse(response);
-            }
+          
+          const contentType = response.headers.get("content-type");
+          if (contentType && contentType.indexOf("application/json") !== -1) {
+          
+
+            return new runtime.JSONApiResponse(response, (jsonValue) => AnyModeFromJSON(jsonValue));
+          } else if (contentType && contentType.indexOf("text/plain") !== -1){
+              return new runtime.TextApiResponse(response) as any;
+          } else {
+              // TODO : Better handling of others application types
+              return new runtime.BlobWithMetaApiResponse(response);
+          }
         } catch (response) {
             console.debug(response);
             throw response;
@@ -65,8 +62,8 @@ export class DefaultApi extends BaseAPI {
 
     /**
      */
-    async getMode(): Promise<AnyMode | BlobWithMeta> {
-        const response = await this.getModeRaw();
+    async getMode(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnyMode | runtime.BlobWithMeta> {
+        const response = await this.getModeRaw(initOverrides);
         return await response.value();
     }
 

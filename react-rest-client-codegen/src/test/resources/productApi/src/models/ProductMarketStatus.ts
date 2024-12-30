@@ -12,18 +12,31 @@
  * Do not edit the class manually.
  */
 
+
 /**
  * 
  * @export
- * @enum {string}
  */
-export enum ProductMarketStatus {
-    AVAILABLE = 'AVAILABLE',
-    DELETED = 'DELETED',
-    PHARMACO = 'PHARMACO',
-    NEW = 'NEW',
-    DELETEDONEYEAR = 'DELETED_ONEYEAR',
-    PHARMACOONEYEAR = 'PHARMACO_ONEYEAR'
+export const ProductMarketStatus = {
+    Available: 'AVAILABLE',
+    Deleted: 'DELETED',
+    Pharmaco: 'PHARMACO',
+    New: 'NEW',
+    DeletedOneyear: 'DELETED_ONEYEAR',
+    PharmacoOneyear: 'PHARMACO_ONEYEAR'
+} as const;
+export type ProductMarketStatus = typeof ProductMarketStatus[keyof typeof ProductMarketStatus];
+
+
+export function instanceOfProductMarketStatus(value: any): boolean {
+    for (const key in ProductMarketStatus) {
+        if (Object.prototype.hasOwnProperty.call(ProductMarketStatus, key)) {
+            if (ProductMarketStatus[key as keyof typeof ProductMarketStatus] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function ProductMarketStatusFromJSON(json: any): ProductMarketStatus {

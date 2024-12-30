@@ -12,28 +12,19 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-import {
-    Mode,
-    ModeFromJSON,
-    ModeFromJSONTyped,
-    ModeToJSON,
-} from './Mode';
-import {
-    ModeBAllOf,
-    ModeBAllOfFromJSON,
-    ModeBAllOfFromJSONTyped,
-    ModeBAllOfToJSON,
-} from './ModeBAllOf';
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * 
  * @export
  * @interface ModeB
  */
-export interface ModeB extends Mode {
+export interface ModeB {
+    /**
+     * Type of distribution
+     * @type {string}
+     * @memberof ModeB
+     */
+    distributionType: string;
     /**
      * 
      * @type {string}
@@ -42,31 +33,37 @@ export interface ModeB extends Mode {
     anyPropC: string;
 }
 
+/**
+ * Check if a given object implements the ModeB interface.
+ */
+export function instanceOfModeB(value: object): value is ModeB {
+    if (!('distributionType' in value) || value['distributionType'] === undefined) return false;
+    if (!('anyPropC' in value) || value['anyPropC'] === undefined) return false;
+    return true;
+}
+
 export function ModeBFromJSON(json: any): ModeB {
     return ModeBFromJSONTyped(json, false);
 }
 
 export function ModeBFromJSONTyped(json: any, ignoreDiscriminator: boolean): ModeB {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
-        ...ModeFromJSONTyped(json, ignoreDiscriminator),
+        
+        'distributionType': json['distributionType'],
         'anyPropC': json['anyPropC'],
     };
 }
 
 export function ModeBToJSON(value?: ModeB | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
-        ...ModeToJSON(value),
-        'anyPropC': value.anyPropC,
+        
+        'distributionType': value['distributionType'],
+        'anyPropC': value['anyPropC'],
     };
 }
-
-

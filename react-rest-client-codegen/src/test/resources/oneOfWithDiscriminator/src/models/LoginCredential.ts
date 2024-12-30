@@ -12,28 +12,19 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-import {
-    AuthenticationCredential,
-    AuthenticationCredentialFromJSON,
-    AuthenticationCredentialFromJSONTyped,
-    AuthenticationCredentialToJSON,
-} from './AuthenticationCredential';
-import {
-    LoginCredentialAllOf,
-    LoginCredentialAllOfFromJSON,
-    LoginCredentialAllOfFromJSONTyped,
-    LoginCredentialAllOfToJSON,
-} from './LoginCredentialAllOf';
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * 
  * @export
  * @interface LoginCredential
  */
-export interface LoginCredential extends AuthenticationCredential {
+export interface LoginCredential {
+    /**
+     * Action allowed by the request
+     * @type {string}
+     * @memberof LoginCredential
+     */
+    grantType: string;
     /**
      * User e-mail
      * @type {string}
@@ -48,33 +39,40 @@ export interface LoginCredential extends AuthenticationCredential {
     password: string;
 }
 
+/**
+ * Check if a given object implements the LoginCredential interface.
+ */
+export function instanceOfLoginCredential(value: object): value is LoginCredential {
+    if (!('grantType' in value) || value['grantType'] === undefined) return false;
+    if (!('login' in value) || value['login'] === undefined) return false;
+    if (!('password' in value) || value['password'] === undefined) return false;
+    return true;
+}
+
 export function LoginCredentialFromJSON(json: any): LoginCredential {
     return LoginCredentialFromJSONTyped(json, false);
 }
 
 export function LoginCredentialFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoginCredential {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
-        ...AuthenticationCredentialFromJSONTyped(json, ignoreDiscriminator),
+        
+        'grantType': json['grantType'],
         'login': json['login'],
         'password': json['password'],
     };
 }
 
 export function LoginCredentialToJSON(value?: LoginCredential | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
-        ...AuthenticationCredentialToJSON(value),
-        'login': value.login,
-        'password': value.password,
+        
+        'grantType': value['grantType'],
+        'login': value['login'],
+        'password': value['password'],
     };
 }
-
-

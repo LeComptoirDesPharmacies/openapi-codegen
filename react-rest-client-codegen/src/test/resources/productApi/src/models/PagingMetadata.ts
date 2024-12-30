@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * All information about current and available pages
  * @export
@@ -48,12 +45,23 @@ export interface PagingMetadata {
     totalFound: number;
 }
 
+/**
+ * Check if a given object implements the PagingMetadata interface.
+ */
+export function instanceOfPagingMetadata(value: object): value is PagingMetadata {
+    if (!('page' in value) || value['page'] === undefined) return false;
+    if (!('perPage' in value) || value['perPage'] === undefined) return false;
+    if (!('totalVisible' in value) || value['totalVisible'] === undefined) return false;
+    if (!('totalFound' in value) || value['totalFound'] === undefined) return false;
+    return true;
+}
+
 export function PagingMetadataFromJSON(json: any): PagingMetadata {
     return PagingMetadataFromJSONTyped(json, false);
 }
 
 export function PagingMetadataFromJSONTyped(json: any, ignoreDiscriminator: boolean): PagingMetadata {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
@@ -66,19 +74,14 @@ export function PagingMetadataFromJSONTyped(json: any, ignoreDiscriminator: bool
 }
 
 export function PagingMetadataToJSON(value?: PagingMetadata | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'page': value.page,
-        'perPage': value.perPage,
-        'totalVisible': value.totalVisible,
-        'totalFound': value.totalFound,
+        'page': value['page'],
+        'perPage': value['perPage'],
+        'totalVisible': value['totalVisible'],
+        'totalFound': value['totalFound'],
     };
 }
-
-

@@ -12,10 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { exists, mapValues, toDateISOString, BlobWithMeta } from '../runtime';
-
-
-
+import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 /**
  * 
  * @export
@@ -42,35 +39,37 @@ export interface Vat {
     value?: number;
 }
 
+/**
+ * Check if a given object implements the Vat interface.
+ */
+export function instanceOfVat(value: object): value is Vat {
+    return true;
+}
+
 export function VatFromJSON(json: any): Vat {
     return VatFromJSONTyped(json, false);
 }
 
 export function VatFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vat {
-    if ((json === undefined) || (json === null)) {
+    if (json == null) {
         return json;
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
-        'name': !exists(json, 'name') ? undefined : json['name'],
-        'value': !exists(json, 'value') ? undefined : json['value'],
+        'id': json['id'],
+        'name': json['name'],
+        'value': json['value'],
     };
 }
 
 export function VatToJSON(value?: Vat | null): any {
-    if (value === undefined) {
-        return undefined;
-    }
-    if (value === null) {
-        return null;
+    if (value == null) {
+        return value;
     }
     return {
         
-        'id': value.id,
-        'name': value.name,
-        'value': value.value,
+        'id': value['id'],
+        'name': value['name'],
+        'value': value['value'],
     };
 }
-
-
