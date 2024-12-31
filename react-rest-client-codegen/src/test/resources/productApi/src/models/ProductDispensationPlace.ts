@@ -18,8 +18,8 @@
  * @export
  */
 export const ProductDispensationPlace = {
-    Pharmacy: 'PHARMACY',
-    Hospital: 'HOSPITAL'
+    PHARMACY: 'PHARMACY',
+    HOSPITAL: 'HOSPITAL'
 } as const;
 export type ProductDispensationPlace = typeof ProductDispensationPlace[keyof typeof ProductDispensationPlace];
 

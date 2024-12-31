@@ -112,9 +112,9 @@ export class SearchProductProscriptionApi extends runtime.BaseAPI {
  * @export
  */
 export const GetProductProscriptionsOrderByEnum = {
-    BatcHasc: 'BATCH:asc',
-    BatcHdesc: 'BATCH:desc',
-    CreatedATasc: 'CREATED_AT:asc',
-    CreatedATdesc: 'CREATED_AT:desc'
+    BATCH_ASC: 'BATCH:asc',
+    BATCH_DESC: 'BATCH:desc',
+    CREATED_AT_ASC: 'CREATED_AT:asc',
+    CREATED_AT_DESC: 'CREATED_AT:desc'
 } as const;
 export type GetProductProscriptionsOrderByEnum = typeof GetProductProscriptionsOrderByEnum[keyof typeof GetProductProscriptionsOrderByEnum];

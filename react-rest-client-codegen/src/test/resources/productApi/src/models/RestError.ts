@@ -40,23 +40,23 @@ export interface RestError {
  * @export
  */
 export const RestErrorCodeEnum = {
-    Code000: 'CODE000',
-    Code001: 'CODE001',
-    Code002: 'CODE002',
-    Code003: 'CODE003',
-    Code004: 'CODE004',
-    Code005: 'CODE005',
-    Code006: 'CODE006',
-    Code007: 'CODE007',
-    Code008: 'CODE008',
-    Code009: 'CODE009',
-    Code010: 'CODE010',
-    Code011: 'CODE011',
-    Code012: 'CODE012',
-    Code013: 'CODE013',
-    Code014: 'CODE014',
-    Code015: 'CODE015',
-    Code016: 'CODE016'
+    CODE000: 'CODE000',
+    CODE001: 'CODE001',
+    CODE002: 'CODE002',
+    CODE003: 'CODE003',
+    CODE004: 'CODE004',
+    CODE005: 'CODE005',
+    CODE006: 'CODE006',
+    CODE007: 'CODE007',
+    CODE008: 'CODE008',
+    CODE009: 'CODE009',
+    CODE010: 'CODE010',
+    CODE011: 'CODE011',
+    CODE012: 'CODE012',
+    CODE013: 'CODE013',
+    CODE014: 'CODE014',
+    CODE015: 'CODE015',
+    CODE016: 'CODE016'
 } as const;
 export type RestErrorCodeEnum = typeof RestErrorCodeEnum[keyof typeof RestErrorCodeEnum];
 

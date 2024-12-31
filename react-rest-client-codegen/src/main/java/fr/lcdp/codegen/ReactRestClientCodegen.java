@@ -51,6 +51,9 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   public void processOpts() {
     super.processOpts();
 
+
+    this.enumPropertyNaming = CodegenConstants.ENUM_PROPERTY_NAMING_TYPE.UPPERCASE;
+
     this.modelTemplateFiles.remove("models.mustache");
     this.modelTemplateFiles.put("custom-rrcc/models.mustache", ".ts");
 
@@ -96,5 +99,11 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   private void customizeExtraReservedWords() {
     this.reservedWords.remove("BlobApiResponse");
     this.reservedWords.add("BlobWithMetaApiResponse");
+  }
+
+  @Override
+  public String sanitizeName(String name) {
+    name = name.replaceAll(":", "_");
+    return super.sanitizeName(name);
   }
 }
