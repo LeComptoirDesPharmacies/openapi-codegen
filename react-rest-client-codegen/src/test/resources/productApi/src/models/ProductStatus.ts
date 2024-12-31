@@ -18,10 +18,10 @@
  * @export
  */
 export const ProductStatus = {
-    Validated: 'VALIDATED',
-    WaitingForValidation: 'WAITING_FOR_VALIDATION',
-    Archived: 'ARCHIVED',
-    UnitPriceUpdated: 'UNIT_PRICE_UPDATED'
+    VALIDATED: 'VALIDATED',
+    WAITING_FOR_VALIDATION: 'WAITING_FOR_VALIDATION',
+    ARCHIVED: 'ARCHIVED',
+    UNIT_PRICE_UPDATED: 'UNIT_PRICE_UPDATED'
 } as const;
 export type ProductStatus = typeof ProductStatus[keyof typeof ProductStatus];
 

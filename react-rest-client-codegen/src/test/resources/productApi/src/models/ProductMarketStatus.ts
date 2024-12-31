@@ -18,12 +18,12 @@
  * @export
  */
 export const ProductMarketStatus = {
-    Available: 'AVAILABLE',
-    Deleted: 'DELETED',
-    Pharmaco: 'PHARMACO',
-    New: 'NEW',
-    DeletedOneyear: 'DELETED_ONEYEAR',
-    PharmacoOneyear: 'PHARMACO_ONEYEAR'
+    AVAILABLE: 'AVAILABLE',
+    DELETED: 'DELETED',
+    PHARMACO: 'PHARMACO',
+    NEW: 'NEW',
+    DELETED_ONEYEAR: 'DELETED_ONEYEAR',
+    PHARMACO_ONEYEAR: 'PHARMACO_ONEYEAR'
 } as const;
 export type ProductMarketStatus = typeof ProductMarketStatus[keyof typeof ProductMarketStatus];
 

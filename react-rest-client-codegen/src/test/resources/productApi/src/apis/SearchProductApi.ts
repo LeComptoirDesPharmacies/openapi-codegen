@@ -236,23 +236,23 @@ export class SearchProductApi extends runtime.BaseAPI {
  * @export
  */
 export const GetProductsOrderByEnum = {
-    NamEasc: 'NAME:asc',
-    NamEdesc: 'NAME:desc',
-    BarcodeSasc: 'BARCODES:asc',
-    BarcodeSdesc: 'BARCODES:desc',
-    UnitPricEasc: 'UNIT_PRICE:asc',
-    UnitPricEdesc: 'UNIT_PRICE:desc',
-    TypEasc: 'TYPE:asc',
-    TypEdesc: 'TYPE:desc',
-    VatValuEasc: 'VAT_VALUE:asc',
-    VatValuEdesc: 'VAT_VALUE:desc',
-    LaboratoryNamEasc: 'LABORATORY_NAME:asc',
-    LaboratoryNamEdesc: 'LABORATORY_NAME:desc',
-    UnitWeighTasc: 'UNIT_WEIGHT:asc',
-    UnitWeighTdesc: 'UNIT_WEIGHT:desc',
-    StatuSasc: 'STATUS:asc',
-    StatuSdesc: 'STATUS:desc',
-    CreatedATdesc: 'CREATED_AT:desc',
-    CreatedATasc: 'CREATED_AT:asc'
+    NAME_ASC: 'NAME:asc',
+    NAME_DESC: 'NAME:desc',
+    BARCODES_ASC: 'BARCODES:asc',
+    BARCODES_DESC: 'BARCODES:desc',
+    UNIT_PRICE_ASC: 'UNIT_PRICE:asc',
+    UNIT_PRICE_DESC: 'UNIT_PRICE:desc',
+    TYPE_ASC: 'TYPE:asc',
+    TYPE_DESC: 'TYPE:desc',
+    VAT_VALUE_ASC: 'VAT_VALUE:asc',
+    VAT_VALUE_DESC: 'VAT_VALUE:desc',
+    LABORATORY_NAME_ASC: 'LABORATORY_NAME:asc',
+    LABORATORY_NAME_DESC: 'LABORATORY_NAME:desc',
+    UNIT_WEIGHT_ASC: 'UNIT_WEIGHT:asc',
+    UNIT_WEIGHT_DESC: 'UNIT_WEIGHT:desc',
+    STATUS_ASC: 'STATUS:asc',
+    STATUS_DESC: 'STATUS:desc',
+    CREATED_AT_DESC: 'CREATED_AT:desc',
+    CREATED_AT_ASC: 'CREATED_AT:asc'
 } as const;
 export type GetProductsOrderByEnum = typeof GetProductsOrderByEnum[keyof typeof GetProductsOrderByEnum];

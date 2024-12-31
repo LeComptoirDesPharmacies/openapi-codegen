@@ -18,13 +18,13 @@
  * @export
  */
 export const SaleOfferStatus = {
-    WaitingForProduct: 'WAITING_FOR_PRODUCT',
-    Enabled: 'ENABLED',
-    Disabled: 'DISABLED',
-    Refused: 'REFUSED',
-    Archived: 'ARCHIVED',
-    Holiday: 'HOLIDAY',
-    AskingForInvoice: 'ASKING_FOR_INVOICE'
+    WAITING_FOR_PRODUCT: 'WAITING_FOR_PRODUCT',
+    ENABLED: 'ENABLED',
+    DISABLED: 'DISABLED',
+    REFUSED: 'REFUSED',
+    ARCHIVED: 'ARCHIVED',
+    HOLIDAY: 'HOLIDAY',
+    ASKING_FOR_INVOICE: 'ASKING_FOR_INVOICE'
 } as const;
 export type SaleOfferStatus = typeof SaleOfferStatus[keyof typeof SaleOfferStatus];
 
