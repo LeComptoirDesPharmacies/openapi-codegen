@@ -28,6 +28,8 @@ public interface DefaultApi extends ApiClient.Api {
     "Accept: application/json",
   })
   AnyMode getMode();
+  AnyMode getMode( @RequestHeader("Authorization") String authorization);
+
 
   /**
    * 
@@ -40,6 +42,36 @@ public interface DefaultApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<AnyMode> getModeWithHttpInfo();
+  ApiResponse<AnyMode> getModeWithHttpInfo( @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * 
+   * 
+   * @return AnyMode
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
+  AnyMode getMode(URI baseUri);
+  AnyMode getMode(URI baseUri, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * 
+   * 
+   * @return AnyMode
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<AnyMode> getModeWithHttpInfo(URI baseUri);
+  ApiResponse<AnyMode> getModeWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

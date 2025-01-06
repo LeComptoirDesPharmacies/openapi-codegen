@@ -93,7 +93,6 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
     // Change api.mustache file
     this.apiTemplateFiles.remove("api.mustache");
     this.apiTemplateFiles.put("jpfcc/api.mustache", ".java");
-    this.apiTemplateFiles.put("jpfcc/apiWithUri.mustache", "WithUri.java");
   }
 
   private void removeSuportingFile(String templateName)

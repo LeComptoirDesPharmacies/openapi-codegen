@@ -28,6 +28,8 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   List<Session> getSessions();
+  List<Session> getSessions( @RequestHeader("Authorization") String authorization);
+
 
   /**
    * 
@@ -40,6 +42,36 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<Session>> getSessionsWithHttpInfo();
+  ApiResponse<List<Session>> getSessionsWithHttpInfo( @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * 
+   * 
+   * @return List&lt;Session&gt;
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
+  List<Session> getSessions(URI baseUri);
+  List<Session> getSessions(URI baseUri, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * 
+   * 
+   * @return List&lt;Session&gt;
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<List<Session>> getSessionsWithHttpInfo(URI baseUri);
+  ApiResponse<List<Session>> getSessionsWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

@@ -33,6 +33,8 @@ public interface ManageProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   Product createProduct(ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  Product createProduct(ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Create product from product form
@@ -47,6 +49,40 @@ public interface ManageProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Product> createProductWithHttpInfo(ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  ApiResponse<Product> createProductWithHttpInfo(ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Create product from product form
+   * Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId 
+   * @param productCreationOrUpdateParameters Product to add (required)
+   * @return Product
+   */
+  @RequestLine("POST")
+  @Headers({
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  Product createProduct(URI baseUri, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  Product createProduct(URI baseUri, ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Create product from product form
+   * Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId 
+   * @param productCreationOrUpdateParameters Product to add (required)
+   * @return Product
+   */
+  @RequestLine("POST")
+  @Headers({
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ApiResponse<Product> createProductWithHttpInfo(URI baseUri, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  ApiResponse<Product> createProductWithHttpInfo(URI baseUri, ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -62,6 +98,8 @@ public interface ManageProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void setProductVidalPackage(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
+  void setProductVidalPackage(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters,  @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Synchronize product against vidal id
@@ -76,6 +114,40 @@ public interface ManageProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
+  ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters,  @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Synchronize product against vidal id
+   * 
+   * @param productId The id of the product concerned by the request (required)
+   * @param updateVidalPackageParameters  (optional)
+   */
+  @RequestLine("PUT")
+  @Headers({
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  void setProductVidalPackage(URI baseUri, Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
+  void setProductVidalPackage(URI baseUri, Long productId, UpdateVidalPackageParameters updateVidalPackageParameters, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Synchronize product against vidal id
+   * 
+   * @param productId The id of the product concerned by the request (required)
+   * @param updateVidalPackageParameters  (optional)
+   */
+  @RequestLine("PUT")
+  @Headers({
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> setProductVidalPackageWithHttpInfo(URI baseUri, Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
+  ApiResponse<Void> setProductVidalPackageWithHttpInfo(URI baseUri, Long productId, UpdateVidalPackageParameters updateVidalPackageParameters, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -92,6 +164,8 @@ public interface ManageProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   Product updateProduct(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  Product updateProduct(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Update product from product form
@@ -107,6 +181,42 @@ public interface ManageProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Update product from product form
+   * Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type 
+   * @param productId The id of the product concerned by the request (required)
+   * @param productCreationOrUpdateParameters Modifications to apply (required)
+   * @return Product
+   */
+  @RequestLine("PATCH")
+  @Headers({
+    "Content-Type: application/merge-patch+json",
+    "Accept: application/json",
+  })
+  Product updateProduct(URI baseUri, Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  Product updateProduct(URI baseUri, Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Update product from product form
+   * Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type 
+   * @param productId The id of the product concerned by the request (required)
+   * @param productCreationOrUpdateParameters Modifications to apply (required)
+   * @return Product
+   */
+  @RequestLine("PATCH")
+  @Headers({
+    "Content-Type: application/merge-patch+json",
+    "Accept: application/json",
+  })
+  ApiResponse<Product> updateProductWithHttpInfo(URI baseUri, Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  ApiResponse<Product> updateProductWithHttpInfo(URI baseUri, Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
 
 
 }

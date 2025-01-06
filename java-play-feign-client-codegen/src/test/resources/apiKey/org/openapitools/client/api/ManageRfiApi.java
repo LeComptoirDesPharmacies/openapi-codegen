@@ -26,6 +26,8 @@ public interface ManageRfiApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void createRfi();
+  void createRfi( @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Contact form
@@ -37,6 +39,34 @@ public interface ManageRfiApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> createRfiWithHttpInfo();
+  ApiResponse<Void> createRfiWithHttpInfo( @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Contact form
+   * 
+   */
+  @RequestLine("POST")
+  @Headers({
+    "Accept: application/json",
+  })
+  void createRfi(URI baseUri);
+  void createRfi(URI baseUri, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Contact form
+   * 
+   */
+  @RequestLine("POST")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<Void> createRfiWithHttpInfo(URI baseUri);
+  ApiResponse<Void> createRfiWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

@@ -32,6 +32,8 @@ public interface NotificationApi extends ApiClient.Api {
     "authorization: {authorization}"
   })
   List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
+  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Request all notifications
@@ -48,7 +50,7 @@ public interface NotificationApi extends ApiClient.Api {
     "authorization: {authorization}"
   })
   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
-
+  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @RequestHeader("Authorization") String authorization);
 
   /**
    * Request all notifications
@@ -73,6 +75,7 @@ public interface NotificationApi extends ApiClient.Api {
       "authorization: {authorization}"
   })
   List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
+  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
 
   /**
   * Request all notifications
@@ -94,7 +97,7 @@ public interface NotificationApi extends ApiClient.Api {
           "authorization: {authorization}"
       })
    ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
-
+   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
@@ -110,4 +113,42 @@ public interface NotificationApi extends ApiClient.Api {
       return this;
     }
   }
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Request all notifications
+   * 
+   * @param authorization  (optional)
+   * @param number Number of notifications (optional)
+   * @param page Page number to search for (optional)
+   * @return List&lt;NotificationSending&gt;
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+    "authorization: {authorization}"
+  })
+  List<NotificationSending> getNotifications(URI baseUri, String authorization, Long number, Long page);
+  List<NotificationSending> getNotifications(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Request all notifications
+   * 
+   * @param authorization  (optional)
+   * @param number Number of notifications (optional)
+   * @param page Page number to search for (optional)
+   * @return List&lt;NotificationSending&gt;
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+    "authorization: {authorization}"
+  })
+  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(URI baseUri, String authorization, Long number, Long page);
+  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
+
+
 }

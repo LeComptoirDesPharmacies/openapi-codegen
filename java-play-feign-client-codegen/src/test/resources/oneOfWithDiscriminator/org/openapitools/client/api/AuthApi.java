@@ -29,6 +29,8 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void login(AnyAuthenticationCredential anyAuthenticationCredential);
+  void login(AnyAuthenticationCredential anyAuthenticationCredential,  @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Create a new session
@@ -42,6 +44,38 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential);
+  ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential,  @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Create a new session
+   * 
+   * @param anyAuthenticationCredential Credentials to use in order to create the session (required)
+   */
+  @RequestLine("POST")
+  @Headers({
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  void login(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential);
+  void login(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Create a new session
+   * 
+   * @param anyAuthenticationCredential Credentials to use in order to create the session (required)
+   */
+  @RequestLine("POST")
+  @Headers({
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> loginWithHttpInfo(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential);
+  ApiResponse<Void> loginWithHttpInfo(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential, @RequestHeader("Authorization") String authorization);
 
 
 }

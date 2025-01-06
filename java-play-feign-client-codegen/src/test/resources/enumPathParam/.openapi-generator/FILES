@@ -1,4 +1,3 @@
-.openapi-generator-ignore
 README.md
 org/openapitools/client/ApiClient.java
 org/openapitools/client/ApiClientConfiguration.java
@@ -10,11 +9,8 @@ org/openapitools/client/RFC3339DateFormat.java
 org/openapitools/client/StringUtil.java
 org/openapitools/client/VersionRequestInterceptor.java
 org/openapitools/client/api/SearchSaleOfferApi.java
-org/openapitools/client/api/SearchSaleOfferApiTest.java
-org/openapitools/client/api/SearchSaleOfferApiWithUri.java
 org/openapitools/client/auth/ApiKeyAuth.java
 org/openapitools/client/auth/HttpBasicAuth.java
 org/openapitools/client/auth/HttpBearerAuth.java
 org/openapitools/client/model/ApiResponse.java
 org/openapitools/client/model/SaleOfferStatus.java
-org/openapitools/client/model/SaleOfferStatusTest.java

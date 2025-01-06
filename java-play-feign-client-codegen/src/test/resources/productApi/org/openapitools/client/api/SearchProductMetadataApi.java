@@ -30,6 +30,8 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
     "Accept: application/json",
   })
   List<ProductSecondaryType> getProductSecondaryTypes();
+  List<ProductSecondaryType> getProductSecondaryTypes( @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Get product secondary types
@@ -42,6 +44,36 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo();
+  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo( @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Get product secondary types
+   * 
+   * @return List&lt;ProductSecondaryType&gt;
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
+  List<ProductSecondaryType> getProductSecondaryTypes(URI baseUri);
+  List<ProductSecondaryType> getProductSecondaryTypes(URI baseUri, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Get product secondary types
+   * 
+   * @return List&lt;ProductSecondaryType&gt;
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo(URI baseUri);
+  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -55,6 +87,8 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
     "Accept: application/json",
   })
   List<ProductType> getProductTypes();
+  List<ProductType> getProductTypes( @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Get product types
@@ -67,6 +101,36 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<ProductType>> getProductTypesWithHttpInfo();
+  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo( @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Get product types
+   * 
+   * @return List&lt;ProductType&gt;
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
+  List<ProductType> getProductTypes(URI baseUri);
+  List<ProductType> getProductTypes(URI baseUri, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Get product types
+   * 
+   * @return List&lt;ProductType&gt;
+   */
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
+  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo(URI baseUri);
+  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

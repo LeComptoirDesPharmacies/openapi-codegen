@@ -30,6 +30,8 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   String login(Credential credential);
+  String login(Credential credential,  @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Create a new session
@@ -44,6 +46,40 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<String> loginWithHttpInfo(Credential credential);
+  ApiResponse<String> loginWithHttpInfo(Credential credential,  @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Create a new session
+   * 
+   * @param credential Credentials to use in order to create the session (required)
+   * @return String
+   */
+  @RequestLine("POST")
+  @Headers({
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  String login(URI baseUri, Credential credential);
+  String login(URI baseUri, Credential credential, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Create a new session
+   * 
+   * @param credential Credentials to use in order to create the session (required)
+   * @return String
+   */
+  @RequestLine("POST")
+  @Headers({
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ApiResponse<String> loginWithHttpInfo(URI baseUri, Credential credential);
+  ApiResponse<String> loginWithHttpInfo(URI baseUri, Credential credential, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -59,6 +95,8 @@ public interface AuthApi extends ApiClient.Api {
     "authorization: {authorization}"
   })
   void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization);
+  void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @RequestHeader("Authorization") String authorization);
+
 
   /**
    * Delete an existing session
@@ -73,6 +111,40 @@ public interface AuthApi extends ApiClient.Api {
     "authorization: {authorization}"
   })
   ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization);
+  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @RequestHeader("Authorization") String authorization);
+
+
+    /**
+    * CUSTOM LCDP
+    **/
+
+  /**
+   * Delete an existing session
+   * 
+   * @param sessionId Session id to delete (required)
+   * @param authorization  (optional)
+   */
+  @RequestLine("DELETE")
+  @Headers({
+    "Accept: application/json",
+    "authorization: {authorization}"
+  })
+  void logout(URI baseUri, Long sessionId, String authorization);
+  void logout(URI baseUri, Long sessionId, String authorization, @RequestHeader("Authorization") String authorization);
+
+  /**
+   * Delete an existing session
+   * 
+   * @param sessionId Session id to delete (required)
+   * @param authorization  (optional)
+   */
+  @RequestLine("DELETE")
+  @Headers({
+    "Accept: application/json",
+    "authorization: {authorization}"
+  })
+  ApiResponse<Void> logoutWithHttpInfo(URI baseUri, Long sessionId, String authorization);
+  ApiResponse<Void> logoutWithHttpInfo(URI baseUri, Long sessionId, String authorization, @RequestHeader("Authorization") String authorization);
 
 
 }
