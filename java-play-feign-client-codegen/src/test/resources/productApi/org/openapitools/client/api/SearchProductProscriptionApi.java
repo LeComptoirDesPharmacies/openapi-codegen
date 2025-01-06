@@ -11,7 +11,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
+import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -118,10 +120,6 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
       return this;
     }
   }
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Get product proscriptions

@@ -13,7 +13,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
+import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -51,10 +53,6 @@ public interface ManageProductApi extends ApiClient.Api {
   ApiResponse<Product> createProductWithHttpInfo(ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
   ApiResponse<Product> createProductWithHttpInfo(ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Create product from product form
@@ -116,10 +114,6 @@ public interface ManageProductApi extends ApiClient.Api {
   ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
   ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters,  @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Synchronize product against vidal id
@@ -183,10 +177,6 @@ public interface ManageProductApi extends ApiClient.Api {
   ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
   ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Update product from product form

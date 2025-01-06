@@ -12,7 +12,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
+import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -52,10 +54,6 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters);
   ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Create a product proscription
@@ -117,10 +115,6 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId);
   ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Delete this product proscription

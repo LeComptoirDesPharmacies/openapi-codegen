@@ -13,7 +13,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
+import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -49,10 +51,6 @@ public interface SearchProductApi extends ApiClient.Api {
   ApiResponse<Product> getProductWithHttpInfo(@Param("productId") Long productId);
   ApiResponse<Product> getProductWithHttpInfo(@Param("productId") Long productId,  @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Retrieve a product with ID
@@ -234,10 +232,6 @@ public interface SearchProductApi extends ApiClient.Api {
     }
   }
 
-    /**
-    * CUSTOM LCDP
-    **/
-
   /**
    * Search for products with his name or status
    * 
@@ -308,10 +302,6 @@ public interface SearchProductApi extends ApiClient.Api {
   ApiResponse<Void> testFreeAccessWithHttpInfo();
   ApiResponse<Void> testFreeAccessWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Test generation without bearer

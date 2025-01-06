@@ -11,7 +11,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
+import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -43,10 +45,6 @@ public interface PetsApi extends ApiClient.Api {
   ApiResponse<Void> createPetsWithHttpInfo();
   ApiResponse<Void> createPetsWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Create a pet
@@ -152,10 +150,6 @@ public interface PetsApi extends ApiClient.Api {
     }
   }
 
-    /**
-    * CUSTOM LCDP
-    **/
-
   /**
    * List all pets
    * 
@@ -212,10 +206,6 @@ public interface PetsApi extends ApiClient.Api {
   ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId);
   ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId,  @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Info for a specific pet

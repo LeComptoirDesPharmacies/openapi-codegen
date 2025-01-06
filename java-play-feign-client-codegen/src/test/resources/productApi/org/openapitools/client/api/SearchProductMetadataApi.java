@@ -12,7 +12,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
+import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -46,10 +48,6 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo();
   ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Get product secondary types
@@ -103,10 +101,6 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   ApiResponse<List<ProductType>> getProductTypesWithHttpInfo();
   ApiResponse<List<ProductType>> getProductTypesWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Get product types

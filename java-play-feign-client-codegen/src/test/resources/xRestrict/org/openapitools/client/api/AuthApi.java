@@ -9,7 +9,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
+import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -41,10 +43,6 @@ public interface AuthApi extends ApiClient.Api {
   ApiResponse<Void> deleteRouteWithHttpInfo();
   ApiResponse<Void> deleteRouteWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Delete route
@@ -96,10 +94,6 @@ public interface AuthApi extends ApiClient.Api {
   ApiResponse<String> getRouteWithHttpInfo();
   ApiResponse<String> getRouteWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Get route
@@ -153,10 +147,6 @@ public interface AuthApi extends ApiClient.Api {
   ApiResponse<String> postRouteWithHttpInfo();
   ApiResponse<String> postRouteWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * Create route

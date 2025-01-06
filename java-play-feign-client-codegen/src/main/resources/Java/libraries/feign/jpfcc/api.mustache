@@ -15,8 +15,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 {{/fullJavaUtil}}
 import feign.*;
+import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 {{>generatedAnnotation}}
@@ -190,10 +192,6 @@ public interface {{classname}} extends ApiClient.Api {
       {{/queryParams}}
   }
     {{/hasQueryParams}}
-
-    /**
-    * CUSTOM LCDP
-    **/
 
   /**
    * {{summary}}
