@@ -5,7 +5,7 @@
     <artifactId>java-play-rest-server-codegen</artifactId>
     <packaging>jar</packaging>
     <name>java-play-rest-server-codegen</name>
-    <version>1.4.2</version>
+    <version>0</version>
     
     <properties>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
