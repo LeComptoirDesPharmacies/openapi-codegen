@@ -35,7 +35,7 @@ public interface DefaultApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  AnyMode getMode( @RequestHeader("Authorization") String authorization);
+  AnyMode getModeWithAuth( @RequestHeader("Authorization") String authorization);
 
 
   /**
@@ -54,7 +54,7 @@ public interface DefaultApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<AnyMode> getModeWithHttpInfo( @RequestHeader("Authorization") String authorization);
+  ApiResponse<AnyMode> getModeWithHttpInfoWithAuth( @RequestHeader("Authorization") String authorization);
 
 
   /**
@@ -72,7 +72,7 @@ public interface DefaultApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  AnyMode getMode(URI baseUri, @RequestHeader("Authorization") String authorization);
+  AnyMode getModeWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
    * 
@@ -89,7 +89,7 @@ public interface DefaultApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<AnyMode> getModeWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
+  ApiResponse<AnyMode> getModeWithHttpInfoWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }
