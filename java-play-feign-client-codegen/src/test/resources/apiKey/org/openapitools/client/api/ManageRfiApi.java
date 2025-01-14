@@ -33,7 +33,7 @@ public interface ManageRfiApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void createRfiWithAuth( @RequestHeader("Authorization") String authorization);
+  void createRfiWithAuth( @Header("Authorization") String authorization);
 
 
   /**
@@ -51,7 +51,7 @@ public interface ManageRfiApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> createRfiWithHttpInfoWithAuth( @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> createRfiWithHttpInfoWithAuth( @Header("Authorization") String authorization);
 
 
   /**
@@ -68,7 +68,7 @@ public interface ManageRfiApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void createRfiBaseURIWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  void createRfiBaseURIWithAuth(URI baseUri, @Header("Authorization") String authorization);
 
   /**
    * Contact form
@@ -84,7 +84,7 @@ public interface ManageRfiApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> createRfiBaseURIWithHttpInfoWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> createRfiBaseURIWithHttpInfoWithAuth(URI baseUri, @Header("Authorization") String authorization);
 
 
 }

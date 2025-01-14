@@ -41,7 +41,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ProductProscription createProductProscriptionWithAuth(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @RequestHeader("Authorization") String authorization);
+  ProductProscription createProductProscriptionWithAuth(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Header("Authorization") String authorization);
 
 
   /**
@@ -64,7 +64,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<ProductProscription> createProductProscriptionWithHttpInfoWithAuth(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @RequestHeader("Authorization") String authorization);
+  ApiResponse<ProductProscription> createProductProscriptionWithHttpInfoWithAuth(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Header("Authorization") String authorization);
 
 
   /**
@@ -86,7 +86,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ProductProscription createProductProscriptionBaseURIWithAuth(URI baseUri, Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters, @RequestHeader("Authorization") String authorization);
+  ProductProscription createProductProscriptionBaseURIWithAuth(URI baseUri, Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters, @Header("Authorization") String authorization);
 
   /**
    * Create a product proscription
@@ -107,7 +107,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<ProductProscription> createProductProscriptionBaseURIWithHttpInfoWithAuth(URI baseUri, Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters, @RequestHeader("Authorization") String authorization);
+  ApiResponse<ProductProscription> createProductProscriptionBaseURIWithHttpInfoWithAuth(URI baseUri, Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters, @Header("Authorization") String authorization);
 
 
 
@@ -127,7 +127,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void deleteProductProscriptionWithAuth(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @RequestHeader("Authorization") String authorization);
+  void deleteProductProscriptionWithAuth(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @Header("Authorization") String authorization);
 
 
   /**
@@ -147,7 +147,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> deleteProductProscriptionWithHttpInfoWithAuth(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> deleteProductProscriptionWithHttpInfoWithAuth(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @Header("Authorization") String authorization);
 
 
   /**
@@ -166,7 +166,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void deleteProductProscriptionBaseURIWithAuth(URI baseUri, Long productId, Long proscriptionId, @RequestHeader("Authorization") String authorization);
+  void deleteProductProscriptionBaseURIWithAuth(URI baseUri, Long productId, Long proscriptionId, @Header("Authorization") String authorization);
 
   /**
    * Delete this product proscription
@@ -184,7 +184,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> deleteProductProscriptionBaseURIWithHttpInfoWithAuth(URI baseUri, Long productId, Long proscriptionId, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> deleteProductProscriptionBaseURIWithHttpInfoWithAuth(URI baseUri, Long productId, Long proscriptionId, @Header("Authorization") String authorization);
 
 
 }
