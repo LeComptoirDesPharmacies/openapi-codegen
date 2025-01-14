@@ -153,14 +153,14 @@ public interface NotificationApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  List<NotificationSending> getNotifications(URI baseUri, String authorization, Long number, Long page);
+  List<NotificationSending> getNotificationsBaseURI(URI baseUri, String authorization, Long number, Long page);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  List<NotificationSending> getNotificationsWithAuth(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
+  List<NotificationSending> getNotificationsBaseURIWithAuth(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
 
   /**
    * Request all notifications
@@ -175,14 +175,14 @@ public interface NotificationApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(URI baseUri, String authorization, Long number, Long page);
+  ApiResponse<List<NotificationSending>> getNotificationsBaseURIWithHttpInfo(URI baseUri, String authorization, Long number, Long page);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfoWithAuth(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<NotificationSending>> getNotificationsBaseURIWithHttpInfoWithAuth(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
 
 
 }

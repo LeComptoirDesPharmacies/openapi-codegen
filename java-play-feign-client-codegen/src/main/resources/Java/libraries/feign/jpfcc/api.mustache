@@ -246,7 +246,7 @@ public interface {{classname}} extends ApiClient.Api {
     "{{baseName}}: {{=<% %>=}}{<%paramName%>}<%={{ }}=%>"{{^-last}},
     {{/-last}}{{/headerParams}}
   })
-  {{#returnType}}{{{.}}} {{/returnType}}{{^returnType}}void {{/returnType}}{{nickname}}(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}});
+  {{#returnType}}{{{.}}} {{/returnType}}{{^returnType}}void {{/returnType}}{{nickname}}BaseURI(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}});
 
   @RequestLine("{{httpMethod}}")
   @Headers({
@@ -255,7 +255,7 @@ public interface {{classname}} extends ApiClient.Api {
     "{{baseName}}: {{=<% %>=}}{<%paramName%>}<%={{ }}=%>"{{^-last}},
     {{/-last}}{{/headerParams}}
   })
-  {{#returnType}}{{{.}}} {{/returnType}}{{^returnType}}void {{/returnType}}{{nickname}}WithAuth(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}}, @RequestHeader("Authorization") String authorization);
+  {{#returnType}}{{{.}}} {{/returnType}}{{^returnType}}void {{/returnType}}{{nickname}}BaseURIWithAuth(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}}, @RequestHeader("Authorization") String authorization);
 
   /**
    * {{summary}}
@@ -278,7 +278,7 @@ public interface {{classname}} extends ApiClient.Api {
     "{{baseName}}: {{=<% %>=}}{<%paramName%>}<%={{ }}=%>"{{^-last}},
     {{/-last}}{{/headerParams}}
   })
-  ApiResponse<{{#returnType}}{{{.}}}{{/returnType}}{{^returnType}}Void{{/returnType}}> {{nickname}}WithHttpInfo(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}});
+  ApiResponse<{{#returnType}}{{{.}}}{{/returnType}}{{^returnType}}Void{{/returnType}}> {{nickname}}BaseURIWithHttpInfo(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}});
 
   @RequestLine("{{httpMethod}}")
   @Headers({
@@ -287,7 +287,7 @@ public interface {{classname}} extends ApiClient.Api {
     "{{baseName}}: {{=<% %>=}}{<%paramName%>}<%={{ }}=%>"{{^-last}},
     {{/-last}}{{/headerParams}}
   })
-  ApiResponse<{{#returnType}}{{{.}}}{{/returnType}}{{^returnType}}Void{{/returnType}}> {{nickname}}WithHttpInfoWithAuth(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}}, @RequestHeader("Authorization") String authorization);
+  ApiResponse<{{#returnType}}{{{.}}}{{/returnType}}{{^returnType}}Void{{/returnType}}> {{nickname}}BaseURIWithHttpInfoWithAuth(URI baseUri{{#allParams}}, {{{dataType}}} {{paramName}}{{/allParams}}, @RequestHeader("Authorization") String authorization);
 
 
   {{/operation}}

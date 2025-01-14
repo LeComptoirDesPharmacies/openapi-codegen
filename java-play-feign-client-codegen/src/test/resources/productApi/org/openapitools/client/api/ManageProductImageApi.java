@@ -74,14 +74,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Content-Type: multipart/form-data",
     "Accept: application/json",
   })
-  void createProductImage(URI baseUri, Long productId, List<File> images);
+  void createProductImageBaseURI(URI baseUri, Long productId, List<File> images);
 
   @RequestLine("POST")
   @Headers({
     "Content-Type: multipart/form-data",
     "Accept: application/json",
   })
-  void createProductImageWithAuth(URI baseUri, Long productId, List<File> images, @RequestHeader("Authorization") String authorization);
+  void createProductImageBaseURIWithAuth(URI baseUri, Long productId, List<File> images, @RequestHeader("Authorization") String authorization);
 
   /**
    * Upload one or more images
@@ -94,14 +94,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Content-Type: multipart/form-data",
     "Accept: application/json",
   })
-  ApiResponse<Void> createProductImageWithHttpInfo(URI baseUri, Long productId, List<File> images);
+  ApiResponse<Void> createProductImageBaseURIWithHttpInfo(URI baseUri, Long productId, List<File> images);
 
   @RequestLine("POST")
   @Headers({
     "Content-Type: multipart/form-data",
     "Accept: application/json",
   })
-  ApiResponse<Void> createProductImageWithHttpInfoWithAuth(URI baseUri, Long productId, List<File> images, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> createProductImageBaseURIWithHttpInfoWithAuth(URI baseUri, Long productId, List<File> images, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -154,13 +154,13 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void deleteProductImage(URI baseUri, Long productId, Long imageId);
+  void deleteProductImageBaseURI(URI baseUri, Long productId, Long imageId);
 
   @RequestLine("DELETE")
   @Headers({
     "Accept: application/json",
   })
-  void deleteProductImageWithAuth(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
+  void deleteProductImageBaseURIWithAuth(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
 
   /**
    * Remove product&#39;s image
@@ -172,13 +172,13 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> deleteProductImageWithHttpInfo(URI baseUri, Long productId, Long imageId);
+  ApiResponse<Void> deleteProductImageBaseURIWithHttpInfo(URI baseUri, Long productId, Long imageId);
 
   @RequestLine("DELETE")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> deleteProductImageWithHttpInfoWithAuth(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> deleteProductImageBaseURIWithHttpInfoWithAuth(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
 
 
 }

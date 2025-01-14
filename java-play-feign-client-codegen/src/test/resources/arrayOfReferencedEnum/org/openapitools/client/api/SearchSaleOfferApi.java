@@ -130,13 +130,13 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  String getSaleOffers(URI baseUri, List<SaleOfferStatus> stEq);
+  String getSaleOffersBaseURI(URI baseUri, List<SaleOfferStatus> stEq);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  String getSaleOffersWithAuth(URI baseUri, List<SaleOfferStatus> stEq, @RequestHeader("Authorization") String authorization);
+  String getSaleOffersBaseURIWithAuth(URI baseUri, List<SaleOfferStatus> stEq, @RequestHeader("Authorization") String authorization);
 
   /**
    * Search sale offers
@@ -148,13 +148,13 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<String> getSaleOffersWithHttpInfo(URI baseUri, List<SaleOfferStatus> stEq);
+  ApiResponse<String> getSaleOffersBaseURIWithHttpInfo(URI baseUri, List<SaleOfferStatus> stEq);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<String> getSaleOffersWithHttpInfoWithAuth(URI baseUri, List<SaleOfferStatus> stEq, @RequestHeader("Authorization") String authorization);
+  ApiResponse<String> getSaleOffersBaseURIWithHttpInfoWithAuth(URI baseUri, List<SaleOfferStatus> stEq, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -204,13 +204,13 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void getSaleOffersByStatus(URI baseUri, SaleOfferStatus saleOfferStatus);
+  void getSaleOffersByStatusBaseURI(URI baseUri, SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  void getSaleOffersByStatusWithAuth(URI baseUri, SaleOfferStatus saleOfferStatus, @RequestHeader("Authorization") String authorization);
+  void getSaleOffersByStatusBaseURIWithAuth(URI baseUri, SaleOfferStatus saleOfferStatus, @RequestHeader("Authorization") String authorization);
 
   /**
    * Search sale offers by status
@@ -221,13 +221,13 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(URI baseUri, SaleOfferStatus saleOfferStatus);
+  ApiResponse<Void> getSaleOffersByStatusBaseURIWithHttpInfo(URI baseUri, SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfoWithAuth(URI baseUri, SaleOfferStatus saleOfferStatus, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> getSaleOffersByStatusBaseURIWithHttpInfoWithAuth(URI baseUri, SaleOfferStatus saleOfferStatus, @RequestHeader("Authorization") String authorization);
 
 
 }
