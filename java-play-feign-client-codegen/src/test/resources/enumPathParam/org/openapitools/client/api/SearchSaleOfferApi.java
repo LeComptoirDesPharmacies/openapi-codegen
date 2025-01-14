@@ -35,7 +35,7 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void getSaleOffersByStatusWithAuth(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Header("Authorization") String authorization);
+  void getSaleOffersByStatusWithAuth(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @RequestHeader("Authorization") String authorization);
 
 
   /**
@@ -54,7 +54,7 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfoWithAuth(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Header("Authorization") String authorization);
+  ApiResponse<Void> getSaleOffersByStatusWithHttpInfoWithAuth(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @RequestHeader("Authorization") String authorization);
 
 
   /**
@@ -72,7 +72,7 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void getSaleOffersByStatusBaseURIWithAuth(URI baseUri, SaleOfferStatus saleOfferStatus, @Header("Authorization") String authorization);
+  void getSaleOffersByStatusBaseURIWithAuth(URI baseUri, SaleOfferStatus saleOfferStatus, @RequestHeader("Authorization") String authorization);
 
   /**
    * Search sale offers by status
@@ -89,7 +89,7 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> getSaleOffersByStatusBaseURIWithHttpInfoWithAuth(URI baseUri, SaleOfferStatus saleOfferStatus, @Header("Authorization") String authorization);
+  ApiResponse<Void> getSaleOffersByStatusBaseURIWithHttpInfoWithAuth(URI baseUri, SaleOfferStatus saleOfferStatus, @RequestHeader("Authorization") String authorization);
 
 
 }
