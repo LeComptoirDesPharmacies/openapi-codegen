@@ -28,6 +28,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void deleteRoute();
+
+  @RequestLine("DELETE /route")
+  @Headers({
+    "Accept: application/json",
+  })
   void deleteRoute( @RequestHeader("Authorization") String authorization);
 
 
@@ -41,6 +46,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> deleteRouteWithHttpInfo();
+
+  @RequestLine("DELETE /route")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<Void> deleteRouteWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
 
@@ -53,6 +63,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void deleteRoute(URI baseUri);
+
+  @RequestLine("DELETE")
+  @Headers({
+    "Accept: application/json",
+  })
   void deleteRoute(URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
@@ -64,6 +79,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> deleteRouteWithHttpInfo(URI baseUri);
+
+  @RequestLine("DELETE")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<Void> deleteRouteWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
@@ -78,6 +98,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   String getRoute();
+
+  @RequestLine("GET /route")
+  @Headers({
+    "Accept: application/json",
+  })
   String getRoute( @RequestHeader("Authorization") String authorization);
 
 
@@ -92,6 +117,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<String> getRouteWithHttpInfo();
+
+  @RequestLine("GET /route")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<String> getRouteWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
 
@@ -105,6 +135,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   String getRoute(URI baseUri);
+
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
   String getRoute(URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
@@ -117,6 +152,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<String> getRouteWithHttpInfo(URI baseUri);
+
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<String> getRouteWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
@@ -131,6 +171,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   String postRoute();
+
+  @RequestLine("POST /route")
+  @Headers({
+    "Accept: application/json",
+  })
   String postRoute( @RequestHeader("Authorization") String authorization);
 
 
@@ -145,6 +190,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<String> postRouteWithHttpInfo();
+
+  @RequestLine("POST /route")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<String> postRouteWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
 
@@ -158,6 +208,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   String postRoute(URI baseUri);
+
+  @RequestLine("POST")
+  @Headers({
+    "Accept: application/json",
+  })
   String postRoute(URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
@@ -170,6 +225,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<String> postRouteWithHttpInfo(URI baseUri);
+
+  @RequestLine("POST")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<String> postRouteWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 

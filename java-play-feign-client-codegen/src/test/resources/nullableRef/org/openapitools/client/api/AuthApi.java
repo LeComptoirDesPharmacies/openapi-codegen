@@ -30,6 +30,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   List<Session> getSessions();
+
+  @RequestLine("GET /sessions")
+  @Headers({
+    "Accept: application/json",
+  })
   List<Session> getSessions( @RequestHeader("Authorization") String authorization);
 
 
@@ -44,6 +49,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<Session>> getSessionsWithHttpInfo();
+
+  @RequestLine("GET /sessions")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<List<Session>> getSessionsWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
 
@@ -57,6 +67,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   List<Session> getSessions(URI baseUri);
+
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
   List<Session> getSessions(URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
@@ -69,6 +84,11 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<Session>> getSessionsWithHttpInfo(URI baseUri);
+
+  @RequestLine("GET")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<List<Session>> getSessionsWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 

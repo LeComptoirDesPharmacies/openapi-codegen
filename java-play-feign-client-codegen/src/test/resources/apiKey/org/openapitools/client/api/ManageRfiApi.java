@@ -28,6 +28,11 @@ public interface ManageRfiApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void createRfi();
+
+  @RequestLine("POST /rfis")
+  @Headers({
+    "Accept: application/json",
+  })
   void createRfi( @RequestHeader("Authorization") String authorization);
 
 
@@ -41,6 +46,11 @@ public interface ManageRfiApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> createRfiWithHttpInfo();
+
+  @RequestLine("POST /rfis")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<Void> createRfiWithHttpInfo( @RequestHeader("Authorization") String authorization);
 
 
@@ -53,6 +63,11 @@ public interface ManageRfiApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void createRfi(URI baseUri);
+
+  @RequestLine("POST")
+  @Headers({
+    "Accept: application/json",
+  })
   void createRfi(URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
@@ -64,6 +79,11 @@ public interface ManageRfiApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> createRfiWithHttpInfo(URI baseUri);
+
+  @RequestLine("POST")
+  @Headers({
+    "Accept: application/json",
+  })
   ApiResponse<Void> createRfiWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
