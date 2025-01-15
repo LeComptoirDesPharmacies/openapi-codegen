@@ -38,7 +38,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  String login(Credential credential,  @RequestHeader("Authorization") String authorization);
+  String login(Credential credential,  @Param("Authorization") String authorization);
 
 
   /**
@@ -60,7 +60,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<String> loginWithHttpInfo(Credential credential,  @RequestHeader("Authorization") String authorization);
+  ApiResponse<String> loginWithHttpInfo(Credential credential,  @Param("Authorization") String authorization);
 
 
   /**
@@ -81,7 +81,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  String login(URI baseUri, Credential credential, @RequestHeader("Authorization") String authorization);
+  String login(URI baseUri, Credential credential, @Param("Authorization") String authorization);
 
   /**
    * Create a new session
@@ -101,7 +101,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<String> loginWithHttpInfo(URI baseUri, Credential credential, @RequestHeader("Authorization") String authorization);
+  ApiResponse<String> loginWithHttpInfo(URI baseUri, Credential credential, @Param("Authorization") String authorization);
 
 
 
@@ -121,9 +121,10 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("DELETE /session/{sessionId}")
   @Headers({
     "Accept: application/json",
+      "Authorization: {Authorization}"
     "authorization: {authorization}"
   })
-  void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @RequestHeader("Authorization") String authorization);
+  void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("Authorization") String authorization);
 
 
   /**
@@ -143,9 +144,10 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("DELETE /session/{sessionId}")
   @Headers({
     "Accept: application/json",
+          "Authorization: {Authorization}"
     "authorization: {authorization}"
   })
-  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("Authorization") String authorization);
 
 
   /**
@@ -164,9 +166,10 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("DELETE")
   @Headers({
     "Accept: application/json",
+          "Authorization: {Authorization}"
     "authorization: {authorization}"
   })
-  void logout(URI baseUri, Long sessionId, String authorization, @RequestHeader("Authorization") String authorization);
+  void logout(URI baseUri, Long sessionId, String authorization, @Param("Authorization") String authorization);
 
   /**
    * Delete an existing session
@@ -184,9 +187,10 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("DELETE")
   @Headers({
     "Accept: application/json",
+          "Authorization: {Authorization}"
     "authorization: {authorization}"
   })
-  ApiResponse<Void> logoutWithHttpInfo(URI baseUri, Long sessionId, String authorization, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> logoutWithHttpInfo(URI baseUri, Long sessionId, String authorization, @Param("Authorization") String authorization);
 
 
 }

@@ -38,9 +38,10 @@ public interface NotificationApi extends ApiClient.Api {
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
     "Accept: application/json",
+      "Authorization: {Authorization}"
     "authorization: {authorization}"
   })
-  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @RequestHeader("Authorization") String authorization);
+  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @Param("Authorization") String authorization);
 
 
   /**
@@ -62,9 +63,10 @@ public interface NotificationApi extends ApiClient.Api {
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
     "Accept: application/json",
+          "Authorization: {Authorization}"
     "authorization: {authorization}"
   })
-  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @Param("Authorization") String authorization);
 
   /**
    * Request all notifications
@@ -93,9 +95,10 @@ public interface NotificationApi extends ApiClient.Api {
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
   "Accept: application/json",
+              "Authorization: {Authorization}"
       "authorization: {authorization}"
   })
-  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
+  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @Param("Authorization") String authorization);
 
   /**
   * Request all notifications
@@ -121,9 +124,10 @@ public interface NotificationApi extends ApiClient.Api {
       @RequestLine("GET /notification?number={number}&page={page}")
       @Headers({
     "Accept: application/json",
+              "Authorization: {Authorization}"
           "authorization: {authorization}"
       })
-   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
+   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @Param("Authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
@@ -158,9 +162,10 @@ public interface NotificationApi extends ApiClient.Api {
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
+          "Authorization: {Authorization}"
     "authorization: {authorization}"
   })
-  List<NotificationSending> getNotifications(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
+  List<NotificationSending> getNotifications(URI baseUri, String authorization, Long number, Long page, @Param("Authorization") String authorization);
 
   /**
    * Request all notifications
@@ -180,9 +185,10 @@ public interface NotificationApi extends ApiClient.Api {
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
+          "Authorization: {Authorization}"
     "authorization: {authorization}"
   })
-  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(URI baseUri, String authorization, Long number, Long page, @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(URI baseUri, String authorization, Long number, Long page, @Param("Authorization") String authorization);
 
 
 }

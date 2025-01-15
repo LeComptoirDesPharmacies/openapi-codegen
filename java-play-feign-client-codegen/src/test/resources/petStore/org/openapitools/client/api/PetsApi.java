@@ -35,7 +35,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void createPets( @RequestHeader("Authorization") String authorization);
+  void createPets( @Param("Authorization") String authorization);
 
 
   /**
@@ -53,7 +53,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> createPetsWithHttpInfo( @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> createPetsWithHttpInfo( @Param("Authorization") String authorization);
 
 
   /**
@@ -70,7 +70,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void createPets(URI baseUri, @RequestHeader("Authorization") String authorization);
+  void createPets(URI baseUri, @Param("Authorization") String authorization);
 
   /**
    * Create a pet
@@ -86,7 +86,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> createPetsWithHttpInfo(URI baseUri, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> createPetsWithHttpInfo(URI baseUri, @Param("Authorization") String authorization);
 
 
 
@@ -106,7 +106,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  List<Pet> listPets(@Param("limit") Integer limit,  @RequestHeader("Authorization") String authorization);
+  List<Pet> listPets(@Param("limit") Integer limit,  @Param("Authorization") String authorization);
 
 
   /**
@@ -126,7 +126,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") Integer limit,  @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") Integer limit,  @Param("Authorization") String authorization);
 
   /**
    * List all pets
@@ -153,7 +153,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
   "Accept: application/json",
   })
-  List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
+  List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @Param("Authorization") String authorization);
 
   /**
   * List all pets
@@ -177,7 +177,7 @@ public interface PetsApi extends ApiClient.Api {
       @Headers({
     "Accept: application/json",
       })
-   ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @RequestHeader("Authorization") String authorization);
+   ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @Param("Authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
@@ -206,7 +206,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  List<Pet> listPets(URI baseUri, Integer limit, @RequestHeader("Authorization") String authorization);
+  List<Pet> listPets(URI baseUri, Integer limit, @Param("Authorization") String authorization);
 
   /**
    * List all pets
@@ -224,7 +224,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<List<Pet>> listPetsWithHttpInfo(URI baseUri, Integer limit, @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<Pet>> listPetsWithHttpInfo(URI baseUri, Integer limit, @Param("Authorization") String authorization);
 
 
 
@@ -244,7 +244,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  Pet showPetById(@Param("petId") String petId,  @RequestHeader("Authorization") String authorization);
+  Pet showPetById(@Param("petId") String petId,  @Param("Authorization") String authorization);
 
 
   /**
@@ -264,7 +264,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId,  @RequestHeader("Authorization") String authorization);
+  ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId,  @Param("Authorization") String authorization);
 
 
   /**
@@ -283,7 +283,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  Pet showPetById(URI baseUri, String petId, @RequestHeader("Authorization") String authorization);
+  Pet showPetById(URI baseUri, String petId, @Param("Authorization") String authorization);
 
   /**
    * Info for a specific pet
@@ -301,7 +301,7 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Pet> showPetByIdWithHttpInfo(URI baseUri, String petId, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Pet> showPetByIdWithHttpInfo(URI baseUri, String petId, @Param("Authorization") String authorization);
 
 
 }

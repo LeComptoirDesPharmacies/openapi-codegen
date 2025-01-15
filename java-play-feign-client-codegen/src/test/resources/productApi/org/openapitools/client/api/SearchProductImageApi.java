@@ -38,7 +38,7 @@ public interface SearchProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  Image getProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId,  @RequestHeader("Authorization") String authorization);
+  Image getProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("Authorization") String authorization);
 
 
   /**
@@ -59,7 +59,7 @@ public interface SearchProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Image> getProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId,  @RequestHeader("Authorization") String authorization);
+  ApiResponse<Image> getProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("Authorization") String authorization);
 
 
   /**
@@ -79,7 +79,7 @@ public interface SearchProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  Image getProductImage(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
+  Image getProductImage(URI baseUri, Long productId, Long imageId, @Param("Authorization") String authorization);
 
   /**
    * Return product&#39;s images
@@ -98,7 +98,7 @@ public interface SearchProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Image> getProductImageWithHttpInfo(URI baseUri, Long productId, Long imageId, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Image> getProductImageWithHttpInfo(URI baseUri, Long productId, Long imageId, @Param("Authorization") String authorization);
 
 
 
@@ -118,7 +118,7 @@ public interface SearchProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  List<Image> getProductImages(@Param("productId") Long productId,  @RequestHeader("Authorization") String authorization);
+  List<Image> getProductImages(@Param("productId") Long productId,  @Param("Authorization") String authorization);
 
 
   /**
@@ -138,7 +138,7 @@ public interface SearchProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<List<Image>> getProductImagesWithHttpInfo(@Param("productId") Long productId,  @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<Image>> getProductImagesWithHttpInfo(@Param("productId") Long productId,  @Param("Authorization") String authorization);
 
 
   /**
@@ -157,7 +157,7 @@ public interface SearchProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  List<Image> getProductImages(URI baseUri, Long productId, @RequestHeader("Authorization") String authorization);
+  List<Image> getProductImages(URI baseUri, Long productId, @Param("Authorization") String authorization);
 
   /**
    * Return product&#39;s images
@@ -175,7 +175,7 @@ public interface SearchProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<List<Image>> getProductImagesWithHttpInfo(URI baseUri, Long productId, @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<Image>> getProductImagesWithHttpInfo(URI baseUri, Long productId, @Param("Authorization") String authorization);
 
 
 }
