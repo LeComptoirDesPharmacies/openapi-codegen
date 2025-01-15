@@ -154,13 +154,13 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  PaginatedProductProscriptions getProductProscriptionsBaseURI(URI baseUri, @Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+  PaginatedProductProscriptions getProductProscriptionsBaseURI(URI baseUri, @Param("productId") Long productId, , @Param("orderBy") String orderBy, , @Param("p") Integer p, , @Param("pp") Integer pp);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  PaginatedProductProscriptions getProductProscriptionsBaseURIWithAuth(URI baseUri, @Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp, @RequestHeader("Authorization") String authorization);
+  PaginatedProductProscriptions getProductProscriptionsBaseURIWithAuth(URI baseUri, @Param("productId") Long productId, , @Param("orderBy") String orderBy, , @Param("p") Integer p, , @Param("pp") Integer pp, @RequestHeader("Authorization") String authorization);
 
   /**
    * Get product proscriptions
@@ -175,13 +175,13 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsBaseURIWithHttpInfo(URI baseUri, @Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsBaseURIWithHttpInfo(URI baseUri, @Param("productId") Long productId, , @Param("orderBy") String orderBy, , @Param("p") Integer p, , @Param("pp") Integer pp);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsBaseURIWithHttpInfoWithAuth(URI baseUri, @Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp, @RequestHeader("Authorization") String authorization);
+  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsBaseURIWithHttpInfoWithAuth(URI baseUri, @Param("productId") Long productId, , @Param("orderBy") String orderBy, , @Param("p") Integer p, , @Param("pp") Integer pp, @RequestHeader("Authorization") String authorization);
 
 
 }

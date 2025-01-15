@@ -64,13 +64,13 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void createPetsBaseURI(URI baseUri, );
+  void createPetsBaseURI(URI baseUri);
 
   @RequestLine("POST")
   @Headers({
     "Accept: application/json",
   })
-  void createPetsBaseURIWithAuth(URI baseUri, , @RequestHeader("Authorization") String authorization);
+  void createPetsBaseURIWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
    * Create a pet
@@ -80,13 +80,13 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> createPetsBaseURIWithHttpInfo(URI baseUri, );
+  ApiResponse<Void> createPetsBaseURIWithHttpInfo(URI baseUri);
 
   @RequestLine("POST")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> createPetsBaseURIWithHttpInfoWithAuth(URI baseUri, , @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> createPetsBaseURIWithHttpInfoWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 
