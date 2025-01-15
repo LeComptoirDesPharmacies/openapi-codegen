@@ -36,9 +36,9 @@ public interface NotificationApi extends ApiClient.Api {
 
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
+  "Authorization: {authorization}",
     "Accept: application/json",
     "authorization: {authorization}"
-  "Authorization: {authorization}"
   })
   List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @Param("authorization") String authorization);
 
@@ -61,9 +61,9 @@ public interface NotificationApi extends ApiClient.Api {
 
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
+      "Authorization: {authorization}",
     "Accept: application/json",
     "authorization: {authorization}"
-      "Authorization: {authorization}"
   })
   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @Param("authorization") String authorization);
 
@@ -93,9 +93,9 @@ public interface NotificationApi extends ApiClient.Api {
 
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
+          "Authorization: {authorization}",
   "Accept: application/json",
       "authorization: {authorization}"
-          "Authorization: {authorization}"
   })
   List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -122,9 +122,9 @@ public interface NotificationApi extends ApiClient.Api {
 
       @RequestLine("GET /notification?number={number}&page={page}")
       @Headers({
+          "Authorization: {authorization}",
     "Accept: application/json",
           "authorization: {authorization}"
-          "Authorization: {authorization}"
       })
    ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @Param("authorization") String authorization);
 

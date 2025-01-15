@@ -37,8 +37,8 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
 
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
+  "Authorization: {authorization}",
     "Accept: application/json",
-  "Authorization: {authorization}"
   })
   PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
 
@@ -61,8 +61,8 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
 
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
+      "Authorization: {authorization}",
     "Accept: application/json",
-      "Authorization: {authorization}"
   })
   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
 
@@ -92,8 +92,8 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
 
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
+          "Authorization: {authorization}",
   "Accept: application/json",
-          "Authorization: {authorization}"
   })
   PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -120,8 +120,8 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
 
       @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
       @Headers({
+          "Authorization: {authorization}",
     "Accept: application/json",
-          "Authorization: {authorization}"
       })
    ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
 

@@ -37,9 +37,9 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
 
   @RequestLine("POST /products/{productId}/proscriptions")
   @Headers({
+  "Authorization: {authorization}",
     "Content-Type: application/json",
     "Accept: application/json",
-  "Authorization: {authorization}"
   })
   ProductProscription createProductProscription(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Param("authorization") String authorization);
 
@@ -61,9 +61,9 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
 
   @RequestLine("POST /products/{productId}/proscriptions")
   @Headers({
+      "Authorization: {authorization}",
     "Content-Type: application/json",
     "Accept: application/json",
-      "Authorization: {authorization}"
   })
   ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Param("authorization") String authorization);
 
@@ -83,8 +83,8 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
 
   @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
   @Headers({
+  "Authorization: {authorization}",
     "Accept: application/json",
-  "Authorization: {authorization}"
   })
   void deleteProductProscription(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @Param("authorization") String authorization);
 
@@ -104,8 +104,8 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
 
   @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
   @Headers({
+      "Authorization: {authorization}",
     "Accept: application/json",
-      "Authorization: {authorization}"
   })
   ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @Param("authorization") String authorization);
 

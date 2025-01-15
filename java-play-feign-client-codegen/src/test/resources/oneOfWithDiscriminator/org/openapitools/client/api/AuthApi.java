@@ -33,9 +33,9 @@ public interface AuthApi extends ApiClient.Api {
 
   @RequestLine("POST /token")
   @Headers({
+  "Authorization: {authorization}",
     "Content-Type: application/json",
     "Accept: application/json",
-  "Authorization: {authorization}"
   })
   void login(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 
@@ -55,9 +55,9 @@ public interface AuthApi extends ApiClient.Api {
 
   @RequestLine("POST /token")
   @Headers({
+      "Authorization: {authorization}",
     "Content-Type: application/json",
     "Accept: application/json",
-      "Authorization: {authorization}"
   })
   ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 

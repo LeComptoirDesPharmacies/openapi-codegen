@@ -31,8 +31,8 @@ public interface SearchUserApi extends ApiClient.Api {
 
   @RequestLine("GET /users/{userId}")
   @Headers({
+  "Authorization: {authorization}",
     "Accept: application/json",
-  "Authorization: {authorization}"
   })
   void getUser(@Param("userId") Long userId,  @Param("authorization") String authorization);
 
@@ -51,8 +51,8 @@ public interface SearchUserApi extends ApiClient.Api {
 
   @RequestLine("GET /users/{userId}")
   @Headers({
+      "Authorization: {authorization}",
     "Accept: application/json",
-      "Authorization: {authorization}"
   })
   ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId,  @Param("authorization") String authorization);
 

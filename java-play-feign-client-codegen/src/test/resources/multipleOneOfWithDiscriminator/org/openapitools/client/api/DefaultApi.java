@@ -32,8 +32,8 @@ public interface DefaultApi extends ApiClient.Api {
 
   @RequestLine("GET /modes")
   @Headers({
+  "Authorization: {authorization}",
     "Accept: application/json",
-  "Authorization: {authorization}"
   })
   AnyMode getMode( @Param("authorization") String authorization);
 
@@ -52,8 +52,8 @@ public interface DefaultApi extends ApiClient.Api {
 
   @RequestLine("GET /modes")
   @Headers({
+      "Authorization: {authorization}",
     "Accept: application/json",
-      "Authorization: {authorization}"
   })
   ApiResponse<AnyMode> getModeWithHttpInfo( @Param("authorization") String authorization);
 

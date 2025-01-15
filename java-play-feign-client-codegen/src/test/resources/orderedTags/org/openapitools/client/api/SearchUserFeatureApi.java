@@ -30,8 +30,8 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
 
   @RequestLine("GET /users/features")
   @Headers({
+  "Authorization: {authorization}",
     "Accept: application/json",
-  "Authorization: {authorization}"
   })
   void getUserFeatures( @Param("authorization") String authorization);
 
@@ -49,8 +49,8 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
 
   @RequestLine("GET /users/features")
   @Headers({
+      "Authorization: {authorization}",
     "Accept: application/json",
-      "Authorization: {authorization}"
   })
   ApiResponse<Void> getUserFeaturesWithHttpInfo( @Param("authorization") String authorization);
 
