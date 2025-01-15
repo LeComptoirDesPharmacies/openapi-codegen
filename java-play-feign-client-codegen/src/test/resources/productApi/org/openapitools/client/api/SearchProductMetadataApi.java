@@ -68,13 +68,13 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  List<ProductSecondaryType> getProductSecondaryTypesBaseURI(URI baseUri);
+  List<ProductSecondaryType> getProductSecondaryTypesBaseURI(@Param("baseUri") URI baseUri);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  List<ProductSecondaryType> getProductSecondaryTypesBaseURIWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  List<ProductSecondaryType> getProductSecondaryTypesBaseURIWithAuth(@Param("baseUri") URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
    * Get product secondary types
@@ -85,13 +85,13 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesBaseURIWithHttpInfo(URI baseUri);
+  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesBaseURIWithHttpInfo(@Param("baseUri") URI baseUri);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesBaseURIWithHttpInfoWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesBaseURIWithHttpInfoWithAuth(@Param("baseUri") URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -141,13 +141,13 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  List<ProductType> getProductTypesBaseURI(URI baseUri);
+  List<ProductType> getProductTypesBaseURI(@Param("baseUri") URI baseUri);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  List<ProductType> getProductTypesBaseURIWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  List<ProductType> getProductTypesBaseURIWithAuth(@Param("baseUri") URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
    * Get product types
@@ -158,13 +158,13 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<List<ProductType>> getProductTypesBaseURIWithHttpInfo(URI baseUri);
+  ApiResponse<List<ProductType>> getProductTypesBaseURIWithHttpInfo(@Param("baseUri") URI baseUri);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<List<ProductType>> getProductTypesBaseURIWithHttpInfoWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<ProductType>> getProductTypesBaseURIWithHttpInfoWithAuth(@Param("baseUri") URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

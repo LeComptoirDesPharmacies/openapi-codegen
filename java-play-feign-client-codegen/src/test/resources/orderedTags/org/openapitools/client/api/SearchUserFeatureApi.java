@@ -62,13 +62,13 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void getUserFeaturesBaseURI(URI baseUri);
+  void getUserFeaturesBaseURI(@Param("baseUri") URI baseUri);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  void getUserFeaturesBaseURIWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  void getUserFeaturesBaseURIWithAuth(@Param("baseUri") URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
    * Get features relatives to an user
@@ -78,13 +78,13 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> getUserFeaturesBaseURIWithHttpInfo(URI baseUri);
+  ApiResponse<Void> getUserFeaturesBaseURIWithHttpInfo(@Param("baseUri") URI baseUri);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> getUserFeaturesBaseURIWithHttpInfoWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> getUserFeaturesBaseURIWithHttpInfoWithAuth(@Param("baseUri") URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }

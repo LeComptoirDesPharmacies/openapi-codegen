@@ -72,13 +72,13 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  Product getProductBaseURI(URI baseUri, Long productId);
+  Product getProductBaseURI(@Param("baseUri") URI baseUri,@Param("productId") Long productId);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  Product getProductBaseURIWithAuth(URI baseUri, Long productId, @RequestHeader("Authorization") String authorization);
+  Product getProductBaseURIWithAuth(@Param("baseUri") URI baseUri,@Param("productId") Long productId, @RequestHeader("Authorization") String authorization);
 
   /**
    * Retrieve a product with ID
@@ -90,13 +90,13 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Product> getProductBaseURIWithHttpInfo(URI baseUri, Long productId);
+  ApiResponse<Product> getProductBaseURIWithHttpInfo(@Param("baseUri") URI baseUri,@Param("productId") Long productId);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Product> getProductBaseURIWithHttpInfoWithAuth(URI baseUri, Long productId, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Product> getProductBaseURIWithHttpInfoWithAuth(@Param("baseUri") URI baseUri,@Param("productId") Long productId, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -291,13 +291,13 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  PaginatedProducts getProductsBaseURI(URI baseUri, String q, Long vidalPackageEq, List<ProductStatus> stEq, String ptEq, String sptEq, List<Long> labEq, Integer sWaitingSaleOfferCountGte, String orderBy, Integer p, Integer pp);
+  PaginatedProducts getProductsBaseURI(@Param("baseUri") URI baseUri,@Param("q") String q,@Param("vidalPackageEq") Long vidalPackageEq,@Param("stEq") List<ProductStatus> stEq,@Param("ptEq") String ptEq,@Param("sptEq") String sptEq,@Param("labEq") List<Long> labEq,@Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte,@Param("orderBy") String orderBy,@Param("p") Integer p,@Param("pp") Integer pp);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  PaginatedProducts getProductsBaseURIWithAuth(URI baseUri, String q, Long vidalPackageEq, List<ProductStatus> stEq, String ptEq, String sptEq, List<Long> labEq, Integer sWaitingSaleOfferCountGte, String orderBy, Integer p, Integer pp, @RequestHeader("Authorization") String authorization);
+  PaginatedProducts getProductsBaseURIWithAuth(@Param("baseUri") URI baseUri,@Param("q") String q,@Param("vidalPackageEq") Long vidalPackageEq,@Param("stEq") List<ProductStatus> stEq,@Param("ptEq") String ptEq,@Param("sptEq") String sptEq,@Param("labEq") List<Long> labEq,@Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte,@Param("orderBy") String orderBy,@Param("p") Integer p,@Param("pp") Integer pp, @RequestHeader("Authorization") String authorization);
 
   /**
    * Search for products with his name or status
@@ -318,13 +318,13 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<PaginatedProducts> getProductsBaseURIWithHttpInfo(URI baseUri, String q, Long vidalPackageEq, List<ProductStatus> stEq, String ptEq, String sptEq, List<Long> labEq, Integer sWaitingSaleOfferCountGte, String orderBy, Integer p, Integer pp);
+  ApiResponse<PaginatedProducts> getProductsBaseURIWithHttpInfo(@Param("baseUri") URI baseUri,@Param("q") String q,@Param("vidalPackageEq") Long vidalPackageEq,@Param("stEq") List<ProductStatus> stEq,@Param("ptEq") String ptEq,@Param("sptEq") String sptEq,@Param("labEq") List<Long> labEq,@Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte,@Param("orderBy") String orderBy,@Param("p") Integer p,@Param("pp") Integer pp);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<PaginatedProducts> getProductsBaseURIWithHttpInfoWithAuth(URI baseUri, String q, Long vidalPackageEq, List<ProductStatus> stEq, String ptEq, String sptEq, List<Long> labEq, Integer sWaitingSaleOfferCountGte, String orderBy, Integer p, Integer pp, @RequestHeader("Authorization") String authorization);
+  ApiResponse<PaginatedProducts> getProductsBaseURIWithHttpInfoWithAuth(@Param("baseUri") URI baseUri,@Param("q") String q,@Param("vidalPackageEq") Long vidalPackageEq,@Param("stEq") List<ProductStatus> stEq,@Param("ptEq") String ptEq,@Param("sptEq") String sptEq,@Param("labEq") List<Long> labEq,@Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte,@Param("orderBy") String orderBy,@Param("p") Integer p,@Param("pp") Integer pp, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -371,13 +371,13 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void testFreeAccessBaseURI(URI baseUri);
+  void testFreeAccessBaseURI(@Param("baseUri") URI baseUri);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  void testFreeAccessBaseURIWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  void testFreeAccessBaseURIWithAuth(@Param("baseUri") URI baseUri, @RequestHeader("Authorization") String authorization);
 
   /**
    * Test generation without bearer
@@ -387,13 +387,13 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> testFreeAccessBaseURIWithHttpInfo(URI baseUri);
+  ApiResponse<Void> testFreeAccessBaseURIWithHttpInfo(@Param("baseUri") URI baseUri);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> testFreeAccessBaseURIWithHttpInfoWithAuth(URI baseUri, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> testFreeAccessBaseURIWithHttpInfoWithAuth(@Param("baseUri") URI baseUri, @RequestHeader("Authorization") String authorization);
 
 
 }
