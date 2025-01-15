@@ -77,14 +77,14 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  Product createProductBaseURI(URI baseUri, @Param("productCreationOrUpdateParameters") ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  Product createProductBaseURI(URI baseUriProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
   @RequestLine("POST")
   @Headers({
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  Product createProductBaseURIWithAuth(URI baseUri, @Param("productCreationOrUpdateParameters") ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
+  Product createProductBaseURIWithAuth(URI baseUriProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
 
   /**
    * Create product from product form
@@ -97,14 +97,14 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Product> createProductBaseURIWithHttpInfo(URI baseUri, @Param("productCreationOrUpdateParameters") ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  ApiResponse<Product> createProductBaseURIWithHttpInfo(URI baseUriProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
   @RequestLine("POST")
   @Headers({
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Product> createProductBaseURIWithHttpInfoWithAuth(URI baseUri, @Param("productCreationOrUpdateParameters") ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Product> createProductBaseURIWithHttpInfoWithAuth(URI baseUriProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -162,14 +162,14 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void setProductVidalPackageBaseURI(URI baseUri, @Param("productId") Long productId, @Param("updateVidalPackageParameters") UpdateVidalPackageParameters updateVidalPackageParameters);
+  void setProductVidalPackageBaseURI(URI baseUri@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
 
   @RequestLine("PUT")
   @Headers({
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void setProductVidalPackageBaseURIWithAuth(URI baseUri, @Param("productId") Long productId, @Param("updateVidalPackageParameters") UpdateVidalPackageParameters updateVidalPackageParameters, @RequestHeader("Authorization") String authorization);
+  void setProductVidalPackageBaseURIWithAuth(URI baseUri@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters, @RequestHeader("Authorization") String authorization);
 
   /**
    * Synchronize product against vidal id
@@ -182,14 +182,14 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> setProductVidalPackageBaseURIWithHttpInfo(URI baseUri, @Param("productId") Long productId, @Param("updateVidalPackageParameters") UpdateVidalPackageParameters updateVidalPackageParameters);
+  ApiResponse<Void> setProductVidalPackageBaseURIWithHttpInfo(URI baseUri@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
 
   @RequestLine("PUT")
   @Headers({
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> setProductVidalPackageBaseURIWithHttpInfoWithAuth(URI baseUri, @Param("productId") Long productId, @Param("updateVidalPackageParameters") UpdateVidalPackageParameters updateVidalPackageParameters, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> setProductVidalPackageBaseURIWithHttpInfoWithAuth(URI baseUri@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters, @RequestHeader("Authorization") String authorization);
 
 
 
@@ -250,14 +250,14 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/merge-patch+json",
     "Accept: application/json",
   })
-  Product updateProductBaseURI(URI baseUri, @Param("productId") Long productId, @Param("productCreationOrUpdateParameters") ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  Product updateProductBaseURI(URI baseUri@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
   @RequestLine("PATCH")
   @Headers({
     "Content-Type: application/merge-patch+json",
     "Accept: application/json",
   })
-  Product updateProductBaseURIWithAuth(URI baseUri, @Param("productId") Long productId, @Param("productCreationOrUpdateParameters") ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
+  Product updateProductBaseURIWithAuth(URI baseUri@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
 
   /**
    * Update product from product form
@@ -271,14 +271,14 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/merge-patch+json",
     "Accept: application/json",
   })
-  ApiResponse<Product> updateProductBaseURIWithHttpInfo(URI baseUri, @Param("productId") Long productId, @Param("productCreationOrUpdateParameters") ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+  ApiResponse<Product> updateProductBaseURIWithHttpInfo(URI baseUri@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
   @RequestLine("PATCH")
   @Headers({
     "Content-Type: application/merge-patch+json",
     "Accept: application/json",
   })
-  ApiResponse<Product> updateProductBaseURIWithHttpInfoWithAuth(URI baseUri, @Param("productId") Long productId, @Param("productCreationOrUpdateParameters") ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Product> updateProductBaseURIWithHttpInfoWithAuth(URI baseUri@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters, @RequestHeader("Authorization") String authorization);
 
 
 }

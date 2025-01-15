@@ -153,14 +153,14 @@ public interface NotificationApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  List<NotificationSending> getNotificationsBaseURI(URI baseUri, @Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
+  List<NotificationSending> getNotificationsBaseURI(URI baseUri@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  List<NotificationSending> getNotificationsBaseURIWithAuth(URI baseUri, @Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page, @RequestHeader("Authorization") String authorization);
+  List<NotificationSending> getNotificationsBaseURIWithAuth(URI baseUri@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page, @RequestHeader("Authorization") String authorization);
 
   /**
    * Request all notifications
@@ -175,14 +175,14 @@ public interface NotificationApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<List<NotificationSending>> getNotificationsBaseURIWithHttpInfo(URI baseUri, @Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
+  ApiResponse<List<NotificationSending>> getNotificationsBaseURIWithHttpInfo(URI baseUri@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
 
   @RequestLine("GET")
   @Headers({
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<List<NotificationSending>> getNotificationsBaseURIWithHttpInfoWithAuth(URI baseUri, @Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page, @RequestHeader("Authorization") String authorization);
+  ApiResponse<List<NotificationSending>> getNotificationsBaseURIWithHttpInfoWithAuth(URI baseUri@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page, @RequestHeader("Authorization") String authorization);
 
 
 }
