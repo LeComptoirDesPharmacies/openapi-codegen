@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -32,8 +31,9 @@ public interface ManageRfiApi extends ApiClient.Api {
   @RequestLine("POST /rfis")
   @Headers({
     "Accept: application/json",
+  "Authorization: {authorization}"
   })
-  void createRfi( @Param("Authorization") String authorization);
+  void createRfi( @Param("authorization") String authorization);
 
 
   /**
@@ -50,41 +50,9 @@ public interface ManageRfiApi extends ApiClient.Api {
   @RequestLine("POST /rfis")
   @Headers({
     "Accept: application/json",
+      "Authorization: {authorization}"
   })
-  ApiResponse<Void> createRfiWithHttpInfo( @Param("Authorization") String authorization);
-
-
-  /**
-   * Contact form
-   * 
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Accept: application/json",
-  })
-  void createRfi(URI baseUri);
-
-  @RequestLine("POST")
-  @Headers({
-    "Accept: application/json",
-  })
-  void createRfi(URI baseUri, @Param("Authorization") String authorization);
-
-  /**
-   * Contact form
-   * 
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> createRfiWithHttpInfo(URI baseUri);
-
-  @RequestLine("POST")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> createRfiWithHttpInfo(URI baseUri, @Param("Authorization") String authorization);
+  ApiResponse<Void> createRfiWithHttpInfo( @Param("authorization") String authorization);
 
 
 }

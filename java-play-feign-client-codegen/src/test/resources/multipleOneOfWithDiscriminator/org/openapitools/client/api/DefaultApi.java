@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -34,8 +33,9 @@ public interface DefaultApi extends ApiClient.Api {
   @RequestLine("GET /modes")
   @Headers({
     "Accept: application/json",
+  "Authorization: {authorization}"
   })
-  AnyMode getMode( @Param("Authorization") String authorization);
+  AnyMode getMode( @Param("authorization") String authorization);
 
 
   /**
@@ -53,43 +53,9 @@ public interface DefaultApi extends ApiClient.Api {
   @RequestLine("GET /modes")
   @Headers({
     "Accept: application/json",
+      "Authorization: {authorization}"
   })
-  ApiResponse<AnyMode> getModeWithHttpInfo( @Param("Authorization") String authorization);
-
-
-  /**
-   * 
-   * 
-   * @return AnyMode
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  AnyMode getMode(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  AnyMode getMode(URI baseUri, @Param("Authorization") String authorization);
-
-  /**
-   * 
-   * 
-   * @return AnyMode
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<AnyMode> getModeWithHttpInfo(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<AnyMode> getModeWithHttpInfo(URI baseUri, @Param("Authorization") String authorization);
+  ApiResponse<AnyMode> getModeWithHttpInfo( @Param("authorization") String authorization);
 
 
 }

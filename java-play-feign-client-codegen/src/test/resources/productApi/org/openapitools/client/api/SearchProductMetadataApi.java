@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Map;
 import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -36,8 +35,9 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   @RequestLine("GET /products/secondary-types")
   @Headers({
     "Accept: application/json",
+  "Authorization: {authorization}"
   })
-  List<ProductSecondaryType> getProductSecondaryTypes( @Param("Authorization") String authorization);
+  List<ProductSecondaryType> getProductSecondaryTypes( @Param("authorization") String authorization);
 
 
   /**
@@ -55,43 +55,9 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   @RequestLine("GET /products/secondary-types")
   @Headers({
     "Accept: application/json",
+      "Authorization: {authorization}"
   })
-  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo( @Param("Authorization") String authorization);
-
-
-  /**
-   * Get product secondary types
-   * 
-   * @return List&lt;ProductSecondaryType&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductSecondaryType> getProductSecondaryTypes(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductSecondaryType> getProductSecondaryTypes(URI baseUri, @Param("Authorization") String authorization);
-
-  /**
-   * Get product secondary types
-   * 
-   * @return List&lt;ProductSecondaryType&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo(URI baseUri, @Param("Authorization") String authorization);
+  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo( @Param("authorization") String authorization);
 
 
 
@@ -109,8 +75,9 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   @RequestLine("GET /products/types")
   @Headers({
     "Accept: application/json",
+  "Authorization: {authorization}"
   })
-  List<ProductType> getProductTypes( @Param("Authorization") String authorization);
+  List<ProductType> getProductTypes( @Param("authorization") String authorization);
 
 
   /**
@@ -128,43 +95,9 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   @RequestLine("GET /products/types")
   @Headers({
     "Accept: application/json",
+      "Authorization: {authorization}"
   })
-  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo( @Param("Authorization") String authorization);
-
-
-  /**
-   * Get product types
-   * 
-   * @return List&lt;ProductType&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductType> getProductTypes(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<ProductType> getProductTypes(URI baseUri, @Param("Authorization") String authorization);
-
-  /**
-   * Get product types
-   * 
-   * @return List&lt;ProductType&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo(URI baseUri, @Param("Authorization") String authorization);
+  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo( @Param("authorization") String authorization);
 
 
 }

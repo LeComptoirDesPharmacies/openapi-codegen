@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -34,8 +33,9 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("GET /sessions")
   @Headers({
     "Accept: application/json",
+  "Authorization: {authorization}"
   })
-  List<Session> getSessions( @Param("Authorization") String authorization);
+  List<Session> getSessions( @Param("authorization") String authorization);
 
 
   /**
@@ -53,43 +53,9 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("GET /sessions")
   @Headers({
     "Accept: application/json",
+      "Authorization: {authorization}"
   })
-  ApiResponse<List<Session>> getSessionsWithHttpInfo( @Param("Authorization") String authorization);
-
-
-  /**
-   * 
-   * 
-   * @return List&lt;Session&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Session> getSessions(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  List<Session> getSessions(URI baseUri, @Param("Authorization") String authorization);
-
-  /**
-   * 
-   * 
-   * @return List&lt;Session&gt;
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Session>> getSessionsWithHttpInfo(URI baseUri);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<List<Session>> getSessionsWithHttpInfo(URI baseUri, @Param("Authorization") String authorization);
+  ApiResponse<List<Session>> getSessionsWithHttpInfo( @Param("authorization") String authorization);
 
 
 }

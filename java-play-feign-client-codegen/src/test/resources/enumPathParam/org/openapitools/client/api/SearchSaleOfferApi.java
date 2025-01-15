@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -34,8 +33,9 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
     "Accept: application/json",
+  "Authorization: {authorization}"
   })
-  void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("Authorization") String authorization);
+  void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
 
   /**
@@ -53,43 +53,9 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
     "Accept: application/json",
+      "Authorization: {authorization}"
   })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("Authorization") String authorization);
-
-
-  /**
-   * Search sale offers by status
-   * 
-   * @param saleOfferStatus  (required)
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getSaleOffersByStatus(URI baseUri, SaleOfferStatus saleOfferStatus);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  void getSaleOffersByStatus(URI baseUri, SaleOfferStatus saleOfferStatus, @Param("Authorization") String authorization);
-
-  /**
-   * Search sale offers by status
-   * 
-   * @param saleOfferStatus  (required)
-   */
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(URI baseUri, SaleOfferStatus saleOfferStatus);
-
-  @RequestLine("GET")
-  @Headers({
-    "Accept: application/json",
-  })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(URI baseUri, SaleOfferStatus saleOfferStatus, @Param("Authorization") String authorization);
+  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
 
 }

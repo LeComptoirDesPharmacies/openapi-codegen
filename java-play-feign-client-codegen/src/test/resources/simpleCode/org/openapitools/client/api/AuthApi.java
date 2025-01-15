@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.net.URI;
 import feign.*;
-import org.springframework.web.bind.annotation.RequestHeader;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
@@ -37,8 +36,9 @@ public interface AuthApi extends ApiClient.Api {
   @Headers({
     "Content-Type: application/json",
     "Accept: application/json",
+  "Authorization: {authorization}"
   })
-  String login(Credential credential,  @Param("Authorization") String authorization);
+  String login(Credential credential,  @Param("authorization") String authorization);
 
 
   /**
@@ -59,49 +59,9 @@ public interface AuthApi extends ApiClient.Api {
   @Headers({
     "Content-Type: application/json",
     "Accept: application/json",
+      "Authorization: {authorization}"
   })
-  ApiResponse<String> loginWithHttpInfo(Credential credential,  @Param("Authorization") String authorization);
-
-
-  /**
-   * Create a new session
-   * 
-   * @param credential Credentials to use in order to create the session (required)
-   * @return String
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  String login(URI baseUri, Credential credential);
-
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  String login(URI baseUri, Credential credential, @Param("Authorization") String authorization);
-
-  /**
-   * Create a new session
-   * 
-   * @param credential Credentials to use in order to create the session (required)
-   * @return String
-   */
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  ApiResponse<String> loginWithHttpInfo(URI baseUri, Credential credential);
-
-  @RequestLine("POST")
-  @Headers({
-    "Content-Type: application/json",
-    "Accept: application/json",
-  })
-  ApiResponse<String> loginWithHttpInfo(URI baseUri, Credential credential, @Param("Authorization") String authorization);
+  ApiResponse<String> loginWithHttpInfo(Credential credential,  @Param("authorization") String authorization);
 
 
 
@@ -121,10 +81,10 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("DELETE /session/{sessionId}")
   @Headers({
     "Accept: application/json",
-      "Authorization: {Authorization}"
     "authorization: {authorization}"
+  "Authorization: {authorization}"
   })
-  void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("Authorization") String authorization);
+  void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("authorization") String authorization);
 
 
   /**
@@ -144,53 +104,10 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("DELETE /session/{sessionId}")
   @Headers({
     "Accept: application/json",
-          "Authorization: {Authorization}"
     "authorization: {authorization}"
+      "Authorization: {authorization}"
   })
-  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("Authorization") String authorization);
-
-
-  /**
-   * Delete an existing session
-   * 
-   * @param sessionId Session id to delete (required)
-   * @param authorization  (optional)
-   */
-  @RequestLine("DELETE")
-  @Headers({
-    "Accept: application/json",
-    "authorization: {authorization}"
-  })
-  void logout(URI baseUri, Long sessionId, String authorization);
-
-  @RequestLine("DELETE")
-  @Headers({
-    "Accept: application/json",
-          "Authorization: {Authorization}"
-    "authorization: {authorization}"
-  })
-  void logout(URI baseUri, Long sessionId, String authorization, @Param("Authorization") String authorization);
-
-  /**
-   * Delete an existing session
-   * 
-   * @param sessionId Session id to delete (required)
-   * @param authorization  (optional)
-   */
-  @RequestLine("DELETE")
-  @Headers({
-    "Accept: application/json",
-    "authorization: {authorization}"
-  })
-  ApiResponse<Void> logoutWithHttpInfo(URI baseUri, Long sessionId, String authorization);
-
-  @RequestLine("DELETE")
-  @Headers({
-    "Accept: application/json",
-          "Authorization: {Authorization}"
-    "authorization: {authorization}"
-  })
-  ApiResponse<Void> logoutWithHttpInfo(URI baseUri, Long sessionId, String authorization, @Param("Authorization") String authorization);
+  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("authorization") String authorization);
 
 
 }
