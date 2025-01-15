@@ -71,14 +71,14 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void loginBaseURI(URI baseUriAnyAuthenticationCredential anyAuthenticationCredential);
+  void loginBaseURI(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential);
 
   @RequestLine("POST")
   @Headers({
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void loginBaseURIWithAuth(URI baseUriAnyAuthenticationCredential anyAuthenticationCredential, @RequestHeader("Authorization") String authorization);
+  void loginBaseURIWithAuth(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential, @RequestHeader("Authorization") String authorization);
 
   /**
    * Create a new session
@@ -90,14 +90,14 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> loginBaseURIWithHttpInfo(URI baseUriAnyAuthenticationCredential anyAuthenticationCredential);
+  ApiResponse<Void> loginBaseURIWithHttpInfo(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential);
 
   @RequestLine("POST")
   @Headers({
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> loginBaseURIWithHttpInfoWithAuth(URI baseUriAnyAuthenticationCredential anyAuthenticationCredential, @RequestHeader("Authorization") String authorization);
+  ApiResponse<Void> loginBaseURIWithHttpInfoWithAuth(URI baseUri, AnyAuthenticationCredential anyAuthenticationCredential, @RequestHeader("Authorization") String authorization);
 
 
 }
