@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -31,6 +32,15 @@ public interface ManageProductImageApi extends ApiClient.Api {
   })
   void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images);
 
+  @RequestLine("POST /products/{productId}/images")
+  @Headers({
+  "Authorization: {authorization}",
+    "Content-Type: multipart/form-data",
+    "Accept: application/json",
+  })
+  void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images,  @Param("authorization") String authorization);
+
+
   /**
    * Upload one or more images
    * Similar to <code>createProductImage</code> but it also returns the http response headers .
@@ -44,6 +54,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images);
+
+  @RequestLine("POST /products/{productId}/images")
+  @Headers({
+      "Authorization: {authorization}",
+    "Content-Type: multipart/form-data",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images,  @Param("authorization") String authorization);
 
 
 
@@ -59,6 +77,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
   })
   void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId);
 
+  @RequestLine("DELETE /products/{productId}/images/{imageId}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
+
+
   /**
    * Remove product&#39;s image
    * Similar to <code>deleteProductImage</code> but it also returns the http response headers .
@@ -71,6 +97,13 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId);
+
+  @RequestLine("DELETE /products/{productId}/images/{imageId}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
 
 
 }

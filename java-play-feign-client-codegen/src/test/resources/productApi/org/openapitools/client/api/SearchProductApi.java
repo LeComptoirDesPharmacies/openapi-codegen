@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -33,6 +34,14 @@ public interface SearchProductApi extends ApiClient.Api {
   })
   Product getProduct(@Param("productId") Long productId);
 
+  @RequestLine("GET /products/{productId}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  Product getProduct(@Param("productId") Long productId,  @Param("authorization") String authorization);
+
+
   /**
    * Retrieve a product with ID
    * Similar to <code>getProduct</code> but it also returns the http response headers .
@@ -45,6 +54,13 @@ public interface SearchProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Product> getProductWithHttpInfo(@Param("productId") Long productId);
+
+  @RequestLine("GET /products/{productId}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Product> getProductWithHttpInfo(@Param("productId") Long productId,  @Param("authorization") String authorization);
 
 
 
@@ -69,6 +85,14 @@ public interface SearchProductApi extends ApiClient.Api {
   })
   PaginatedProducts getProducts(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
 
+  @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  PaginatedProducts getProducts(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
+
+
   /**
    * Search for products with his name or status
    * Similar to <code>getProducts</code> but it also returns the http response headers .
@@ -91,6 +115,12 @@ public interface SearchProductApi extends ApiClient.Api {
   })
   ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
 
+  @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
 
   /**
    * Search for products with his name or status
@@ -122,6 +152,13 @@ public interface SearchProductApi extends ApiClient.Api {
   })
   PaginatedProducts getProducts(@QueryMap(encoded=true) GetProductsQueryParams queryParams);
 
+  @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
+  @Headers({
+          "Authorization: {authorization}",
+  "Accept: application/json",
+  })
+  PaginatedProducts getProducts(@QueryMap(encoded=true) GetProductsQueryParams queryParams, @Param("authorization") String authorization);
+
   /**
   * Search for products with his name or status
   * 
@@ -149,6 +186,12 @@ public interface SearchProductApi extends ApiClient.Api {
       })
    ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@QueryMap(encoded=true) GetProductsQueryParams queryParams);
 
+      @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
+      @Headers({
+          "Authorization: {authorization}",
+    "Accept: application/json",
+      })
+   ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@QueryMap(encoded=true) GetProductsQueryParams queryParams, @Param("authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
@@ -197,6 +240,7 @@ public interface SearchProductApi extends ApiClient.Api {
     }
   }
 
+
   /**
    * Test generation without bearer
    * 
@@ -206,6 +250,14 @@ public interface SearchProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void testFreeAccess();
+
+  @RequestLine("GET /products/testFreeAccess")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void testFreeAccess( @Param("authorization") String authorization);
+
 
   /**
    * Test generation without bearer
@@ -217,6 +269,13 @@ public interface SearchProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> testFreeAccessWithHttpInfo();
+
+  @RequestLine("GET /products/testFreeAccess")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> testFreeAccessWithHttpInfo( @Param("authorization") String authorization);
 
 
 }

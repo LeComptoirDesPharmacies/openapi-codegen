@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -34,6 +35,14 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
   })
   PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
 
+  @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
+
+
   /**
    * Get product proscriptions
    * Similar to <code>getProductProscriptions</code> but it also returns the http response headers .
@@ -50,6 +59,12 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
   })
   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
 
+  @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
 
   /**
    * Get product proscriptions
@@ -75,6 +90,13 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
   })
   PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
 
+  @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
+  @Headers({
+          "Authorization: {authorization}",
+  "Accept: application/json",
+  })
+  PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
+
   /**
   * Get product proscriptions
   * 
@@ -96,6 +118,12 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
       })
    ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
 
+      @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
+      @Headers({
+          "Authorization: {authorization}",
+    "Accept: application/json",
+      })
+   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
@@ -115,4 +143,5 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
       return this;
     }
   }
+
 }

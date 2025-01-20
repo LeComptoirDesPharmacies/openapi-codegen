@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -29,6 +30,14 @@ public interface DefaultApi extends ApiClient.Api {
   })
   AnyMode getMode();
 
+  @RequestLine("GET /modes")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  AnyMode getMode( @Param("authorization") String authorization);
+
+
   /**
    * 
    * Similar to <code>getMode</code> but it also returns the http response headers .
@@ -40,6 +49,13 @@ public interface DefaultApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<AnyMode> getModeWithHttpInfo();
+
+  @RequestLine("GET /modes")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<AnyMode> getModeWithHttpInfo( @Param("authorization") String authorization);
 
 
 }

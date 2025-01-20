@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -28,6 +29,14 @@ public interface SearchUserApi extends ApiClient.Api {
   })
   void getUser(@Param("userId") Long userId);
 
+  @RequestLine("GET /users/{userId}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void getUser(@Param("userId") Long userId,  @Param("authorization") String authorization);
+
+
   /**
    * Retrieve one user
    * Similar to <code>getUser</code> but it also returns the http response headers .
@@ -39,6 +48,13 @@ public interface SearchUserApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId);
+
+  @RequestLine("GET /users/{userId}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId,  @Param("authorization") String authorization);
 
 
 }

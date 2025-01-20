@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -29,6 +30,14 @@ public interface PetsApi extends ApiClient.Api {
   })
   void createPets();
 
+  @RequestLine("POST /pets")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void createPets( @Param("authorization") String authorization);
+
+
   /**
    * Create a pet
    * Similar to <code>createPets</code> but it also returns the http response headers .
@@ -39,6 +48,13 @@ public interface PetsApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> createPetsWithHttpInfo();
+
+  @RequestLine("POST /pets")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> createPetsWithHttpInfo( @Param("authorization") String authorization);
 
 
 
@@ -54,6 +70,14 @@ public interface PetsApi extends ApiClient.Api {
   })
   List<Pet> listPets(@Param("limit") Integer limit);
 
+  @RequestLine("GET /pets?limit={limit}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  List<Pet> listPets(@Param("limit") Integer limit,  @Param("authorization") String authorization);
+
+
   /**
    * List all pets
    * Similar to <code>listPets</code> but it also returns the http response headers .
@@ -67,6 +91,12 @@ public interface PetsApi extends ApiClient.Api {
   })
   ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") Integer limit);
 
+  @RequestLine("GET /pets?limit={limit}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") Integer limit,  @Param("authorization") String authorization);
 
   /**
    * List all pets
@@ -89,6 +119,13 @@ public interface PetsApi extends ApiClient.Api {
   })
   List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
 
+  @RequestLine("GET /pets?limit={limit}")
+  @Headers({
+          "Authorization: {authorization}",
+  "Accept: application/json",
+  })
+  List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @Param("authorization") String authorization);
+
   /**
   * List all pets
   * 
@@ -107,6 +144,12 @@ public interface PetsApi extends ApiClient.Api {
       })
    ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
 
+      @RequestLine("GET /pets?limit={limit}")
+      @Headers({
+          "Authorization: {authorization}",
+    "Accept: application/json",
+      })
+   ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @Param("authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
@@ -118,6 +161,7 @@ public interface PetsApi extends ApiClient.Api {
       return this;
     }
   }
+
 
   /**
    * Info for a specific pet
@@ -131,6 +175,14 @@ public interface PetsApi extends ApiClient.Api {
   })
   Pet showPetById(@Param("petId") String petId);
 
+  @RequestLine("GET /pets/{petId}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  Pet showPetById(@Param("petId") String petId,  @Param("authorization") String authorization);
+
+
   /**
    * Info for a specific pet
    * Similar to <code>showPetById</code> but it also returns the http response headers .
@@ -143,6 +195,13 @@ public interface PetsApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId);
+
+  @RequestLine("GET /pets/{petId}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId,  @Param("authorization") String authorization);
 
 
 }

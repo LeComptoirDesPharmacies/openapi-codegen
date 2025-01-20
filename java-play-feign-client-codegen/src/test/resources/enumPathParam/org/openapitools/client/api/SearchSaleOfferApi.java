@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -29,6 +30,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   })
   void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
 
+  @RequestLine("GET /sale-offers/{saleOfferStatus}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
+
+
   /**
    * Search sale offers by status
    * Similar to <code>getSaleOffersByStatus</code> but it also returns the http response headers .
@@ -40,6 +49,13 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
+
+  @RequestLine("GET /sale-offers/{saleOfferStatus}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
 
 }

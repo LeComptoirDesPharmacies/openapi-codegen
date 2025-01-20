@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -27,6 +28,14 @@ public interface ManageRfiApi extends ApiClient.Api {
   })
   void createRfi();
 
+  @RequestLine("POST /rfis")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void createRfi( @Param("authorization") String authorization);
+
+
   /**
    * Contact form
    * Similar to <code>createRfi</code> but it also returns the http response headers .
@@ -37,6 +46,13 @@ public interface ManageRfiApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> createRfiWithHttpInfo();
+
+  @RequestLine("POST /rfis")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> createRfiWithHttpInfo( @Param("authorization") String authorization);
 
 
 }
