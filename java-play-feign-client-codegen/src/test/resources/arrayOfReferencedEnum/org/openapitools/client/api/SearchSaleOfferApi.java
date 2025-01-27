@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -30,6 +31,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   })
   String getSaleOffers(@Param("stEq") List<SaleOfferStatus> stEq);
 
+  @RequestLine("GET /sale-offers?st[eq]={stEq}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  String getSaleOffers(@Param("stEq") List<SaleOfferStatus> stEq,  @Param("authorization") String authorization);
+
+
   /**
    * Search sale offers
    * Similar to <code>getSaleOffers</code> but it also returns the http response headers .
@@ -43,6 +52,12 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   })
   ApiResponse<String> getSaleOffersWithHttpInfo(@Param("stEq") List<SaleOfferStatus> stEq);
 
+  @RequestLine("GET /sale-offers?st[eq]={stEq}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<String> getSaleOffersWithHttpInfo(@Param("stEq") List<SaleOfferStatus> stEq,  @Param("authorization") String authorization);
 
   /**
    * Search sale offers
@@ -65,6 +80,13 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   })
   String getSaleOffers(@QueryMap(encoded=true) GetSaleOffersQueryParams queryParams);
 
+  @RequestLine("GET /sale-offers?st[eq]={stEq}")
+  @Headers({
+          "Authorization: {authorization}",
+  "Accept: application/json",
+  })
+  String getSaleOffers(@QueryMap(encoded=true) GetSaleOffersQueryParams queryParams, @Param("authorization") String authorization);
+
   /**
   * Search sale offers
   * 
@@ -83,6 +105,12 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
       })
    ApiResponse<String> getSaleOffersWithHttpInfo(@QueryMap(encoded=true) GetSaleOffersQueryParams queryParams);
 
+      @RequestLine("GET /sale-offers?st[eq]={stEq}")
+      @Headers({
+          "Authorization: {authorization}",
+    "Accept: application/json",
+      })
+   ApiResponse<String> getSaleOffersWithHttpInfo(@QueryMap(encoded=true) GetSaleOffersQueryParams queryParams, @Param("authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
@@ -95,6 +123,7 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
     }
   }
 
+
   /**
    * Search sale offers by status
    * 
@@ -105,6 +134,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
     "Accept: application/json",
   })
   void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
+
+  @RequestLine("GET /sale-offers/{saleOfferStatus}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
+
 
   /**
    * Search sale offers by status
@@ -117,6 +154,13 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
+
+  @RequestLine("GET /sale-offers/{saleOfferStatus}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
 
 }

@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -31,6 +32,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   })
   List<ProductSecondaryType> getProductSecondaryTypes();
 
+  @RequestLine("GET /products/secondary-types")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  List<ProductSecondaryType> getProductSecondaryTypes( @Param("authorization") String authorization);
+
+
   /**
    * Get product secondary types
    * Similar to <code>getProductSecondaryTypes</code> but it also returns the http response headers .
@@ -42,6 +51,13 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo();
+
+  @RequestLine("GET /products/secondary-types")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo( @Param("authorization") String authorization);
 
 
 
@@ -56,6 +72,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
   })
   List<ProductType> getProductTypes();
 
+  @RequestLine("GET /products/types")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  List<ProductType> getProductTypes( @Param("authorization") String authorization);
+
+
   /**
    * Get product types
    * Similar to <code>getProductTypes</code> but it also returns the http response headers .
@@ -67,6 +91,13 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<ProductType>> getProductTypesWithHttpInfo();
+
+  @RequestLine("GET /products/types")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<List<ProductType>> getProductTypesWithHttpInfo( @Param("authorization") String authorization);
 
 
 }

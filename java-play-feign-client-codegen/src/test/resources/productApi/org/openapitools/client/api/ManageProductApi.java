@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -34,6 +35,15 @@ public interface ManageProductApi extends ApiClient.Api {
   })
   Product createProduct(ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
+  @RequestLine("POST /products")
+  @Headers({
+  "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  Product createProduct(ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
+
+
   /**
    * Create product from product form
    * Similar to <code>createProduct</code> but it also returns the http response headers .
@@ -47,6 +57,14 @@ public interface ManageProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Product> createProductWithHttpInfo(ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+
+  @RequestLine("POST /products")
+  @Headers({
+      "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ApiResponse<Product> createProductWithHttpInfo(ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 
 
 
@@ -63,6 +81,15 @@ public interface ManageProductApi extends ApiClient.Api {
   })
   void setProductVidalPackage(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
 
+  @RequestLine("PUT /products/{productId}/vidal-package")
+  @Headers({
+  "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  void setProductVidalPackage(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters,  @Param("authorization") String authorization);
+
+
   /**
    * Synchronize product against vidal id
    * Similar to <code>setProductVidalPackage</code> but it also returns the http response headers .
@@ -76,6 +103,14 @@ public interface ManageProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
+
+  @RequestLine("PUT /products/{productId}/vidal-package")
+  @Headers({
+      "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters,  @Param("authorization") String authorization);
 
 
 
@@ -93,6 +128,15 @@ public interface ManageProductApi extends ApiClient.Api {
   })
   Product updateProduct(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
+  @RequestLine("PATCH /products/{productId}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Content-Type: application/merge-patch+json",
+    "Accept: application/json",
+  })
+  Product updateProduct(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
+
+
   /**
    * Update product from product form
    * Similar to <code>updateProduct</code> but it also returns the http response headers .
@@ -107,6 +151,14 @@ public interface ManageProductApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
+
+  @RequestLine("PATCH /products/{productId}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Content-Type: application/merge-patch+json",
+    "Accept: application/json",
+  })
+  ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 
 
 }

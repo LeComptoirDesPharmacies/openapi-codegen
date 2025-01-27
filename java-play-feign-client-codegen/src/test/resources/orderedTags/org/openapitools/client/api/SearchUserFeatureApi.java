@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -27,6 +28,14 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
   })
   void getUserFeatures();
 
+  @RequestLine("GET /users/features")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void getUserFeatures( @Param("authorization") String authorization);
+
+
   /**
    * Get features relatives to an user
    * Similar to <code>getUserFeatures</code> but it also returns the http response headers .
@@ -37,6 +46,13 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> getUserFeaturesWithHttpInfo();
+
+  @RequestLine("GET /users/features")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> getUserFeaturesWithHttpInfo( @Param("authorization") String authorization);
 
 
 }

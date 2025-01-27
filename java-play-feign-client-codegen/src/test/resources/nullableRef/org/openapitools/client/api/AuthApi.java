@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -29,6 +30,14 @@ public interface AuthApi extends ApiClient.Api {
   })
   List<Session> getSessions();
 
+  @RequestLine("GET /sessions")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  List<Session> getSessions( @Param("authorization") String authorization);
+
+
   /**
    * 
    * Similar to <code>getSessions</code> but it also returns the http response headers .
@@ -40,6 +49,13 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<List<Session>> getSessionsWithHttpInfo();
+
+  @RequestLine("GET /sessions")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<List<Session>> getSessionsWithHttpInfo( @Param("authorization") String authorization);
 
 
 }
