@@ -239,7 +239,6 @@ export class {{classname}} extends runtime.BaseAPI {
         {{#formParams}}
         {{#isArray}}
         if (requestParameters['{{paramName}}'] != null) {
-            {{#isCollectionFormatMulti}}
             requestParameters['{{paramName}}'].forEach((element) => {
                 if (useForm && runtime.instanceOfBlobWithMeta(element)) {
                   formParams.append('{{baseName}}{{#useSquareBracketsInArrayNames}}[]{{/useSquareBracketsInArrayNames}}',  element.blob as any, element.filename);
@@ -247,10 +246,6 @@ export class {{classname}} extends runtime.BaseAPI {
                   formParams.append('{{baseName}}{{#useSquareBracketsInArrayNames}}[]{{/useSquareBracketsInArrayNames}}', element as any);
                 }
             })
-            {{/isCollectionFormatMulti}}
-            {{^isCollectionFormatMulti}}
-            formParams.append('{{baseName}}{{#useSquareBracketsInArrayNames}}[]{{/useSquareBracketsInArrayNames}}', {{#uniqueItems}}Array.from({{/uniqueItems}}requestParameters['{{paramName}}']{{#uniqueItems}}){{/uniqueItems}}!.join(runtime.COLLECTION_FORMATS["{{collectionFormat}}"]));
-            {{/isCollectionFormatMulti}}
         }
 
         {{/isArray}}
