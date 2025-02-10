@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -30,6 +31,15 @@ public interface AuthApi extends ApiClient.Api {
   })
   void login(AnyAuthenticationCredential anyAuthenticationCredential);
 
+  @RequestLine("POST /token")
+  @Headers({
+  "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  void login(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
+
+
   /**
    * Create a new session
    * Similar to <code>login</code> but it also returns the http response headers .
@@ -42,6 +52,14 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential);
+
+  @RequestLine("POST /token")
+  @Headers({
+      "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 
 
 }

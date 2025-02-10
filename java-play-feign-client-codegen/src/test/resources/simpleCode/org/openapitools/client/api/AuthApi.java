@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -31,6 +32,15 @@ public interface AuthApi extends ApiClient.Api {
   })
   String login(Credential credential);
 
+  @RequestLine("POST /session")
+  @Headers({
+  "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  String login(Credential credential,  @Param("authorization") String authorization);
+
+
   /**
    * Create a new session
    * Similar to <code>login</code> but it also returns the http response headers .
@@ -44,6 +54,14 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<String> loginWithHttpInfo(Credential credential);
+
+  @RequestLine("POST /session")
+  @Headers({
+      "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ApiResponse<String> loginWithHttpInfo(Credential credential,  @Param("authorization") String authorization);
 
 
 
@@ -60,6 +78,15 @@ public interface AuthApi extends ApiClient.Api {
   })
   void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization);
 
+  @RequestLine("DELETE /session/{sessionId}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+    "authorization: {authorization}"
+  })
+  void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("authorization") String authorization);
+
+
   /**
    * Delete an existing session
    * Similar to <code>logout</code> but it also returns the http response headers .
@@ -73,6 +100,14 @@ public interface AuthApi extends ApiClient.Api {
     "authorization: {authorization}"
   })
   ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization);
+
+  @RequestLine("DELETE /session/{sessionId}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+    "authorization: {authorization}"
+  })
+  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("authorization") String authorization);
 
 
 }

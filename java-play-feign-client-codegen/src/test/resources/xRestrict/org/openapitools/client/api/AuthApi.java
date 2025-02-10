@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -27,6 +28,14 @@ public interface AuthApi extends ApiClient.Api {
   })
   void deleteRoute();
 
+  @RequestLine("DELETE /route")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void deleteRoute( @Param("authorization") String authorization);
+
+
   /**
    * Delete route
    * Similar to <code>deleteRoute</code> but it also returns the http response headers .
@@ -37,6 +46,13 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> deleteRouteWithHttpInfo();
+
+  @RequestLine("DELETE /route")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> deleteRouteWithHttpInfo( @Param("authorization") String authorization);
 
 
 
@@ -51,6 +67,14 @@ public interface AuthApi extends ApiClient.Api {
   })
   String getRoute();
 
+  @RequestLine("GET /route")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  String getRoute( @Param("authorization") String authorization);
+
+
   /**
    * Get route
    * Similar to <code>getRoute</code> but it also returns the http response headers .
@@ -62,6 +86,13 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<String> getRouteWithHttpInfo();
+
+  @RequestLine("GET /route")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<String> getRouteWithHttpInfo( @Param("authorization") String authorization);
 
 
 
@@ -76,6 +107,14 @@ public interface AuthApi extends ApiClient.Api {
   })
   String postRoute();
 
+  @RequestLine("POST /route")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  String postRoute( @Param("authorization") String authorization);
+
+
   /**
    * Create route
    * Similar to <code>postRoute</code> but it also returns the http response headers .
@@ -87,6 +126,13 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<String> postRouteWithHttpInfo();
+
+  @RequestLine("POST /route")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<String> postRouteWithHttpInfo( @Param("authorization") String authorization);
 
 
 }

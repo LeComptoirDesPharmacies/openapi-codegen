@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
@@ -34,6 +35,15 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   })
   ProductProscription createProductProscription(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters);
 
+  @RequestLine("POST /products/{productId}/proscriptions")
+  @Headers({
+  "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ProductProscription createProductProscription(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Param("authorization") String authorization);
+
+
   /**
    * Create a product proscription
    * Similar to <code>createProductProscription</code> but it also returns the http response headers .
@@ -49,6 +59,14 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   })
   ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters);
 
+  @RequestLine("POST /products/{productId}/proscriptions")
+  @Headers({
+      "Authorization: {authorization}",
+    "Content-Type: application/json",
+    "Accept: application/json",
+  })
+  ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Param("authorization") String authorization);
+
 
 
   /**
@@ -63,6 +81,14 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   })
   void deleteProductProscription(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId);
 
+  @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
+  @Headers({
+  "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  void deleteProductProscription(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @Param("authorization") String authorization);
+
+
   /**
    * Delete this product proscription
    * Similar to <code>deleteProductProscription</code> but it also returns the http response headers .
@@ -75,6 +101,13 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
     "Accept: application/json",
   })
   ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId);
+
+  @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
+  @Headers({
+      "Authorization: {authorization}",
+    "Accept: application/json",
+  })
+  ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @Param("authorization") String authorization);
 
 
 }
