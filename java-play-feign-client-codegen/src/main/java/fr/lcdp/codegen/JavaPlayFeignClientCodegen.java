@@ -1,21 +1,8 @@
 package fr.lcdp.codegen;
 
-import io.swagger.v3.oas.models.media.Schema;
 import org.openapitools.codegen.*;
-import org.openapitools.codegen.languages.AbstractJavaCodegen;
 import org.openapitools.codegen.languages.JavaClientCodegen;
-import org.openapitools.codegen.languages.features.BeanValidationFeatures;
-import static org.openapitools.codegen.utils.StringUtils.camelize;
 
-import java.nio.file.Paths;
-import java.util.*;
-import java.io.File;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
 
@@ -95,8 +82,7 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
     this.apiTemplateFiles.put("jpfcc/api.mustache", ".java");
   }
 
-  private void removeSuportingFile(String templateName)
-  {
+  private void removeSuportingFile(String templateName) {
     supportingFiles.removeIf(supportingFile -> {
       return supportingFile.getTemplateFile().equals(templateName);
     });
