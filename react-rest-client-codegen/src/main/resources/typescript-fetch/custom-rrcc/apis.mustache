@@ -239,6 +239,7 @@ export class {{classname}} extends runtime.BaseAPI {
         {{#formParams}}
         {{#isArray}}
         if (requestParameters['{{paramName}}'] != null) {
+            {{#isCollectionFormatMulti}}
             requestParameters['{{paramName}}'].forEach((element) => {
                 if (useForm && runtime.instanceOfBlobWithMeta(element)) {
                   formParams.append('{{baseName}}{{#useSquareBracketsInArrayNames}}[]{{/useSquareBracketsInArrayNames}}',  element.blob as any, element.filename);
@@ -246,6 +247,10 @@ export class {{classname}} extends runtime.BaseAPI {
                   formParams.append('{{baseName}}{{#useSquareBracketsInArrayNames}}[]{{/useSquareBracketsInArrayNames}}', element as any);
                 }
             })
+            {{/isCollectionFormatMulti}}
+            {{^isCollectionFormatMulti}}
+            formParams.append('{{baseName}}{{#useSquareBracketsInArrayNames}}[]{{/useSquareBracketsInArrayNames}}', {{#uniqueItems}}Array.from({{/uniqueItems}}requestParameters['{{paramName}}']{{#uniqueItems}}){{/uniqueItems}}!.join(runtime.COLLECTION_FORMATS["{{collectionFormat}}"]));
+            {{/isCollectionFormatMulti}}
         }
 
         {{/isArray}}
@@ -256,7 +261,11 @@ export class {{classname}} extends runtime.BaseAPI {
             {{/isDateTimeType}}
             {{^isDateTimeType}}
             {{#isPrimitiveType}}
-            formParams.append('{{baseName}}', requestParameters['{{paramName}}'] as any);
+            if (useForm && runtime.instanceOfBlobWithMeta(requestParameters['{{paramName}}'])) {
+              formParams.append('{{baseName}}',requestParameters['{{paramName}}'].blob, requestParameters['{{paramName}}'].filename);
+            } else {
+              formParams.append('{{baseName}}', requestParameters['{{paramName}}'] as any);
+            }
             {{/isPrimitiveType}}
             {{^isPrimitiveType}}
             {{#isEnumRef}}
@@ -264,17 +273,9 @@ export class {{classname}} extends runtime.BaseAPI {
             {{/isEnumRef}}
             {{^isEnumRef}}
             {{^withoutRuntimeChecks}}
-            if (useForm && runtime.instanceOfBlobWithMeta(requestParameters.{{paramName}})) {
-              formParams.append('{{baseName}}', new Blob([JSON.stringify({{{dataType}}}ToJSON(requestParameters['{{paramName}}'].blob))], { type: "application/json", }), requestParameters['{{paramName}}'].filename);
-            } else {
-              formParams.append('{{baseName}}', new Blob([JSON.stringify({{{dataType}}}ToJSON(requestParameters['{{paramName}}']))], { type: "application/json", }));
-            }
+            formParams.append('{{baseName}}', new Blob([JSON.stringify({{{dataType}}}ToJSON(requestParameters['{{paramName}}']))], { type: "application/json", }));
             {{/withoutRuntimeChecks}}{{#withoutRuntimeChecks}}
-            if (useForm && runtime.instanceOfBlobWithMeta(requestParameters.{{paramName}})) {
-              formParams.append('{{baseName}}', new Blob([JSON.stringify(requestParameters['{{paramName}}'].blob)], { type: "application/json", }), requestParameters['{{paramName}}'].filename);
-            } else 
-              formParams.append('{{baseName}}', new Blob([JSON.stringify(requestParameters['{{paramName}}'])], { type: "application/json", }));
-            }
+            formParams.append('{{baseName}}', new Blob([JSON.stringify(requestParameters['{{paramName}}'])], { type: "application/json", }));
             {{/withoutRuntimeChecks}}
             {{/isEnumRef}}
             {{/isPrimitiveType}}
