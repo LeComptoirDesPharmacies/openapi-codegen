@@ -261,7 +261,11 @@ export class {{classname}} extends runtime.BaseAPI {
             {{/isDateTimeType}}
             {{^isDateTimeType}}
             {{#isPrimitiveType}}
-            formParams.append('{{baseName}}', requestParameters['{{paramName}}'] as any);
+            if (useForm && runtime.instanceOfBlobWithMeta(requestParameters['{{paramName}}'])) {
+              formParams.append('{{baseName}}',requestParameters['{{paramName}}'].blob, requestParameters['{{paramName}}'].filename);
+            } else {
+              formParams.append('{{baseName}}', requestParameters['{{paramName}}'] as any);
+            }
             {{/isPrimitiveType}}
             {{^isPrimitiveType}}
             {{#isEnumRef}}
@@ -269,17 +273,9 @@ export class {{classname}} extends runtime.BaseAPI {
             {{/isEnumRef}}
             {{^isEnumRef}}
             {{^withoutRuntimeChecks}}
-            if (useForm && runtime.instanceOfBlobWithMeta(requestParameters.{{paramName}})) {
-              formParams.append('{{baseName}}', new Blob([JSON.stringify({{{dataType}}}ToJSON(requestParameters['{{paramName}}'].blob))], { type: "application/json", }), requestParameters['{{paramName}}'].filename);
-            } else {
-              formParams.append('{{baseName}}', new Blob([JSON.stringify({{{dataType}}}ToJSON(requestParameters['{{paramName}}']))], { type: "application/json", }));
-            }
+            formParams.append('{{baseName}}', new Blob([JSON.stringify({{{dataType}}}ToJSON(requestParameters['{{paramName}}']))], { type: "application/json", }));
             {{/withoutRuntimeChecks}}{{#withoutRuntimeChecks}}
-            if (useForm && runtime.instanceOfBlobWithMeta(requestParameters.{{paramName}})) {
-              formParams.append('{{baseName}}', new Blob([JSON.stringify(requestParameters['{{paramName}}'].blob)], { type: "application/json", }), requestParameters['{{paramName}}'].filename);
-            } else 
-              formParams.append('{{baseName}}', new Blob([JSON.stringify(requestParameters['{{paramName}}'])], { type: "application/json", }));
-            }
+            formParams.append('{{baseName}}', new Blob([JSON.stringify(requestParameters['{{paramName}}'])], { type: "application/json", }));
             {{/withoutRuntimeChecks}}
             {{/isEnumRef}}
             {{/isPrimitiveType}}
