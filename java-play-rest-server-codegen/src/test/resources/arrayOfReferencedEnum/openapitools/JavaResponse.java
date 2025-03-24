@@ -19,16 +19,15 @@ public class JavaResponse<T> {
     private Map<String, String> headers;
 
     public JavaResponse(int status) {
-        this.status = status;
-        this.content = null;
-        this.contentType = null;
-        this.headers = new HashMap<>();
+        this(status, null);
     }
 
     public JavaResponse(int status, T content) {
         this.status = status;
         this.content = content;
-        this.contentType = "application/json"; // Default content type
+        if (Objects.nonNull(content)) {
+            this.contentType = "application/json"; // Default content type
+        }
         this.headers = new HashMap<>();
     }
 
