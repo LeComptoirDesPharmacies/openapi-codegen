@@ -17,6 +17,7 @@ fastapi_endpoint_to_restrict = {}
 
 def decode_jwt(token):
     try:
+        # TODO: Remove "verify_iat" false once https://github.com/jpadilla/pyjwt/issues/939 is fixed
         return jwt.decode(str.encode(token), PUBLIC_KEY, algorithms=JWT_ALGORITHM, options={"verify_iat": False})
     except Exception as ex:
         raise HTTPException(401, detail="Unauthorized")
