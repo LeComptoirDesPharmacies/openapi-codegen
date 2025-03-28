@@ -19,7 +19,7 @@ def get_token_from_request(request_token):
 
 def decode_jwt(token):
     try:
-        return jwt.decode(str.encode(token), PUBLIC_KEY, algorithms=JWT_ALGORITHM)
+        return jwt.decode(str.encode(token), PUBLIC_KEY, algorithms=JWT_ALGORITHM, options={"verify_iat": False})
     except Exception as ex:
         raise HTTPException(401, detail="Unauthorized")
 
