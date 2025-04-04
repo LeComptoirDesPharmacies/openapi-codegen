@@ -21,10 +21,12 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
   @JsonProperty("login")
   @NotNull
 
+
   private String login;
 
   @JsonProperty("password")
   @NotNull
+
 
   private String password;
 
@@ -38,6 +40,7 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
    * @return login
   **/
   @NotNull
+
   public String getLogin() {
     return login;
   }
@@ -56,6 +59,7 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
    * @return password
   **/
   @NotNull
+
   public String getPassword() {
     return password;
   }

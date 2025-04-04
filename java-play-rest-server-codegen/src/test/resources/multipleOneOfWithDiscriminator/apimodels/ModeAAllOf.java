@@ -17,6 +17,7 @@ public class ModeAAllOf   {
   @JsonProperty("anyPropA")
   @NotNull
 
+
   private String anyPropA;
 
   public ModeAAllOf anyPropA(String anyPropA) {
@@ -29,6 +30,7 @@ public class ModeAAllOf   {
    * @return anyPropA
   **/
   @NotNull
+
   public String getAnyPropA() {
     return anyPropA;
   }

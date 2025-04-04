@@ -22,6 +22,7 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   @JsonProperty("anyPropC")
   @NotNull
 
+
   private String anyPropC;
 
   public ModeB anyPropC(String anyPropC) {
@@ -34,6 +35,7 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
    * @return anyPropC
   **/
   @NotNull
+
   public String getAnyPropC() {
     return anyPropC;
   }

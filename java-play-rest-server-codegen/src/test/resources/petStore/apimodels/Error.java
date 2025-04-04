@@ -16,10 +16,12 @@ public class Error   {
   @JsonProperty("code")
   @NotNull
 
+
   private Integer code;
 
   @JsonProperty("message")
   @NotNull
+
 
   private String message;
 
@@ -33,6 +35,7 @@ public class Error   {
    * @return code
   **/
   @NotNull
+
   public Integer getCode() {
     return code;
   }
@@ -51,6 +54,7 @@ public class Error   {
    * @return message
   **/
   @NotNull
+
   public String getMessage() {
     return message;
   }

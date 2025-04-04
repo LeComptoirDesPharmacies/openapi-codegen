@@ -1,5 +1,7 @@
 {{#required}}
+{{^isNullable}}
 @NotNull
+{{/isNullable}}
 {{/required}}
 {{#pattern}}
 @Pattern(regexp="{{{.}}}")
