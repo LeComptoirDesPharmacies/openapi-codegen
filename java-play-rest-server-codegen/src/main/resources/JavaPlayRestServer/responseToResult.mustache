@@ -14,7 +14,7 @@ try {
 {{^returnTypeIsPrimitive}}
 {{#useBeanValidation}}
 
-        if (configuration.getBoolean("useOutputBeanValidation")) {
+        if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
 
             {{#isArray}}
             for ({{{returnType}}} curItem : obj.getContent()) {

@@ -88,7 +88,7 @@ public class AuthApiController extends Controller {
         try {
             JavaResponse<List<Session>> obj = imp.getSessions(request);
 
-        if (configuration.getBoolean("useOutputBeanValidation")) {
+        if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
 
             for (Session curItem : obj.getContent()) {
                 OpenAPIUtils.validate(curItem);
