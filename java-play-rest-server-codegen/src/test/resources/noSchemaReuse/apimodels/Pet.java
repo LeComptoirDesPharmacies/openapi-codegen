@@ -18,15 +18,18 @@ public class Pet   {
   @JsonProperty("id")
   @NotNull
 
+
   private Long id;
 
   @JsonProperty("firstSchema")
-  @Valid
+  
+@Valid
 
   private PetFirstSchema firstSchema;
 
   @JsonProperty("secondSchema")
-  @Valid
+  
+@Valid
 
   private PetSecondSchema secondSchema;
 
@@ -40,6 +43,7 @@ public class Pet   {
    * @return id
   **/
   @NotNull
+
   public Long getId() {
     return id;
   }
@@ -57,7 +61,8 @@ public class Pet   {
    * Get firstSchema
    * @return firstSchema
   **/
-  @Valid
+  
+@Valid
   public PetFirstSchema getFirstSchema() {
     return firstSchema;
   }
@@ -75,7 +80,8 @@ public class Pet   {
    * Get secondSchema
    * @return secondSchema
   **/
-  @Valid
+  
+@Valid
   public PetSecondSchema getSecondSchema() {
     return secondSchema;
   }

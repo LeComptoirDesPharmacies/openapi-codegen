@@ -15,6 +15,7 @@ import javax.validation.constraints.*;
 public class Ad   {
   @JsonProperty("reference")
   
+
   private String reference;
 
   public Ad reference(String reference) {
@@ -26,7 +27,8 @@ public class Ad   {
    * 
    * @return reference
   **/
-    public String getReference() {
+  
+  public String getReference() {
     return reference;
   }
 

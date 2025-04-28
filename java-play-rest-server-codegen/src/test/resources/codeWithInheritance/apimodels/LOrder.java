@@ -15,6 +15,7 @@ import javax.validation.constraints.*;
 public class LOrder   {
   @JsonProperty("reference")
   
+
   private String reference;
 
   public LOrder reference(String reference) {
@@ -26,7 +27,8 @@ public class LOrder   {
    * 
    * @return reference
   **/
-    public String getReference() {
+  
+  public String getReference() {
     return reference;
   }
 

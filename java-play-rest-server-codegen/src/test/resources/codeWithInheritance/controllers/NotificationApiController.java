@@ -109,7 +109,7 @@ public class NotificationApiController extends Controller {
         try {
             JavaResponse<List<NotificationSending>> obj = imp.getNotifications(request, authorization, number, page);
 
-        if (configuration.getBoolean("useOutputBeanValidation")) {
+        if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
 
             for (NotificationSending curItem : obj.getContent()) {
                 OpenAPIUtils.validate(curItem);

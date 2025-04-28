@@ -17,6 +17,7 @@ public class RefreshSessionCredentialAllOf   {
   @JsonProperty("refreshToken")
   @NotNull
 
+
   private String refreshToken;
 
   public RefreshSessionCredentialAllOf refreshToken(String refreshToken) {
@@ -29,6 +30,7 @@ public class RefreshSessionCredentialAllOf   {
    * @return refreshToken
   **/
   @NotNull
+
   public String getRefreshToken() {
     return refreshToken;
   }

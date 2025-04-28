@@ -16,6 +16,7 @@ import javax.validation.constraints.*;
 public class PetFirstSchema   {
   @JsonProperty("name")
   
+
   private String name;
 
   public PetFirstSchema name(String name) {
@@ -27,7 +28,8 @@ public class PetFirstSchema   {
    * Get name
    * @return name
   **/
-    public String getName() {
+  
+  public String getName() {
     return name;
   }
 

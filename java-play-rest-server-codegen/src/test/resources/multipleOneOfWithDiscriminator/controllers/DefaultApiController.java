@@ -88,7 +88,7 @@ public class DefaultApiController extends Controller {
         try {
             JavaResponse<AnyMode> obj = imp.getMode(request);
 
-        if (configuration.getBoolean("useOutputBeanValidation")) {
+        if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
 
             OpenAPIUtils.validate(obj.getContent());
         }

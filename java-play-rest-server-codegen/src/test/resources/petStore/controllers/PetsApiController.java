@@ -118,7 +118,7 @@ public class PetsApiController extends Controller {
         try {
             JavaResponse<List<Pet>> obj = imp.listPets(request, limit);
 
-        if (configuration.getBoolean("useOutputBeanValidation")) {
+        if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
 
             for (Pet curItem : obj.getContent()) {
                 OpenAPIUtils.validate(curItem);
@@ -148,7 +148,7 @@ public class PetsApiController extends Controller {
         try {
             JavaResponse<Pet> obj = imp.showPetById(request, petId);
 
-        if (configuration.getBoolean("useOutputBeanValidation")) {
+        if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
 
             OpenAPIUtils.validate(obj.getContent());
         }

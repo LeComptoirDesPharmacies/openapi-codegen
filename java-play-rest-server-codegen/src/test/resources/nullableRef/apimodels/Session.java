@@ -16,7 +16,8 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Session   {
   @JsonProperty("user")
-  @Valid
+  
+@Valid
 
   private JsonNullable<User> user = JsonNullable.undefined();
 
@@ -29,7 +30,8 @@ public class Session   {
    * Get user
    * @return user
   **/
-  @Valid
+  
+@Valid
   public JsonNullable<User> getUser() {
     return user;
   }

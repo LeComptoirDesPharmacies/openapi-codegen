@@ -16,15 +16,18 @@ public class Pet   {
   @JsonProperty("id")
   @NotNull
 
+
   private Long id;
 
   @JsonProperty("name")
   @NotNull
 
+
   private String name;
 
   @JsonProperty("tag")
   
+
   private String tag;
 
   public Pet id(Long id) {
@@ -37,6 +40,7 @@ public class Pet   {
    * @return id
   **/
   @NotNull
+
   public Long getId() {
     return id;
   }
@@ -55,6 +59,7 @@ public class Pet   {
    * @return name
   **/
   @NotNull
+
   public String getName() {
     return name;
   }
@@ -72,7 +77,8 @@ public class Pet   {
    * Get tag
    * @return tag
   **/
-    public String getTag() {
+  
+  public String getTag() {
     return tag;
   }
 

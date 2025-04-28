@@ -17,10 +17,12 @@ public class LoginCredentialAllOf   {
   @JsonProperty("login")
   @NotNull
 
+
   private String login;
 
   @JsonProperty("password")
   @NotNull
+
 
   private String password;
 
@@ -34,6 +36,7 @@ public class LoginCredentialAllOf   {
    * @return login
   **/
   @NotNull
+
   public String getLogin() {
     return login;
   }
@@ -52,6 +55,7 @@ public class LoginCredentialAllOf   {
    * @return password
   **/
   @NotNull
+
   public String getPassword() {
     return password;
   }

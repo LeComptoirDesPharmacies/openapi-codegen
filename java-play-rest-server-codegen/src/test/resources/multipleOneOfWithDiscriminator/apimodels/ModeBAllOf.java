@@ -17,6 +17,7 @@ public class ModeBAllOf   {
   @JsonProperty("anyPropC")
   @NotNull
 
+
   private String anyPropC;
 
   public ModeBAllOf anyPropC(String anyPropC) {
@@ -29,6 +30,7 @@ public class ModeBAllOf   {
    * @return anyPropC
   **/
   @NotNull
+
   public String getAnyPropC() {
     return anyPropC;
   }

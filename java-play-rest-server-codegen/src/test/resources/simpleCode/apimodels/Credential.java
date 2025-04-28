@@ -15,10 +15,12 @@ import javax.validation.constraints.*;
 public class Credential   {
   @JsonProperty("login")
   
+
   private String login;
 
   @JsonProperty("password")
   
+
   private String password;
 
   public Credential login(String login) {
@@ -30,7 +32,8 @@ public class Credential   {
    * User e-mail
    * @return login
   **/
-    public String getLogin() {
+  
+  public String getLogin() {
     return login;
   }
 
@@ -47,7 +50,8 @@ public class Credential   {
    * User password
    * @return password
   **/
-    public String getPassword() {
+  
+  public String getPassword() {
     return password;
   }
 
