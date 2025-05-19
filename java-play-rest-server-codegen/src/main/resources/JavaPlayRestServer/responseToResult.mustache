@@ -15,7 +15,18 @@ try {
 {{#useBeanValidation}}
 
         if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
-            OpenAPIUtils.validate(obj.getContent());
+            Object content = obj.getContent();
+            if (content instanceof List contentList) {
+                for (Object curItem : contentList) {
+                    OpenAPIUtils.validate(curItem);
+                }
+            } else if (content instanceof Map<?, ?> contentMap) {
+                for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
+                    OpenAPIUtils.validate(entry.getValue());
+                }
+            } else {
+                OpenAPIUtils.validate(content);
+            }
         }
 
 {{/useBeanValidation}}
