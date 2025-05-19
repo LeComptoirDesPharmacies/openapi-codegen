@@ -19,6 +19,7 @@ import play.mvc.BodyParser;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
+import java.util.Collection;
 import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.core.JsonEncoding;
@@ -119,9 +120,17 @@ public class PetsApiController extends Controller {
             JavaResponse<List<Pet>> obj = imp.listPets(request, limit);
 
         if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
-
-            for (Pet curItem : obj.getContent()) {
-                OpenAPIUtils.validate(curItem);
+            Object content = obj.getContent();
+            if (content instanceof Collection contentCollection) {
+                for (Object curItem : contentCollection) {
+                    OpenAPIUtils.validate(curItem);
+                }
+            } else if (content instanceof Map<?, ?> contentMap) {
+                for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
+                    OpenAPIUtils.validate(entry.getValue());
+                }
+            } else {
+                OpenAPIUtils.validate(content);
             }
         }
 
@@ -149,8 +158,18 @@ public class PetsApiController extends Controller {
             JavaResponse<Pet> obj = imp.showPetById(request, petId);
 
         if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
-
-            OpenAPIUtils.validate(obj.getContent());
+            Object content = obj.getContent();
+            if (content instanceof Collection contentCollection) {
+                for (Object curItem : contentCollection) {
+                    OpenAPIUtils.validate(curItem);
+                }
+            } else if (content instanceof Map<?, ?> contentMap) {
+                for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
+                    OpenAPIUtils.validate(entry.getValue());
+                }
+            } else {
+                OpenAPIUtils.validate(content);
+            }
         }
 
             return this.buildResult(obj);

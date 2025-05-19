@@ -36,7 +36,7 @@ public class JavaResponse<T> {
         return status;
     }
 
-    public T getContent() {
+    public Object getContent() {
         return content;
     }
 

@@ -18,6 +18,7 @@ import play.mvc.BodyParser;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
+import java.util.Collection;
 import java.util.ArrayList;
 import java.util.Objects;
 import com.fasterxml.jackson.core.JsonEncoding;
@@ -110,9 +111,17 @@ public class NotificationApiController extends Controller {
             JavaResponse<List<NotificationSending>> obj = imp.getNotifications(request, authorization, number, page);
 
         if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
-
-            for (NotificationSending curItem : obj.getContent()) {
-                OpenAPIUtils.validate(curItem);
+            Object content = obj.getContent();
+            if (content instanceof Collection contentCollection) {
+                for (Object curItem : contentCollection) {
+                    OpenAPIUtils.validate(curItem);
+                }
+            } else if (content instanceof Map<?, ?> contentMap) {
+                for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
+                    OpenAPIUtils.validate(entry.getValue());
+                }
+            } else {
+                OpenAPIUtils.validate(content);
             }
         }
 
