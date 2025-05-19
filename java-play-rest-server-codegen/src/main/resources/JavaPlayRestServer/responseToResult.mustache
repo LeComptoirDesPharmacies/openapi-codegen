@@ -8,7 +8,7 @@ try {
         try {
 {{/supportAsync}}
 {{/returnType}}
-            {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}{{#useInterfaces}}imp.{{/useInterfaces}}{{operationId}}({{>callParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}{{#supportAsync}}{{^returnType}};{{/returnType}}{{/supportAsync}}
+            {{#supportAsync}}CompletionStage<Result> stage = {{/supportAsync}}{{^supportAsync}}JavaResponse<{{#returnType}}T{{/returnType}}{{^returnType}}Void{{/returnType}}> obj = {{/supportAsync}}{{#useInterfaces}}imp.{{/useInterfaces}}{{operationId}}({{>callParams}}){{#returnType}}{{#supportAsync}}.thenApply(obj -> { {{/supportAsync}}{{/returnType}}{{^supportAsync}};{{/supportAsync}}{{#supportAsync}}{{^returnType}};{{/returnType}}{{/supportAsync}}
 {{#returnType}}
 {{^isResponseFile}}
 {{^returnTypeIsPrimitive}}
@@ -17,12 +17,12 @@ try {
         if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
 
             {{#isArray}}
-            for ({{{returnType}}} curItem : obj.getContent()) {
+            for (T curItem : obj.getContent()) {
                 OpenAPIUtils.validate(curItem);
             }
             {{/isArray}}
             {{#isMap}}
-            for (Map.Entry<String, {{{returnType}}}> entry : obj.getContent().entrySet()) {
+            for (Map.Entry<String, T> entry : obj.getContent().entrySet()) {
                 OpenAPIUtils.validate(entry.getValue());
             }
             {{/isMap}}
