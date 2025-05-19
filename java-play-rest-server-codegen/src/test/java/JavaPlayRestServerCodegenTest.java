@@ -50,7 +50,7 @@ public class JavaPlayRestServerCodegenTest {
         this.yamlName = yamlName;
     }
 
-
+    @Test
     public void generateCodegen() throws IOException
     {
         File tempDirectory = Files.createTempDirectory("test").toFile();
@@ -66,7 +66,7 @@ public class JavaPlayRestServerCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
-        boolean setupTestResults = false;
+        boolean setupTestResults = true;
         if (setupTestResults) {
             outputPath = FileSystems.getDefault().getPath(".")
                     .toAbsolutePath()
