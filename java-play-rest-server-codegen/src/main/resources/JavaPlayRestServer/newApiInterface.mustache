@@ -22,7 +22,7 @@ import {{javaxPackage}}.validation.constraints.*;
 @SuppressWarnings("RedundantThrows")
 public interface {{classname}}ControllerImpInterface {
 {{#operation}}
-    {{#supportAsync}}CompletionStage<{{/supportAsync}}JavaResponse<{{#returnType}}{{>returnTypesNoVoid}}{{/returnType}}{{^returnType}}Void{{/returnType}}>{{#supportAsync}}>{{/supportAsync}} {{operationId}}(Http.Request request{{#hasParams}}, {{/hasParams}}{{#allParams}}{{>interfacePathParams}}{{>queryParams}}{{>bodyParams}}{{>formParams}}{{>headerParams}}{{^-last}}, {{/-last}}{{/allParams}}){{#handleExceptions}} throws Exception{{/handleExceptions}};
+    <T> {{#supportAsync}}CompletionStage<{{/supportAsync}}JavaResponse<{{#returnType}}T{{/returnType}}{{^returnType}}Void{{/returnType}}>{{#supportAsync}}>{{/supportAsync}} {{operationId}}(Http.Request request{{#hasParams}}, {{/hasParams}}{{#allParams}}{{>interfacePathParams}}{{>queryParams}}{{>bodyParams}}{{>formParams}}{{>headerParams}}{{^-last}}, {{/-last}}{{/allParams}}){{#handleExceptions}} throws Exception{{/handleExceptions}};
 
 {{/operation}}
 }
