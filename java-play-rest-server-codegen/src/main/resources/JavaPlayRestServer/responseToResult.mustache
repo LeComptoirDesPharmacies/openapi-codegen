@@ -15,20 +15,7 @@ try {
 {{#useBeanValidation}}
 
         if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
-
-            {{#isArray}}
-            for (T curItem : obj.getContent()) {
-                OpenAPIUtils.validate(curItem);
-            }
-            {{/isArray}}
-            {{#isMap}}
-            for (Map.Entry<String, T> entry : obj.getContent().entrySet()) {
-                OpenAPIUtils.validate(entry.getValue());
-            }
-            {{/isMap}}
-            {{^returnContainer}}
             OpenAPIUtils.validate(obj.getContent());
-            {{/returnContainer}}
         }
 
 {{/useBeanValidation}}
