@@ -59,14 +59,6 @@ pipelines:
             artifacts:
               - versions/*
         - step:
-            name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
-            script:
-              # build and deploy npm
-              - cd node-openapi-generator-cli
-              - create-npmrc
-              - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
-              - npm publish
-        - step:
             name: Build & Deploy the LCDP JSON CODEGEN to NPM
             script:
               # build and deploy npm
@@ -150,16 +142,6 @@ pipelines:
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "jsonCodegenVersion")' ./package.json > ../versions/json.json
               - npm publish
         - step:
-            name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
-            script:
-              # build and deploy npm
-              - cd node-openapi-generator-cli
-              - create-npmrc
-              # Upgrade version to next patch for develop, feature, bugfix and hotfix
-              - npm version patch
-              - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
-              - npm publish
-        - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
               # build and deploy PyPi python-rest-client-codegen
@@ -204,9 +186,6 @@ pipelines:
             - git fetch origin
             # Update all NPM versions
             - cd react-rest-client-codegen
-            - npm version --allow-same-version ${NEW_VERSION}
-            - cd ..
-            - cd node-openapi-generator-cli
             - npm version --allow-same-version ${NEW_VERSION}
             - cd ..
             - cd json-codegen
