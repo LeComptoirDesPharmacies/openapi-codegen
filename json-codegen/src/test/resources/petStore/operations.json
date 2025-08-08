@@ -1,5 +1,0 @@
-{
-    "createPets": { "method": "POST", "pathname": "/v1/pets" },
-    "listPets": { "method": "GET", "pathname": "/v1/pets" },
-    "showPetById": { "method": "GET", "pathname": "/v1/pets/{petId}" }
-}

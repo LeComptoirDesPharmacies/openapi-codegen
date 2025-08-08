@@ -1,4 +1,0 @@
-{
-    "getUser": { "method": "GET", "pathname": "/v1/users/{userId}" },
-    "getUserFeatures": { "method": "GET", "pathname": "/v1/users/features" }
-}
