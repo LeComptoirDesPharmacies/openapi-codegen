@@ -59,14 +59,12 @@ pipelines:
             artifacts:
               - versions/*
         - step:
-            name: Build & Deploy the LCDP JSON CODEGEN to NPM
+            name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
             script:
               # build and deploy npm
-              - cd json-codegen
-              - mvn package
+              - cd node-openapi-generator-cli
               - create-npmrc
               - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
-              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "jsonCodegenVersion")' ./package.json > ../versions/json.json
               - npm publish
         - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
@@ -130,16 +128,14 @@ pipelines:
             artifacts:
               - versions/*
         - step:
-            name: Build & Deploy the LCDP JSON CODEGEN to NPM
+            name: Build & Deploy the OPENAPI CUSTOM CODEGEN to NPM
             script:
               # build and deploy npm
-              - cd json-codegen
-              - mvn package
+              - cd node-openapi-generator-cli
               - create-npmrc
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
               - npm version patch
               - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
-              - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "jsonCodegenVersion")' ./package.json > ../versions/json.json
               - npm publish
         - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
@@ -188,7 +184,7 @@ pipelines:
             - cd react-rest-client-codegen
             - npm version --allow-same-version ${NEW_VERSION}
             - cd ..
-            - cd json-codegen
+            - cd node-openapi-generator-cli
             - npm version --allow-same-version ${NEW_VERSION}
             # Commit change of version
             - cd ..

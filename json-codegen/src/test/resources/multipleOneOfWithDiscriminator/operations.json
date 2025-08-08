@@ -1,3 +1,0 @@
-{
-    "getMode": { "method": "GET", "pathname": "/modes" }
-}

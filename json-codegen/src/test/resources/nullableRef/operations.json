@@ -1,3 +1,0 @@
-{
-    "getSessions": { "method": "GET", "pathname": "/v1/sessions" }
-}

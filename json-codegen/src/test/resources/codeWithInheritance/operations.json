@@ -1,3 +1,0 @@
-{
-    "getNotifications": { "method": "GET", "pathname": "/v1/notification" }
-}
