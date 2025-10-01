@@ -1,4 +1,8 @@
 
+def create_empty_context(db_manager):
+    # Return context without any security context
+    return Context(None, db_manager=db_manager)
+
 def create_service_context(user, db_manager):
     security_context = SecurityContext(
         user.id,
