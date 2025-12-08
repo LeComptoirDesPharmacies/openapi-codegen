@@ -53,9 +53,9 @@ pipelines:
               - cd react-rest-client-codegen
               - mvn package
               - create-npmrc
-              - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
-              - npm publish
+              - pnpm publish --no-git-checks
             artifacts:
               - versions/*
         - step:
@@ -64,8 +64,8 @@ pipelines:
               # build and deploy npm
               - cd node-openapi-generator-cli
               - create-npmrc
-              - npm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
-              - npm publish
+              - pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - pnpm publish --no-git-checks
         - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
@@ -121,10 +121,10 @@ pipelines:
               - mvn package
               - create-npmrc
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
-              - npm version patch
-              - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
+              - pnpm version patch
+              - pnpm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
-              - npm publish
+              - pnpm publish --no-git-checks
             artifacts:
               - versions/*
         - step:
@@ -134,9 +134,9 @@ pipelines:
               - cd node-openapi-generator-cli
               - create-npmrc
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
-              - npm version patch
-              - npm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
-              - npm publish
+              - pnpm version patch
+              - pnpm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
+              - pnpm publish --no-git-checks
         - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
@@ -182,10 +182,10 @@ pipelines:
             - git fetch origin
             # Update all NPM versions
             - cd react-rest-client-codegen
-            - npm version --allow-same-version ${NEW_VERSION}
+            - pnpm version --allow-same-version ${NEW_VERSION}
             - cd ..
             - cd node-openapi-generator-cli
-            - npm version --allow-same-version ${NEW_VERSION}
+            - pnpm version --allow-same-version ${NEW_VERSION}
             # Commit change of version
             - cd ..
             - git add .
