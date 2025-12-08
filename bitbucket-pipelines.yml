@@ -31,6 +31,7 @@ definitions:
 clone:
   depth: 300
 
+
 pipelines:
   tags:
     '*':
