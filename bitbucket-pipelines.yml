@@ -55,7 +55,7 @@ pipelines:
               - create-npmrc
               - pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
-              - pnpm publish
+              - pnpm publish --no-git-checks
             artifacts:
               - versions/*
         - step:
@@ -65,7 +65,7 @@ pipelines:
               - cd node-openapi-generator-cli
               - create-npmrc
               - pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
-              - pnpm publish
+              - pnpm publish --no-git-checks
         - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
@@ -124,7 +124,7 @@ pipelines:
               - pnpm version patch
               - pnpm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
-              - pnpm publish
+              - pnpm publish --no-git-checks
             artifacts:
               - versions/*
         - step:
@@ -136,7 +136,7 @@ pipelines:
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
               - pnpm version patch
               - pnpm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
-              - pnpm publish
+              - pnpm publish --no-git-checks
         - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
