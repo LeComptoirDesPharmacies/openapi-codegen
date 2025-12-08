@@ -22,6 +22,9 @@
     "url": ""
   },
   "license": "Apache-2.0",
+  "bin": {
+    "openapi-generator-cli": "./node_modules/.bin/openapi-generator-cli"
+  },
   "files": [
     "conf/openapitools.json",
     "README.md"
