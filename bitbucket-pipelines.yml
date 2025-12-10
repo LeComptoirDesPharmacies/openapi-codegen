@@ -124,7 +124,7 @@ pipelines:
               - pnpm version patch
               - pnpm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
-              - pnpm publish --no-git-checks
+              - pnpm publish --tag dev --no-git-checks
             artifacts:
               - versions/*
         - step:
@@ -136,7 +136,7 @@ pipelines:
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
               - pnpm version patch
               - pnpm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
-              - pnpm publish --no-git-checks
+              - pnpm publish --tag dev --no-git-checks
         - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
