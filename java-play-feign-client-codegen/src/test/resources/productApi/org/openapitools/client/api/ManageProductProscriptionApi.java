@@ -16,8 +16,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
-@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface ManageProductProscriptionApi extends ApiClient.Api {
 
 
@@ -31,7 +30,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @RequestLine("POST /products/{productId}/proscriptions")
   @Headers({
     "Content-Type: application/json",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7f8a9454",
   })
   ProductProscription createProductProscription(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters);
 
@@ -39,7 +38,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @Headers({
   "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7f8a9454",
   })
   ProductProscription createProductProscription(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Param("authorization") String authorization);
 
@@ -55,7 +54,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @RequestLine("POST /products/{productId}/proscriptions")
   @Headers({
     "Content-Type: application/json",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7f8a9454",
   })
   ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters);
 
@@ -63,7 +62,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @Headers({
       "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7f8a9454",
   })
   ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") Long productId, ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Param("authorization") String authorization);
 
@@ -77,14 +76,14 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@6f85ee02",
   })
   void deleteProductProscription(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId);
 
   @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@6f85ee02",
   })
   void deleteProductProscription(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @Param("authorization") String authorization);
 
@@ -98,14 +97,14 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@6f85ee02",
   })
   ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId);
 
   @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@6f85ee02",
   })
   ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") Long productId, @Param("proscriptionId") Long proscriptionId,  @Param("authorization") String authorization);
 

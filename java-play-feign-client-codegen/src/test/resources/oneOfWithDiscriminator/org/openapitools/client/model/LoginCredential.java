@@ -31,32 +31,35 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   LoginCredential.JSON_PROPERTY_LOGIN,
   LoginCredential.JSON_PROPERTY_PASSWORD
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class LoginCredential {
   public static final String JSON_PROPERTY_GRANT_TYPE = "grantType";
+  @javax.annotation.Nonnull
   private String grantType;
 
   public static final String JSON_PROPERTY_LOGIN = "login";
+  @javax.annotation.Nonnull
   private String login;
 
   public static final String JSON_PROPERTY_PASSWORD = "password";
+  @javax.annotation.Nonnull
   private String password;
 
   public LoginCredential() {
   }
 
-  public LoginCredential grantType(String grantType) {
+  public LoginCredential grantType(@javax.annotation.Nonnull String grantType) {
     
     this.grantType = grantType;
     return this;
   }
 
-   /**
+  /**
    * Action allowed by the request
    * @return grantType
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_GRANT_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getGrantType() {
@@ -64,25 +67,25 @@ public class LoginCredential {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_GRANT_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setGrantType(String grantType) {
+  public void setGrantType(@javax.annotation.Nonnull String grantType) {
     this.grantType = grantType;
   }
 
 
-  public LoginCredential login(String login) {
+  public LoginCredential login(@javax.annotation.Nonnull String login) {
     
     this.login = login;
     return this;
   }
 
-   /**
+  /**
    * User e-mail
    * @return login
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_LOGIN)
+  @JsonProperty(value = JSON_PROPERTY_LOGIN, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getLogin() {
@@ -90,25 +93,25 @@ public class LoginCredential {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOGIN)
+  @JsonProperty(value = JSON_PROPERTY_LOGIN, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLogin(String login) {
+  public void setLogin(@javax.annotation.Nonnull String login) {
     this.login = login;
   }
 
 
-  public LoginCredential password(String password) {
+  public LoginCredential password(@javax.annotation.Nonnull String password) {
     
     this.password = password;
     return this;
   }
 
-   /**
+  /**
    * User password
    * @return password
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_PASSWORD)
+  @JsonProperty(value = JSON_PROPERTY_PASSWORD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getPassword() {
@@ -116,11 +119,12 @@ public class LoginCredential {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PASSWORD)
+  @JsonProperty(value = JSON_PROPERTY_PASSWORD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPassword(String password) {
+  public void setPassword(@javax.annotation.Nonnull String password) {
     this.password = password;
   }
+
 
   @Override
   public boolean equals(Object o) {

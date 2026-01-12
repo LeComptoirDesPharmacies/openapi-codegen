@@ -14,8 +14,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
-@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface AuthApi extends ApiClient.Api {
 
 
@@ -27,7 +26,7 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("POST /token")
   @Headers({
     "Content-Type: application/json",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3ac8cf9b",
   })
   void login(AnyAuthenticationCredential anyAuthenticationCredential);
 
@@ -35,7 +34,7 @@ public interface AuthApi extends ApiClient.Api {
   @Headers({
   "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3ac8cf9b",
   })
   void login(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 
@@ -49,7 +48,7 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("POST /token")
   @Headers({
     "Content-Type: application/json",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3ac8cf9b",
   })
   ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential);
 
@@ -57,7 +56,7 @@ public interface AuthApi extends ApiClient.Api {
   @Headers({
       "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3ac8cf9b",
   })
   ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 

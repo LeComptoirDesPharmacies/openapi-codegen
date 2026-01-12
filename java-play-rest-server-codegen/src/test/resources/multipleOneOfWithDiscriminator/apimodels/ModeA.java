@@ -15,14 +15,13 @@ import javax.validation.constraints.*;
 /**
  * ModeA
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeA extends Mode implements AnyMode {
   @JsonProperty("anyPropA")
-  @NotNull
-
-
-  private String anyPropA;
+    @NotNull
+                          
+            private String anyPropA;
 
   public ModeA anyPropA(String anyPropA) {
     this.anyPropA = anyPropA;

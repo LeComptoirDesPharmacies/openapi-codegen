@@ -1,7 +1,6 @@
 package apimodels;
 
 import apimodels.PetFirstSchema;
-import apimodels.PetSecondSchema;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
@@ -12,26 +11,21 @@ import javax.validation.constraints.*;
 /**
  * Pet
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
-  @NotNull
-
-
-  private Long id;
+    @NotNull
+                          
+            private Long id;
 
   @JsonProperty("firstSchema")
-  
-@Valid
-
-  private PetFirstSchema firstSchema;
+                          
+            private PetFirstSchema firstSchema;
 
   @JsonProperty("secondSchema")
-  
-@Valid
-
-  private PetSecondSchema secondSchema;
+                          
+            private PetFirstSchema secondSchema;
 
   public Pet id(Long id) {
     this.id = id;
@@ -62,7 +56,6 @@ public class Pet   {
    * @return firstSchema
   **/
   
-@Valid
   public PetFirstSchema getFirstSchema() {
     return firstSchema;
   }
@@ -71,7 +64,7 @@ public class Pet   {
     this.firstSchema = firstSchema;
   }
 
-  public Pet secondSchema(PetSecondSchema secondSchema) {
+  public Pet secondSchema(PetFirstSchema secondSchema) {
     this.secondSchema = secondSchema;
     return this;
   }
@@ -81,12 +74,11 @@ public class Pet   {
    * @return secondSchema
   **/
   
-@Valid
-  public PetSecondSchema getSecondSchema() {
+  public PetFirstSchema getSecondSchema() {
     return secondSchema;
   }
 
-  public void setSecondSchema(PetSecondSchema secondSchema) {
+  public void setSecondSchema(PetFirstSchema secondSchema) {
     this.secondSchema = secondSchema;
   }
 

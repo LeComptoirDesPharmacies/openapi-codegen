@@ -10,18 +10,16 @@ import javax.validation.constraints.*;
 /**
  * Credential
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Credential   {
   @JsonProperty("login")
-  
-
-  private String login;
+                          
+            private String login;
 
   @JsonProperty("password")
-  
-
-  private String password;
+                          
+            private String password;
 
   public Credential login(String login) {
     this.login = login;

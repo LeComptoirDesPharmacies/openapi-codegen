@@ -13,14 +13,12 @@ import javax.validation.constraints.*;
 /**
  * LOrderNotificationSending
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrderNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
-  
-@Valid
-
-  private LOrder ad;
+                          
+            private LOrder ad;
 
   public LOrderNotificationSending ad(LOrder ad) {
     this.ad = ad;
@@ -32,7 +30,6 @@ public class LOrderNotificationSending extends NotificationSending  {
    * @return ad
   **/
   
-@Valid
   public LOrder getAd() {
     return ad;
   }

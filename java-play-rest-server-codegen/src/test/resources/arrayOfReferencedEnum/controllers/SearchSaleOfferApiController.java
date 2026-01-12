@@ -41,9 +41,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import javax.validation.constraints.*;
 import com.typesafe.config.Config;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
-@actions.ForwardHeader
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")@actions.ForwardHeader
 public class SearchSaleOfferApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
@@ -96,15 +94,14 @@ public class SearchSaleOfferApiController extends Controller {
             LOG.warn(e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
-        try {
-            JavaResponse<String> obj = imp.getSaleOffers(request, stEq);
-            return this.buildResult(obj);
-        }
-        catch (RestException restException) {
-            return this.buildResult(restException.buildResponse());
-        }
-
-
+                try {
+                            JavaResponse<String> obj = imp.getSaleOffers(request, stEq);
+                                                                            return this.buildResult(obj);
+                                        }
+                catch (RestException restException) {
+                    return this.buildResult(restException.buildResponse());
+                }
+                
     }
 
     
@@ -118,15 +115,14 @@ public class SearchSaleOfferApiController extends Controller {
             LOG.warn(e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
-        try {
-            JavaResponse<Void> obj = imp.getSaleOffersByStatus(request, saleOfferStatus.get());
-            return this.buildResult(obj);
-        }
-        catch (RestException restException) {
-            return this.buildResult(restException.buildResponse());
-        }
-
-
+                try {
+                                            JavaResponse<Void> obj = imp.getSaleOffersByStatus(request, saleOfferStatus.get());
+                                    return this.buildResult(obj);
+                                }
+                catch (RestException restException) {
+                    return this.buildResult(restException.buildResponse());
+                }
+                
     }
 
     private Result buildResult(JavaResponse response)

@@ -34,7 +34,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   Session.JSON_PROPERTY_USER
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class Session {
   public static final String JSON_PROPERTY_USER = "user";
   private JsonNullable<User> user = JsonNullable.<User>undefined();
@@ -42,16 +42,16 @@ public class Session {
   public Session() {
   }
 
-  public Session user(User user) {
+  public Session user(@javax.annotation.Nullable User user) {
     this.user = JsonNullable.<User>of(user);
     
     return this;
   }
 
-   /**
+  /**
    * Get user
    * @return user
-  **/
+   */
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -59,7 +59,7 @@ public class Session {
         return user.orElse(null);
   }
 
-  @JsonProperty(JSON_PROPERTY_USER)
+  @JsonProperty(value = JSON_PROPERTY_USER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<User> getUser_JsonNullable() {
@@ -71,9 +71,10 @@ public class Session {
     this.user = user;
   }
 
-  public void setUser(User user) {
+  public void setUser(@javax.annotation.Nullable User user) {
     this.user = JsonNullable.<User>of(user);
   }
+
 
   @Override
   public boolean equals(Object o) {

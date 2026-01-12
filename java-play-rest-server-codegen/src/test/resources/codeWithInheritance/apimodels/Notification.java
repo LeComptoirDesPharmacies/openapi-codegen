@@ -2,6 +2,7 @@ package apimodels;
 
 import apimodels.NotificationSending;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
@@ -13,7 +14,7 @@ import javax.validation.constraints.*;
 /**
  * Notification
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Notification   {
   /**
@@ -118,32 +119,25 @@ public class Notification   {
       throw new IllegalArgumentException("Unexpected value '" + value + "'");
     }
   }
-
   @JsonProperty("name")
-  
-
-  private NameEnum name;
+                          
+            private NameEnum name;
 
   @JsonProperty("readableName")
-  
-
-  private String readableName;
+                          
+            private String readableName;
 
   @JsonProperty("subject")
-  
-
-  private String subject;
+                          
+            private String subject;
 
   @JsonProperty("content")
-  
-
-  private String content;
+                          
+            private String content;
 
   @JsonProperty("notificationSendings")
-  
-@Valid
-
-  private List<NotificationSending> notificationSendings = null;
+                          
+            private List<@Valid NotificationSending> notificationSendings = null;
 
   public Notification name(NameEnum name) {
     this.name = name;
@@ -217,12 +211,12 @@ public class Notification   {
     this.content = content;
   }
 
-  public Notification notificationSendings(List<NotificationSending> notificationSendings) {
+  public Notification notificationSendings(List<@Valid NotificationSending> notificationSendings) {
     this.notificationSendings = notificationSendings;
     return this;
   }
 
-  public Notification addNotificationSendingsItem(NotificationSending notificationSendingsItem) {
+  public Notification addnotificationSendingsItem(NotificationSending notificationSendingsItem) {
     if (this.notificationSendings == null) {
       this.notificationSendings = new ArrayList<>();
     }
@@ -235,12 +229,11 @@ public class Notification   {
    * @return notificationSendings
   **/
   
-@Valid
-  public List<NotificationSending> getNotificationSendings() {
+  public List<@Valid NotificationSending> getNotificationSendings() {
     return notificationSendings;
   }
 
-  public void setNotificationSendings(List<NotificationSending> notificationSendings) {
+  public void setNotificationSendings(List<@Valid NotificationSending> notificationSendings) {
     this.notificationSendings = notificationSendings;
   }
 

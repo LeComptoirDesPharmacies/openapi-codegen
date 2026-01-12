@@ -15,8 +15,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
-@RestContext(serviceName = "Swagger Petstore", prefix = "/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "Swagger Petstore", prefix = "/v1")
 public interface PetsApi extends ApiClient.Api {
 
 
@@ -26,14 +25,14 @@ public interface PetsApi extends ApiClient.Api {
    */
   @RequestLine("POST /pets")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@52b56a3e",
   })
   void createPets();
 
   @RequestLine("POST /pets")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@52b56a3e",
   })
   void createPets( @Param("authorization") String authorization);
 
@@ -45,14 +44,14 @@ public interface PetsApi extends ApiClient.Api {
    */
   @RequestLine("POST /pets")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@52b56a3e",
   })
   ApiResponse<Void> createPetsWithHttpInfo();
 
   @RequestLine("POST /pets")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@52b56a3e",
   })
   ApiResponse<Void> createPetsWithHttpInfo( @Param("authorization") String authorization);
 
@@ -66,14 +65,14 @@ public interface PetsApi extends ApiClient.Api {
    */
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@fd0e5b6",
   })
   List<Pet> listPets(@Param("limit") Integer limit);
 
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@fd0e5b6",
   })
   List<Pet> listPets(@Param("limit") Integer limit,  @Param("authorization") String authorization);
 
@@ -87,14 +86,14 @@ public interface PetsApi extends ApiClient.Api {
    */
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@fd0e5b6",
   })
   ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") Integer limit);
 
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@fd0e5b6",
   })
   ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") Integer limit,  @Param("authorization") String authorization);
 
@@ -115,14 +114,14 @@ public interface PetsApi extends ApiClient.Api {
    */
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
-  "Accept: application/json",
+  "Accept: [Ljava.lang.String;@fd0e5b6",
   })
   List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
 
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
           "Authorization: {authorization}",
-  "Accept: application/json",
+  "Accept: [Ljava.lang.String;@fd0e5b6",
   })
   List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -140,14 +139,14 @@ public interface PetsApi extends ApiClient.Api {
       */
       @RequestLine("GET /pets?limit={limit}")
       @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@fd0e5b6",
       })
    ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
 
       @RequestLine("GET /pets?limit={limit}")
       @Headers({
           "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@fd0e5b6",
       })
    ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -171,14 +170,14 @@ public interface PetsApi extends ApiClient.Api {
    */
   @RequestLine("GET /pets/{petId}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@4fad94a7",
   })
   Pet showPetById(@Param("petId") String petId);
 
   @RequestLine("GET /pets/{petId}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@4fad94a7",
   })
   Pet showPetById(@Param("petId") String petId,  @Param("authorization") String authorization);
 
@@ -192,14 +191,14 @@ public interface PetsApi extends ApiClient.Api {
    */
   @RequestLine("GET /pets/{petId}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@4fad94a7",
   })
   ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId);
 
   @RequestLine("GET /pets/{petId}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@4fad94a7",
   })
   ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") String petId,  @Param("authorization") String authorization);
 
