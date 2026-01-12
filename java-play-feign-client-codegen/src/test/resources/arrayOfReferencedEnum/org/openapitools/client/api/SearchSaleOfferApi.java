@@ -14,7 +14,8 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface SearchSaleOfferApi extends ApiClient.Api {
 
 
@@ -26,14 +27,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
    */
   @RequestLine("GET /sale-offers?st[eq]={stEq}")
   @Headers({
-    "Accept: [Ljava.lang.String;@4a03bb68",
+    "Accept: application/json",
   })
   String getSaleOffers(@Param("stEq") List<SaleOfferStatus> stEq);
 
   @RequestLine("GET /sale-offers?st[eq]={stEq}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@4a03bb68",
+    "Accept: application/json",
   })
   String getSaleOffers(@Param("stEq") List<SaleOfferStatus> stEq,  @Param("authorization") String authorization);
 
@@ -47,14 +48,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
    */
   @RequestLine("GET /sale-offers?st[eq]={stEq}")
   @Headers({
-    "Accept: [Ljava.lang.String;@4a03bb68",
+    "Accept: application/json",
   })
   ApiResponse<String> getSaleOffersWithHttpInfo(@Param("stEq") List<SaleOfferStatus> stEq);
 
   @RequestLine("GET /sale-offers?st[eq]={stEq}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@4a03bb68",
+    "Accept: application/json",
   })
   ApiResponse<String> getSaleOffersWithHttpInfo(@Param("stEq") List<SaleOfferStatus> stEq,  @Param("authorization") String authorization);
 
@@ -75,14 +76,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
    */
   @RequestLine("GET /sale-offers?st[eq]={stEq}")
   @Headers({
-  "Accept: [Ljava.lang.String;@4a03bb68",
+  "Accept: application/json",
   })
   String getSaleOffers(@QueryMap(encoded=true) GetSaleOffersQueryParams queryParams);
 
   @RequestLine("GET /sale-offers?st[eq]={stEq}")
   @Headers({
           "Authorization: {authorization}",
-  "Accept: [Ljava.lang.String;@4a03bb68",
+  "Accept: application/json",
   })
   String getSaleOffers(@QueryMap(encoded=true) GetSaleOffersQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -100,14 +101,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
       */
       @RequestLine("GET /sale-offers?st[eq]={stEq}")
       @Headers({
-    "Accept: [Ljava.lang.String;@4a03bb68",
+    "Accept: application/json",
       })
    ApiResponse<String> getSaleOffersWithHttpInfo(@QueryMap(encoded=true) GetSaleOffersQueryParams queryParams);
 
       @RequestLine("GET /sale-offers?st[eq]={stEq}")
       @Headers({
           "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@4a03bb68",
+    "Accept: application/json",
       })
    ApiResponse<String> getSaleOffersWithHttpInfo(@QueryMap(encoded=true) GetSaleOffersQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -130,14 +131,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
    */
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
-    "Accept: [Ljava.lang.String;@4e868ef5",
+    "Accept: application/json",
   })
   void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@4e868ef5",
+    "Accept: application/json",
   })
   void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
@@ -150,14 +151,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
    */
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
-    "Accept: [Ljava.lang.String;@4e868ef5",
+    "Accept: application/json",
   })
   ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@4e868ef5",
+    "Accept: application/json",
   })
   ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 

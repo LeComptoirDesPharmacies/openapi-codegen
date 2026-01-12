@@ -29,27 +29,26 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   Statistics.JSON_PROPERTY_WAITING_SALE_OFFER_COUNT
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Statistics {
   public static final String JSON_PROPERTY_WAITING_SALE_OFFER_COUNT = "waitingSaleOfferCount";
-  @javax.annotation.Nullable
   private Integer waitingSaleOfferCount;
 
   public Statistics() {
   }
 
-  public Statistics waitingSaleOfferCount(@javax.annotation.Nullable Integer waitingSaleOfferCount) {
+  public Statistics waitingSaleOfferCount(Integer waitingSaleOfferCount) {
     
     this.waitingSaleOfferCount = waitingSaleOfferCount;
     return this;
   }
 
-  /**
+   /**
    * Get waitingSaleOfferCount
    * @return waitingSaleOfferCount
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_WAITING_SALE_OFFER_COUNT, required = false)
+  @JsonProperty(JSON_PROPERTY_WAITING_SALE_OFFER_COUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Integer getWaitingSaleOfferCount() {
@@ -57,12 +56,11 @@ public class Statistics {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_WAITING_SALE_OFFER_COUNT, required = false)
+  @JsonProperty(JSON_PROPERTY_WAITING_SALE_OFFER_COUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setWaitingSaleOfferCount(@javax.annotation.Nullable Integer waitingSaleOfferCount) {
+  public void setWaitingSaleOfferCount(Integer waitingSaleOfferCount) {
     this.waitingSaleOfferCount = waitingSaleOfferCount;
   }
-
 
   @Override
   public boolean equals(Object o) {

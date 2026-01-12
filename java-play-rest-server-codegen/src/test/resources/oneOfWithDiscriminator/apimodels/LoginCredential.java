@@ -15,18 +15,20 @@ import javax.validation.constraints.*;
 /**
  * LoginCredential
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LoginCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
   @JsonProperty("login")
-    @NotNull
-                          
-            private String login;
+  @NotNull
+
+
+  private String login;
 
   @JsonProperty("password")
-    @NotNull
-                          
-            private String password;
+  @NotNull
+
+
+  private String password;
 
   public LoginCredential login(String login) {
     this.login = login;

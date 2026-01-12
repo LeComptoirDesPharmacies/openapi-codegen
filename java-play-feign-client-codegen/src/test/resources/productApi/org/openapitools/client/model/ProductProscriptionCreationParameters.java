@@ -29,27 +29,26 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   ProductProscriptionCreationParameters.JSON_PROPERTY_BATCH
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class ProductProscriptionCreationParameters {
   public static final String JSON_PROPERTY_BATCH = "batch";
-  @javax.annotation.Nullable
   private String batch;
 
   public ProductProscriptionCreationParameters() {
   }
 
-  public ProductProscriptionCreationParameters batch(@javax.annotation.Nullable String batch) {
+  public ProductProscriptionCreationParameters batch(String batch) {
     
     this.batch = batch;
     return this;
   }
 
-  /**
+   /**
    * The batch value
    * @return batch
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_BATCH, required = false)
+  @JsonProperty(JSON_PROPERTY_BATCH)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getBatch() {
@@ -57,12 +56,11 @@ public class ProductProscriptionCreationParameters {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_BATCH, required = false)
+  @JsonProperty(JSON_PROPERTY_BATCH)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBatch(@javax.annotation.Nullable String batch) {
+  public void setBatch(String batch) {
     this.batch = batch;
   }
-
 
   @Override
   public boolean equals(Object o) {

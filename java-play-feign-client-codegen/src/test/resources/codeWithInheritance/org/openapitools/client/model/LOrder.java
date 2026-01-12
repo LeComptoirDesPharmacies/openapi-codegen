@@ -29,27 +29,26 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   LOrder.JSON_PROPERTY_REFERENCE
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class LOrder {
   public static final String JSON_PROPERTY_REFERENCE = "reference";
-  @javax.annotation.Nullable
   private String reference;
 
   public LOrder() {
   }
 
-  public LOrder reference(@javax.annotation.Nullable String reference) {
+  public LOrder reference(String reference) {
     
     this.reference = reference;
     return this;
   }
 
-  /**
+   /**
    * 
    * @return reference
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_REFERENCE, required = false)
+  @JsonProperty(JSON_PROPERTY_REFERENCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getReference() {
@@ -57,12 +56,11 @@ public class LOrder {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_REFERENCE, required = false)
+  @JsonProperty(JSON_PROPERTY_REFERENCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setReference(@javax.annotation.Nullable String reference) {
+  public void setReference(String reference) {
     this.reference = reference;
   }
-
 
   @Override
   public boolean equals(Object o) {

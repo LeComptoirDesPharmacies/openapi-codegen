@@ -35,7 +35,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Barcodes.JSON_PROPERTY_CIP13,
   Barcodes.JSON_PROPERTY_EAN
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Barcodes {
   public static final String JSON_PROPERTY_CIP = "cip";
   private JsonNullable<String> cip = JsonNullable.<String>undefined();
@@ -49,16 +49,16 @@ public class Barcodes {
   public Barcodes() {
   }
 
-  public Barcodes cip(@javax.annotation.Nullable String cip) {
+  public Barcodes cip(String cip) {
     this.cip = JsonNullable.<String>of(cip);
     
     return this;
   }
 
-  /**
+   /**
    * Get cip
    * @return cip
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -66,7 +66,7 @@ public class Barcodes {
         return cip.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_CIP, required = false)
+  @JsonProperty(JSON_PROPERTY_CIP)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<String> getCip_JsonNullable() {
@@ -78,21 +78,21 @@ public class Barcodes {
     this.cip = cip;
   }
 
-  public void setCip(@javax.annotation.Nullable String cip) {
+  public void setCip(String cip) {
     this.cip = JsonNullable.<String>of(cip);
   }
 
 
-  public Barcodes cip13(@javax.annotation.Nullable String cip13) {
+  public Barcodes cip13(String cip13) {
     this.cip13 = JsonNullable.<String>of(cip13);
     
     return this;
   }
 
-  /**
+   /**
    * Get cip13
    * @return cip13
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -100,7 +100,7 @@ public class Barcodes {
         return cip13.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_CIP13, required = false)
+  @JsonProperty(JSON_PROPERTY_CIP13)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<String> getCip13_JsonNullable() {
@@ -112,21 +112,21 @@ public class Barcodes {
     this.cip13 = cip13;
   }
 
-  public void setCip13(@javax.annotation.Nullable String cip13) {
+  public void setCip13(String cip13) {
     this.cip13 = JsonNullable.<String>of(cip13);
   }
 
 
-  public Barcodes ean(@javax.annotation.Nullable String ean) {
+  public Barcodes ean(String ean) {
     this.ean = JsonNullable.<String>of(ean);
     
     return this;
   }
 
-  /**
+   /**
    * Get ean
    * @return ean
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -134,7 +134,7 @@ public class Barcodes {
         return ean.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_EAN, required = false)
+  @JsonProperty(JSON_PROPERTY_EAN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<String> getEan_JsonNullable() {
@@ -146,10 +146,9 @@ public class Barcodes {
     this.ean = ean;
   }
 
-  public void setEan(@javax.annotation.Nullable String ean) {
+  public void setEan(String ean) {
     this.ean = JsonNullable.<String>of(ean);
   }
-
 
   @Override
   public boolean equals(Object o) {

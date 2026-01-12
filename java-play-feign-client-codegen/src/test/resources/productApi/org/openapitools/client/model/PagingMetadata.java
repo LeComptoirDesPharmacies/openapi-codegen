@@ -32,40 +32,36 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   PagingMetadata.JSON_PROPERTY_TOTAL_VISIBLE,
   PagingMetadata.JSON_PROPERTY_TOTAL_FOUND
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class PagingMetadata {
   public static final String JSON_PROPERTY_PAGE = "page";
-  @javax.annotation.Nonnull
   private Integer page;
 
   public static final String JSON_PROPERTY_PER_PAGE = "perPage";
-  @javax.annotation.Nonnull
   private Integer perPage;
 
   public static final String JSON_PROPERTY_TOTAL_VISIBLE = "totalVisible";
-  @javax.annotation.Nonnull
   private Integer totalVisible;
 
   public static final String JSON_PROPERTY_TOTAL_FOUND = "totalFound";
-  @javax.annotation.Nonnull
   private Integer totalFound;
 
   public PagingMetadata() {
   }
 
-  public PagingMetadata page(@javax.annotation.Nonnull Integer page) {
+  public PagingMetadata page(Integer page) {
     
     this.page = page;
     return this;
   }
 
-  /**
+   /**
    * Current page requested. Start at 0.
    * minimum: 0
    * @return page
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_PAGE, required = true)
+  @JsonProperty(JSON_PROPERTY_PAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public Integer getPage() {
@@ -73,26 +69,26 @@ public class PagingMetadata {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_PAGE, required = true)
+  @JsonProperty(JSON_PROPERTY_PAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPage(@javax.annotation.Nonnull Integer page) {
+  public void setPage(Integer page) {
     this.page = page;
   }
 
 
-  public PagingMetadata perPage(@javax.annotation.Nonnull Integer perPage) {
+  public PagingMetadata perPage(Integer perPage) {
     
     this.perPage = perPage;
     return this;
   }
 
-  /**
+   /**
    * Number of item per page
    * minimum: 1
    * @return perPage
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_PER_PAGE, required = true)
+  @JsonProperty(JSON_PROPERTY_PER_PAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public Integer getPerPage() {
@@ -100,26 +96,26 @@ public class PagingMetadata {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_PER_PAGE, required = true)
+  @JsonProperty(JSON_PROPERTY_PER_PAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPerPage(@javax.annotation.Nonnull Integer perPage) {
+  public void setPerPage(Integer perPage) {
     this.perPage = perPage;
   }
 
 
-  public PagingMetadata totalVisible(@javax.annotation.Nonnull Integer totalVisible) {
+  public PagingMetadata totalVisible(Integer totalVisible) {
     
     this.totalVisible = totalVisible;
     return this;
   }
 
-  /**
+   /**
    * Total number of item visible by the client in the request
    * minimum: 0
    * @return totalVisible
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TOTAL_VISIBLE, required = true)
+  @JsonProperty(JSON_PROPERTY_TOTAL_VISIBLE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public Integer getTotalVisible() {
@@ -127,26 +123,26 @@ public class PagingMetadata {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_TOTAL_VISIBLE, required = true)
+  @JsonProperty(JSON_PROPERTY_TOTAL_VISIBLE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setTotalVisible(@javax.annotation.Nonnull Integer totalVisible) {
+  public void setTotalVisible(Integer totalVisible) {
     this.totalVisible = totalVisible;
   }
 
 
-  public PagingMetadata totalFound(@javax.annotation.Nonnull Integer totalFound) {
+  public PagingMetadata totalFound(Integer totalFound) {
     
     this.totalFound = totalFound;
     return this;
   }
 
-  /**
+   /**
    * Total number of item found in database
    * minimum: 0
    * @return totalFound
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_TOTAL_FOUND, required = true)
+  @JsonProperty(JSON_PROPERTY_TOTAL_FOUND)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public Integer getTotalFound() {
@@ -154,12 +150,11 @@ public class PagingMetadata {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_TOTAL_FOUND, required = true)
+  @JsonProperty(JSON_PROPERTY_TOTAL_FOUND)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setTotalFound(@javax.annotation.Nonnull Integer totalFound) {
+  public void setTotalFound(Integer totalFound) {
     this.totalFound = totalFound;
   }
-
 
   @Override
   public boolean equals(Object o) {

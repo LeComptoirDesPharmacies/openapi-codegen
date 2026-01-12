@@ -30,27 +30,26 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   NotificationSending.JSON_PROPERTY_NOTIFICATION
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class NotificationSending {
   public static final String JSON_PROPERTY_NOTIFICATION = "notification";
-  @javax.annotation.Nullable
   private Notification notification;
 
   public NotificationSending() {
   }
 
-  public NotificationSending notification(@javax.annotation.Nullable Notification notification) {
+  public NotificationSending notification(Notification notification) {
     
     this.notification = notification;
     return this;
   }
 
-  /**
+   /**
    * Get notification
    * @return notification
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_NOTIFICATION, required = false)
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Notification getNotification() {
@@ -58,12 +57,11 @@ public class NotificationSending {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NOTIFICATION, required = false)
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNotification(@javax.annotation.Nullable Notification notification) {
+  public void setNotification(Notification notification) {
     this.notification = notification;
   }
-
 
   @Override
   public boolean equals(Object o) {

@@ -13,7 +13,8 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "LCDP REST API", prefix = "/api/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@RestContext(serviceName = "LCDP REST API", prefix = "/api/v1")
 public interface ManageRfiApi extends ApiClient.Api {
 
 
@@ -23,14 +24,14 @@ public interface ManageRfiApi extends ApiClient.Api {
    */
   @RequestLine("POST /rfis")
   @Headers({
-    "Accept: [Ljava.lang.String;@1c6e0a08",
+    "Accept: application/json",
   })
   void createRfi();
 
   @RequestLine("POST /rfis")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@1c6e0a08",
+    "Accept: application/json",
   })
   void createRfi( @Param("authorization") String authorization);
 
@@ -42,14 +43,14 @@ public interface ManageRfiApi extends ApiClient.Api {
    */
   @RequestLine("POST /rfis")
   @Headers({
-    "Accept: [Ljava.lang.String;@1c6e0a08",
+    "Accept: application/json",
   })
   ApiResponse<Void> createRfiWithHttpInfo();
 
   @RequestLine("POST /rfis")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@1c6e0a08",
+    "Accept: application/json",
   })
   ApiResponse<Void> createRfiWithHttpInfo( @Param("authorization") String authorization);
 

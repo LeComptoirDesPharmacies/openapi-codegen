@@ -10,18 +10,20 @@ import javax.validation.constraints.*;
 /**
  * Error
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Error   {
   @JsonProperty("code")
-    @NotNull
-                          
-            private Integer code;
+  @NotNull
+
+
+  private Integer code;
 
   @JsonProperty("message")
-    @NotNull
-                          
-            private String message;
+  @NotNull
+
+
+  private String message;
 
   public Error code(Integer code) {
     this.code = code;

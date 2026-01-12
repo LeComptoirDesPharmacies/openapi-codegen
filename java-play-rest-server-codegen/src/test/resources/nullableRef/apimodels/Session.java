@@ -12,12 +12,13 @@ import javax.validation.constraints.*;
 /**
  * Session
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Session   {
   @JsonProperty("user")
-                          
-            private JsonNullable<User> user = JsonNullable.undefined();
+  
+
+  private JsonNullable<User> user = JsonNullable.undefined();
 
   public Session user(User user) {
     this.user = JsonNullable.of(user);

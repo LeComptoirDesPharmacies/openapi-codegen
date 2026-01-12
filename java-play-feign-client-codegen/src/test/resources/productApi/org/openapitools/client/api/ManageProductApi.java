@@ -17,7 +17,8 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface ManageProductApi extends ApiClient.Api {
 
 
@@ -30,7 +31,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @RequestLine("POST /products")
   @Headers({
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@5d71b500",
+    "Accept: application/json",
   })
   Product createProduct(ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
@@ -38,7 +39,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @Headers({
   "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@5d71b500",
+    "Accept: application/json",
   })
   Product createProduct(ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 
@@ -53,7 +54,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @RequestLine("POST /products")
   @Headers({
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@5d71b500",
+    "Accept: application/json",
   })
   ApiResponse<Product> createProductWithHttpInfo(ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
@@ -61,7 +62,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @Headers({
       "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@5d71b500",
+    "Accept: application/json",
   })
   ApiResponse<Product> createProductWithHttpInfo(ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 
@@ -76,7 +77,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @RequestLine("PUT /products/{productId}/vidal-package")
   @Headers({
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@626b639e",
+    "Accept: application/json",
   })
   void setProductVidalPackage(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
 
@@ -84,7 +85,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @Headers({
   "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@626b639e",
+    "Accept: application/json",
   })
   void setProductVidalPackage(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters,  @Param("authorization") String authorization);
 
@@ -99,7 +100,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @RequestLine("PUT /products/{productId}/vidal-package")
   @Headers({
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@626b639e",
+    "Accept: application/json",
   })
   ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters);
 
@@ -107,7 +108,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @Headers({
       "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@626b639e",
+    "Accept: application/json",
   })
   ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") Long productId, UpdateVidalPackageParameters updateVidalPackageParameters,  @Param("authorization") String authorization);
 
@@ -123,7 +124,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @RequestLine("PATCH /products/{productId}")
   @Headers({
     "Content-Type: application/merge-patch+json",
-    "Accept: [Ljava.lang.String;@273fa9e",
+    "Accept: application/json",
   })
   Product updateProduct(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
@@ -131,7 +132,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @Headers({
   "Authorization: {authorization}",
     "Content-Type: application/merge-patch+json",
-    "Accept: [Ljava.lang.String;@273fa9e",
+    "Accept: application/json",
   })
   Product updateProduct(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 
@@ -147,7 +148,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @RequestLine("PATCH /products/{productId}")
   @Headers({
     "Content-Type: application/merge-patch+json",
-    "Accept: [Ljava.lang.String;@273fa9e",
+    "Accept: application/json",
   })
   ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
@@ -155,7 +156,7 @@ public interface ManageProductApi extends ApiClient.Api {
   @Headers({
       "Authorization: {authorization}",
     "Content-Type: application/merge-patch+json",
-    "Accept: [Ljava.lang.String;@273fa9e",
+    "Accept: application/json",
   })
   ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") Long productId, ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 

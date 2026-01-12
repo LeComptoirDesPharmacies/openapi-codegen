@@ -10,22 +10,25 @@ import javax.validation.constraints.*;
 /**
  * Pet
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
-    @NotNull
-                          
-            private Long id;
+  @NotNull
+
+
+  private Long id;
 
   @JsonProperty("name")
-    @NotNull
-                          
-            private String name;
+  @NotNull
+
+
+  private String name;
 
   @JsonProperty("tag")
-                          
-            private String tag;
+  
+
+  private String tag;
 
   public Pet id(Long id) {
     this.id = id;

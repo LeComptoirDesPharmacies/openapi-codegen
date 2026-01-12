@@ -32,31 +32,29 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   LOrderNotificationSending.JSON_PROPERTY_NOTIFICATION,
   LOrderNotificationSending.JSON_PROPERTY_AD
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class LOrderNotificationSending {
   public static final String JSON_PROPERTY_NOTIFICATION = "notification";
-  @javax.annotation.Nullable
   private Notification notification;
 
   public static final String JSON_PROPERTY_AD = "ad";
-  @javax.annotation.Nullable
   private LOrder ad;
 
   public LOrderNotificationSending() {
   }
 
-  public LOrderNotificationSending notification(@javax.annotation.Nullable Notification notification) {
+  public LOrderNotificationSending notification(Notification notification) {
     
     this.notification = notification;
     return this;
   }
 
-  /**
+   /**
    * Get notification
    * @return notification
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_NOTIFICATION, required = false)
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Notification getNotification() {
@@ -64,25 +62,25 @@ public class LOrderNotificationSending {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NOTIFICATION, required = false)
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNotification(@javax.annotation.Nullable Notification notification) {
+  public void setNotification(Notification notification) {
     this.notification = notification;
   }
 
 
-  public LOrderNotificationSending ad(@javax.annotation.Nullable LOrder ad) {
+  public LOrderNotificationSending ad(LOrder ad) {
     
     this.ad = ad;
     return this;
   }
 
-  /**
+   /**
    * Get ad
    * @return ad
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_AD, required = false)
+  @JsonProperty(JSON_PROPERTY_AD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public LOrder getAd() {
@@ -90,12 +88,11 @@ public class LOrderNotificationSending {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_AD, required = false)
+  @JsonProperty(JSON_PROPERTY_AD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAd(@javax.annotation.Nullable LOrder ad) {
+  public void setAd(LOrder ad) {
     this.ad = ad;
   }
-
 
   @Override
   public boolean equals(Object o) {

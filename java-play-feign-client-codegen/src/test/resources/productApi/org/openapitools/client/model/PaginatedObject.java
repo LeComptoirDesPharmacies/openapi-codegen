@@ -30,27 +30,26 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   PaginatedObject.JSON_PROPERTY_METADATA
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class PaginatedObject {
   public static final String JSON_PROPERTY_METADATA = "metadata";
-  @javax.annotation.Nonnull
   private PagingMetadata metadata;
 
   public PaginatedObject() {
   }
 
-  public PaginatedObject metadata(@javax.annotation.Nonnull PagingMetadata metadata) {
+  public PaginatedObject metadata(PagingMetadata metadata) {
     
     this.metadata = metadata;
     return this;
   }
 
-  /**
+   /**
    * Get metadata
    * @return metadata
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
+  @JsonProperty(JSON_PROPERTY_METADATA)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public PagingMetadata getMetadata() {
@@ -58,12 +57,11 @@ public class PaginatedObject {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
+  @JsonProperty(JSON_PROPERTY_METADATA)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMetadata(@javax.annotation.Nonnull PagingMetadata metadata) {
+  public void setMetadata(PagingMetadata metadata) {
     this.metadata = metadata;
   }
-
 
   @Override
   public boolean equals(Object o) {

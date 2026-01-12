@@ -41,7 +41,9 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import javax.validation.constraints.*;
 import com.typesafe.config.Config;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")@actions.ForwardHeader
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@actions.ForwardHeader
+
 public class NotificationApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
@@ -105,30 +107,31 @@ public class NotificationApiController extends Controller {
             LOG.warn(e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
-                try {
-                            JavaResponse<List<NotificationSending>> obj = imp.getNotifications(request, authorization, number, page);
-                                
-                if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
-                    Object content = obj.getContent();
-                    if (content instanceof Collection contentCollection) {
-                        for (Object curItem : contentCollection) {
-                            OpenAPIUtils.validate(curItem);
-                        }
-                    } else if (content instanceof Map<?, ?> contentMap) {
-                        for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
-                            OpenAPIUtils.validate(entry.getValue());
-                        }
-                    } else {
-                        OpenAPIUtils.validate(content);
-                    }
+        try {
+            JavaResponse<List<NotificationSending>> obj = imp.getNotifications(request, authorization, number, page);
+
+        if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
+            Object content = obj.getContent();
+            if (content instanceof Collection contentCollection) {
+                for (Object curItem : contentCollection) {
+                    OpenAPIUtils.validate(curItem);
                 }
-        
-                                                                    return this.buildResult(obj);
-                                        }
-                catch (RestException restException) {
-                    return this.buildResult(restException.buildResponse());
+            } else if (content instanceof Map<?, ?> contentMap) {
+                for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
+                    OpenAPIUtils.validate(entry.getValue());
                 }
-                
+            } else {
+                OpenAPIUtils.validate(content);
+            }
+        }
+
+            return this.buildResult(obj);
+        }
+        catch (RestException restException) {
+            return this.buildResult(restException.buildResponse());
+        }
+
+
     }
 
     private Result buildResult(JavaResponse response)

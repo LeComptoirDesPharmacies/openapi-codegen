@@ -14,7 +14,8 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface ManageProductImageApi extends ApiClient.Api {
 
 
@@ -27,7 +28,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @RequestLine("POST /products/{productId}/images")
   @Headers({
     "Content-Type: multipart/form-data",
-    "Accept: [Ljava.lang.String;@437c4b25",
+    "Accept: application/json",
   })
   void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images);
 
@@ -35,7 +36,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @Headers({
   "Authorization: {authorization}",
     "Content-Type: multipart/form-data",
-    "Accept: [Ljava.lang.String;@437c4b25",
+    "Accept: application/json",
   })
   void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images,  @Param("authorization") String authorization);
 
@@ -50,7 +51,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @RequestLine("POST /products/{productId}/images")
   @Headers({
     "Content-Type: multipart/form-data",
-    "Accept: [Ljava.lang.String;@437c4b25",
+    "Accept: application/json",
   })
   ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images);
 
@@ -58,7 +59,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @Headers({
       "Authorization: {authorization}",
     "Content-Type: multipart/form-data",
-    "Accept: [Ljava.lang.String;@437c4b25",
+    "Accept: application/json",
   })
   ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images,  @Param("authorization") String authorization);
 
@@ -72,14 +73,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@580902cd",
+    "Accept: application/json",
   })
   void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId);
 
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@580902cd",
+    "Accept: application/json",
   })
   void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
 
@@ -93,14 +94,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@580902cd",
+    "Accept: application/json",
   })
   ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId);
 
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@580902cd",
+    "Accept: application/json",
   })
   ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
 

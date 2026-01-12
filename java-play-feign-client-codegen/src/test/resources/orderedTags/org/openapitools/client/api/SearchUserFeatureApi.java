@@ -13,7 +13,8 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface SearchUserFeatureApi extends ApiClient.Api {
 
 
@@ -23,14 +24,14 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
    */
   @RequestLine("GET /users/features")
   @Headers({
-    "Accept: [Ljava.lang.String;@2c768ada",
+    "Accept: application/json",
   })
   void getUserFeatures();
 
   @RequestLine("GET /users/features")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@2c768ada",
+    "Accept: application/json",
   })
   void getUserFeatures( @Param("authorization") String authorization);
 
@@ -42,14 +43,14 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
    */
   @RequestLine("GET /users/features")
   @Headers({
-    "Accept: [Ljava.lang.String;@2c768ada",
+    "Accept: application/json",
   })
   ApiResponse<Void> getUserFeaturesWithHttpInfo();
 
   @RequestLine("GET /users/features")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@2c768ada",
+    "Accept: application/json",
   })
   ApiResponse<Void> getUserFeaturesWithHttpInfo( @Param("authorization") String authorization);
 
