@@ -1,6 +1,7 @@
 package apimodels;
 
 import apimodels.PetFirstSchema;
+import apimodels.PetSecondSchema;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
@@ -28,7 +29,7 @@ public class Pet   {
   @JsonProperty("secondSchema")
   
 
-  private PetFirstSchema secondSchema;
+  private PetSecondSchema secondSchema;
 
   public Pet id(Long id) {
     this.id = id;
@@ -67,7 +68,7 @@ public class Pet   {
     this.firstSchema = firstSchema;
   }
 
-  public Pet secondSchema(PetFirstSchema secondSchema) {
+  public Pet secondSchema(PetSecondSchema secondSchema) {
     this.secondSchema = secondSchema;
     return this;
   }
@@ -77,11 +78,11 @@ public class Pet   {
    * @return secondSchema
   **/
   
-  public PetFirstSchema getSecondSchema() {
+  public PetSecondSchema getSecondSchema() {
     return secondSchema;
   }
 
-  public void setSecondSchema(PetFirstSchema secondSchema) {
+  public void setSecondSchema(PetSecondSchema secondSchema) {
     this.secondSchema = secondSchema;
   }
 
