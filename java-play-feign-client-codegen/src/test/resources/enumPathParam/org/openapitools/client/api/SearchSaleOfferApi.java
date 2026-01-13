@@ -25,14 +25,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
    */
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
-    "Accept: [Ljava.lang.String;@36b6964d",
+    "Accept: application/json",
   })
   void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@36b6964d",
+    "Accept: application/json",
   })
   void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
@@ -45,14 +45,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
    */
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
-    "Accept: [Ljava.lang.String;@36b6964d",
+    "Accept: application/json",
   })
   ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@36b6964d",
+    "Accept: application/json",
   })
   ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 

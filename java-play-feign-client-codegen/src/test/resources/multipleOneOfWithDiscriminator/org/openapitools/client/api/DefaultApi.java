@@ -25,14 +25,14 @@ public interface DefaultApi extends ApiClient.Api {
    */
   @RequestLine("GET /modes")
   @Headers({
-    "Accept: [Ljava.lang.String;@7f9ab969",
+    "Accept: application/json",
   })
   AnyMode getMode();
 
   @RequestLine("GET /modes")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@7f9ab969",
+    "Accept: application/json",
   })
   AnyMode getMode( @Param("authorization") String authorization);
 
@@ -45,14 +45,14 @@ public interface DefaultApi extends ApiClient.Api {
    */
   @RequestLine("GET /modes")
   @Headers({
-    "Accept: [Ljava.lang.String;@7f9ab969",
+    "Accept: application/json",
   })
   ApiResponse<AnyMode> getModeWithHttpInfo();
 
   @RequestLine("GET /modes")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@7f9ab969",
+    "Accept: application/json",
   })
   ApiResponse<AnyMode> getModeWithHttpInfo( @Param("authorization") String authorization);
 

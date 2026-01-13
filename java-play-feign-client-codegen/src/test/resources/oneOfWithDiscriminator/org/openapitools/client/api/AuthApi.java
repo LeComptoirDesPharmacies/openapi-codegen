@@ -26,7 +26,7 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("POST /token")
   @Headers({
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@5e8c34a0",
+    "Accept: application/json",
   })
   void login(AnyAuthenticationCredential anyAuthenticationCredential);
 
@@ -34,7 +34,7 @@ public interface AuthApi extends ApiClient.Api {
   @Headers({
   "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@5e8c34a0",
+    "Accept: application/json",
   })
   void login(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 
@@ -48,7 +48,7 @@ public interface AuthApi extends ApiClient.Api {
   @RequestLine("POST /token")
   @Headers({
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@5e8c34a0",
+    "Accept: application/json",
   })
   ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential);
 
@@ -56,7 +56,7 @@ public interface AuthApi extends ApiClient.Api {
   @Headers({
       "Authorization: {authorization}",
     "Content-Type: application/json",
-    "Accept: [Ljava.lang.String;@5e8c34a0",
+    "Accept: application/json",
   })
   ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 

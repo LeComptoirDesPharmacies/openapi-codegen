@@ -1,8 +1,15 @@
 package fr.lcdp.codegen;
 
+import com.google.common.collect.ImmutableMap;
+import com.samskivert.mustache.Template;
+import com.samskivert.mustache.Mustache;
+import com.samskivert.mustache.Mustache.Lambda;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.JavaClientCodegen;
-
+import java.io.IOException;
+import java.io.Writer;
+import java.util.HashMap;
+import java.util.Map;
 
 public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
 
@@ -43,6 +50,26 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
     dateLibrary = "java8";
     testFolder = "";
     sourceFolder = "";
+  }
+
+  @Override
+  protected ImmutableMap.Builder<String, Mustache.Lambda> addMustacheLambdas() {
+    return super.addMustacheLambdas()
+            .put("joinAccepts", new Mustache.Lambda() {
+              @Override
+              public void execute(Template.Fragment fragment, Writer writer) throws IOException {
+                Object accepts = fragment.context();
+                if (accepts instanceof String[]) {
+                  String[] acceptArray = (String[]) accepts;
+                  String joined = String.join(",", acceptArray);
+                  writer.write(joined);
+                } else if (accepts instanceof String) {
+                  writer.write((String) accepts);
+                } else {
+                  writer.write("application/json");
+                }
+              }
+            });
   }
 
   @Override

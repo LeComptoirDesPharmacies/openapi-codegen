@@ -25,14 +25,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("GET /sessions")
   @Headers({
-    "Accept: [Ljava.lang.String;@66e8997c",
+    "Accept: application/json",
   })
   List<Session> getSessions();
 
   @RequestLine("GET /sessions")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@66e8997c",
+    "Accept: application/json",
   })
   List<Session> getSessions( @Param("authorization") String authorization);
 
@@ -45,14 +45,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("GET /sessions")
   @Headers({
-    "Accept: [Ljava.lang.String;@66e8997c",
+    "Accept: application/json",
   })
   ApiResponse<List<Session>> getSessionsWithHttpInfo();
 
   @RequestLine("GET /sessions")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@66e8997c",
+    "Accept: application/json",
   })
   ApiResponse<List<Session>> getSessionsWithHttpInfo( @Param("authorization") String authorization);
 

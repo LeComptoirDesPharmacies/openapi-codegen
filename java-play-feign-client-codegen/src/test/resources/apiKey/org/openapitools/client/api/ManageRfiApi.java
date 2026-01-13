@@ -23,14 +23,14 @@ public interface ManageRfiApi extends ApiClient.Api {
    */
   @RequestLine("POST /rfis")
   @Headers({
-    "Accept: [Ljava.lang.String;@1c6e0a08",
+    "Accept: application/json",
   })
   void createRfi();
 
   @RequestLine("POST /rfis")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@1c6e0a08",
+    "Accept: application/json",
   })
   void createRfi( @Param("authorization") String authorization);
 
@@ -42,14 +42,14 @@ public interface ManageRfiApi extends ApiClient.Api {
    */
   @RequestLine("POST /rfis")
   @Headers({
-    "Accept: [Ljava.lang.String;@1c6e0a08",
+    "Accept: application/json",
   })
   ApiResponse<Void> createRfiWithHttpInfo();
 
   @RequestLine("POST /rfis")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@1c6e0a08",
+    "Accept: application/json",
   })
   ApiResponse<Void> createRfiWithHttpInfo( @Param("authorization") String authorization);
 

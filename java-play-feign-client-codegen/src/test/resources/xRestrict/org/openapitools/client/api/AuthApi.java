@@ -23,14 +23,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /route")
   @Headers({
-    "Accept: [Ljava.lang.String;@69a2b3b6",
+    "Accept: application/json",
   })
   void deleteRoute();
 
   @RequestLine("DELETE /route")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@69a2b3b6",
+    "Accept: application/json",
   })
   void deleteRoute( @Param("authorization") String authorization);
 
@@ -42,14 +42,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /route")
   @Headers({
-    "Accept: [Ljava.lang.String;@69a2b3b6",
+    "Accept: application/json",
   })
   ApiResponse<Void> deleteRouteWithHttpInfo();
 
   @RequestLine("DELETE /route")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@69a2b3b6",
+    "Accept: application/json",
   })
   ApiResponse<Void> deleteRouteWithHttpInfo( @Param("authorization") String authorization);
 
@@ -62,14 +62,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("GET /route")
   @Headers({
-    "Accept: [Ljava.lang.String;@4f3e7344",
+    "Accept: application/json",
   })
   String getRoute();
 
   @RequestLine("GET /route")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@4f3e7344",
+    "Accept: application/json",
   })
   String getRoute( @Param("authorization") String authorization);
 
@@ -82,14 +82,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("GET /route")
   @Headers({
-    "Accept: [Ljava.lang.String;@4f3e7344",
+    "Accept: application/json",
   })
   ApiResponse<String> getRouteWithHttpInfo();
 
   @RequestLine("GET /route")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@4f3e7344",
+    "Accept: application/json",
   })
   ApiResponse<String> getRouteWithHttpInfo( @Param("authorization") String authorization);
 
@@ -102,14 +102,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("POST /route")
   @Headers({
-    "Accept: [Ljava.lang.String;@7808f638",
+    "Accept: application/json",
   })
   String postRoute();
 
   @RequestLine("POST /route")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@7808f638",
+    "Accept: application/json",
   })
   String postRoute( @Param("authorization") String authorization);
 
@@ -122,14 +122,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("POST /route")
   @Headers({
-    "Accept: [Ljava.lang.String;@7808f638",
+    "Accept: application/json",
   })
   ApiResponse<String> postRouteWithHttpInfo();
 
   @RequestLine("POST /route")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@7808f638",
+    "Accept: application/json",
   })
   ApiResponse<String> postRouteWithHttpInfo( @Param("authorization") String authorization);
 
