@@ -54,3 +54,8 @@
 @DecimalMax("{{.}}")
 {{/maximum}}
 {{/isInteger}}
+{{#isModel}}
+{{^openApiNullable}}
+@Valid
+{{/openApiNullable}}
+{{/isModel}}
