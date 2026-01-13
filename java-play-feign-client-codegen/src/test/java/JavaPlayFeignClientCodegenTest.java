@@ -75,6 +75,7 @@ public class JavaPlayFeignClientCodegenTest {
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-feign-client")
                 .setAdditionalProperties(properties)
+                .addInlineSchemaOption("SKIP_SCHEMA_REUSE", "true")
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
         DefaultGenerator generator = new DefaultGenerator();
