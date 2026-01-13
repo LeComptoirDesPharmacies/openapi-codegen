@@ -78,6 +78,13 @@ public class JavaPlayFeignClientCodegenTest {
                 .addInlineSchemaOption("SKIP_SCHEMA_REUSE", "true")
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
+//                .setOutputDir(inputPath.toString()+"/_"+this.filePath.replace("\\", "/"));
+
+//        configurator.setVerbose(true);
+        configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true")
+            .addAdditionalProperty("refactorAllOfSchemas", "true")
+            .addAdditionalProperty("useAllOf", "true")
+            .addAdditionalProperty("skipEmptyModels", "false");
 
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();

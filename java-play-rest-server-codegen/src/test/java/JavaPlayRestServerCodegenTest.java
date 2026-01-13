@@ -80,6 +80,11 @@ public class JavaPlayRestServerCodegenTest {
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
 
+        configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true")
+                .addAdditionalProperty("refactorAllOfSchemas", "true")
+                .addAdditionalProperty("useAllOf", "true")
+                .addAdditionalProperty("skipEmptyModels", "false");
+
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
