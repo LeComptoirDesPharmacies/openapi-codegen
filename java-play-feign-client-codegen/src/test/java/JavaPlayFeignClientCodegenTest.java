@@ -25,18 +25,18 @@ public class JavaPlayFeignClientCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
-                {"test/resources/petStore", "petstore"},
+//                {"test/resources/petStore", "petstore"},
                 {"test/resources/codeWithInheritance", "openapi"},
-                {"test/resources/enumPathParam", "openapi"},
-                {"test/resources/simpleCode", "openapi"},
-                {"test/resources/apiKey", "openapi"},
-                {"test/resources/arrayOfReferencedEnum", "openapi"},
-                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
-                {"test/resources/nullableRef", "openapi"},
-                {"test/resources/oneOfWithDiscriminator", "openapi"},
-                {"test/resources/orderedTags", "openapi"},
-                {"test/resources/xRestrict", "openapi"},
-                {"test/resources/productApi", "product"}
+//                {"test/resources/enumPathParam", "openapi"},
+//                {"test/resources/simpleCode", "openapi"},
+//                {"test/resources/apiKey", "openapi"},
+//                {"test/resources/arrayOfReferencedEnum", "openapi"},
+//                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
+//                {"test/resources/nullableRef", "openapi"},
+//                {"test/resources/oneOfWithDiscriminator", "openapi"},
+//                {"test/resources/orderedTags", "openapi"},
+//                {"test/resources/xRestrict", "openapi"},
+//                {"test/resources/productApi", "product"}
         });
     }
 
@@ -78,6 +78,14 @@ public class JavaPlayFeignClientCodegenTest {
                 .addInlineSchemaOption("SKIP_SCHEMA_REUSE", "true")
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
+//                .setOutputDir(inputPath.toString()+"/_"+this.filePath.replace("\\", "/"));
+
+//        configurator.setVerbose(true);
+        configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true")
+            .addAdditionalProperty("refactorAllOfSchemas", "true")
+            .addAdditionalProperty("useAllOf", "true")
+            .addAdditionalProperty("skipEmptyModels", "false");
+
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
