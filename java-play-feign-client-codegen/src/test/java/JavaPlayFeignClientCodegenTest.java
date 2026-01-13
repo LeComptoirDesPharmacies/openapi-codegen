@@ -7,6 +7,9 @@ import org.junit.Test;
 import org.openapitools.codegen.config.CodegenConfigurator;
 import org.apache.commons.io.DirectoryWalker;
 
+import org.openapitools.codegen.CodegenModel;
+import io.swagger.v3.oas.models.media.Schema;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -49,22 +52,6 @@ public class JavaPlayFeignClientCodegenTest {
         this.yamlName = yamlName;
     }
 
-    @Override
-    public boolean shouldSkipModel(String modelName) {
-        // Force la génération TOUS les modèles allOf
-        return false;
-    }
-
-    @Override
-    public CodegenModel fromModel(String name, Schema model) {
-        CodegenModel cm = super.fromModel(name, model);
-        // Marque explicitement les allOf comme à générer
-        if (model.getAllOf() != null && !model.getAllOf().isEmpty()) {
-            cm.setHasVars(true); // Force "non-vide"
-        }
-        return cm;
-    }
-
     @Test
     public void generateCodegen() throws IOException
     {
@@ -100,9 +87,10 @@ public class JavaPlayFeignClientCodegenTest {
                 .addAdditionalProperty("refactorAllOfSchemas", "true")
                 .addAdditionalProperty("useAllOf", "true")
                 .addAdditionalProperty("skipEmptyModels", "false")
-                .additionalProperties.put("generateModels", "true");
-        configurator.setOpenApiNormalizer(new OpenApiNormalizer()
-                .addOption("REFACTOR_ALLOF_WITH_PROPERTIES_ONLY", "true"));
+                .addAdditionalProperty("generateModels", "true")
+                .addAdditionalProperty("modelOutOfAlphabeticalOrder", "true");
+        configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true");
+        configurator.addOpenapiNormalizer("REFACTOR_ALLOF_WITH_PROPERTIES_ONLY", "true");
 
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();

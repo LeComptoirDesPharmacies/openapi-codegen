@@ -100,9 +100,10 @@ public class JavaPlayRestServerCodegenTest {
                 .addAdditionalProperty("refactorAllOfSchemas", "true")
                 .addAdditionalProperty("useAllOf", "true")
                 .addAdditionalProperty("skipEmptyModels", "false")
-                .additionalProperties.put("generateModels", "true");
-        configurator.setOpenApiNormalizer(new OpenApiNormalizer()
-                .addOption("REFACTOR_ALLOF_WITH_PROPERTIES_ONLY", "true"));
+                .addAdditionalProperty("generateModels", "true")
+                .addAdditionalProperty("modelOutOfAlphabeticalOrder", "true");
+        configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true");
+        configurator.addOpenapiNormalizer("REFACTOR_ALLOF_WITH_PROPERTIES_ONLY", "true");
 
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
