@@ -14,8 +14,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
-@RestContext(serviceName = "title", prefix = "")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "title", prefix = "")
 public interface DefaultApi extends ApiClient.Api {
 
 
@@ -26,14 +25,14 @@ public interface DefaultApi extends ApiClient.Api {
    */
   @RequestLine("GET /modes")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7f9ab969",
   })
   AnyMode getMode();
 
   @RequestLine("GET /modes")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7f9ab969",
   })
   AnyMode getMode( @Param("authorization") String authorization);
 
@@ -46,14 +45,14 @@ public interface DefaultApi extends ApiClient.Api {
    */
   @RequestLine("GET /modes")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7f9ab969",
   })
   ApiResponse<AnyMode> getModeWithHttpInfo();
 
   @RequestLine("GET /modes")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7f9ab969",
   })
   ApiResponse<AnyMode> getModeWithHttpInfo( @Param("authorization") String authorization);
 

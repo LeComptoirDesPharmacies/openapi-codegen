@@ -21,9 +21,7 @@ public class ModeA extends Mode implements AnyMode {
   @JsonProperty("anyPropA")
     @NotNull
                           
-              private     String
-
- anyPropA;
+              private String anyPropA;
 
   public ModeA anyPropA(String anyPropA) {
     this.anyPropA = anyPropA;
@@ -36,15 +34,11 @@ public class ModeA extends Mode implements AnyMode {
   **/
   @NotNull
 
-  public     String
-
- getAnyPropA() {
+  public String getAnyPropA() {
     return anyPropA;
   }
 
-  public void setAnyPropA(    String
-
- anyPropA) {
+  public void setAnyPropA(String anyPropA) {
     this.anyPropA = anyPropA;
   }
 

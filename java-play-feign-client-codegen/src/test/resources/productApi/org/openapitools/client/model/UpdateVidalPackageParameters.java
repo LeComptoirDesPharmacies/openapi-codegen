@@ -29,26 +29,27 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   UpdateVidalPackageParameters.JSON_PROPERTY_VIDAL_PACKAGE_ID
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class UpdateVidalPackageParameters {
   public static final String JSON_PROPERTY_VIDAL_PACKAGE_ID = "vidalPackageId";
+  @javax.annotation.Nullable
   private Long vidalPackageId;
 
   public UpdateVidalPackageParameters() {
   }
 
-  public UpdateVidalPackageParameters vidalPackageId(Long vidalPackageId) {
+  public UpdateVidalPackageParameters vidalPackageId(@javax.annotation.Nullable Long vidalPackageId) {
     
     this.vidalPackageId = vidalPackageId;
     return this;
   }
 
-   /**
+  /**
    * Vidal package to set
    * @return vidalPackageId
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VIDAL_PACKAGE_ID)
+  @JsonProperty(value = JSON_PROPERTY_VIDAL_PACKAGE_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Long getVidalPackageId() {
@@ -56,11 +57,12 @@ public class UpdateVidalPackageParameters {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VIDAL_PACKAGE_ID)
+  @JsonProperty(value = JSON_PROPERTY_VIDAL_PACKAGE_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVidalPackageId(Long vidalPackageId) {
+  public void setVidalPackageId(@javax.annotation.Nullable Long vidalPackageId) {
     this.vidalPackageId = vidalPackageId;
   }
+
 
   @Override
   public boolean equals(Object o) {

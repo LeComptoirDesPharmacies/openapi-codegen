@@ -13,8 +13,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
-@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface AuthApi extends ApiClient.Api {
 
 
@@ -24,14 +23,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /route")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@62d73ead",
   })
   void deleteRoute();
 
   @RequestLine("DELETE /route")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@62d73ead",
   })
   void deleteRoute( @Param("authorization") String authorization);
 
@@ -43,14 +42,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /route")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@62d73ead",
   })
   ApiResponse<Void> deleteRouteWithHttpInfo();
 
   @RequestLine("DELETE /route")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@62d73ead",
   })
   ApiResponse<Void> deleteRouteWithHttpInfo( @Param("authorization") String authorization);
 
@@ -63,14 +62,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("GET /route")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@1e141e42",
   })
   String getRoute();
 
   @RequestLine("GET /route")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@1e141e42",
   })
   String getRoute( @Param("authorization") String authorization);
 
@@ -83,14 +82,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("GET /route")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@1e141e42",
   })
   ApiResponse<String> getRouteWithHttpInfo();
 
   @RequestLine("GET /route")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@1e141e42",
   })
   ApiResponse<String> getRouteWithHttpInfo( @Param("authorization") String authorization);
 
@@ -103,14 +102,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("POST /route")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@228cea97",
   })
   String postRoute();
 
   @RequestLine("POST /route")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@228cea97",
   })
   String postRoute( @Param("authorization") String authorization);
 
@@ -123,14 +122,14 @@ public interface AuthApi extends ApiClient.Api {
    */
   @RequestLine("POST /route")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@228cea97",
   })
   ApiResponse<String> postRouteWithHttpInfo();
 
   @RequestLine("POST /route")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@228cea97",
   })
   ApiResponse<String> postRouteWithHttpInfo( @Param("authorization") String authorization);
 

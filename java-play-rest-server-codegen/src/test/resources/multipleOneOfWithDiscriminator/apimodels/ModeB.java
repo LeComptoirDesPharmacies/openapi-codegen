@@ -22,9 +22,7 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   @JsonProperty("anyPropC")
     @NotNull
                           
-              private     String
-
- anyPropC;
+              private String anyPropC;
 
   public ModeB anyPropC(String anyPropC) {
     this.anyPropC = anyPropC;
@@ -37,15 +35,11 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   **/
   @NotNull
 
-  public     String
-
- getAnyPropC() {
+  public String getAnyPropC() {
     return anyPropC;
   }
 
-  public void setAnyPropC(    String
-
- anyPropC) {
+  public void setAnyPropC(String anyPropC) {
     this.anyPropC = anyPropC;
   }
 

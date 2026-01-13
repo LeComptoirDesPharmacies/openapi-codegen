@@ -15,15 +15,11 @@ import javax.validation.constraints.*;
 public class Credential   {
   @JsonProperty("login")
                           
-              private     String
-
- login;
+              private String login;
 
   @JsonProperty("password")
                           
-              private     String
-
- password;
+              private String password;
 
   public Credential login(String login) {
     this.login = login;
@@ -35,15 +31,11 @@ public class Credential   {
    * @return login
   **/
   
-  public     String
-
- getLogin() {
+  public String getLogin() {
     return login;
   }
 
-  public void setLogin(    String
-
- login) {
+  public void setLogin(String login) {
     this.login = login;
   }
 
@@ -57,15 +49,11 @@ public class Credential   {
    * @return password
   **/
   
-  public     String
-
- getPassword() {
+  public String getPassword() {
     return password;
   }
 
-  public void setPassword(    String
-
- password) {
+  public void setPassword(String password) {
     this.password = password;
   }
 

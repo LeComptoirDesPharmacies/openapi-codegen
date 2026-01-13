@@ -16,16 +16,12 @@ public class Error   {
   @JsonProperty("code")
     @NotNull
                           
-              private     Integer
-
- code;
+              private Integer code;
 
   @JsonProperty("message")
     @NotNull
                           
-              private     String
-
- message;
+              private String message;
 
   public Error code(Integer code) {
     this.code = code;
@@ -38,15 +34,11 @@ public class Error   {
   **/
   @NotNull
 
-  public     Integer
-
- getCode() {
+  public Integer getCode() {
     return code;
   }
 
-  public void setCode(    Integer
-
- code) {
+  public void setCode(Integer code) {
     this.code = code;
   }
 
@@ -61,15 +53,11 @@ public class Error   {
   **/
   @NotNull
 
-  public     String
-
- getMessage() {
+  public String getMessage() {
     return message;
   }
 
-  public void setMessage(    String
-
- message) {
+  public void setMessage(String message) {
     this.message = message;
   }
 

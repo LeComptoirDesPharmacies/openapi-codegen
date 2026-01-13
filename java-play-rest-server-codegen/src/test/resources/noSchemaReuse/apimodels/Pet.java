@@ -18,21 +18,15 @@ public class Pet   {
   @JsonProperty("id")
     @NotNull
                           
-              private     Long
-
- id;
+              private Long id;
 
   @JsonProperty("firstSchema")
                           
-                  private     PetFirstSchema
-
- firstSchema;
+                  private PetFirstSchema firstSchema;
 
   @JsonProperty("secondSchema")
                           
-                  private     PetSecondSchema
-
- secondSchema;
+                  private PetSecondSchema secondSchema;
 
   public Pet id(Long id) {
     this.id = id;
@@ -45,15 +39,11 @@ public class Pet   {
   **/
   @NotNull
 
-  public     Long
-
- getId() {
+  public Long getId() {
     return id;
   }
 
-  public void setId(    Long
-
- id) {
+  public void setId(Long id) {
     this.id = id;
   }
 
@@ -67,15 +57,11 @@ public class Pet   {
    * @return firstSchema
   **/
   
-  public     PetFirstSchema
-
- getFirstSchema() {
+  public PetFirstSchema getFirstSchema() {
     return firstSchema;
   }
 
-  public void setFirstSchema(    PetFirstSchema
-
- firstSchema) {
+  public void setFirstSchema(PetFirstSchema firstSchema) {
     this.firstSchema = firstSchema;
   }
 
@@ -89,15 +75,11 @@ public class Pet   {
    * @return secondSchema
   **/
   
-  public     PetSecondSchema
-
- getSecondSchema() {
+  public PetSecondSchema getSecondSchema() {
     return secondSchema;
   }
 
-  public void setSecondSchema(    PetSecondSchema
-
- secondSchema) {
+  public void setSecondSchema(PetSecondSchema secondSchema) {
     this.secondSchema = secondSchema;
   }
 

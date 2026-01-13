@@ -17,9 +17,7 @@ public class Mode   {
     @NotNull
       @Pattern(regexp="^(A|B|C)$")
                       
-              private     String
-
- distributionType;
+              private String distributionType;
 
   public Mode distributionType(String distributionType) {
     this.distributionType = distributionType;
@@ -33,15 +31,11 @@ public class Mode   {
   @NotNull
 @Pattern(regexp="^(A|B|C)$")
 
-  public     String
-
- getDistributionType() {
+  public String getDistributionType() {
     return distributionType;
   }
 
-  public void setDistributionType(    String
-
- distributionType) {
+  public void setDistributionType(String distributionType) {
     this.distributionType = distributionType;
   }
 

@@ -15,8 +15,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
-@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface SearchProductProscriptionApi extends ApiClient.Api {
 
 
@@ -31,14 +30,14 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3c28e5b6",
   })
   PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
 
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3c28e5b6",
   })
   PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
 
@@ -55,14 +54,14 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3c28e5b6",
   })
   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
 
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3c28e5b6",
   })
   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
 
@@ -86,14 +85,14 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
-  "Accept: application/json",
+  "Accept: [Ljava.lang.String;@3c28e5b6",
   })
   PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
 
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
           "Authorization: {authorization}",
-  "Accept: application/json",
+  "Accept: [Ljava.lang.String;@3c28e5b6",
   })
   PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -114,14 +113,14 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
       */
       @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
       @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3c28e5b6",
       })
    ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
 
       @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
       @Headers({
           "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@3c28e5b6",
       })
    ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
 

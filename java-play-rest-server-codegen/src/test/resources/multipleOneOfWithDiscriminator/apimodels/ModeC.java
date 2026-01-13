@@ -21,9 +21,7 @@ public class ModeC extends Mode implements AnyIdentifiedMode {
   @JsonProperty("anyPropB")
     @NotNull
                           
-              private     String
-
- anyPropB;
+              private String anyPropB;
 
   public ModeC anyPropB(String anyPropB) {
     this.anyPropB = anyPropB;
@@ -36,15 +34,11 @@ public class ModeC extends Mode implements AnyIdentifiedMode {
   **/
   @NotNull
 
-  public     String
-
- getAnyPropB() {
+  public String getAnyPropB() {
     return anyPropB;
   }
 
-  public void setAnyPropB(    String
-
- anyPropB) {
+  public void setAnyPropB(String anyPropB) {
     this.anyPropB = anyPropB;
   }
 

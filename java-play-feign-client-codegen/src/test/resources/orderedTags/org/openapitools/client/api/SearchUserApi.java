@@ -13,8 +13,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
-@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface SearchUserApi extends ApiClient.Api {
 
 
@@ -25,14 +24,14 @@ public interface SearchUserApi extends ApiClient.Api {
    */
   @RequestLine("GET /users/{userId}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@74aa9c72",
   })
   void getUser(@Param("userId") Long userId);
 
   @RequestLine("GET /users/{userId}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@74aa9c72",
   })
   void getUser(@Param("userId") Long userId,  @Param("authorization") String authorization);
 
@@ -45,14 +44,14 @@ public interface SearchUserApi extends ApiClient.Api {
    */
   @RequestLine("GET /users/{userId}")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@74aa9c72",
   })
   ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId);
 
   @RequestLine("GET /users/{userId}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@74aa9c72",
   })
   ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId,  @Param("authorization") String authorization);
 

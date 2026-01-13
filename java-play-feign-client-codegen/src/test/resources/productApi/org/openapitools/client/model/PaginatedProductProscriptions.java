@@ -21,6 +21,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.openapitools.client.model.PagingMetadata;
 import org.openapitools.client.model.ProductProscription;
@@ -34,29 +35,31 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   PaginatedProductProscriptions.JSON_PROPERTY_METADATA,
   PaginatedProductProscriptions.JSON_PROPERTY_RECORDS
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class PaginatedProductProscriptions {
   public static final String JSON_PROPERTY_METADATA = "metadata";
+  @javax.annotation.Nonnull
   private PagingMetadata metadata;
 
   public static final String JSON_PROPERTY_RECORDS = "records";
+  @javax.annotation.Nonnull
   private List<ProductProscription> records = new ArrayList<>();
 
   public PaginatedProductProscriptions() {
   }
 
-  public PaginatedProductProscriptions metadata(PagingMetadata metadata) {
+  public PaginatedProductProscriptions metadata(@javax.annotation.Nonnull PagingMetadata metadata) {
     
     this.metadata = metadata;
     return this;
   }
 
-   /**
+  /**
    * Get metadata
    * @return metadata
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_METADATA)
+  @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public PagingMetadata getMetadata() {
@@ -64,14 +67,14 @@ public class PaginatedProductProscriptions {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_METADATA)
+  @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMetadata(PagingMetadata metadata) {
+  public void setMetadata(@javax.annotation.Nonnull PagingMetadata metadata) {
     this.metadata = metadata;
   }
 
 
-  public PaginatedProductProscriptions records(List<ProductProscription> records) {
+  public PaginatedProductProscriptions records(@javax.annotation.Nonnull List<ProductProscription> records) {
     
     this.records = records;
     return this;
@@ -85,12 +88,12 @@ public class PaginatedProductProscriptions {
     return this;
   }
 
-   /**
+  /**
    * Get records
    * @return records
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_RECORDS)
+  @JsonProperty(value = JSON_PROPERTY_RECORDS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public List<ProductProscription> getRecords() {
@@ -98,11 +101,12 @@ public class PaginatedProductProscriptions {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RECORDS)
+  @JsonProperty(value = JSON_PROPERTY_RECORDS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setRecords(List<ProductProscription> records) {
+  public void setRecords(@javax.annotation.Nonnull List<ProductProscription> records) {
     this.records = records;
   }
+
 
   @Override
   public boolean equals(Object o) {

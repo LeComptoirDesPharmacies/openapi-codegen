@@ -16,8 +16,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
-@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface SearchProductMetadataApi extends ApiClient.Api {
 
 
@@ -28,14 +27,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/secondary-types")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@4a864d4d",
   })
   List<ProductSecondaryType> getProductSecondaryTypes();
 
   @RequestLine("GET /products/secondary-types")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@4a864d4d",
   })
   List<ProductSecondaryType> getProductSecondaryTypes( @Param("authorization") String authorization);
 
@@ -48,14 +47,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/secondary-types")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@4a864d4d",
   })
   ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo();
 
   @RequestLine("GET /products/secondary-types")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@4a864d4d",
   })
   ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo( @Param("authorization") String authorization);
 
@@ -68,14 +67,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/types")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7d3691e1",
   })
   List<ProductType> getProductTypes();
 
   @RequestLine("GET /products/types")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7d3691e1",
   })
   List<ProductType> getProductTypes( @Param("authorization") String authorization);
 
@@ -88,14 +87,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/types")
   @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7d3691e1",
   })
   ApiResponse<List<ProductType>> getProductTypesWithHttpInfo();
 
   @RequestLine("GET /products/types")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@7d3691e1",
   })
   ApiResponse<List<ProductType>> getProductTypesWithHttpInfo( @Param("authorization") String authorization);
 

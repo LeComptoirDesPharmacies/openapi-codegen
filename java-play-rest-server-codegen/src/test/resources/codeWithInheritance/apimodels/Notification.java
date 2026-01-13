@@ -121,33 +121,23 @@ public class Notification   {
   }
   @JsonProperty("name")
                           
-              private     NameEnum
-
- name;
+              private NameEnum name;
 
   @JsonProperty("readableName")
                           
-              private     String
-
- readableName;
+              private String readableName;
 
   @JsonProperty("subject")
                           
-              private     String
-
- subject;
+              private String subject;
 
   @JsonProperty("content")
                           
-              private     String
-
- content;
+              private String content;
 
   @JsonProperty("notificationSendings")
                           
-              private     List<@Valid NotificationSending>
-
- notificationSendings = null;
+              private List<@Valid NotificationSending> notificationSendings = null;
 
   public Notification name(NameEnum name) {
     this.name = name;
@@ -159,15 +149,11 @@ public class Notification   {
    * @return name
   **/
   
-  public     NameEnum
-
- getName() {
+  public NameEnum getName() {
     return name;
   }
 
-  public void setName(    NameEnum
-
- name) {
+  public void setName(NameEnum name) {
     this.name = name;
   }
 
@@ -181,15 +167,11 @@ public class Notification   {
    * @return readableName
   **/
   
-  public     String
-
- getReadableName() {
+  public String getReadableName() {
     return readableName;
   }
 
-  public void setReadableName(    String
-
- readableName) {
+  public void setReadableName(String readableName) {
     this.readableName = readableName;
   }
 
@@ -203,15 +185,11 @@ public class Notification   {
    * @return subject
   **/
   
-  public     String
-
- getSubject() {
+  public String getSubject() {
     return subject;
   }
 
-  public void setSubject(    String
-
- subject) {
+  public void setSubject(String subject) {
     this.subject = subject;
   }
 
@@ -225,15 +203,11 @@ public class Notification   {
    * @return content
   **/
   
-  public     String
-
- getContent() {
+  public String getContent() {
     return content;
   }
 
-  public void setContent(    String
-
- content) {
+  public void setContent(String content) {
     this.content = content;
   }
 
@@ -255,15 +229,11 @@ public class Notification   {
    * @return notificationSendings
   **/
   
-  public     List<@Valid NotificationSending>
-
- getNotificationSendings() {
+  public List<@Valid NotificationSending> getNotificationSendings() {
     return notificationSendings;
   }
 
-  public void setNotificationSendings(    List<@Valid NotificationSending>
-
- notificationSendings) {
+  public void setNotificationSendings(List<@Valid NotificationSending> notificationSendings) {
     this.notificationSendings = notificationSendings;
   }
 

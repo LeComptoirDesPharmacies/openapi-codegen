@@ -30,29 +30,31 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Credential.JSON_PROPERTY_LOGIN,
   Credential.JSON_PROPERTY_PASSWORD
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class Credential {
   public static final String JSON_PROPERTY_LOGIN = "login";
+  @javax.annotation.Nullable
   private String login;
 
   public static final String JSON_PROPERTY_PASSWORD = "password";
+  @javax.annotation.Nullable
   private String password;
 
   public Credential() {
   }
 
-  public Credential login(String login) {
+  public Credential login(@javax.annotation.Nullable String login) {
     
     this.login = login;
     return this;
   }
 
-   /**
+  /**
    * User e-mail
    * @return login
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOGIN)
+  @JsonProperty(value = JSON_PROPERTY_LOGIN, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getLogin() {
@@ -60,25 +62,25 @@ public class Credential {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOGIN)
+  @JsonProperty(value = JSON_PROPERTY_LOGIN, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLogin(String login) {
+  public void setLogin(@javax.annotation.Nullable String login) {
     this.login = login;
   }
 
 
-  public Credential password(String password) {
+  public Credential password(@javax.annotation.Nullable String password) {
     
     this.password = password;
     return this;
   }
 
-   /**
+  /**
    * User password
    * @return password
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PASSWORD)
+  @JsonProperty(value = JSON_PROPERTY_PASSWORD, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getPassword() {
@@ -86,11 +88,12 @@ public class Credential {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PASSWORD)
+  @JsonProperty(value = JSON_PROPERTY_PASSWORD, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPassword(String password) {
+  public void setPassword(@javax.annotation.Nullable String password) {
     this.password = password;
   }
+
 
   @Override
   public boolean equals(Object o) {

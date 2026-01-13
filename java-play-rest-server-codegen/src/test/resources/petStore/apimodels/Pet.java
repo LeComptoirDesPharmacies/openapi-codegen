@@ -16,22 +16,16 @@ public class Pet   {
   @JsonProperty("id")
     @NotNull
                           
-              private     Long
-
- id;
+              private Long id;
 
   @JsonProperty("name")
     @NotNull
                           
-              private     String
-
- name;
+              private String name;
 
   @JsonProperty("tag")
                           
-              private     String
-
- tag;
+              private String tag;
 
   public Pet id(Long id) {
     this.id = id;
@@ -44,15 +38,11 @@ public class Pet   {
   **/
   @NotNull
 
-  public     Long
-
- getId() {
+  public Long getId() {
     return id;
   }
 
-  public void setId(    Long
-
- id) {
+  public void setId(Long id) {
     this.id = id;
   }
 
@@ -67,15 +57,11 @@ public class Pet   {
   **/
   @NotNull
 
-  public     String
-
- getName() {
+  public String getName() {
     return name;
   }
 
-  public void setName(    String
-
- name) {
+  public void setName(String name) {
     this.name = name;
   }
 
@@ -89,15 +75,11 @@ public class Pet   {
    * @return tag
   **/
   
-  public     String
-
- getTag() {
+  public String getTag() {
     return tag;
   }
 
-  public void setTag(    String
-
- tag) {
+  public void setTag(String tag) {
     this.tag = tag;
   }
 

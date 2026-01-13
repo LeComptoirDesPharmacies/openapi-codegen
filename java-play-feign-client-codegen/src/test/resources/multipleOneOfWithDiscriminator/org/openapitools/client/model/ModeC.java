@@ -30,29 +30,31 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   ModeC.JSON_PROPERTY_DISTRIBUTION_TYPE,
   ModeC.JSON_PROPERTY_ANY_PROP_B
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class ModeC {
   public static final String JSON_PROPERTY_DISTRIBUTION_TYPE = "distributionType";
+  @javax.annotation.Nonnull
   private String distributionType;
 
   public static final String JSON_PROPERTY_ANY_PROP_B = "anyPropB";
+  @javax.annotation.Nonnull
   private String anyPropB;
 
   public ModeC() {
   }
 
-  public ModeC distributionType(String distributionType) {
+  public ModeC distributionType(@javax.annotation.Nonnull String distributionType) {
     
     this.distributionType = distributionType;
     return this;
   }
 
-   /**
+  /**
    * Type of distribution
    * @return distributionType
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DISTRIBUTION_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_DISTRIBUTION_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getDistributionType() {
@@ -60,25 +62,25 @@ public class ModeC {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DISTRIBUTION_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_DISTRIBUTION_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDistributionType(String distributionType) {
+  public void setDistributionType(@javax.annotation.Nonnull String distributionType) {
     this.distributionType = distributionType;
   }
 
 
-  public ModeC anyPropB(String anyPropB) {
+  public ModeC anyPropB(@javax.annotation.Nonnull String anyPropB) {
     
     this.anyPropB = anyPropB;
     return this;
   }
 
-   /**
+  /**
    * Get anyPropB
    * @return anyPropB
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ANY_PROP_B)
+  @JsonProperty(value = JSON_PROPERTY_ANY_PROP_B, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getAnyPropB() {
@@ -86,11 +88,12 @@ public class ModeC {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ANY_PROP_B)
+  @JsonProperty(value = JSON_PROPERTY_ANY_PROP_B, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setAnyPropB(String anyPropB) {
+  public void setAnyPropB(@javax.annotation.Nonnull String anyPropB) {
     this.anyPropB = anyPropB;
   }
+
 
   @Override
   public boolean equals(Object o) {

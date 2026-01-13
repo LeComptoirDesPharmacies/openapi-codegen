@@ -17,9 +17,7 @@ public class AuthenticationCredential   {
     @NotNull
       @Pattern(regexp="^(password|refresh_token)$")
                       
-              private     String
-
- grantType;
+              private String grantType;
 
   public AuthenticationCredential grantType(String grantType) {
     this.grantType = grantType;
@@ -33,15 +31,11 @@ public class AuthenticationCredential   {
   @NotNull
 @Pattern(regexp="^(password|refresh_token)$")
 
-  public     String
-
- getGrantType() {
+  public String getGrantType() {
     return grantType;
   }
 
-  public void setGrantType(    String
-
- grantType) {
+  public void setGrantType(String grantType) {
     this.grantType = grantType;
   }
 

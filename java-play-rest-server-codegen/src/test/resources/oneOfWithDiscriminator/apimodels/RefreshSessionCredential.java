@@ -21,9 +21,7 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
   @JsonProperty("refreshToken")
     @NotNull
                           
-              private     String
-
- refreshToken;
+              private String refreshToken;
 
   public RefreshSessionCredential refreshToken(String refreshToken) {
     this.refreshToken = refreshToken;
@@ -36,15 +34,11 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
   **/
   @NotNull
 
-  public     String
-
- getRefreshToken() {
+  public String getRefreshToken() {
     return refreshToken;
   }
 
-  public void setRefreshToken(    String
-
- refreshToken) {
+  public void setRefreshToken(String refreshToken) {
     this.refreshToken = refreshToken;
   }
 

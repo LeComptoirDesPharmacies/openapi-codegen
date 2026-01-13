@@ -29,26 +29,27 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   Mode.JSON_PROPERTY_DISTRIBUTION_TYPE
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class Mode {
   public static final String JSON_PROPERTY_DISTRIBUTION_TYPE = "distributionType";
+  @javax.annotation.Nonnull
   private String distributionType;
 
   public Mode() {
   }
 
-  public Mode distributionType(String distributionType) {
+  public Mode distributionType(@javax.annotation.Nonnull String distributionType) {
     
     this.distributionType = distributionType;
     return this;
   }
 
-   /**
+  /**
    * Type of distribution
    * @return distributionType
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DISTRIBUTION_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_DISTRIBUTION_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getDistributionType() {
@@ -56,11 +57,12 @@ public class Mode {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DISTRIBUTION_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_DISTRIBUTION_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDistributionType(String distributionType) {
+  public void setDistributionType(@javax.annotation.Nonnull String distributionType) {
     this.distributionType = distributionType;
   }
+
 
   @Override
   public boolean equals(Object o) {

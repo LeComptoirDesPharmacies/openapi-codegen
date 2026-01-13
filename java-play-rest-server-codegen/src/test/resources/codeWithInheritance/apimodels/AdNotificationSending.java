@@ -18,9 +18,7 @@ import javax.validation.constraints.*;
 public class AdNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
                           
-                  private     Ad
-
- ad;
+                  private Ad ad;
 
   public AdNotificationSending ad(Ad ad) {
     this.ad = ad;
@@ -32,15 +30,11 @@ public class AdNotificationSending extends NotificationSending  {
    * @return ad
   **/
   
-  public     Ad
-
- getAd() {
+  public Ad getAd() {
     return ad;
   }
 
-  public void setAd(    Ad
-
- ad) {
+  public void setAd(Ad ad) {
     this.ad = ad;
   }
 

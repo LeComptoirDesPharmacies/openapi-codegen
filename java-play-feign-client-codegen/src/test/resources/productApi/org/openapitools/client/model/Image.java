@@ -32,32 +32,35 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Image.JSON_PROPERTY_ACTIVE,
   Image.JSON_PROPERTY_VERSIONS
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class Image {
   public static final String JSON_PROPERTY_ID = "id";
+  @javax.annotation.Nullable
   private Long id;
 
   public static final String JSON_PROPERTY_ACTIVE = "active";
+  @javax.annotation.Nullable
   private Boolean active;
 
   public static final String JSON_PROPERTY_VERSIONS = "versions";
+  @javax.annotation.Nullable
   private ImageVersions versions;
 
   public Image() {
   }
 
-  public Image id(Long id) {
+  public Image id(@javax.annotation.Nullable Long id) {
     
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * Image identifier
    * @return id
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Long getId() {
@@ -65,25 +68,25 @@ public class Image {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setId(Long id) {
+  public void setId(@javax.annotation.Nullable Long id) {
     this.id = id;
   }
 
 
-  public Image active(Boolean active) {
+  public Image active(@javax.annotation.Nullable Boolean active) {
     
     this.active = active;
     return this;
   }
 
-   /**
+  /**
    * Image is active
    * @return active
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ACTIVE)
+  @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Boolean getActive() {
@@ -91,25 +94,25 @@ public class Image {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ACTIVE)
+  @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setActive(Boolean active) {
+  public void setActive(@javax.annotation.Nullable Boolean active) {
     this.active = active;
   }
 
 
-  public Image versions(ImageVersions versions) {
+  public Image versions(@javax.annotation.Nullable ImageVersions versions) {
     
     this.versions = versions;
     return this;
   }
 
-   /**
+  /**
    * Get versions
    * @return versions
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VERSIONS)
+  @JsonProperty(value = JSON_PROPERTY_VERSIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public ImageVersions getVersions() {
@@ -117,11 +120,12 @@ public class Image {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VERSIONS)
+  @JsonProperty(value = JSON_PROPERTY_VERSIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVersions(ImageVersions versions) {
+  public void setVersions(@javax.annotation.Nullable ImageVersions versions) {
     this.versions = versions;
   }
+
 
   @Override
   public boolean equals(Object o) {
