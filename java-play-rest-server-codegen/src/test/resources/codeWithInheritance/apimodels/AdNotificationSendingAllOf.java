@@ -17,6 +17,7 @@ import javax.validation.constraints.*;
 public class AdNotificationSendingAllOf   {
   @JsonProperty("ad")
   
+@Valid
 
   private Ad ad;
 
@@ -30,6 +31,7 @@ public class AdNotificationSendingAllOf   {
    * @return ad
   **/
   
+@Valid
   public Ad getAd() {
     return ad;
   }

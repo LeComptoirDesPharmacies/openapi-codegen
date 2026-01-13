@@ -17,6 +17,7 @@ import javax.validation.constraints.*;
 public class Session   {
   @JsonProperty("user")
   
+@Valid
 
   private JsonNullable<User> user = JsonNullable.undefined();
 
@@ -30,6 +31,7 @@ public class Session   {
    * @return user
   **/
   
+@Valid
   public JsonNullable<User> getUser() {
     return user;
   }

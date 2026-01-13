@@ -23,11 +23,13 @@ public class Pet   {
 
   @JsonProperty("firstSchema")
   
+@Valid
 
   private PetFirstSchema firstSchema;
 
   @JsonProperty("secondSchema")
   
+@Valid
 
   private PetSecondSchema secondSchema;
 
@@ -60,6 +62,7 @@ public class Pet   {
    * @return firstSchema
   **/
   
+@Valid
   public PetFirstSchema getFirstSchema() {
     return firstSchema;
   }
@@ -78,6 +81,7 @@ public class Pet   {
    * @return secondSchema
   **/
   
+@Valid
   public PetSecondSchema getSecondSchema() {
     return secondSchema;
   }
