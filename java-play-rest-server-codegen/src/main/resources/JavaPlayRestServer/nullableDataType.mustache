@@ -1,3 +1,4 @@
+{{#isNullable}}
 {{#openApiNullable}}
 {{! Cas JsonNullable<T> }}
     JsonNullable<{{#useBeanValidation}}{{#isModel}}@Valid {{/isModel}}{{/useBeanValidation}}{{{datatypeWithEnum}}}>
@@ -9,3 +10,4 @@
     {{/useBeanValidation}}
     {{>nullableDataType}}
 {{/openApiNullable}}
+{{/isNullable}}
