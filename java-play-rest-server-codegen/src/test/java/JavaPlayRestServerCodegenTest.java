@@ -49,6 +49,22 @@ public class JavaPlayRestServerCodegenTest {
         this.yamlName = yamlName;
     }
 
+    @Override
+    public boolean shouldSkipModel(String modelName) {
+        // Force la génération TOUS les modèles allOf
+        return false;
+    }
+
+    @Override
+    public CodegenModel fromModel(String name, Schema model) {
+        CodegenModel cm = super.fromModel(name, model);
+        // Marque explicitement les allOf comme à générer
+        if (model.getAllOf() != null && !model.getAllOf().isEmpty()) {
+            cm.setHasVars(true); // Force "non-vide"
+        }
+        return cm;
+    }
+
     @Test
     public void generateCodegen() throws IOException
     {
@@ -83,7 +99,10 @@ public class JavaPlayRestServerCodegenTest {
         configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true")
                 .addAdditionalProperty("refactorAllOfSchemas", "true")
                 .addAdditionalProperty("useAllOf", "true")
-                .addAdditionalProperty("skipEmptyModels", "false");
+                .addAdditionalProperty("skipEmptyModels", "false")
+                .additionalProperties.put("generateModels", "true");
+        configurator.setOpenApiNormalizer(new OpenApiNormalizer()
+                .addOption("REFACTOR_ALLOF_WITH_PROPERTIES_ONLY", "true"));
 
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();

@@ -25,18 +25,18 @@ public class JavaPlayFeignClientCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
-//                {"test/resources/petStore", "petstore"},
+                {"test/resources/petStore", "petstore"},
                 {"test/resources/codeWithInheritance", "openapi"},
-//                {"test/resources/enumPathParam", "openapi"},
-//                {"test/resources/simpleCode", "openapi"},
-//                {"test/resources/apiKey", "openapi"},
-//                {"test/resources/arrayOfReferencedEnum", "openapi"},
-//                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
-//                {"test/resources/nullableRef", "openapi"},
-//                {"test/resources/oneOfWithDiscriminator", "openapi"},
-//                {"test/resources/orderedTags", "openapi"},
-//                {"test/resources/xRestrict", "openapi"},
-//                {"test/resources/productApi", "product"}
+                {"test/resources/enumPathParam", "openapi"},
+                {"test/resources/simpleCode", "openapi"},
+                {"test/resources/apiKey", "openapi"},
+                {"test/resources/arrayOfReferencedEnum", "openapi"},
+                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
+                {"test/resources/nullableRef", "openapi"},
+                {"test/resources/oneOfWithDiscriminator", "openapi"},
+                {"test/resources/orderedTags", "openapi"},
+                {"test/resources/xRestrict", "openapi"},
+                {"test/resources/productApi", "product"}
         });
     }
 
@@ -47,6 +47,22 @@ public class JavaPlayFeignClientCodegenTest {
     public JavaPlayFeignClientCodegenTest(String filePath, String yamlName) {
         this.filePath = filePath;
         this.yamlName = yamlName;
+    }
+
+    @Override
+    public boolean shouldSkipModel(String modelName) {
+        // Force la génération TOUS les modèles allOf
+        return false;
+    }
+
+    @Override
+    public CodegenModel fromModel(String name, Schema model) {
+        CodegenModel cm = super.fromModel(name, model);
+        // Marque explicitement les allOf comme à générer
+        if (model.getAllOf() != null && !model.getAllOf().isEmpty()) {
+            cm.setHasVars(true); // Force "non-vide"
+        }
+        return cm;
     }
 
     @Test
@@ -80,11 +96,13 @@ public class JavaPlayFeignClientCodegenTest {
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
 //                .setOutputDir(inputPath.toString()+"/_"+this.filePath.replace("\\", "/"));
 
-//        configurator.setVerbose(true);
         configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true")
-            .addAdditionalProperty("refactorAllOfSchemas", "true")
-            .addAdditionalProperty("useAllOf", "true")
-            .addAdditionalProperty("skipEmptyModels", "false");
+                .addAdditionalProperty("refactorAllOfSchemas", "true")
+                .addAdditionalProperty("useAllOf", "true")
+                .addAdditionalProperty("skipEmptyModels", "false")
+                .additionalProperties.put("generateModels", "true");
+        configurator.setOpenApiNormalizer(new OpenApiNormalizer()
+                .addOption("REFACTOR_ALLOF_WITH_PROPERTIES_ONLY", "true"));
 
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
