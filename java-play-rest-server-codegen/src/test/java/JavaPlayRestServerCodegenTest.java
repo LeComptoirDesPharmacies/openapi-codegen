@@ -65,7 +65,7 @@ public class JavaPlayRestServerCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
-        boolean setupTestResults = false;
+        boolean setupTestResults = true;
         if (setupTestResults) {
             outputPath = FileSystems.getDefault().getPath(".")
                     .toAbsolutePath()
@@ -79,6 +79,7 @@ public class JavaPlayRestServerCodegenTest {
                 .addInlineSchemaOption("SKIP_SCHEMA_REUSE", "true")
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
+
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
