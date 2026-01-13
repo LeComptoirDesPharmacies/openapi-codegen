@@ -15,20 +15,20 @@ import javax.validation.constraints.*;
 /**
  * LoginCredential
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LoginCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
   @JsonProperty("login")
-  @NotNull
-
-
-  private String login;
+    @NotNull
+                          
+              private     JsonNullable<String>
+ login;
 
   @JsonProperty("password")
-  @NotNull
-
-
-  private String password;
+    @NotNull
+                          
+              private     JsonNullable<String>
+ password;
 
   public LoginCredential login(String login) {
     this.login = login;
@@ -41,11 +41,13 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
   **/
   @NotNull
 
-  public String getLogin() {
+  public     JsonNullable<String>
+ getLogin() {
     return login;
   }
 
-  public void setLogin(String login) {
+  public void setLogin(    JsonNullable<String>
+ login) {
     this.login = login;
   }
 
@@ -60,11 +62,13 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
   **/
   @NotNull
 
-  public String getPassword() {
+  public     JsonNullable<String>
+ getPassword() {
     return password;
   }
 
-  public void setPassword(String password) {
+  public void setPassword(    JsonNullable<String>
+ password) {
     this.password = password;
   }
 

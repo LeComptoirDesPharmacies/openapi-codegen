@@ -11,13 +11,13 @@ import javax.validation.constraints.*;
 /**
  * PetSecondSchema
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class PetSecondSchema   {
   @JsonProperty("name")
-  
-
-  private String name;
+                          
+              private     JsonNullable<String>
+ name;
 
   public PetSecondSchema name(String name) {
     this.name = name;
@@ -29,11 +29,13 @@ public class PetSecondSchema   {
    * @return name
   **/
   
-  public String getName() {
+  public     JsonNullable<String>
+ getName() {
     return name;
   }
 
-  public void setName(String name) {
+  public void setName(    JsonNullable<String>
+ name) {
     this.name = name;
   }
 

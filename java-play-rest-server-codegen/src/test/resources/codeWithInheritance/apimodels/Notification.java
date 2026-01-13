@@ -2,6 +2,7 @@ package apimodels;
 
 import apimodels.NotificationSending;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
@@ -13,7 +14,7 @@ import javax.validation.constraints.*;
 /**
  * Notification
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Notification   {
   /**
@@ -118,32 +119,30 @@ public class Notification   {
       throw new IllegalArgumentException("Unexpected value '" + value + "'");
     }
   }
-
   @JsonProperty("name")
-  
-
-  private NameEnum name;
+                          
+              private     JsonNullable<NameEnum>
+ name;
 
   @JsonProperty("readableName")
-  
-
-  private String readableName;
+                          
+              private     JsonNullable<String>
+ readableName;
 
   @JsonProperty("subject")
-  
-
-  private String subject;
+                          
+              private     JsonNullable<String>
+ subject;
 
   @JsonProperty("content")
-  
-
-  private String content;
+                          
+              private     JsonNullable<String>
+ content;
 
   @JsonProperty("notificationSendings")
-  
-@Valid
-
-  private List<NotificationSending> notificationSendings = null;
+                          
+              private     JsonNullable<List<@Valid NotificationSending>>
+ notificationSendings = null;
 
   public Notification name(NameEnum name) {
     this.name = name;
@@ -155,11 +154,13 @@ public class Notification   {
    * @return name
   **/
   
-  public NameEnum getName() {
+  public     JsonNullable<NameEnum>
+ getName() {
     return name;
   }
 
-  public void setName(NameEnum name) {
+  public void setName(    JsonNullable<NameEnum>
+ name) {
     this.name = name;
   }
 
@@ -173,11 +174,13 @@ public class Notification   {
    * @return readableName
   **/
   
-  public String getReadableName() {
+  public     JsonNullable<String>
+ getReadableName() {
     return readableName;
   }
 
-  public void setReadableName(String readableName) {
+  public void setReadableName(    JsonNullable<String>
+ readableName) {
     this.readableName = readableName;
   }
 
@@ -191,11 +194,13 @@ public class Notification   {
    * @return subject
   **/
   
-  public String getSubject() {
+  public     JsonNullable<String>
+ getSubject() {
     return subject;
   }
 
-  public void setSubject(String subject) {
+  public void setSubject(    JsonNullable<String>
+ subject) {
     this.subject = subject;
   }
 
@@ -209,20 +214,22 @@ public class Notification   {
    * @return content
   **/
   
-  public String getContent() {
+  public     JsonNullable<String>
+ getContent() {
     return content;
   }
 
-  public void setContent(String content) {
+  public void setContent(    JsonNullable<String>
+ content) {
     this.content = content;
   }
 
-  public Notification notificationSendings(List<NotificationSending> notificationSendings) {
+  public Notification notificationSendings(List<@Valid NotificationSending> notificationSendings) {
     this.notificationSendings = notificationSendings;
     return this;
   }
 
-  public Notification addNotificationSendingsItem(NotificationSending notificationSendingsItem) {
+  public Notification addnotificationSendingsItem(NotificationSending notificationSendingsItem) {
     if (this.notificationSendings == null) {
       this.notificationSendings = new ArrayList<>();
     }
@@ -235,12 +242,13 @@ public class Notification   {
    * @return notificationSendings
   **/
   
-@Valid
-  public List<NotificationSending> getNotificationSendings() {
+  public     JsonNullable<List<@Valid NotificationSending>>
+ getNotificationSendings() {
     return notificationSendings;
   }
 
-  public void setNotificationSendings(List<NotificationSending> notificationSendings) {
+  public void setNotificationSendings(    JsonNullable<List<@Valid NotificationSending>>
+ notificationSendings) {
     this.notificationSendings = notificationSendings;
   }
 

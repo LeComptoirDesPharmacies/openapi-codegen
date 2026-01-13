@@ -16,14 +16,14 @@ import javax.validation.constraints.*;
 /**
  * ModeB
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   @JsonProperty("anyPropC")
-  @NotNull
-
-
-  private String anyPropC;
+    @NotNull
+                          
+              private     JsonNullable<String>
+ anyPropC;
 
   public ModeB anyPropC(String anyPropC) {
     this.anyPropC = anyPropC;
@@ -36,11 +36,13 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   **/
   @NotNull
 
-  public String getAnyPropC() {
+  public     JsonNullable<String>
+ getAnyPropC() {
     return anyPropC;
   }
 
-  public void setAnyPropC(String anyPropC) {
+  public void setAnyPropC(    JsonNullable<String>
+ anyPropC) {
     this.anyPropC = anyPropC;
   }
 

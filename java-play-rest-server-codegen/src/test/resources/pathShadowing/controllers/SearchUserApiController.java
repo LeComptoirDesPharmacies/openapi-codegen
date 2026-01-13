@@ -40,9 +40,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import javax.validation.constraints.*;
 import com.typesafe.config.Config;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
-@actions.ForwardHeader
-
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")@actions.ForwardHeader
 public class SearchUserApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
@@ -85,15 +83,14 @@ public class SearchUserApiController extends Controller {
             LOG.warn(e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
-        try {
-            JavaResponse<Void> obj = imp.getUser(request, userId);
-            return this.buildResult(obj);
-        }
-        catch (RestException restException) {
-            return this.buildResult(restException.buildResponse());
-        }
-
-
+                try {
+                                            JavaResponse<Void> obj = imp.getUser(request, userId);
+                                    return this.buildResult(obj);
+                                }
+                catch (RestException restException) {
+                    return this.buildResult(restException.buildResponse());
+                }
+                
     }
 
     
@@ -107,15 +104,14 @@ public class SearchUserApiController extends Controller {
             LOG.warn(e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
-        try {
-            JavaResponse<Void> obj = imp.getUserFeatures(request);
-            return this.buildResult(obj);
-        }
-        catch (RestException restException) {
-            return this.buildResult(restException.buildResponse());
-        }
-
-
+                try {
+                                            JavaResponse<Void> obj = imp.getUserFeatures(request);
+                                    return this.buildResult(obj);
+                                }
+                catch (RestException restException) {
+                    return this.buildResult(restException.buildResponse());
+                }
+                
     }
 
     private Result buildResult(JavaResponse response)

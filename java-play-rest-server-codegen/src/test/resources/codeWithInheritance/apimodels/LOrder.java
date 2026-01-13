@@ -10,13 +10,13 @@ import javax.validation.constraints.*;
 /**
  * LOrder
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrder   {
   @JsonProperty("reference")
-  
-
-  private String reference;
+                          
+              private     JsonNullable<String>
+ reference;
 
   public LOrder reference(String reference) {
     this.reference = reference;
@@ -28,11 +28,13 @@ public class LOrder   {
    * @return reference
   **/
   
-  public String getReference() {
+  public     JsonNullable<String>
+ getReference() {
     return reference;
   }
 
-  public void setReference(String reference) {
+  public void setReference(    JsonNullable<String>
+ reference) {
     this.reference = reference;
   }
 

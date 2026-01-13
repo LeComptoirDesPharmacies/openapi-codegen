@@ -10,20 +10,20 @@ import javax.validation.constraints.*;
 /**
  * Error
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Error   {
   @JsonProperty("code")
-  @NotNull
-
-
-  private Integer code;
+    @NotNull
+                          
+              private     JsonNullable<Integer>
+ code;
 
   @JsonProperty("message")
-  @NotNull
-
-
-  private String message;
+    @NotNull
+                          
+              private     JsonNullable<String>
+ message;
 
   public Error code(Integer code) {
     this.code = code;
@@ -36,11 +36,13 @@ public class Error   {
   **/
   @NotNull
 
-  public Integer getCode() {
+  public     JsonNullable<Integer>
+ getCode() {
     return code;
   }
 
-  public void setCode(Integer code) {
+  public void setCode(    JsonNullable<Integer>
+ code) {
     this.code = code;
   }
 
@@ -55,11 +57,13 @@ public class Error   {
   **/
   @NotNull
 
-  public String getMessage() {
+  public     JsonNullable<String>
+ getMessage() {
     return message;
   }
 
-  public void setMessage(String message) {
+  public void setMessage(    JsonNullable<String>
+ message) {
     this.message = message;
   }
 

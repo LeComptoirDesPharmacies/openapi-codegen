@@ -10,18 +10,18 @@ import javax.validation.constraints.*;
 /**
  * User
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class User   {
   @JsonProperty("login")
-  
-
-  private String login;
+                          
+              private     JsonNullable<String>
+ login;
 
   @JsonProperty("password")
-  
-
-  private String password;
+                          
+              private     JsonNullable<String>
+ password;
 
   public User login(String login) {
     this.login = login;
@@ -33,11 +33,13 @@ public class User   {
    * @return login
   **/
   
-  public String getLogin() {
+  public     JsonNullable<String>
+ getLogin() {
     return login;
   }
 
-  public void setLogin(String login) {
+  public void setLogin(    JsonNullable<String>
+ login) {
     this.login = login;
   }
 
@@ -51,11 +53,13 @@ public class User   {
    * @return password
   **/
   
-  public String getPassword() {
+  public     JsonNullable<String>
+ getPassword() {
     return password;
   }
 
-  public void setPassword(String password) {
+  public void setPassword(    JsonNullable<String>
+ password) {
     this.password = password;
   }
 

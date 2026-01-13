@@ -10,15 +10,15 @@ import javax.validation.constraints.*;
 /**
  * AuthenticationCredential
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class AuthenticationCredential   {
   @JsonProperty("grantType")
-  @NotNull
-@Pattern(regexp="^(password|refresh_token)$")
-
-
-  private String grantType;
+    @NotNull
+      @Pattern(regexp="^(password|refresh_token)$")
+                      
+              private     JsonNullable<String>
+ grantType;
 
   public AuthenticationCredential grantType(String grantType) {
     this.grantType = grantType;
@@ -32,11 +32,13 @@ public class AuthenticationCredential   {
   @NotNull
 @Pattern(regexp="^(password|refresh_token)$")
 
-  public String getGrantType() {
+  public     JsonNullable<String>
+ getGrantType() {
     return grantType;
   }
 
-  public void setGrantType(String grantType) {
+  public void setGrantType(    JsonNullable<String>
+ grantType) {
     this.grantType = grantType;
   }
 

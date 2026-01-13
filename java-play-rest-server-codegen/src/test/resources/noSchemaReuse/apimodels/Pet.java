@@ -12,26 +12,24 @@ import javax.validation.constraints.*;
 /**
  * Pet
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
-  @NotNull
-
-
-  private Long id;
+    @NotNull
+                          
+              private     JsonNullable<Long>
+ id;
 
   @JsonProperty("firstSchema")
-  
-@Valid
-
-  private PetFirstSchema firstSchema;
+                          
+                  private     JsonNullable<@Valid PetFirstSchema>
+ firstSchema;
 
   @JsonProperty("secondSchema")
-  
-@Valid
-
-  private PetSecondSchema secondSchema;
+                          
+                  private     JsonNullable<@Valid PetSecondSchema>
+ secondSchema;
 
   public Pet id(Long id) {
     this.id = id;
@@ -44,11 +42,13 @@ public class Pet   {
   **/
   @NotNull
 
-  public Long getId() {
+  public     JsonNullable<Long>
+ getId() {
     return id;
   }
 
-  public void setId(Long id) {
+  public void setId(    JsonNullable<Long>
+ id) {
     this.id = id;
   }
 
@@ -62,12 +62,13 @@ public class Pet   {
    * @return firstSchema
   **/
   
-@Valid
-  public PetFirstSchema getFirstSchema() {
+  public     JsonNullable<@Valid PetFirstSchema>
+ getFirstSchema() {
     return firstSchema;
   }
 
-  public void setFirstSchema(PetFirstSchema firstSchema) {
+  public void setFirstSchema(    JsonNullable<@Valid PetFirstSchema>
+ firstSchema) {
     this.firstSchema = firstSchema;
   }
 
@@ -81,12 +82,13 @@ public class Pet   {
    * @return secondSchema
   **/
   
-@Valid
-  public PetSecondSchema getSecondSchema() {
+  public     JsonNullable<@Valid PetSecondSchema>
+ getSecondSchema() {
     return secondSchema;
   }
 
-  public void setSecondSchema(PetSecondSchema secondSchema) {
+  public void setSecondSchema(    JsonNullable<@Valid PetSecondSchema>
+ secondSchema) {
     this.secondSchema = secondSchema;
   }
 

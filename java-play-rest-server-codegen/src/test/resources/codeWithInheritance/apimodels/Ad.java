@@ -10,13 +10,13 @@ import javax.validation.constraints.*;
 /**
  * Ad
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Ad   {
   @JsonProperty("reference")
-  
-
-  private String reference;
+                          
+              private     JsonNullable<String>
+ reference;
 
   public Ad reference(String reference) {
     this.reference = reference;
@@ -28,11 +28,13 @@ public class Ad   {
    * @return reference
   **/
   
-  public String getReference() {
+  public     JsonNullable<String>
+ getReference() {
     return reference;
   }
 
-  public void setReference(String reference) {
+  public void setReference(    JsonNullable<String>
+ reference) {
     this.reference = reference;
   }
 

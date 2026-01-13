@@ -10,25 +10,25 @@ import javax.validation.constraints.*;
 /**
  * Pet
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
-  @NotNull
-
-
-  private Long id;
+    @NotNull
+                          
+              private     JsonNullable<Long>
+ id;
 
   @JsonProperty("name")
-  @NotNull
-
-
-  private String name;
+    @NotNull
+                          
+              private     JsonNullable<String>
+ name;
 
   @JsonProperty("tag")
-  
-
-  private String tag;
+                          
+              private     JsonNullable<String>
+ tag;
 
   public Pet id(Long id) {
     this.id = id;
@@ -41,11 +41,13 @@ public class Pet   {
   **/
   @NotNull
 
-  public Long getId() {
+  public     JsonNullable<Long>
+ getId() {
     return id;
   }
 
-  public void setId(Long id) {
+  public void setId(    JsonNullable<Long>
+ id) {
     this.id = id;
   }
 
@@ -60,11 +62,13 @@ public class Pet   {
   **/
   @NotNull
 
-  public String getName() {
+  public     JsonNullable<String>
+ getName() {
     return name;
   }
 
-  public void setName(String name) {
+  public void setName(    JsonNullable<String>
+ name) {
     this.name = name;
   }
 
@@ -78,11 +82,13 @@ public class Pet   {
    * @return tag
   **/
   
-  public String getTag() {
+  public     JsonNullable<String>
+ getTag() {
     return tag;
   }
 
-  public void setTag(String tag) {
+  public void setTag(    JsonNullable<String>
+ tag) {
     this.tag = tag;
   }
 
