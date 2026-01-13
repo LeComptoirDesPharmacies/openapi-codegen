@@ -64,7 +64,7 @@ public class JavaPlayFeignClientCodegenTest {
                 .getParent()
                 .toAbsolutePath();
 
-        boolean setupTestResults = false;
+        boolean setupTestResults = true;
         if (setupTestResults) {
             outputPath = FileSystems.getDefault().getPath(".")
                     .toAbsolutePath()
