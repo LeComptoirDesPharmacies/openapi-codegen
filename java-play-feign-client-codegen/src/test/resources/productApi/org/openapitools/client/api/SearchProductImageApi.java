@@ -28,14 +28,14 @@ public interface SearchProductImageApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/{productId}/images/{imageId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@551be9f6",
+    "Accept: [Ljava.lang.String;@56a4abd0",
   })
   Image getProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId);
 
   @RequestLine("GET /products/{productId}/images/{imageId}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@551be9f6",
+    "Accept: [Ljava.lang.String;@56a4abd0",
   })
   Image getProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
 
@@ -50,14 +50,14 @@ public interface SearchProductImageApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/{productId}/images/{imageId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@551be9f6",
+    "Accept: [Ljava.lang.String;@56a4abd0",
   })
   ApiResponse<Image> getProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId);
 
   @RequestLine("GET /products/{productId}/images/{imageId}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@551be9f6",
+    "Accept: [Ljava.lang.String;@56a4abd0",
   })
   ApiResponse<Image> getProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
 
@@ -71,14 +71,14 @@ public interface SearchProductImageApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/{productId}/images")
   @Headers({
-    "Accept: [Ljava.lang.String;@269222ae",
+    "Accept: [Ljava.lang.String;@5eed6dfb",
   })
   List<Image> getProductImages(@Param("productId") Long productId);
 
   @RequestLine("GET /products/{productId}/images")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@269222ae",
+    "Accept: [Ljava.lang.String;@5eed6dfb",
   })
   List<Image> getProductImages(@Param("productId") Long productId,  @Param("authorization") String authorization);
 
@@ -92,14 +92,14 @@ public interface SearchProductImageApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/{productId}/images")
   @Headers({
-    "Accept: [Ljava.lang.String;@269222ae",
+    "Accept: [Ljava.lang.String;@5eed6dfb",
   })
   ApiResponse<List<Image>> getProductImagesWithHttpInfo(@Param("productId") Long productId);
 
   @RequestLine("GET /products/{productId}/images")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@269222ae",
+    "Accept: [Ljava.lang.String;@5eed6dfb",
   })
   ApiResponse<List<Image>> getProductImagesWithHttpInfo(@Param("productId") Long productId,  @Param("authorization") String authorization);
 

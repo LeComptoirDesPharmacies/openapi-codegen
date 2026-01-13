@@ -29,14 +29,14 @@ public interface SearchProductApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/{productId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@47044f7d",
+    "Accept: [Ljava.lang.String;@6f85ee02",
   })
   Product getProduct(@Param("productId") Long productId);
 
   @RequestLine("GET /products/{productId}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@47044f7d",
+    "Accept: [Ljava.lang.String;@6f85ee02",
   })
   Product getProduct(@Param("productId") Long productId,  @Param("authorization") String authorization);
 
@@ -50,14 +50,14 @@ public interface SearchProductApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/{productId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@47044f7d",
+    "Accept: [Ljava.lang.String;@6f85ee02",
   })
   ApiResponse<Product> getProductWithHttpInfo(@Param("productId") Long productId);
 
   @RequestLine("GET /products/{productId}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@47044f7d",
+    "Accept: [Ljava.lang.String;@6f85ee02",
   })
   ApiResponse<Product> getProductWithHttpInfo(@Param("productId") Long productId,  @Param("authorization") String authorization);
 
@@ -80,14 +80,14 @@ public interface SearchProductApi extends ApiClient.Api {
    */
   @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
-    "Accept: [Ljava.lang.String;@5e599100",
+    "Accept: [Ljava.lang.String;@47044f7d",
   })
   PaginatedProducts getProducts(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
 
   @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@5e599100",
+    "Accept: [Ljava.lang.String;@47044f7d",
   })
   PaginatedProducts getProducts(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
 
@@ -110,14 +110,14 @@ public interface SearchProductApi extends ApiClient.Api {
    */
   @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
-    "Accept: [Ljava.lang.String;@5e599100",
+    "Accept: [Ljava.lang.String;@47044f7d",
   })
   ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
 
   @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@5e599100",
+    "Accept: [Ljava.lang.String;@47044f7d",
   })
   ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
 
@@ -147,14 +147,14 @@ public interface SearchProductApi extends ApiClient.Api {
    */
   @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
-  "Accept: [Ljava.lang.String;@5e599100",
+  "Accept: [Ljava.lang.String;@47044f7d",
   })
   PaginatedProducts getProducts(@QueryMap(encoded=true) GetProductsQueryParams queryParams);
 
   @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
           "Authorization: {authorization}",
-  "Accept: [Ljava.lang.String;@5e599100",
+  "Accept: [Ljava.lang.String;@47044f7d",
   })
   PaginatedProducts getProducts(@QueryMap(encoded=true) GetProductsQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -181,14 +181,14 @@ public interface SearchProductApi extends ApiClient.Api {
       */
       @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
       @Headers({
-    "Accept: [Ljava.lang.String;@5e599100",
+    "Accept: [Ljava.lang.String;@47044f7d",
       })
    ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@QueryMap(encoded=true) GetProductsQueryParams queryParams);
 
       @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
       @Headers({
           "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@5e599100",
+    "Accept: [Ljava.lang.String;@47044f7d",
       })
    ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@QueryMap(encoded=true) GetProductsQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -246,14 +246,14 @@ public interface SearchProductApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/testFreeAccess")
   @Headers({
-    "Accept: [Ljava.lang.String;@6b162ecc",
+    "Accept: [Ljava.lang.String;@361cd35c",
   })
   void testFreeAccess();
 
   @RequestLine("GET /products/testFreeAccess")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@6b162ecc",
+    "Accept: [Ljava.lang.String;@361cd35c",
   })
   void testFreeAccess( @Param("authorization") String authorization);
 
@@ -265,14 +265,14 @@ public interface SearchProductApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/testFreeAccess")
   @Headers({
-    "Accept: [Ljava.lang.String;@6b162ecc",
+    "Accept: [Ljava.lang.String;@361cd35c",
   })
   ApiResponse<Void> testFreeAccessWithHttpInfo();
 
   @RequestLine("GET /products/testFreeAccess")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@6b162ecc",
+    "Accept: [Ljava.lang.String;@361cd35c",
   })
   ApiResponse<Void> testFreeAccessWithHttpInfo( @Param("authorization") String authorization);
 

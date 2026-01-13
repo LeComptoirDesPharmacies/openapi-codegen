@@ -27,7 +27,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @RequestLine("POST /products/{productId}/images")
   @Headers({
     "Content-Type: multipart/form-data",
-    "Accept: [Ljava.lang.String;@437c4b25",
+    "Accept: [Ljava.lang.String;@273fa9e",
   })
   void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images);
 
@@ -35,7 +35,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @Headers({
   "Authorization: {authorization}",
     "Content-Type: multipart/form-data",
-    "Accept: [Ljava.lang.String;@437c4b25",
+    "Accept: [Ljava.lang.String;@273fa9e",
   })
   void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images,  @Param("authorization") String authorization);
 
@@ -50,7 +50,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @RequestLine("POST /products/{productId}/images")
   @Headers({
     "Content-Type: multipart/form-data",
-    "Accept: [Ljava.lang.String;@437c4b25",
+    "Accept: [Ljava.lang.String;@273fa9e",
   })
   ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images);
 
@@ -58,7 +58,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @Headers({
       "Authorization: {authorization}",
     "Content-Type: multipart/form-data",
-    "Accept: [Ljava.lang.String;@437c4b25",
+    "Accept: [Ljava.lang.String;@273fa9e",
   })
   ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images,  @Param("authorization") String authorization);
 
@@ -72,14 +72,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@580902cd",
+    "Accept: [Ljava.lang.String;@7ab2a07e",
   })
   void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId);
 
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@580902cd",
+    "Accept: [Ljava.lang.String;@7ab2a07e",
   })
   void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
 
@@ -93,14 +93,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
    */
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@580902cd",
+    "Accept: [Ljava.lang.String;@7ab2a07e",
   })
   ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId);
 
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@580902cd",
+    "Accept: [Ljava.lang.String;@7ab2a07e",
   })
   ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
 

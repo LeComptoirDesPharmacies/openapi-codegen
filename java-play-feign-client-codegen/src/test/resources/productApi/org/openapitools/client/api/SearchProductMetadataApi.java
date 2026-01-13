@@ -27,14 +27,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/secondary-types")
   @Headers({
-    "Accept: [Ljava.lang.String;@4a864d4d",
+    "Accept: [Ljava.lang.String;@269222ae",
   })
   List<ProductSecondaryType> getProductSecondaryTypes();
 
   @RequestLine("GET /products/secondary-types")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@4a864d4d",
+    "Accept: [Ljava.lang.String;@269222ae",
   })
   List<ProductSecondaryType> getProductSecondaryTypes( @Param("authorization") String authorization);
 
@@ -47,14 +47,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/secondary-types")
   @Headers({
-    "Accept: [Ljava.lang.String;@4a864d4d",
+    "Accept: [Ljava.lang.String;@269222ae",
   })
   ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo();
 
   @RequestLine("GET /products/secondary-types")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@4a864d4d",
+    "Accept: [Ljava.lang.String;@269222ae",
   })
   ApiResponse<List<ProductSecondaryType>> getProductSecondaryTypesWithHttpInfo( @Param("authorization") String authorization);
 
@@ -67,14 +67,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/types")
   @Headers({
-    "Accept: [Ljava.lang.String;@7d3691e1",
+    "Accept: [Ljava.lang.String;@13250132",
   })
   List<ProductType> getProductTypes();
 
   @RequestLine("GET /products/types")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@7d3691e1",
+    "Accept: [Ljava.lang.String;@13250132",
   })
   List<ProductType> getProductTypes( @Param("authorization") String authorization);
 
@@ -87,14 +87,14 @@ public interface SearchProductMetadataApi extends ApiClient.Api {
    */
   @RequestLine("GET /products/types")
   @Headers({
-    "Accept: [Ljava.lang.String;@7d3691e1",
+    "Accept: [Ljava.lang.String;@13250132",
   })
   ApiResponse<List<ProductType>> getProductTypesWithHttpInfo();
 
   @RequestLine("GET /products/types")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@7d3691e1",
+    "Accept: [Ljava.lang.String;@13250132",
   })
   ApiResponse<List<ProductType>> getProductTypesWithHttpInfo( @Param("authorization") String authorization);
 

@@ -24,14 +24,14 @@ public interface SearchUserApi extends ApiClient.Api {
    */
   @RequestLine("GET /users/{userId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@74aa9c72",
+    "Accept: [Ljava.lang.String;@d74bac4",
   })
   void getUser(@Param("userId") Long userId);
 
   @RequestLine("GET /users/{userId}")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@74aa9c72",
+    "Accept: [Ljava.lang.String;@d74bac4",
   })
   void getUser(@Param("userId") Long userId,  @Param("authorization") String authorization);
 
@@ -44,14 +44,14 @@ public interface SearchUserApi extends ApiClient.Api {
    */
   @RequestLine("GET /users/{userId}")
   @Headers({
-    "Accept: [Ljava.lang.String;@74aa9c72",
+    "Accept: [Ljava.lang.String;@d74bac4",
   })
   ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId);
 
   @RequestLine("GET /users/{userId}")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@74aa9c72",
+    "Accept: [Ljava.lang.String;@d74bac4",
   })
   ApiResponse<Void> getUserWithHttpInfo(@Param("userId") Long userId,  @Param("authorization") String authorization);
 

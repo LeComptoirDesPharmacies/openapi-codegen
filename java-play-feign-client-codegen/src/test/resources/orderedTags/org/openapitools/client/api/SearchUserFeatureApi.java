@@ -23,14 +23,14 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
    */
   @RequestLine("GET /users/features")
   @Headers({
-    "Accept: [Ljava.lang.String;@2c768ada",
+    "Accept: [Ljava.lang.String;@74aa9c72",
   })
   void getUserFeatures();
 
   @RequestLine("GET /users/features")
   @Headers({
   "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@2c768ada",
+    "Accept: [Ljava.lang.String;@74aa9c72",
   })
   void getUserFeatures( @Param("authorization") String authorization);
 
@@ -42,14 +42,14 @@ public interface SearchUserFeatureApi extends ApiClient.Api {
    */
   @RequestLine("GET /users/features")
   @Headers({
-    "Accept: [Ljava.lang.String;@2c768ada",
+    "Accept: [Ljava.lang.String;@74aa9c72",
   })
   ApiResponse<Void> getUserFeaturesWithHttpInfo();
 
   @RequestLine("GET /users/features")
   @Headers({
       "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@2c768ada",
+    "Accept: [Ljava.lang.String;@74aa9c72",
   })
   ApiResponse<Void> getUserFeaturesWithHttpInfo( @Param("authorization") String authorization);
 
