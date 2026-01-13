@@ -49,21 +49,6 @@ public class JavaPlayRestServerCodegenTest {
         this.yamlName = yamlName;
     }
 
-    @Override
-    public boolean shouldSkipModel(String modelName) {
-        // Force la génération TOUS les modèles allOf
-        return false;
-    }
-
-    @Override
-    public CodegenModel fromModel(String name, Schema model) {
-        CodegenModel cm = super.fromModel(name, model);
-        // Marque explicitement les allOf comme à générer
-        if (model.getAllOf() != null && !model.getAllOf().isEmpty()) {
-            cm.setHasVars(true); // Force "non-vide"
-        }
-        return cm;
-    }
 
     @Test
     public void generateCodegen() throws IOException
