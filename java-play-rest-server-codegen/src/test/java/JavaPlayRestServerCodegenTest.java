@@ -76,10 +76,9 @@ public class JavaPlayRestServerCodegenTest {
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-rest-server")
                 .setAdditionalProperties(properties)
-                .addInlineSchemaNameMapping("SKIP_SCHEMA_REUSE", "true")
                 .addInlineSchemaOption("SKIP_SCHEMA_REUSE", "true")
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
-                .setOutputDir(inputPath.toString()+"/_"+this.filePath.replace("\\", "/"));
+                .setOutputDir(outputPath.toString().replace("\\", "/"));
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent
@@ -87,6 +86,6 @@ public class JavaPlayRestServerCodegenTest {
 
         Path expectedContent = Paths.get("src/"+this.filePath);
         Files.createDirectories(expectedContent);
-        Assert.assertTrue("Generated code and expected one are not similar. Look : " + inputPath.toString(), DirectoryUtils.isEqual(expectedContent, inputPath, true));
+        Assert.assertTrue("Generated code and expected one are not similar. Look : " + outputPath.toString(), DirectoryUtils.isEqual(expectedContent, outputPath, true));
     }
 }
