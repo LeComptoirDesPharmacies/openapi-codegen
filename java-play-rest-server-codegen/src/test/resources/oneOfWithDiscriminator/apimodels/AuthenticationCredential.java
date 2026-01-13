@@ -17,7 +17,8 @@ public class AuthenticationCredential   {
     @NotNull
       @Pattern(regexp="^(password|refresh_token)$")
                       
-              private     JsonNullable<String>
+              private     String
+
  grantType;
 
   public AuthenticationCredential grantType(String grantType) {
@@ -32,12 +33,14 @@ public class AuthenticationCredential   {
   @NotNull
 @Pattern(regexp="^(password|refresh_token)$")
 
-  public     JsonNullable<String>
+  public     String
+
  getGrantType() {
     return grantType;
   }
 
-  public void setGrantType(    JsonNullable<String>
+  public void setGrantType(    String
+
  grantType) {
     this.grantType = grantType;
   }

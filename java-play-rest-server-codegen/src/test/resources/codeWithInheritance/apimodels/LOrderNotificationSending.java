@@ -18,7 +18,8 @@ import javax.validation.constraints.*;
 public class LOrderNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
                           
-                  private     JsonNullable<@Valid LOrder>
+                  private     LOrder
+
  ad;
 
   public LOrderNotificationSending ad(LOrder ad) {
@@ -31,12 +32,14 @@ public class LOrderNotificationSending extends NotificationSending  {
    * @return ad
   **/
   
-  public     JsonNullable<@Valid LOrder>
+  public     LOrder
+
  getAd() {
     return ad;
   }
 
-  public void setAd(    JsonNullable<@Valid LOrder>
+  public void setAd(    LOrder
+
  ad) {
     this.ad = ad;
   }

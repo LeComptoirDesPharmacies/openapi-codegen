@@ -22,7 +22,8 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   @JsonProperty("anyPropC")
     @NotNull
                           
-              private     JsonNullable<String>
+              private     String
+
  anyPropC;
 
   public ModeB anyPropC(String anyPropC) {
@@ -36,12 +37,14 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   **/
   @NotNull
 
-  public     JsonNullable<String>
+  public     String
+
  getAnyPropC() {
     return anyPropC;
   }
 
-  public void setAnyPropC(    JsonNullable<String>
+  public void setAnyPropC(    String
+
  anyPropC) {
     this.anyPropC = anyPropC;
   }

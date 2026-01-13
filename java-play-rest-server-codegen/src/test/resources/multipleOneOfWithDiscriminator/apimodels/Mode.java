@@ -17,7 +17,8 @@ public class Mode   {
     @NotNull
       @Pattern(regexp="^(A|B|C)$")
                       
-              private     JsonNullable<String>
+              private     String
+
  distributionType;
 
   public Mode distributionType(String distributionType) {
@@ -32,12 +33,14 @@ public class Mode   {
   @NotNull
 @Pattern(regexp="^(A|B|C)$")
 
-  public     JsonNullable<String>
+  public     String
+
  getDistributionType() {
     return distributionType;
   }
 
-  public void setDistributionType(    JsonNullable<String>
+  public void setDistributionType(    String
+
  distributionType) {
     this.distributionType = distributionType;
   }

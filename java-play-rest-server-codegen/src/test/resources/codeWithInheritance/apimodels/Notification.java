@@ -121,27 +121,32 @@ public class Notification   {
   }
   @JsonProperty("name")
                           
-              private     JsonNullable<NameEnum>
+              private     NameEnum
+
  name;
 
   @JsonProperty("readableName")
                           
-              private     JsonNullable<String>
+              private     String
+
  readableName;
 
   @JsonProperty("subject")
                           
-              private     JsonNullable<String>
+              private     String
+
  subject;
 
   @JsonProperty("content")
                           
-              private     JsonNullable<String>
+              private     String
+
  content;
 
   @JsonProperty("notificationSendings")
                           
-              private     JsonNullable<List<@Valid NotificationSending>>
+              private     List<@Valid NotificationSending>
+
  notificationSendings = null;
 
   public Notification name(NameEnum name) {
@@ -154,12 +159,14 @@ public class Notification   {
    * @return name
   **/
   
-  public     JsonNullable<NameEnum>
+  public     NameEnum
+
  getName() {
     return name;
   }
 
-  public void setName(    JsonNullable<NameEnum>
+  public void setName(    NameEnum
+
  name) {
     this.name = name;
   }
@@ -174,12 +181,14 @@ public class Notification   {
    * @return readableName
   **/
   
-  public     JsonNullable<String>
+  public     String
+
  getReadableName() {
     return readableName;
   }
 
-  public void setReadableName(    JsonNullable<String>
+  public void setReadableName(    String
+
  readableName) {
     this.readableName = readableName;
   }
@@ -194,12 +203,14 @@ public class Notification   {
    * @return subject
   **/
   
-  public     JsonNullable<String>
+  public     String
+
  getSubject() {
     return subject;
   }
 
-  public void setSubject(    JsonNullable<String>
+  public void setSubject(    String
+
  subject) {
     this.subject = subject;
   }
@@ -214,12 +225,14 @@ public class Notification   {
    * @return content
   **/
   
-  public     JsonNullable<String>
+  public     String
+
  getContent() {
     return content;
   }
 
-  public void setContent(    JsonNullable<String>
+  public void setContent(    String
+
  content) {
     this.content = content;
   }
@@ -242,12 +255,14 @@ public class Notification   {
    * @return notificationSendings
   **/
   
-  public     JsonNullable<List<@Valid NotificationSending>>
+  public     List<@Valid NotificationSending>
+
  getNotificationSendings() {
     return notificationSendings;
   }
 
-  public void setNotificationSendings(    JsonNullable<List<@Valid NotificationSending>>
+  public void setNotificationSendings(    List<@Valid NotificationSending>
+
  notificationSendings) {
     this.notificationSendings = notificationSendings;
   }

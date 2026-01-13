@@ -15,12 +15,14 @@ import javax.validation.constraints.*;
 public class User   {
   @JsonProperty("login")
                           
-              private     JsonNullable<String>
+              private     String
+
  login;
 
   @JsonProperty("password")
                           
-              private     JsonNullable<String>
+              private     String
+
  password;
 
   public User login(String login) {
@@ -33,12 +35,14 @@ public class User   {
    * @return login
   **/
   
-  public     JsonNullable<String>
+  public     String
+
  getLogin() {
     return login;
   }
 
-  public void setLogin(    JsonNullable<String>
+  public void setLogin(    String
+
  login) {
     this.login = login;
   }
@@ -53,12 +57,14 @@ public class User   {
    * @return password
   **/
   
-  public     JsonNullable<String>
+  public     String
+
  getPassword() {
     return password;
   }
 
-  public void setPassword(    JsonNullable<String>
+  public void setPassword(    String
+
  password) {
     this.password = password;
   }

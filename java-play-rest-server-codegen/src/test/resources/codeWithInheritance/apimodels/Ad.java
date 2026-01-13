@@ -15,7 +15,8 @@ import javax.validation.constraints.*;
 public class Ad   {
   @JsonProperty("reference")
                           
-              private     JsonNullable<String>
+              private     String
+
  reference;
 
   public Ad reference(String reference) {
@@ -28,12 +29,14 @@ public class Ad   {
    * @return reference
   **/
   
-  public     JsonNullable<String>
+  public     String
+
  getReference() {
     return reference;
   }
 
-  public void setReference(    JsonNullable<String>
+  public void setReference(    String
+
  reference) {
     this.reference = reference;
   }

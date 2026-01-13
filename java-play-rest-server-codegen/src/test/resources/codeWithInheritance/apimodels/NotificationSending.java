@@ -16,7 +16,8 @@ import javax.validation.constraints.*;
 public class NotificationSending   {
   @JsonProperty("notification")
                           
-                  private     JsonNullable<@Valid Notification>
+                  private     Notification
+
  notification;
 
   public NotificationSending notification(Notification notification) {
@@ -29,12 +30,14 @@ public class NotificationSending   {
    * @return notification
   **/
   
-  public     JsonNullable<@Valid Notification>
+  public     Notification
+
  getNotification() {
     return notification;
   }
 
-  public void setNotification(    JsonNullable<@Valid Notification>
+  public void setNotification(    Notification
+
  notification) {
     this.notification = notification;
   }

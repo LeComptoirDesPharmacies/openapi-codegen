@@ -18,7 +18,8 @@ import javax.validation.constraints.*;
 public class AdNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
                           
-                  private     JsonNullable<@Valid Ad>
+                  private     Ad
+
  ad;
 
   public AdNotificationSending ad(Ad ad) {
@@ -31,12 +32,14 @@ public class AdNotificationSending extends NotificationSending  {
    * @return ad
   **/
   
-  public     JsonNullable<@Valid Ad>
+  public     Ad
+
  getAd() {
     return ad;
   }
 
-  public void setAd(    JsonNullable<@Valid Ad>
+  public void setAd(    Ad
+
  ad) {
     this.ad = ad;
   }

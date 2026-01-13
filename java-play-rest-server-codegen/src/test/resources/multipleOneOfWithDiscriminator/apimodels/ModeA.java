@@ -21,7 +21,8 @@ public class ModeA extends Mode implements AnyMode {
   @JsonProperty("anyPropA")
     @NotNull
                           
-              private     JsonNullable<String>
+              private     String
+
  anyPropA;
 
   public ModeA anyPropA(String anyPropA) {
@@ -35,12 +36,14 @@ public class ModeA extends Mode implements AnyMode {
   **/
   @NotNull
 
-  public     JsonNullable<String>
+  public     String
+
  getAnyPropA() {
     return anyPropA;
   }
 
-  public void setAnyPropA(    JsonNullable<String>
+  public void setAnyPropA(    String
+
  anyPropA) {
     this.anyPropA = anyPropA;
   }

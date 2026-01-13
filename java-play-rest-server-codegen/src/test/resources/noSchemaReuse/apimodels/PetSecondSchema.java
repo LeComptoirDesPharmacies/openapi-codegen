@@ -16,7 +16,8 @@ import javax.validation.constraints.*;
 public class PetSecondSchema   {
   @JsonProperty("name")
                           
-              private     JsonNullable<String>
+              private     String
+
  name;
 
   public PetSecondSchema name(String name) {
@@ -29,12 +30,14 @@ public class PetSecondSchema   {
    * @return name
   **/
   
-  public     JsonNullable<String>
+  public     String
+
  getName() {
     return name;
   }
 
-  public void setName(    JsonNullable<String>
+  public void setName(    String
+
  name) {
     this.name = name;
   }

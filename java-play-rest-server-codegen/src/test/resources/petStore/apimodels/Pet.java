@@ -16,18 +16,21 @@ public class Pet   {
   @JsonProperty("id")
     @NotNull
                           
-              private     JsonNullable<Long>
+              private     Long
+
  id;
 
   @JsonProperty("name")
     @NotNull
                           
-              private     JsonNullable<String>
+              private     String
+
  name;
 
   @JsonProperty("tag")
                           
-              private     JsonNullable<String>
+              private     String
+
  tag;
 
   public Pet id(Long id) {
@@ -41,12 +44,14 @@ public class Pet   {
   **/
   @NotNull
 
-  public     JsonNullable<Long>
+  public     Long
+
  getId() {
     return id;
   }
 
-  public void setId(    JsonNullable<Long>
+  public void setId(    Long
+
  id) {
     this.id = id;
   }
@@ -62,12 +67,14 @@ public class Pet   {
   **/
   @NotNull
 
-  public     JsonNullable<String>
+  public     String
+
  getName() {
     return name;
   }
 
-  public void setName(    JsonNullable<String>
+  public void setName(    String
+
  name) {
     this.name = name;
   }
@@ -82,12 +89,14 @@ public class Pet   {
    * @return tag
   **/
   
-  public     JsonNullable<String>
+  public     String
+
  getTag() {
     return tag;
   }
 
-  public void setTag(    JsonNullable<String>
+  public void setTag(    String
+
  tag) {
     this.tag = tag;
   }
