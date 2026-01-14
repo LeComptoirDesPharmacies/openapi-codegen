@@ -3,12 +3,10 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openapitools.codegen.ClientOptInput;
 import org.openapitools.codegen.DefaultGenerator;
+import org.openapitools.codegen.MockDefaultGenerator;
 import org.junit.Test;
 import org.openapitools.codegen.config.CodegenConfigurator;
 import org.apache.commons.io.DirectoryWalker;
-
-import org.openapitools.codegen.CodegenModel;
-import io.swagger.v3.oas.models.media.Schema;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -78,20 +76,8 @@ public class JavaPlayFeignClientCodegenTest {
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-feign-client")
                 .setAdditionalProperties(properties)
-                .addInlineSchemaOption("SKIP_SCHEMA_REUSE", "true")
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
-//                .setOutputDir(inputPath.toString()+"/_"+this.filePath.replace("\\", "/"));
-
-        configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true")
-                .addAdditionalProperty("refactorAllOfSchemas", "true")
-                .addAdditionalProperty("useAllOf", "true")
-                .addAdditionalProperty("skipEmptyModels", "false")
-                .addAdditionalProperty("generateModels", "true")
-                .addAdditionalProperty("modelOutOfAlphabeticalOrder", "true");
-        configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true");
-        configurator.addOpenapiNormalizer("REFACTOR_ALLOF_WITH_PROPERTIES_ONLY", "true");
-
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent

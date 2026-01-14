@@ -13,12 +13,13 @@ import javax.validation.constraints.*;
 /**
  * AdNotificationSending
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class AdNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
-                          
-                  private Ad ad;
+  
+
+  private Ad ad;
 
   public AdNotificationSending ad(Ad ad) {
     this.ad = ad;

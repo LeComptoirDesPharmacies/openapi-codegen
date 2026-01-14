@@ -10,14 +10,15 @@ import javax.validation.constraints.*;
 /**
  * Mode
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Mode   {
   @JsonProperty("distributionType")
-    @NotNull
-      @Pattern(regexp="^(A|B|C)$")
-                      
-              private String distributionType;
+  @NotNull
+@Pattern(regexp="^(A|B|C)$")
+
+
+  private String distributionType;
 
   public Mode distributionType(String distributionType) {
     this.distributionType = distributionType;

@@ -32,35 +32,32 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   ProductProscription.JSON_PROPERTY_BATCH,
   ProductProscription.JSON_PROPERTY_CREATED_AT
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class ProductProscription {
   public static final String JSON_PROPERTY_ID = "id";
-  @javax.annotation.Nullable
   private Long id;
 
   public static final String JSON_PROPERTY_BATCH = "batch";
-  @javax.annotation.Nullable
   private String batch;
 
   public static final String JSON_PROPERTY_CREATED_AT = "createdAt";
-  @javax.annotation.Nullable
   private OffsetDateTime createdAt;
 
   public ProductProscription() {
   }
 
-  public ProductProscription id(@javax.annotation.Nullable Long id) {
+  public ProductProscription id(Long id) {
     
     this.id = id;
     return this;
   }
 
-  /**
+   /**
    * Get id
    * @return id
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Long getId() {
@@ -68,25 +65,25 @@ public class ProductProscription {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setId(@javax.annotation.Nullable Long id) {
+  public void setId(Long id) {
     this.id = id;
   }
 
 
-  public ProductProscription batch(@javax.annotation.Nullable String batch) {
+  public ProductProscription batch(String batch) {
     
     this.batch = batch;
     return this;
   }
 
-  /**
+   /**
    * Get batch
    * @return batch
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_BATCH, required = false)
+  @JsonProperty(JSON_PROPERTY_BATCH)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getBatch() {
@@ -94,25 +91,25 @@ public class ProductProscription {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_BATCH, required = false)
+  @JsonProperty(JSON_PROPERTY_BATCH)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBatch(@javax.annotation.Nullable String batch) {
+  public void setBatch(String batch) {
     this.batch = batch;
   }
 
 
-  public ProductProscription createdAt(@javax.annotation.Nullable OffsetDateTime createdAt) {
+  public ProductProscription createdAt(OffsetDateTime createdAt) {
     
     this.createdAt = createdAt;
     return this;
   }
 
-  /**
+   /**
    * Get createdAt
    * @return createdAt
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
+  @JsonProperty(JSON_PROPERTY_CREATED_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public OffsetDateTime getCreatedAt() {
@@ -120,12 +117,11 @@ public class ProductProscription {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
+  @JsonProperty(JSON_PROPERTY_CREATED_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCreatedAt(@javax.annotation.Nullable OffsetDateTime createdAt) {
+  public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
   }
-
 
   @Override
   public boolean equals(Object o) {

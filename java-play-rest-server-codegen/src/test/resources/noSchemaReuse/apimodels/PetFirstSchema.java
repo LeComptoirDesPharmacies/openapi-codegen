@@ -11,12 +11,13 @@ import javax.validation.constraints.*;
 /**
  * PetFirstSchema
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class PetFirstSchema   {
   @JsonProperty("name")
-                          
-              private String name;
+  
+
+  private String name;
 
   public PetFirstSchema name(String name) {
     this.name = name;

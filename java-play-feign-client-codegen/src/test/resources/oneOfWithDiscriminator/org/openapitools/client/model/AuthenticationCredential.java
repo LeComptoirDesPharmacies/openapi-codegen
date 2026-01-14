@@ -29,27 +29,26 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   AuthenticationCredential.JSON_PROPERTY_GRANT_TYPE
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class AuthenticationCredential {
   public static final String JSON_PROPERTY_GRANT_TYPE = "grantType";
-  @javax.annotation.Nonnull
   private String grantType;
 
   public AuthenticationCredential() {
   }
 
-  public AuthenticationCredential grantType(@javax.annotation.Nonnull String grantType) {
+  public AuthenticationCredential grantType(String grantType) {
     
     this.grantType = grantType;
     return this;
   }
 
-  /**
+   /**
    * Action allowed by the request
    * @return grantType
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_GRANT_TYPE, required = true)
+  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getGrantType() {
@@ -57,12 +56,11 @@ public class AuthenticationCredential {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_GRANT_TYPE, required = true)
+  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setGrantType(@javax.annotation.Nonnull String grantType) {
+  public void setGrantType(String grantType) {
     this.grantType = grantType;
   }
-
 
   @Override
   public boolean equals(Object o) {

@@ -10,12 +10,13 @@ import javax.validation.constraints.*;
 /**
  * LOrder
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrder   {
   @JsonProperty("reference")
-                          
-              private String reference;
+  
+
+  private String reference;
 
   public LOrder reference(String reference) {
     this.reference = reference;

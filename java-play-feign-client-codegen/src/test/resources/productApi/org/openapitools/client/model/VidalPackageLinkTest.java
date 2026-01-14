@@ -21,6 +21,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.net.URI;
 import org.junit.jupiter.api.Test;
 
+
 /**
  * Model tests for VidalPackageLink
  */

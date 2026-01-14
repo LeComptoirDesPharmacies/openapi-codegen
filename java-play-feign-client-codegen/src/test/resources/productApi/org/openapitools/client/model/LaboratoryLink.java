@@ -32,35 +32,32 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   LaboratoryLink.JSON_PROPERTY_ID,
   LaboratoryLink.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class LaboratoryLink {
   public static final String JSON_PROPERTY_HREF = "href";
-  @javax.annotation.Nonnull
   private URI href;
 
   public static final String JSON_PROPERTY_ID = "id";
-  @javax.annotation.Nullable
   private Long id;
 
   public static final String JSON_PROPERTY_NAME = "name";
-  @javax.annotation.Nullable
   private String name;
 
   public LaboratoryLink() {
   }
 
-  public LaboratoryLink href(@javax.annotation.Nonnull URI href) {
+  public LaboratoryLink href(URI href) {
     
     this.href = href;
     return this;
   }
 
-  /**
+   /**
    * Any URI that is using http or https protocol
    * @return href
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_HREF, required = true)
+  @JsonProperty(JSON_PROPERTY_HREF)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public URI getHref() {
@@ -68,25 +65,25 @@ public class LaboratoryLink {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_HREF, required = true)
+  @JsonProperty(JSON_PROPERTY_HREF)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHref(@javax.annotation.Nonnull URI href) {
+  public void setHref(URI href) {
     this.href = href;
   }
 
 
-  public LaboratoryLink id(@javax.annotation.Nullable Long id) {
+  public LaboratoryLink id(Long id) {
     
     this.id = id;
     return this;
   }
 
-  /**
+   /**
    * Identifier of the laboratory
    * @return id
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Long getId() {
@@ -94,25 +91,25 @@ public class LaboratoryLink {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setId(@javax.annotation.Nullable Long id) {
+  public void setId(Long id) {
     this.id = id;
   }
 
 
-  public LaboratoryLink name(@javax.annotation.Nullable String name) {
+  public LaboratoryLink name(String name) {
     
     this.name = name;
     return this;
   }
 
-  /**
+   /**
    * Name of the laboratory
    * @return name
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getName() {
@@ -120,12 +117,11 @@ public class LaboratoryLink {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setName(@javax.annotation.Nullable String name) {
+  public void setName(String name) {
     this.name = name;
   }
-
 
   @Override
   public boolean equals(Object o) {

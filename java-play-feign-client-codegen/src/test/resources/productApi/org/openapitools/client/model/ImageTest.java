@@ -21,6 +21,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import org.openapitools.client.model.ImageVersions;
 import org.junit.jupiter.api.Test;
 
+
 /**
  * Model tests for Image
  */

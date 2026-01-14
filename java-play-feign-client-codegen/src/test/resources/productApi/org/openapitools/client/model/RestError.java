@@ -30,45 +30,45 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   RestError.JSON_PROPERTY_CODE,
   RestError.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class RestError {
   /**
    * Unique code to identify an error : * &#x60;CODE000&#x60; - Using outdated resource * &#x60;CODE001&#x60; - Invalid credentials * &#x60;CODE002&#x60; - Cannot renew token * &#x60;CODE003&#x60; - Invalid User CGV * &#x60;CODE004&#x60; - Resource already exists * &#x60;CODE005&#x60; - User account is disabled * &#x60;CODE006&#x60; - Invalid schedule * &#x60;CODE007&#x60; - Wrong Address according CHRONOPOST * &#x60;CODE008&#x60; - Invalid Mangopay Mandate * &#x60;CODE009&#x60; - Invalid Status * &#x60;CODE010&#x60; - Empty Meta-Order * &#x60;CODE011&#x60; - Empty User Address * &#x60;CODE012&#x60; - Empty User Legal Name * &#x60;CODE013&#x60; - Invalid quantities * &#x60;CODE014&#x60; - Invalid Meta-Order * &#x60;CODE015&#x60; - Can not release quantity greater than claimed * &#x60;CODE016&#x60; - Can not release a negative quantity of items 
    */
   public enum CodeEnum {
-    CODE000(String.valueOf("CODE000")),
+    CODE000("CODE000"),
     
-    CODE001(String.valueOf("CODE001")),
+    CODE001("CODE001"),
     
-    CODE002(String.valueOf("CODE002")),
+    CODE002("CODE002"),
     
-    CODE003(String.valueOf("CODE003")),
+    CODE003("CODE003"),
     
-    CODE004(String.valueOf("CODE004")),
+    CODE004("CODE004"),
     
-    CODE005(String.valueOf("CODE005")),
+    CODE005("CODE005"),
     
-    CODE006(String.valueOf("CODE006")),
+    CODE006("CODE006"),
     
-    CODE007(String.valueOf("CODE007")),
+    CODE007("CODE007"),
     
-    CODE008(String.valueOf("CODE008")),
+    CODE008("CODE008"),
     
-    CODE009(String.valueOf("CODE009")),
+    CODE009("CODE009"),
     
-    CODE010(String.valueOf("CODE010")),
+    CODE010("CODE010"),
     
-    CODE011(String.valueOf("CODE011")),
+    CODE011("CODE011"),
     
-    CODE012(String.valueOf("CODE012")),
+    CODE012("CODE012"),
     
-    CODE013(String.valueOf("CODE013")),
+    CODE013("CODE013"),
     
-    CODE014(String.valueOf("CODE014")),
+    CODE014("CODE014"),
     
-    CODE015(String.valueOf("CODE015")),
+    CODE015("CODE015"),
     
-    CODE016(String.valueOf("CODE016"));
+    CODE016("CODE016");
 
     private String value;
 
@@ -98,46 +98,45 @@ public class RestError {
   }
 
   public static final String JSON_PROPERTY_CODE = "code";
-  @javax.annotation.Nonnull
   private CodeEnum code;
 
   /**
    * Unique code to identify an error : * &#x60;MESSAGE000&#x60; - Using outdated resource * &#x60;MESSAGE001&#x60; - Invalid credentials * &#x60;MESSAGE002&#x60; - Cannot renew token * &#x60;MESSAGE003&#x60; - Invalid User CGV * &#x60;MESSAGE004&#x60; - Resource already exists * &#x60;MESSAGE005&#x60; - User account is disabled * &#x60;MESSAGE006&#x60; - Invalid schedule * &#x60;MESSAGE007&#x60; - Wrong Address according CHRONOPOST * &#x60;MESSAGE008&#x60; - Invalid Mangopay Mandate * &#x60;MESSAGE009&#x60; - Invalid Status * &#x60;MESSAGE010&#x60; - Empty Meta-Order * &#x60;MESSAGE011&#x60; - Empty User Address * &#x60;MESSAGE012&#x60; - Empty User Legal Name * &#x60;MESSAGE013&#x60; - Invalid quantities * &#x60;MESSAGE014&#x60; - Invalid Meta-Order * &#x60;MESSAGE015&#x60; - Can not release quantity greater than claimed * &#x60;MESSAGE016&#x60; - Can not release a negative quantity of items 
    */
   public enum MessageEnum {
-    MESSAGE000(String.valueOf("Using outdated resource")),
+    MESSAGE000("Using outdated resource"),
     
-    MESSAGE001(String.valueOf("Login failed")),
+    MESSAGE001("Login failed"),
     
-    MESSAGE002(String.valueOf("Cannot renew token")),
+    MESSAGE002("Cannot renew token"),
     
-    MESSAGE003(String.valueOf("Invalid User CGV")),
+    MESSAGE003("Invalid User CGV"),
     
-    MESSAGE004(String.valueOf("Resource already exists")),
+    MESSAGE004("Resource already exists"),
     
-    MESSAGE005(String.valueOf("User account is disabled")),
+    MESSAGE005("User account is disabled"),
     
-    MESSAGE006(String.valueOf("Invalid schedule")),
+    MESSAGE006("Invalid schedule"),
     
-    MESSAGE007(String.valueOf("Wrong Address according CHRONOPOST")),
+    MESSAGE007("Wrong Address according CHRONOPOST"),
     
-    MESSAGE008(String.valueOf("Invalid Mangopay Mandate")),
+    MESSAGE008("Invalid Mangopay Mandate"),
     
-    MESSAGE009(String.valueOf("Invalid Status")),
+    MESSAGE009("Invalid Status"),
     
-    MESSAGE010(String.valueOf("Empty Meta-Order")),
+    MESSAGE010("Empty Meta-Order"),
     
-    MESSAGE011(String.valueOf("Empty User Address")),
+    MESSAGE011("Empty User Address"),
     
-    MESSAGE012(String.valueOf("Empty User Legal Name")),
+    MESSAGE012("Empty User Legal Name"),
     
-    MESSAGE013(String.valueOf("Invalid quantities")),
+    MESSAGE013("Invalid quantities"),
     
-    MESSAGE014(String.valueOf("Invalid Meta-Order")),
+    MESSAGE014("Invalid Meta-Order"),
     
-    MESSAGE015(String.valueOf("Can not release quantity greater than claimed")),
+    MESSAGE015("Can not release quantity greater than claimed"),
     
-    MESSAGE016(String.valueOf("Can not release a negative quantity of items"));
+    MESSAGE016("Can not release a negative quantity of items");
 
     private String value;
 
@@ -167,24 +166,23 @@ public class RestError {
   }
 
   public static final String JSON_PROPERTY_MESSAGE = "message";
-  @javax.annotation.Nonnull
   private MessageEnum message;
 
   public RestError() {
   }
 
-  public RestError code(@javax.annotation.Nonnull CodeEnum code) {
+  public RestError code(CodeEnum code) {
     
     this.code = code;
     return this;
   }
 
-  /**
+   /**
    * Unique code to identify an error : * &#x60;CODE000&#x60; - Using outdated resource * &#x60;CODE001&#x60; - Invalid credentials * &#x60;CODE002&#x60; - Cannot renew token * &#x60;CODE003&#x60; - Invalid User CGV * &#x60;CODE004&#x60; - Resource already exists * &#x60;CODE005&#x60; - User account is disabled * &#x60;CODE006&#x60; - Invalid schedule * &#x60;CODE007&#x60; - Wrong Address according CHRONOPOST * &#x60;CODE008&#x60; - Invalid Mangopay Mandate * &#x60;CODE009&#x60; - Invalid Status * &#x60;CODE010&#x60; - Empty Meta-Order * &#x60;CODE011&#x60; - Empty User Address * &#x60;CODE012&#x60; - Empty User Legal Name * &#x60;CODE013&#x60; - Invalid quantities * &#x60;CODE014&#x60; - Invalid Meta-Order * &#x60;CODE015&#x60; - Can not release quantity greater than claimed * &#x60;CODE016&#x60; - Can not release a negative quantity of items 
    * @return code
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_CODE, required = true)
+  @JsonProperty(JSON_PROPERTY_CODE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public CodeEnum getCode() {
@@ -192,25 +190,25 @@ public class RestError {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_CODE, required = true)
+  @JsonProperty(JSON_PROPERTY_CODE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCode(@javax.annotation.Nonnull CodeEnum code) {
+  public void setCode(CodeEnum code) {
     this.code = code;
   }
 
 
-  public RestError message(@javax.annotation.Nonnull MessageEnum message) {
+  public RestError message(MessageEnum message) {
     
     this.message = message;
     return this;
   }
 
-  /**
+   /**
    * Unique code to identify an error : * &#x60;MESSAGE000&#x60; - Using outdated resource * &#x60;MESSAGE001&#x60; - Invalid credentials * &#x60;MESSAGE002&#x60; - Cannot renew token * &#x60;MESSAGE003&#x60; - Invalid User CGV * &#x60;MESSAGE004&#x60; - Resource already exists * &#x60;MESSAGE005&#x60; - User account is disabled * &#x60;MESSAGE006&#x60; - Invalid schedule * &#x60;MESSAGE007&#x60; - Wrong Address according CHRONOPOST * &#x60;MESSAGE008&#x60; - Invalid Mangopay Mandate * &#x60;MESSAGE009&#x60; - Invalid Status * &#x60;MESSAGE010&#x60; - Empty Meta-Order * &#x60;MESSAGE011&#x60; - Empty User Address * &#x60;MESSAGE012&#x60; - Empty User Legal Name * &#x60;MESSAGE013&#x60; - Invalid quantities * &#x60;MESSAGE014&#x60; - Invalid Meta-Order * &#x60;MESSAGE015&#x60; - Can not release quantity greater than claimed * &#x60;MESSAGE016&#x60; - Can not release a negative quantity of items 
    * @return message
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
+  @JsonProperty(JSON_PROPERTY_MESSAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public MessageEnum getMessage() {
@@ -218,12 +216,11 @@ public class RestError {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
+  @JsonProperty(JSON_PROPERTY_MESSAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMessage(@javax.annotation.Nonnull MessageEnum message) {
+  public void setMessage(MessageEnum message) {
     this.message = message;
   }
-
 
   @Override
   public boolean equals(Object o) {

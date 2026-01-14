@@ -25,6 +25,7 @@ import org.openapitools.client.model.ModeA;
 import org.openapitools.client.model.ModeB;
 import org.junit.jupiter.api.Test;
 
+
 /**
  * Model tests for AnyMode
  */

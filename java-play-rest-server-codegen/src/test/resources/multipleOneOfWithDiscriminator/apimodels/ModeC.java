@@ -15,13 +15,14 @@ import javax.validation.constraints.*;
 /**
  * ModeC
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeC extends Mode implements AnyIdentifiedMode {
   @JsonProperty("anyPropB")
-    @NotNull
-                          
-              private String anyPropB;
+  @NotNull
+
+
+  private String anyPropB;
 
   public ModeC anyPropB(String anyPropB) {
     this.anyPropB = anyPropB;

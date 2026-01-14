@@ -11,12 +11,13 @@ import javax.validation.constraints.*;
 /**
  * NotificationSending
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class NotificationSending   {
   @JsonProperty("notification")
-                          
-                  private Notification notification;
+  
+
+  private Notification notification;
 
   public NotificationSending notification(Notification notification) {
     this.notification = notification;

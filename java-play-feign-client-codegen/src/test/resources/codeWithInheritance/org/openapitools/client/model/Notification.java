@@ -21,7 +21,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import org.openapitools.client.model.NotificationSending;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -37,87 +36,87 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Notification.JSON_PROPERTY_CONTENT,
   Notification.JSON_PROPERTY_NOTIFICATION_SENDINGS
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Notification {
   /**
    * Notification type
    */
   public enum NameEnum {
-    ORDER_CREATED_SELLER(String.valueOf("ORDER_CREATED_SELLER")),
+    ORDER_CREATED_SELLER("ORDER_CREATED_SELLER"),
     
-    ORDER_CREATED_BUYER(String.valueOf("ORDER_CREATED_BUYER")),
+    ORDER_CREATED_BUYER("ORDER_CREATED_BUYER"),
     
-    ORDER_ACCEPTED(String.valueOf("ORDER_ACCEPTED")),
+    ORDER_ACCEPTED("ORDER_ACCEPTED"),
     
-    ORDER_SENT_BUYER(String.valueOf("ORDER_SENT_BUYER")),
+    ORDER_SENT_BUYER("ORDER_SENT_BUYER"),
     
-    ORDER_RECEIVED(String.valueOf("ORDER_RECEIVED")),
+    ORDER_RECEIVED("ORDER_RECEIVED"),
     
-    ORDER_ARCHIVED_BUYER(String.valueOf("ORDER_ARCHIVED_BUYER")),
+    ORDER_ARCHIVED_BUYER("ORDER_ARCHIVED_BUYER"),
     
-    ORDER_VALIDATED_SELLER(String.valueOf("ORDER_VALIDATED_SELLER")),
+    ORDER_VALIDATED_SELLER("ORDER_VALIDATED_SELLER"),
     
-    ORDER_VALIDATED_BUYER(String.valueOf("ORDER_VALIDATED_BUYER")),
+    ORDER_VALIDATED_BUYER("ORDER_VALIDATED_BUYER"),
     
-    ORDER_CANCELED_BUYER(String.valueOf("ORDER_CANCELED_BUYER")),
+    ORDER_CANCELED_BUYER("ORDER_CANCELED_BUYER"),
     
-    AD_ARCHIVED(String.valueOf("AD_ARCHIVED")),
+    AD_ARCHIVED("AD_ARCHIVED"),
     
-    AD_ARCHIVED_BY_ADMIN(String.valueOf("AD_ARCHIVED_BY_ADMIN")),
+    AD_ARCHIVED_BY_ADMIN("AD_ARCHIVED_BY_ADMIN"),
     
-    AD_VALIDATED(String.valueOf("AD_VALIDATED")),
+    AD_VALIDATED("AD_VALIDATED"),
     
-    AD_EXPIRED(String.valueOf("AD_EXPIRED")),
+    AD_EXPIRED("AD_EXPIRED"),
     
-    AD_MANIFESTATION_INTERET(String.valueOf("AD_MANIFESTATION_INTERET")),
+    AD_MANIFESTATION_INTERET("AD_MANIFESTATION_INTERET"),
     
-    AD_SOLD_OUT(String.valueOf("AD_SOLD_OUT")),
+    AD_SOLD_OUT("AD_SOLD_OUT"),
     
-    AD_PRICE_UPDATE_REFUSED(String.valueOf("AD_PRICE_UPDATE_REFUSED")),
+    AD_PRICE_UPDATE_REFUSED("AD_PRICE_UPDATE_REFUSED"),
     
-    AD_PRICE_UPDATE_ACCEPTED(String.valueOf("AD_PRICE_UPDATE_ACCEPTED")),
+    AD_PRICE_UPDATE_ACCEPTED("AD_PRICE_UPDATE_ACCEPTED"),
     
-    AD_WISHLIST_LINE(String.valueOf("AD_WISHLIST_LINE")),
+    AD_WISHLIST_LINE("AD_WISHLIST_LINE"),
     
-    ORDER_ACCEPTATION_DELAY(String.valueOf("ORDER_ACCEPTATION_DELAY")),
+    ORDER_ACCEPTATION_DELAY("ORDER_ACCEPTATION_DELAY"),
     
-    ORDER_SENDING_DELAY(String.valueOf("ORDER_SENDING_DELAY")),
+    ORDER_SENDING_DELAY("ORDER_SENDING_DELAY"),
     
-    CLIENT_SUBSCRIPTION_STEP_4_VALIDATED(String.valueOf("CLIENT_SUBSCRIPTION_STEP_4_VALIDATED")),
+    CLIENT_SUBSCRIPTION_STEP_4_VALIDATED("CLIENT_SUBSCRIPTION_STEP_4_VALIDATED"),
     
-    CLIENT_SUBSCRIPTION_VALIDATED(String.valueOf("CLIENT_SUBSCRIPTION_VALIDATED")),
+    CLIENT_SUBSCRIPTION_VALIDATED("CLIENT_SUBSCRIPTION_VALIDATED"),
     
-    CLIENT_TEST_ACCOUNT_EXPIRED(String.valueOf("CLIENT_TEST_ACCOUNT_EXPIRED")),
+    CLIENT_TEST_ACCOUNT_EXPIRED("CLIENT_TEST_ACCOUNT_EXPIRED"),
     
-    CLIENT_KYC_LIMITED(String.valueOf("CLIENT_KYC_LIMITED")),
+    CLIENT_KYC_LIMITED("CLIENT_KYC_LIMITED"),
     
-    CLIENT_CREDIT_CARD_EXPIRATION(String.valueOf("CLIENT_CREDIT_CARD_EXPIRATION")),
+    CLIENT_CREDIT_CARD_EXPIRATION("CLIENT_CREDIT_CARD_EXPIRATION"),
     
-    CLIENT_FIRST_SALE(String.valueOf("CLIENT_FIRST_SALE")),
+    CLIENT_FIRST_SALE("CLIENT_FIRST_SALE"),
     
-    CLIENT_FIRST_BUY(String.valueOf("CLIENT_FIRST_BUY")),
+    CLIENT_FIRST_BUY("CLIENT_FIRST_BUY"),
     
-    CLIENT_FIRST_AD(String.valueOf("CLIENT_FIRST_AD")),
+    CLIENT_FIRST_AD("CLIENT_FIRST_AD"),
     
-    DAILY_MAIL(String.valueOf("DAILY_MAIL")),
+    DAILY_MAIL("DAILY_MAIL"),
     
-    AD_DAILY_MAIL(String.valueOf("AD_DAILY_MAIL")),
+    AD_DAILY_MAIL("AD_DAILY_MAIL"),
     
-    ORDER_DAILY_MAIL(String.valueOf("ORDER_DAILY_MAIL")),
+    ORDER_DAILY_MAIL("ORDER_DAILY_MAIL"),
     
-    ORDER_TWICE_DAILY_MAIL(String.valueOf("ORDER_TWICE_DAILY_MAIL")),
+    ORDER_TWICE_DAILY_MAIL("ORDER_TWICE_DAILY_MAIL"),
     
-    CLIENT_HAS_A_REQUEST(String.valueOf("CLIENT_HAS_A_REQUEST")),
+    CLIENT_HAS_A_REQUEST("CLIENT_HAS_A_REQUEST"),
     
-    DOCUMENT_EXPIRE(String.valueOf("DOCUMENT_EXPIRE")),
+    DOCUMENT_EXPIRE("DOCUMENT_EXPIRE"),
     
-    GLOBAL_COMMISSION_INVOICE(String.valueOf("GLOBAL_COMMISSION_INVOICE")),
+    GLOBAL_COMMISSION_INVOICE("GLOBAL_COMMISSION_INVOICE"),
     
-    PHARMAIDE_FIRST_SUBSCRIPTION(String.valueOf("PHARMAIDE_FIRST_SUBSCRIPTION")),
+    PHARMAIDE_FIRST_SUBSCRIPTION("PHARMAIDE_FIRST_SUBSCRIPTION"),
     
-    PHARMAIDE_TEST_TEST_EXPIRATION(String.valueOf("PHARMAIDE_TEST_TEST_EXPIRATION")),
+    PHARMAIDE_TEST_TEST_EXPIRATION("PHARMAIDE_TEST_TEST_EXPIRATION"),
     
-    PHARMAIDE_SB_TEST_EXPIRATION(String.valueOf("PHARMAIDE_SB_TEST_EXPIRATION"));
+    PHARMAIDE_SB_TEST_EXPIRATION("PHARMAIDE_SB_TEST_EXPIRATION");
 
     private String value;
 
@@ -147,40 +146,35 @@ public class Notification {
   }
 
   public static final String JSON_PROPERTY_NAME = "name";
-  @javax.annotation.Nullable
   private NameEnum name;
 
   public static final String JSON_PROPERTY_READABLE_NAME = "readableName";
-  @javax.annotation.Nullable
   private String readableName;
 
   public static final String JSON_PROPERTY_SUBJECT = "subject";
-  @javax.annotation.Nullable
   private String subject;
 
   public static final String JSON_PROPERTY_CONTENT = "content";
-  @javax.annotation.Nullable
   private String content;
 
   public static final String JSON_PROPERTY_NOTIFICATION_SENDINGS = "notificationSendings";
-  @javax.annotation.Nullable
-  private List<NotificationSending> notificationSendings = new ArrayList<>();
+  private List<NotificationSending> notificationSendings;
 
   public Notification() {
   }
 
-  public Notification name(@javax.annotation.Nullable NameEnum name) {
+  public Notification name(NameEnum name) {
     
     this.name = name;
     return this;
   }
 
-  /**
+   /**
    * Notification type
    * @return name
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public NameEnum getName() {
@@ -188,25 +182,25 @@ public class Notification {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setName(@javax.annotation.Nullable NameEnum name) {
+  public void setName(NameEnum name) {
     this.name = name;
   }
 
 
-  public Notification readableName(@javax.annotation.Nullable String readableName) {
+  public Notification readableName(String readableName) {
     
     this.readableName = readableName;
     return this;
   }
 
-  /**
+   /**
    * Human readable name
    * @return readableName
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_READABLE_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_READABLE_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getReadableName() {
@@ -214,25 +208,25 @@ public class Notification {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_READABLE_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_READABLE_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setReadableName(@javax.annotation.Nullable String readableName) {
+  public void setReadableName(String readableName) {
     this.readableName = readableName;
   }
 
 
-  public Notification subject(@javax.annotation.Nullable String subject) {
+  public Notification subject(String subject) {
     
     this.subject = subject;
     return this;
   }
 
-  /**
+   /**
    * 
    * @return subject
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_SUBJECT, required = false)
+  @JsonProperty(JSON_PROPERTY_SUBJECT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getSubject() {
@@ -240,25 +234,25 @@ public class Notification {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_SUBJECT, required = false)
+  @JsonProperty(JSON_PROPERTY_SUBJECT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSubject(@javax.annotation.Nullable String subject) {
+  public void setSubject(String subject) {
     this.subject = subject;
   }
 
 
-  public Notification content(@javax.annotation.Nullable String content) {
+  public Notification content(String content) {
     
     this.content = content;
     return this;
   }
 
-  /**
+   /**
    * 
    * @return content
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = false)
+  @JsonProperty(JSON_PROPERTY_CONTENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getContent() {
@@ -266,14 +260,14 @@ public class Notification {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_CONTENT, required = false)
+  @JsonProperty(JSON_PROPERTY_CONTENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setContent(@javax.annotation.Nullable String content) {
+  public void setContent(String content) {
     this.content = content;
   }
 
 
-  public Notification notificationSendings(@javax.annotation.Nullable List<NotificationSending> notificationSendings) {
+  public Notification notificationSendings(List<NotificationSending> notificationSendings) {
     
     this.notificationSendings = notificationSendings;
     return this;
@@ -287,12 +281,12 @@ public class Notification {
     return this;
   }
 
-  /**
+   /**
    * Get notificationSendings
    * @return notificationSendings
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_NOTIFICATION_SENDINGS, required = false)
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION_SENDINGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public List<NotificationSending> getNotificationSendings() {
@@ -300,12 +294,11 @@ public class Notification {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NOTIFICATION_SENDINGS, required = false)
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION_SENDINGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNotificationSendings(@javax.annotation.Nullable List<NotificationSending> notificationSendings) {
+  public void setNotificationSendings(List<NotificationSending> notificationSendings) {
     this.notificationSendings = notificationSendings;
   }
-
 
   @Override
   public boolean equals(Object o) {

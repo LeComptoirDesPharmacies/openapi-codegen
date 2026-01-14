@@ -32,31 +32,29 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   AdNotificationSending.JSON_PROPERTY_NOTIFICATION,
   AdNotificationSending.JSON_PROPERTY_AD
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class AdNotificationSending {
   public static final String JSON_PROPERTY_NOTIFICATION = "notification";
-  @javax.annotation.Nullable
   private Notification notification;
 
   public static final String JSON_PROPERTY_AD = "ad";
-  @javax.annotation.Nullable
   private Ad ad;
 
   public AdNotificationSending() {
   }
 
-  public AdNotificationSending notification(@javax.annotation.Nullable Notification notification) {
+  public AdNotificationSending notification(Notification notification) {
     
     this.notification = notification;
     return this;
   }
 
-  /**
+   /**
    * Get notification
    * @return notification
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_NOTIFICATION, required = false)
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Notification getNotification() {
@@ -64,25 +62,25 @@ public class AdNotificationSending {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NOTIFICATION, required = false)
+  @JsonProperty(JSON_PROPERTY_NOTIFICATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNotification(@javax.annotation.Nullable Notification notification) {
+  public void setNotification(Notification notification) {
     this.notification = notification;
   }
 
 
-  public AdNotificationSending ad(@javax.annotation.Nullable Ad ad) {
+  public AdNotificationSending ad(Ad ad) {
     
     this.ad = ad;
     return this;
   }
 
-  /**
+   /**
    * Get ad
    * @return ad
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_AD, required = false)
+  @JsonProperty(JSON_PROPERTY_AD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Ad getAd() {
@@ -90,12 +88,11 @@ public class AdNotificationSending {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_AD, required = false)
+  @JsonProperty(JSON_PROPERTY_AD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAd(@javax.annotation.Nullable Ad ad) {
+  public void setAd(Ad ad) {
     this.ad = ad;
   }
-
 
   @Override
   public boolean equals(Object o) {

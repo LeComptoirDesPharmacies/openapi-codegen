@@ -30,31 +30,29 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   ProductType.JSON_PROPERTY_ID,
   ProductType.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class ProductType {
   public static final String JSON_PROPERTY_ID = "id";
-  @javax.annotation.Nullable
   private String id;
 
   public static final String JSON_PROPERTY_NAME = "name";
-  @javax.annotation.Nullable
   private String name;
 
   public ProductType() {
   }
 
-  public ProductType id(@javax.annotation.Nullable String id) {
+  public ProductType id(String id) {
     
     this.id = id;
     return this;
   }
 
-  /**
+   /**
    * Id of the product type (machine name)
    * @return id
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getId() {
@@ -62,25 +60,25 @@ public class ProductType {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setId(@javax.annotation.Nullable String id) {
+  public void setId(String id) {
     this.id = id;
   }
 
 
-  public ProductType name(@javax.annotation.Nullable String name) {
+  public ProductType name(String name) {
     
     this.name = name;
     return this;
   }
 
-  /**
+   /**
    * Readable name for display
    * @return name
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getName() {
@@ -88,12 +86,11 @@ public class ProductType {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setName(@javax.annotation.Nullable String name) {
+  public void setName(String name) {
     this.name = name;
   }
-
 
   @Override
   public boolean equals(Object o) {

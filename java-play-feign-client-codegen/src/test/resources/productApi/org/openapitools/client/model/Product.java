@@ -72,28 +72,24 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Product.JSON_PROPERTY_RESTRICTED,
   Product.JSON_PROPERTY_PROSCRIPTIONS
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Product {
   public static final String JSON_PROPERTY_ANY_TYPE = "anyType";
   private JsonNullable<Object> anyType = JsonNullable.<Object>of(null);
 
   public static final String JSON_PROPERTY_ID = "id";
-  @javax.annotation.Nullable
   private Long id;
 
   public static final String JSON_PROPERTY_VIDAL_PACKAGE = "vidalPackage";
   private JsonNullable<VidalPackageLink> vidalPackage = JsonNullable.<VidalPackageLink>undefined();
 
   public static final String JSON_PROPERTY_IS_AUTOMATIC_VIDAL_SYNC_ENABLED = "isAutomaticVidalSyncEnabled";
-  @javax.annotation.Nullable
   private Boolean isAutomaticVidalSyncEnabled;
 
   public static final String JSON_PROPERTY_BARCODES = "barcodes";
-  @javax.annotation.Nullable
   private Barcodes barcodes;
 
   public static final String JSON_PROPERTY_NAME = "name";
-  @javax.annotation.Nullable
   private String name;
 
   public static final String JSON_PROPERTY_SHORT_NAME = "shortName";
@@ -139,45 +135,39 @@ public class Product {
   private JsonNullable<ProductDispensationPlace> dispensationPlace = JsonNullable.<ProductDispensationPlace>undefined();
 
   public static final String JSON_PROPERTY_IS_OTC = "isOtc";
-  @javax.annotation.Nullable
   private Boolean isOtc;
 
   public static final String JSON_PROPERTY_IS_DRUG_IN_SPORT = "isDrugInSport";
   private JsonNullable<Boolean> isDrugInSport = JsonNullable.<Boolean>undefined();
 
   public static final String JSON_PROPERTY_IMAGES = "images";
-  @javax.annotation.Nullable
   private HttpLink images;
 
   public static final String JSON_PROPERTY_CREATED_AT = "createdAt";
-  @javax.annotation.Nullable
   private OffsetDateTime createdAt;
 
   public static final String JSON_PROPERTY_STATISTICS = "statistics";
-  @javax.annotation.Nullable
   private Statistics statistics;
 
   public static final String JSON_PROPERTY_RESTRICTED = "restricted";
-  @javax.annotation.Nullable
   private Boolean restricted;
 
   public static final String JSON_PROPERTY_PROSCRIPTIONS = "proscriptions";
-  @javax.annotation.Nullable
   private HttpLink proscriptions;
 
   public Product() {
   }
 
-  public Product anyType(@javax.annotation.Nullable Object anyType) {
+  public Product anyType(Object anyType) {
     this.anyType = JsonNullable.<Object>of(anyType);
     
     return this;
   }
 
-  /**
+   /**
    * Get anyType
    * @return anyType
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -185,7 +175,7 @@ public class Product {
         return anyType.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_ANY_TYPE, required = false)
+  @JsonProperty(JSON_PROPERTY_ANY_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<Object> getAnyType_JsonNullable() {
@@ -197,23 +187,23 @@ public class Product {
     this.anyType = anyType;
   }
 
-  public void setAnyType(@javax.annotation.Nullable Object anyType) {
+  public void setAnyType(Object anyType) {
     this.anyType = JsonNullable.<Object>of(anyType);
   }
 
 
-  public Product id(@javax.annotation.Nullable Long id) {
+  public Product id(Long id) {
     
     this.id = id;
     return this;
   }
 
-  /**
+   /**
    * Get id
    * @return id
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Long getId() {
@@ -221,23 +211,23 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setId(@javax.annotation.Nullable Long id) {
+  public void setId(Long id) {
     this.id = id;
   }
 
 
-  public Product vidalPackage(@javax.annotation.Nullable VidalPackageLink vidalPackage) {
+  public Product vidalPackage(VidalPackageLink vidalPackage) {
     this.vidalPackage = JsonNullable.<VidalPackageLink>of(vidalPackage);
     
     return this;
   }
 
-  /**
+   /**
    * Get vidalPackage
    * @return vidalPackage
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -245,7 +235,7 @@ public class Product {
         return vidalPackage.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_VIDAL_PACKAGE, required = false)
+  @JsonProperty(JSON_PROPERTY_VIDAL_PACKAGE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<VidalPackageLink> getVidalPackage_JsonNullable() {
@@ -257,23 +247,23 @@ public class Product {
     this.vidalPackage = vidalPackage;
   }
 
-  public void setVidalPackage(@javax.annotation.Nullable VidalPackageLink vidalPackage) {
+  public void setVidalPackage(VidalPackageLink vidalPackage) {
     this.vidalPackage = JsonNullable.<VidalPackageLink>of(vidalPackage);
   }
 
 
-  public Product isAutomaticVidalSyncEnabled(@javax.annotation.Nullable Boolean isAutomaticVidalSyncEnabled) {
+  public Product isAutomaticVidalSyncEnabled(Boolean isAutomaticVidalSyncEnabled) {
     
     this.isAutomaticVidalSyncEnabled = isAutomaticVidalSyncEnabled;
     return this;
   }
 
-  /**
+   /**
    * Indicates if automatic synchronization to vidal is enabled
    * @return isAutomaticVidalSyncEnabled
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_IS_AUTOMATIC_VIDAL_SYNC_ENABLED, required = false)
+  @JsonProperty(JSON_PROPERTY_IS_AUTOMATIC_VIDAL_SYNC_ENABLED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Boolean getIsAutomaticVidalSyncEnabled() {
@@ -281,25 +271,25 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_IS_AUTOMATIC_VIDAL_SYNC_ENABLED, required = false)
+  @JsonProperty(JSON_PROPERTY_IS_AUTOMATIC_VIDAL_SYNC_ENABLED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setIsAutomaticVidalSyncEnabled(@javax.annotation.Nullable Boolean isAutomaticVidalSyncEnabled) {
+  public void setIsAutomaticVidalSyncEnabled(Boolean isAutomaticVidalSyncEnabled) {
     this.isAutomaticVidalSyncEnabled = isAutomaticVidalSyncEnabled;
   }
 
 
-  public Product barcodes(@javax.annotation.Nullable Barcodes barcodes) {
+  public Product barcodes(Barcodes barcodes) {
     
     this.barcodes = barcodes;
     return this;
   }
 
-  /**
+   /**
    * Get barcodes
    * @return barcodes
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_BARCODES, required = false)
+  @JsonProperty(JSON_PROPERTY_BARCODES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Barcodes getBarcodes() {
@@ -307,25 +297,25 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_BARCODES, required = false)
+  @JsonProperty(JSON_PROPERTY_BARCODES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBarcodes(@javax.annotation.Nullable Barcodes barcodes) {
+  public void setBarcodes(Barcodes barcodes) {
     this.barcodes = barcodes;
   }
 
 
-  public Product name(@javax.annotation.Nullable String name) {
+  public Product name(String name) {
     
     this.name = name;
     return this;
   }
 
-  /**
+   /**
    * Get name
    * @return name
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getName() {
@@ -333,23 +323,23 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setName(@javax.annotation.Nullable String name) {
+  public void setName(String name) {
     this.name = name;
   }
 
 
-  public Product shortName(@javax.annotation.Nullable String shortName) {
+  public Product shortName(String shortName) {
     this.shortName = JsonNullable.<String>of(shortName);
     
     return this;
   }
 
-  /**
+   /**
    * Get shortName
    * @return shortName
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -357,7 +347,7 @@ public class Product {
         return shortName.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_SHORT_NAME, required = false)
+  @JsonProperty(JSON_PROPERTY_SHORT_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<String> getShortName_JsonNullable() {
@@ -369,21 +359,21 @@ public class Product {
     this.shortName = shortName;
   }
 
-  public void setShortName(@javax.annotation.Nullable String shortName) {
+  public void setShortName(String shortName) {
     this.shortName = JsonNullable.<String>of(shortName);
   }
 
 
-  public Product dci(@javax.annotation.Nullable String dci) {
+  public Product dci(String dci) {
     this.dci = JsonNullable.<String>of(dci);
     
     return this;
   }
 
-  /**
+   /**
    * Get dci
    * @return dci
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -391,7 +381,7 @@ public class Product {
         return dci.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_DCI, required = false)
+  @JsonProperty(JSON_PROPERTY_DCI)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<String> getDci_JsonNullable() {
@@ -403,22 +393,22 @@ public class Product {
     this.dci = dci;
   }
 
-  public void setDci(@javax.annotation.Nullable String dci) {
+  public void setDci(String dci) {
     this.dci = JsonNullable.<String>of(dci);
   }
 
 
-  public Product unitWeight(@javax.annotation.Nullable BigDecimal unitWeight) {
+  public Product unitWeight(BigDecimal unitWeight) {
     this.unitWeight = JsonNullable.<BigDecimal>of(unitWeight);
     
     return this;
   }
 
-  /**
+   /**
    * Weight of a single unit in grams
    * minimum: 1
    * @return unitWeight
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -426,7 +416,7 @@ public class Product {
         return unitWeight.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_UNIT_WEIGHT, required = false)
+  @JsonProperty(JSON_PROPERTY_UNIT_WEIGHT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<BigDecimal> getUnitWeight_JsonNullable() {
@@ -438,21 +428,21 @@ public class Product {
     this.unitWeight = unitWeight;
   }
 
-  public void setUnitWeight(@javax.annotation.Nullable BigDecimal unitWeight) {
+  public void setUnitWeight(BigDecimal unitWeight) {
     this.unitWeight = JsonNullable.<BigDecimal>of(unitWeight);
   }
 
 
-  public Product unitPrice(@javax.annotation.Nullable BigDecimal unitPrice) {
+  public Product unitPrice(BigDecimal unitPrice) {
     this.unitPrice = JsonNullable.<BigDecimal>of(unitPrice);
     
     return this;
   }
 
-  /**
+   /**
    * Public price of the product
    * @return unitPrice
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -460,7 +450,7 @@ public class Product {
         return unitPrice.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_UNIT_PRICE, required = false)
+  @JsonProperty(JSON_PROPERTY_UNIT_PRICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<BigDecimal> getUnitPrice_JsonNullable() {
@@ -472,21 +462,21 @@ public class Product {
     this.unitPrice = unitPrice;
   }
 
-  public void setUnitPrice(@javax.annotation.Nullable BigDecimal unitPrice) {
+  public void setUnitPrice(BigDecimal unitPrice) {
     this.unitPrice = JsonNullable.<BigDecimal>of(unitPrice);
   }
 
 
-  public Product manufacturerPrice(@javax.annotation.Nullable BigDecimal manufacturerPrice) {
+  public Product manufacturerPrice(BigDecimal manufacturerPrice) {
     this.manufacturerPrice = JsonNullable.<BigDecimal>of(manufacturerPrice);
     
     return this;
   }
 
-  /**
+   /**
    * Manufacturer price of the product
    * @return manufacturerPrice
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -494,7 +484,7 @@ public class Product {
         return manufacturerPrice.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_MANUFACTURER_PRICE, required = false)
+  @JsonProperty(JSON_PROPERTY_MANUFACTURER_PRICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<BigDecimal> getManufacturerPrice_JsonNullable() {
@@ -506,21 +496,21 @@ public class Product {
     this.manufacturerPrice = manufacturerPrice;
   }
 
-  public void setManufacturerPrice(@javax.annotation.Nullable BigDecimal manufacturerPrice) {
+  public void setManufacturerPrice(BigDecimal manufacturerPrice) {
     this.manufacturerPrice = JsonNullable.<BigDecimal>of(manufacturerPrice);
   }
 
 
-  public Product type(@javax.annotation.Nullable ProductType type) {
+  public Product type(ProductType type) {
     this.type = JsonNullable.<ProductType>of(type);
     
     return this;
   }
 
-  /**
+   /**
    * Get type
    * @return type
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -528,7 +518,7 @@ public class Product {
         return type.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
+  @JsonProperty(JSON_PROPERTY_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<ProductType> getType_JsonNullable() {
@@ -540,21 +530,21 @@ public class Product {
     this.type = type;
   }
 
-  public void setType(@javax.annotation.Nullable ProductType type) {
+  public void setType(ProductType type) {
     this.type = JsonNullable.<ProductType>of(type);
   }
 
 
-  public Product secondaryType(@javax.annotation.Nullable ProductSecondaryType secondaryType) {
+  public Product secondaryType(ProductSecondaryType secondaryType) {
     this.secondaryType = JsonNullable.<ProductSecondaryType>of(secondaryType);
     
     return this;
   }
 
-  /**
+   /**
    * Get secondaryType
    * @return secondaryType
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -562,7 +552,7 @@ public class Product {
         return secondaryType.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_SECONDARY_TYPE, required = false)
+  @JsonProperty(JSON_PROPERTY_SECONDARY_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<ProductSecondaryType> getSecondaryType_JsonNullable() {
@@ -574,21 +564,21 @@ public class Product {
     this.secondaryType = secondaryType;
   }
 
-  public void setSecondaryType(@javax.annotation.Nullable ProductSecondaryType secondaryType) {
+  public void setSecondaryType(ProductSecondaryType secondaryType) {
     this.secondaryType = JsonNullable.<ProductSecondaryType>of(secondaryType);
   }
 
 
-  public Product laboratory(@javax.annotation.Nullable LaboratoryLink laboratory) {
+  public Product laboratory(LaboratoryLink laboratory) {
     this.laboratory = JsonNullable.<LaboratoryLink>of(laboratory);
     
     return this;
   }
 
-  /**
+   /**
    * Get laboratory
    * @return laboratory
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -596,7 +586,7 @@ public class Product {
         return laboratory.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_LABORATORY, required = false)
+  @JsonProperty(JSON_PROPERTY_LABORATORY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<LaboratoryLink> getLaboratory_JsonNullable() {
@@ -608,21 +598,21 @@ public class Product {
     this.laboratory = laboratory;
   }
 
-  public void setLaboratory(@javax.annotation.Nullable LaboratoryLink laboratory) {
+  public void setLaboratory(LaboratoryLink laboratory) {
     this.laboratory = JsonNullable.<LaboratoryLink>of(laboratory);
   }
 
 
-  public Product vat(@javax.annotation.Nullable Vat vat) {
+  public Product vat(Vat vat) {
     this.vat = JsonNullable.<Vat>of(vat);
     
     return this;
   }
 
-  /**
+   /**
    * Get vat
    * @return vat
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -630,7 +620,7 @@ public class Product {
         return vat.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_VAT, required = false)
+  @JsonProperty(JSON_PROPERTY_VAT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<Vat> getVat_JsonNullable() {
@@ -642,21 +632,21 @@ public class Product {
     this.vat = vat;
   }
 
-  public void setVat(@javax.annotation.Nullable Vat vat) {
+  public void setVat(Vat vat) {
     this.vat = JsonNullable.<Vat>of(vat);
   }
 
 
-  public Product narcoticPrescription(@javax.annotation.Nullable Boolean narcoticPrescription) {
+  public Product narcoticPrescription(Boolean narcoticPrescription) {
     this.narcoticPrescription = JsonNullable.<Boolean>of(narcoticPrescription);
     
     return this;
   }
 
-  /**
+   /**
    * Get narcoticPrescription
    * @return narcoticPrescription
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -664,7 +654,7 @@ public class Product {
         return narcoticPrescription.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_NARCOTIC_PRESCRIPTION, required = false)
+  @JsonProperty(JSON_PROPERTY_NARCOTIC_PRESCRIPTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<Boolean> getNarcoticPrescription_JsonNullable() {
@@ -676,21 +666,21 @@ public class Product {
     this.narcoticPrescription = narcoticPrescription;
   }
 
-  public void setNarcoticPrescription(@javax.annotation.Nullable Boolean narcoticPrescription) {
+  public void setNarcoticPrescription(Boolean narcoticPrescription) {
     this.narcoticPrescription = JsonNullable.<Boolean>of(narcoticPrescription);
   }
 
 
-  public Product storageType(@javax.annotation.Nullable String storageType) {
+  public Product storageType(String storageType) {
     this.storageType = JsonNullable.<String>of(storageType);
     
     return this;
   }
 
-  /**
+   /**
    * Get storageType
    * @return storageType
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -698,7 +688,7 @@ public class Product {
         return storageType.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_STORAGE_TYPE, required = false)
+  @JsonProperty(JSON_PROPERTY_STORAGE_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<String> getStorageType_JsonNullable() {
@@ -710,21 +700,21 @@ public class Product {
     this.storageType = storageType;
   }
 
-  public void setStorageType(@javax.annotation.Nullable String storageType) {
+  public void setStorageType(String storageType) {
     this.storageType = JsonNullable.<String>of(storageType);
   }
 
 
-  public Product status(@javax.annotation.Nullable ProductStatus status) {
+  public Product status(ProductStatus status) {
     this.status = JsonNullable.<ProductStatus>of(status);
     
     return this;
   }
 
-  /**
+   /**
    * Get status
    * @return status
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -732,7 +722,7 @@ public class Product {
         return status.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
+  @JsonProperty(JSON_PROPERTY_STATUS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<ProductStatus> getStatus_JsonNullable() {
@@ -744,21 +734,21 @@ public class Product {
     this.status = status;
   }
 
-  public void setStatus(@javax.annotation.Nullable ProductStatus status) {
+  public void setStatus(ProductStatus status) {
     this.status = JsonNullable.<ProductStatus>of(status);
   }
 
 
-  public Product marketStatus(@javax.annotation.Nullable ProductMarketStatus marketStatus) {
+  public Product marketStatus(ProductMarketStatus marketStatus) {
     this.marketStatus = JsonNullable.<ProductMarketStatus>of(marketStatus);
     
     return this;
   }
 
-  /**
+   /**
    * Get marketStatus
    * @return marketStatus
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -766,7 +756,7 @@ public class Product {
         return marketStatus.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_MARKET_STATUS, required = false)
+  @JsonProperty(JSON_PROPERTY_MARKET_STATUS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<ProductMarketStatus> getMarketStatus_JsonNullable() {
@@ -778,21 +768,21 @@ public class Product {
     this.marketStatus = marketStatus;
   }
 
-  public void setMarketStatus(@javax.annotation.Nullable ProductMarketStatus marketStatus) {
+  public void setMarketStatus(ProductMarketStatus marketStatus) {
     this.marketStatus = JsonNullable.<ProductMarketStatus>of(marketStatus);
   }
 
 
-  public Product dispensationPlace(@javax.annotation.Nullable ProductDispensationPlace dispensationPlace) {
+  public Product dispensationPlace(ProductDispensationPlace dispensationPlace) {
     this.dispensationPlace = JsonNullable.<ProductDispensationPlace>of(dispensationPlace);
     
     return this;
   }
 
-  /**
+   /**
    * Get dispensationPlace
    * @return dispensationPlace
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -800,7 +790,7 @@ public class Product {
         return dispensationPlace.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_DISPENSATION_PLACE, required = false)
+  @JsonProperty(JSON_PROPERTY_DISPENSATION_PLACE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<ProductDispensationPlace> getDispensationPlace_JsonNullable() {
@@ -812,23 +802,23 @@ public class Product {
     this.dispensationPlace = dispensationPlace;
   }
 
-  public void setDispensationPlace(@javax.annotation.Nullable ProductDispensationPlace dispensationPlace) {
+  public void setDispensationPlace(ProductDispensationPlace dispensationPlace) {
     this.dispensationPlace = JsonNullable.<ProductDispensationPlace>of(dispensationPlace);
   }
 
 
-  public Product isOtc(@javax.annotation.Nullable Boolean isOtc) {
+  public Product isOtc(Boolean isOtc) {
     
     this.isOtc = isOtc;
     return this;
   }
 
-  /**
+   /**
    * Get isOtc
    * @return isOtc
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_IS_OTC, required = false)
+  @JsonProperty(JSON_PROPERTY_IS_OTC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Boolean getIsOtc() {
@@ -836,23 +826,23 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_IS_OTC, required = false)
+  @JsonProperty(JSON_PROPERTY_IS_OTC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setIsOtc(@javax.annotation.Nullable Boolean isOtc) {
+  public void setIsOtc(Boolean isOtc) {
     this.isOtc = isOtc;
   }
 
 
-  public Product isDrugInSport(@javax.annotation.Nullable Boolean isDrugInSport) {
+  public Product isDrugInSport(Boolean isDrugInSport) {
     this.isDrugInSport = JsonNullable.<Boolean>of(isDrugInSport);
     
     return this;
   }
 
-  /**
+   /**
    * Get isDrugInSport
    * @return isDrugInSport
-   */
+  **/
   @javax.annotation.Nullable
   @JsonIgnore
 
@@ -860,7 +850,7 @@ public class Product {
         return isDrugInSport.orElse(null);
   }
 
-  @JsonProperty(value = JSON_PROPERTY_IS_DRUG_IN_SPORT, required = false)
+  @JsonProperty(JSON_PROPERTY_IS_DRUG_IN_SPORT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public JsonNullable<Boolean> getIsDrugInSport_JsonNullable() {
@@ -872,23 +862,23 @@ public class Product {
     this.isDrugInSport = isDrugInSport;
   }
 
-  public void setIsDrugInSport(@javax.annotation.Nullable Boolean isDrugInSport) {
+  public void setIsDrugInSport(Boolean isDrugInSport) {
     this.isDrugInSport = JsonNullable.<Boolean>of(isDrugInSport);
   }
 
 
-  public Product images(@javax.annotation.Nullable HttpLink images) {
+  public Product images(HttpLink images) {
     
     this.images = images;
     return this;
   }
 
-  /**
+   /**
    * Get images
    * @return images
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_IMAGES, required = false)
+  @JsonProperty(JSON_PROPERTY_IMAGES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public HttpLink getImages() {
@@ -896,25 +886,25 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_IMAGES, required = false)
+  @JsonProperty(JSON_PROPERTY_IMAGES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setImages(@javax.annotation.Nullable HttpLink images) {
+  public void setImages(HttpLink images) {
     this.images = images;
   }
 
 
-  public Product createdAt(@javax.annotation.Nullable OffsetDateTime createdAt) {
+  public Product createdAt(OffsetDateTime createdAt) {
     
     this.createdAt = createdAt;
     return this;
   }
 
-  /**
+   /**
    * Creation date of this product
    * @return createdAt
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
+  @JsonProperty(JSON_PROPERTY_CREATED_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public OffsetDateTime getCreatedAt() {
@@ -922,25 +912,25 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
+  @JsonProperty(JSON_PROPERTY_CREATED_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCreatedAt(@javax.annotation.Nullable OffsetDateTime createdAt) {
+  public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
   }
 
 
-  public Product statistics(@javax.annotation.Nullable Statistics statistics) {
+  public Product statistics(Statistics statistics) {
     
     this.statistics = statistics;
     return this;
   }
 
-  /**
+   /**
    * Get statistics
    * @return statistics
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_STATISTICS, required = false)
+  @JsonProperty(JSON_PROPERTY_STATISTICS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Statistics getStatistics() {
@@ -948,25 +938,25 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_STATISTICS, required = false)
+  @JsonProperty(JSON_PROPERTY_STATISTICS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStatistics(@javax.annotation.Nullable Statistics statistics) {
+  public void setStatistics(Statistics statistics) {
     this.statistics = statistics;
   }
 
 
-  public Product restricted(@javax.annotation.Nullable Boolean restricted) {
+  public Product restricted(Boolean restricted) {
     
     this.restricted = restricted;
     return this;
   }
 
-  /**
+   /**
    * If True, can only be sold by LABORATORY. If False, it can be sold by anyone.
    * @return restricted
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_RESTRICTED, required = false)
+  @JsonProperty(JSON_PROPERTY_RESTRICTED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Boolean getRestricted() {
@@ -974,25 +964,25 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_RESTRICTED, required = false)
+  @JsonProperty(JSON_PROPERTY_RESTRICTED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRestricted(@javax.annotation.Nullable Boolean restricted) {
+  public void setRestricted(Boolean restricted) {
     this.restricted = restricted;
   }
 
 
-  public Product proscriptions(@javax.annotation.Nullable HttpLink proscriptions) {
+  public Product proscriptions(HttpLink proscriptions) {
     
     this.proscriptions = proscriptions;
     return this;
   }
 
-  /**
+   /**
    * Get proscriptions
    * @return proscriptions
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_PROSCRIPTIONS, required = false)
+  @JsonProperty(JSON_PROPERTY_PROSCRIPTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public HttpLink getProscriptions() {
@@ -1000,12 +990,11 @@ public class Product {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_PROSCRIPTIONS, required = false)
+  @JsonProperty(JSON_PROPERTY_PROSCRIPTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setProscriptions(@javax.annotation.Nullable HttpLink proscriptions) {
+  public void setProscriptions(HttpLink proscriptions) {
     this.proscriptions = proscriptions;
   }
-
 
   @Override
   public boolean equals(Object o) {

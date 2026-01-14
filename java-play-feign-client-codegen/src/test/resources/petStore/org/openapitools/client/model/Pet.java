@@ -31,35 +31,32 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Pet.JSON_PROPERTY_NAME,
   Pet.JSON_PROPERTY_TAG
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
 public class Pet {
   public static final String JSON_PROPERTY_ID = "id";
-  @javax.annotation.Nonnull
   private Long id;
 
   public static final String JSON_PROPERTY_NAME = "name";
-  @javax.annotation.Nonnull
   private String name;
 
   public static final String JSON_PROPERTY_TAG = "tag";
-  @javax.annotation.Nullable
   private String tag;
 
   public Pet() {
   }
 
-  public Pet id(@javax.annotation.Nonnull Long id) {
+  public Pet id(Long id) {
     
     this.id = id;
     return this;
   }
 
-  /**
+   /**
    * Get id
    * @return id
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public Long getId() {
@@ -67,25 +64,25 @@ public class Pet {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(@javax.annotation.Nonnull Long id) {
+  public void setId(Long id) {
     this.id = id;
   }
 
 
-  public Pet name(@javax.annotation.Nonnull String name) {
+  public Pet name(String name) {
     
     this.name = name;
     return this;
   }
 
-  /**
+   /**
    * Get name
    * @return name
-   */
+  **/
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getName() {
@@ -93,25 +90,25 @@ public class Pet {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setName(@javax.annotation.Nonnull String name) {
+  public void setName(String name) {
     this.name = name;
   }
 
 
-  public Pet tag(@javax.annotation.Nullable String tag) {
+  public Pet tag(String tag) {
     
     this.tag = tag;
     return this;
   }
 
-  /**
+   /**
    * Get tag
    * @return tag
-   */
+  **/
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
+  @JsonProperty(JSON_PROPERTY_TAG)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public String getTag() {
@@ -119,12 +116,11 @@ public class Pet {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
+  @JsonProperty(JSON_PROPERTY_TAG)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTag(@javax.annotation.Nullable String tag) {
+  public void setTag(String tag) {
     this.tag = tag;
   }
-
 
   @Override
   public boolean equals(Object o) {
