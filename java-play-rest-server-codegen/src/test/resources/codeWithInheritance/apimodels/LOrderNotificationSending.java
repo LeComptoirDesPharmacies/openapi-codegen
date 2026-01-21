@@ -18,6 +18,7 @@ import javax.validation.constraints.*;
 public class LOrderNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
   
+@Valid
 
   private LOrder ad;
 
@@ -31,6 +32,7 @@ public class LOrderNotificationSending extends NotificationSending  {
    * @return ad
   **/
   
+@Valid
   public LOrder getAd() {
     return ad;
   }

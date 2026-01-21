@@ -141,6 +141,7 @@ public class Notification   {
 
   @JsonProperty("notificationSendings")
   
+@Valid
 
   private List<NotificationSending> notificationSendings = null;
 
@@ -234,6 +235,7 @@ public class Notification   {
    * @return notificationSendings
   **/
   
+@Valid
   public List<NotificationSending> getNotificationSendings() {
     return notificationSendings;
   }

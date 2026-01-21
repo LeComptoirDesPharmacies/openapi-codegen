@@ -1,1 +1,1 @@
-{{#openApiNullable}}{{#isNullable}}JsonNullable<{{#useBeanValidation}}{{#isModel}}@Valid {{/isModel}}{{/useBeanValidation}}{{{datatypeWithEnum}}}>{{/isNullable}}{{^isNullable}}{{{datatypeWithEnum}}}{{/isNullable}}{{/openApiNullable}}{{^openApiNullable}}{{#useBeanValidation}}{{>beanValidation}}{{/useBeanValidation}}{{>nullableDataType}}{{/openApiNullable}}
+{{#isNullable}}JsonNullable<{{#useBeanValidation}}@Valid {{/useBeanValidation}}{{{datatypeWithEnum}}}>{{/isNullable}}{{^isNullable}}{{{datatypeWithEnum}}}{{/isNullable}}
