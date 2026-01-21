@@ -16,10 +16,9 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class AdNotificationSendingAllOf   {
   @JsonProperty("ad")
-  
+  private 
 @Valid
-
-  private Ad ad;
+Ad ad;
 
   public AdNotificationSendingAllOf ad(Ad ad) {
     this.ad = ad;
@@ -30,9 +29,9 @@ public class AdNotificationSendingAllOf   {
    * Get ad
    * @return ad
   **/
-  
+  public 
 @Valid
-  public Ad getAd() {
+Ad getAd() {
     return ad;
   }
 

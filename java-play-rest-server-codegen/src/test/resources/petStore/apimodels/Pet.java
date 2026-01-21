@@ -14,21 +14,18 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
-  @NotNull
+  private @NotNull
 
-
-  private Long id;
+Long id;
 
   @JsonProperty("name")
-  @NotNull
+  private @NotNull
 
-
-  private String name;
+String name;
 
   @JsonProperty("tag")
-  
-
-  private String tag;
+  private 
+String tag;
 
   public Pet id(Long id) {
     this.id = id;
@@ -39,9 +36,9 @@ public class Pet   {
    * Get id
    * @return id
   **/
-  @NotNull
+  public @NotNull
 
-  public Long getId() {
+Long getId() {
     return id;
   }
 
@@ -58,9 +55,9 @@ public class Pet   {
    * Get name
    * @return name
   **/
-  @NotNull
+  public @NotNull
 
-  public String getName() {
+String getName() {
     return name;
   }
 
@@ -77,8 +74,8 @@ public class Pet   {
    * Get tag
    * @return tag
   **/
-  
-  public String getTag() {
+  public 
+String getTag() {
     return tag;
   }
 

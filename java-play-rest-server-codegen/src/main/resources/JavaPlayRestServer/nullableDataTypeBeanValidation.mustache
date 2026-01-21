@@ -1,0 +1,1 @@
+{{#isNullable}}JsonNullable<{{#useBeanValidation}}{{^isContainer}}{{>beanValidation}}{{/isContainer}}{{/useBeanValidation}}{{{datatypeWithEnum}}}>{{/isNullable}}{{^isNullable}}{{#useBeanValidation}}{{^isContainer}}{{>beanValidation}}{{/isContainer}}{{/useBeanValidation}}{{{datatypeWithEnum}}}{{/isNullable}}

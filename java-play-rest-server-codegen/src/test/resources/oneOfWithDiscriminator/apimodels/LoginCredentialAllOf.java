@@ -15,16 +15,14 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LoginCredentialAllOf   {
   @JsonProperty("login")
-  @NotNull
+  private @NotNull
 
-
-  private String login;
+String login;
 
   @JsonProperty("password")
-  @NotNull
+  private @NotNull
 
-
-  private String password;
+String password;
 
   public LoginCredentialAllOf login(String login) {
     this.login = login;
@@ -35,9 +33,9 @@ public class LoginCredentialAllOf   {
    * User e-mail
    * @return login
   **/
-  @NotNull
+  public @NotNull
 
-  public String getLogin() {
+String getLogin() {
     return login;
   }
 
@@ -54,9 +52,9 @@ public class LoginCredentialAllOf   {
    * User password
    * @return password
   **/
-  @NotNull
+  public @NotNull
 
-  public String getPassword() {
+String getPassword() {
     return password;
   }
 

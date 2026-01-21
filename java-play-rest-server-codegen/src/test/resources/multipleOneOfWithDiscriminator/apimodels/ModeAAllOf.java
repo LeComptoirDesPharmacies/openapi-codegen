@@ -15,10 +15,9 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeAAllOf   {
   @JsonProperty("anyPropA")
-  @NotNull
+  private @NotNull
 
-
-  private String anyPropA;
+String anyPropA;
 
   public ModeAAllOf anyPropA(String anyPropA) {
     this.anyPropA = anyPropA;
@@ -29,9 +28,9 @@ public class ModeAAllOf   {
    * Get anyPropA
    * @return anyPropA
   **/
-  @NotNull
+  public @NotNull
 
-  public String getAnyPropA() {
+String getAnyPropA() {
     return anyPropA;
   }
 
