@@ -32,7 +32,7 @@ class CustomBuild(build_py):
       shutil.copy(str(openapi_generator_cli_jar), toplevel_package)
 
 setup(
-  name="python-rest-client-codegen",
+  name="python_rest_client_codegen",
   version_config={
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
