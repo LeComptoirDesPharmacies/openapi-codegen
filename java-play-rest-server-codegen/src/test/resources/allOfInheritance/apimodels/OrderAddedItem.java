@@ -1,6 +1,5 @@
 package apimodels;
 
-import apimodels.OrderItem;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
@@ -8,12 +7,33 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * OrderAddedItem
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class OrderAddedItem extends OrderItem  {
+public class OrderAddedItem   {
+  @JsonProperty("id")
+  private  Long id;
+
+  public OrderAddedItem id(Long id) {
+    this.id = id;
+    return this;
+  }
+
+   /**
+   * Id of the order item
+   * @return id
+  **/
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -23,12 +43,13 @@ public class OrderAddedItem extends OrderItem  {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    OrderAddedItem orderAddedItem = (OrderAddedItem) o;
+    return Objects.equals(id, orderAddedItem.id);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(super.hashCode());
+    return Objects.hash(id);
   }
 
   @SuppressWarnings("StringBufferReplaceableByString")
@@ -36,7 +57,8 @@ public class OrderAddedItem extends OrderItem  {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OrderAddedItem {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -7,16 +7,15 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * OrderItem
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class OrderItem   {
   @JsonProperty("id")
-  
-
-  private Long id;
+  private  Long id;
 
   public OrderItem id(Long id) {
     this.id = id;
@@ -27,7 +26,6 @@ public class OrderItem   {
    * Id of the order item
    * @return id
   **/
-  
   public Long getId() {
     return id;
   }

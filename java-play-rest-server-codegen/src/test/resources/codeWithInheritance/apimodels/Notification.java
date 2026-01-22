@@ -133,7 +133,7 @@ public class Notification   {
   private  String content;
 
   @JsonProperty("notificationSendings")
-  private @Valid List<@Valid NotificationSending> notificationSendings = null;
+  private List<@Valid NotificationSending> notificationSendings = null;
 
   public Notification name(NameEnum name) {
     this.name = name;

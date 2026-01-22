@@ -24,7 +24,7 @@ public class Pet   {
   private  @Pattern(regexp="^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$") String name;
 
   @JsonProperty("values")
-  private JsonNullable<@Valid List<@Min(1) @Max(10)Integer>> values = JsonNullable.undefined();
+  private JsonNullable<List<@Min(1) @Max(10)Integer>> values = JsonNullable.undefined();
 
   public Pet id(Long id) {
     this.id = id;

@@ -22,7 +22,7 @@ public class PetCreationParameters   {
   private  @NotNull @Pattern(regexp="^(PRODUCT_UPSERT|SALE_OFFER_UPSERT|OFFER_PLANIFICATION)$") String name;
 
   @JsonProperty("values")
-  private JsonNullable<@Valid List<@Valid ValueCreationParameter>> values = JsonNullable.undefined();
+  private JsonNullable<List<@Valid ValueCreationParameter>> values = JsonNullable.undefined();
 
   public PetCreationParameters name(String name) {
     this.name = name;
