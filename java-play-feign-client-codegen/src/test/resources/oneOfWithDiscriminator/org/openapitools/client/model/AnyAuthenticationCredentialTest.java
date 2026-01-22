@@ -25,7 +25,6 @@ import org.openapitools.client.model.LoginCredential;
 import org.openapitools.client.model.RefreshSessionCredential;
 import org.junit.jupiter.api.Test;
 
-
 /**
  * Model tests for AnyAuthenticationCredential
  */
