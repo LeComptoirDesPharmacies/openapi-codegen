@@ -14,10 +14,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class AuthenticationCredential   {
   @JsonProperty("grantType")
-  private @NotNull
-@Pattern(regexp="^(password|refresh_token)$")
-
-String grantType;
+  private  @Pattern(regexp="^(password|refresh_token)$")String grantType;
 
   public AuthenticationCredential grantType(String grantType) {
     this.grantType = grantType;
@@ -28,10 +25,7 @@ String grantType;
    * Action allowed by the request
    * @return grantType
   **/
-  public @NotNull
-@Pattern(regexp="^(password|refresh_token)$")
-
-String getGrantType() {
+  public  @Pattern(regexp="^(password|refresh_token)$")String getGrantType() {
     return grantType;
   }
 

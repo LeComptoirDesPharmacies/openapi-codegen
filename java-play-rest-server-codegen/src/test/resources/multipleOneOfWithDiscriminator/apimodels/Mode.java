@@ -14,10 +14,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Mode   {
   @JsonProperty("distributionType")
-  private @NotNull
-@Pattern(regexp="^(A|B|C)$")
-
-String distributionType;
+  private  @Pattern(regexp="^(A|B|C)$")String distributionType;
 
   public Mode distributionType(String distributionType) {
     this.distributionType = distributionType;
@@ -28,10 +25,7 @@ String distributionType;
    * Type of distribution
    * @return distributionType
   **/
-  public @NotNull
-@Pattern(regexp="^(A|B|C)$")
-
-String getDistributionType() {
+  public  @Pattern(regexp="^(A|B|C)$")String getDistributionType() {
     return distributionType;
   }
 

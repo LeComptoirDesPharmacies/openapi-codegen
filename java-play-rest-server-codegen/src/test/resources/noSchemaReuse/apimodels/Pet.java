@@ -16,19 +16,13 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
-  private @NotNull
-
-Long id;
+  private Long id;
 
   @JsonProperty("firstSchema")
-  private 
-@Valid
-PetFirstSchema firstSchema;
+  private PetFirstSchema firstSchema;
 
   @JsonProperty("secondSchema")
-  private 
-@Valid
-PetSecondSchema secondSchema;
+  private PetSecondSchema secondSchema;
 
   public Pet id(Long id) {
     this.id = id;
@@ -39,9 +33,7 @@ PetSecondSchema secondSchema;
    * Get id
    * @return id
   **/
-  public @NotNull
-
-Long getId() {
+  public Long getId() {
     return id;
   }
 
@@ -58,9 +50,7 @@ Long getId() {
    * Get firstSchema
    * @return firstSchema
   **/
-  public 
-@Valid
-PetFirstSchema getFirstSchema() {
+  public PetFirstSchema getFirstSchema() {
     return firstSchema;
   }
 
@@ -77,9 +67,7 @@ PetFirstSchema getFirstSchema() {
    * Get secondSchema
    * @return secondSchema
   **/
-  public 
-@Valid
-PetSecondSchema getSecondSchema() {
+  public PetSecondSchema getSecondSchema() {
     return secondSchema;
   }
 

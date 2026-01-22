@@ -14,14 +14,10 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Error   {
   @JsonProperty("code")
-  private @NotNull
-
-Integer code;
+  private Integer code;
 
   @JsonProperty("message")
-  private @NotNull
-
-String message;
+  private String message;
 
   public Error code(Integer code) {
     this.code = code;
@@ -32,9 +28,7 @@ String message;
    * Get code
    * @return code
   **/
-  public @NotNull
-
-Integer getCode() {
+  public Integer getCode() {
     return code;
   }
 
@@ -51,9 +45,7 @@ Integer getCode() {
    * Get message
    * @return message
   **/
-  public @NotNull
-
-String getMessage() {
+  public String getMessage() {
     return message;
   }
 

@@ -15,9 +15,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class RefreshSessionCredentialAllOf   {
   @JsonProperty("refreshToken")
-  private @NotNull
-
-String refreshToken;
+  private String refreshToken;
 
   public RefreshSessionCredentialAllOf refreshToken(String refreshToken) {
     this.refreshToken = refreshToken;
@@ -28,9 +26,7 @@ String refreshToken;
    * Get refreshToken
    * @return refreshToken
   **/
-  public @NotNull
-
-String getRefreshToken() {
+  public String getRefreshToken() {
     return refreshToken;
   }
 

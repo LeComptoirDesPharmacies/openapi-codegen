@@ -19,9 +19,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeC extends Mode implements AnyIdentifiedMode {
   @JsonProperty("anyPropB")
-  private @NotNull
-
-String anyPropB;
+  private String anyPropB;
 
   public ModeC anyPropB(String anyPropB) {
     this.anyPropB = anyPropB;
@@ -32,9 +30,7 @@ String anyPropB;
    * Get anyPropB
    * @return anyPropB
   **/
-  public @NotNull
-
-String getAnyPropB() {
+  public String getAnyPropB() {
     return anyPropB;
   }
 

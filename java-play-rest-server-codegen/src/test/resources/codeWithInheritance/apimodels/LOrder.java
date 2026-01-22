@@ -14,8 +14,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrder   {
   @JsonProperty("reference")
-  private 
-String reference;
+  private String reference;
 
   public LOrder reference(String reference) {
     this.reference = reference;
@@ -26,8 +25,7 @@ String reference;
    * 
    * @return reference
   **/
-  public 
-String getReference() {
+  public String getReference() {
     return reference;
   }
 

@@ -16,9 +16,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrderNotificationSendingAllOf   {
   @JsonProperty("ad")
-  private 
-@Valid
-LOrder ad;
+  private LOrder ad;
 
   public LOrderNotificationSendingAllOf ad(LOrder ad) {
     this.ad = ad;
@@ -29,9 +27,7 @@ LOrder ad;
    * Get ad
    * @return ad
   **/
-  public 
-@Valid
-LOrder getAd() {
+  public LOrder getAd() {
     return ad;
   }
 
