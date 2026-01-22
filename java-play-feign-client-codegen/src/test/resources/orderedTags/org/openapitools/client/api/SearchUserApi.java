@@ -27,14 +27,14 @@ public interface SearchUserApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void getUser(@Param("userId") @javax.annotation.Nonnull Long userId});
+  void getUser(@Param("userId") @javax.annotation.Nonnull Long userId);
 
   @RequestLine("GET /users/{userId}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  void getUser(@Param("userId") @javax.annotation.Nonnull Long userId},  @Param("authorization") String authorization);
+  void getUser(@Param("userId") @javax.annotation.Nonnull Long userId,  @Param("authorization") String authorization);
 
 
   /**
@@ -47,14 +47,14 @@ public interface SearchUserApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> getUserWithHttpInfo(@Param("userId") @javax.annotation.Nonnull Long userId});
+  ApiResponse<Void> getUserWithHttpInfo(@Param("userId") @javax.annotation.Nonnull Long userId);
 
   @RequestLine("GET /users/{userId}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<Void> getUserWithHttpInfo(@Param("userId") @javax.annotation.Nonnull Long userId},  @Param("authorization") String authorization);
+  ApiResponse<Void> getUserWithHttpInfo(@Param("userId") @javax.annotation.Nonnull Long userId,  @Param("authorization") String authorization);
 
 
 }

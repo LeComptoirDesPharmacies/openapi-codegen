@@ -29,7 +29,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void login(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential});
+  void login(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential);
 
   @RequestLine("POST /token")
   @Headers({
@@ -37,7 +37,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void login(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential},  @Param("authorization") String authorization);
+  void login(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 
 
   /**
@@ -51,7 +51,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> loginWithHttpInfo(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential});
+  ApiResponse<Void> loginWithHttpInfo(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential);
 
   @RequestLine("POST /token")
   @Headers({
@@ -59,7 +59,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> loginWithHttpInfo(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential},  @Param("authorization") String authorization);
+  ApiResponse<Void> loginWithHttpInfo(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 
 
 }

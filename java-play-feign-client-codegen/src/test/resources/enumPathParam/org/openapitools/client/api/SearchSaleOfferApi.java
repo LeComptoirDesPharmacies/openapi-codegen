@@ -28,14 +28,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void getSaleOffersByStatus(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus});
+  void getSaleOffersByStatus(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  void getSaleOffersByStatus(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus},  @Param("authorization") String authorization);
+  void getSaleOffersByStatus(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
 
   /**
@@ -48,14 +48,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus});
+  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus},  @Param("authorization") String authorization);
+  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
 
 }

@@ -33,7 +33,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ProductProscription createProductProscription(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nullable ProductProscriptionCreationParameters productProscriptionCreationParameters});
+  ProductProscription createProductProscription(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nullable ProductProscriptionCreationParameters productProscriptionCreationParameters);
 
   @RequestLine("POST /products/{productId}/proscriptions")
   @Headers({
@@ -41,7 +41,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ProductProscription createProductProscription(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nullable ProductProscriptionCreationParameters productProscriptionCreationParameters},  @Param("authorization") String authorization);
+  ProductProscription createProductProscription(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nullable ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Param("authorization") String authorization);
 
 
   /**
@@ -57,7 +57,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nullable ProductProscriptionCreationParameters productProscriptionCreationParameters});
+  ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nullable ProductProscriptionCreationParameters productProscriptionCreationParameters);
 
   @RequestLine("POST /products/{productId}/proscriptions")
   @Headers({
@@ -65,7 +65,7 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nullable ProductProscriptionCreationParameters productProscriptionCreationParameters},  @Param("authorization") String authorization);
+  ApiResponse<ProductProscription> createProductProscriptionWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nullable ProductProscriptionCreationParameters productProscriptionCreationParameters,  @Param("authorization") String authorization);
 
 
 
@@ -79,14 +79,14 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void deleteProductProscription(@Param("productId") @javax.annotation.Nonnull Long productId}, @Param("proscriptionId") @javax.annotation.Nonnull Long proscriptionId});
+  void deleteProductProscription(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("proscriptionId") @javax.annotation.Nonnull Long proscriptionId);
 
   @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  void deleteProductProscription(@Param("productId") @javax.annotation.Nonnull Long productId}, @Param("proscriptionId") @javax.annotation.Nonnull Long proscriptionId},  @Param("authorization") String authorization);
+  void deleteProductProscription(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("proscriptionId") @javax.annotation.Nonnull Long proscriptionId,  @Param("authorization") String authorization);
 
 
   /**
@@ -100,14 +100,14 @@ public interface ManageProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId}, @Param("proscriptionId") @javax.annotation.Nonnull Long proscriptionId});
+  ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("proscriptionId") @javax.annotation.Nonnull Long proscriptionId);
 
   @RequestLine("DELETE /products/{productId}/proscriptions/{proscriptionId}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId}, @Param("proscriptionId") @javax.annotation.Nonnull Long proscriptionId},  @Param("authorization") String authorization);
+  ApiResponse<Void> deleteProductProscriptionWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("proscriptionId") @javax.annotation.Nonnull Long proscriptionId,  @Param("authorization") String authorization);
 
 
 }

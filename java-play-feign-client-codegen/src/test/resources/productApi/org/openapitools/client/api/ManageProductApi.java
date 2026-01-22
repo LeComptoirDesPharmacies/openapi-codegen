@@ -33,7 +33,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  Product createProduct(@javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters});
+  Product createProduct(@javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
   @RequestLine("POST /products")
   @Headers({
@@ -41,7 +41,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  Product createProduct(@javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters},  @Param("authorization") String authorization);
+  Product createProduct(@javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 
 
   /**
@@ -56,7 +56,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Product> createProductWithHttpInfo(@javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters});
+  ApiResponse<Product> createProductWithHttpInfo(@javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
   @RequestLine("POST /products")
   @Headers({
@@ -64,7 +64,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Product> createProductWithHttpInfo(@javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters},  @Param("authorization") String authorization);
+  ApiResponse<Product> createProductWithHttpInfo(@javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 
 
 
@@ -79,7 +79,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void setProductVidalPackage(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nullable UpdateVidalPackageParameters updateVidalPackageParameters});
+  void setProductVidalPackage(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nullable UpdateVidalPackageParameters updateVidalPackageParameters);
 
   @RequestLine("PUT /products/{productId}/vidal-package")
   @Headers({
@@ -87,7 +87,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void setProductVidalPackage(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nullable UpdateVidalPackageParameters updateVidalPackageParameters},  @Param("authorization") String authorization);
+  void setProductVidalPackage(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nullable UpdateVidalPackageParameters updateVidalPackageParameters,  @Param("authorization") String authorization);
 
 
   /**
@@ -102,7 +102,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nullable UpdateVidalPackageParameters updateVidalPackageParameters});
+  ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nullable UpdateVidalPackageParameters updateVidalPackageParameters);
 
   @RequestLine("PUT /products/{productId}/vidal-package")
   @Headers({
@@ -110,7 +110,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nullable UpdateVidalPackageParameters updateVidalPackageParameters},  @Param("authorization") String authorization);
+  ApiResponse<Void> setProductVidalPackageWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nullable UpdateVidalPackageParameters updateVidalPackageParameters,  @Param("authorization") String authorization);
 
 
 
@@ -126,7 +126,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/merge-patch+json",
     "Accept: application/json",
   })
-  Product updateProduct(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters});
+  Product updateProduct(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
   @RequestLine("PATCH /products/{productId}")
   @Headers({
@@ -134,7 +134,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/merge-patch+json",
     "Accept: application/json",
   })
-  Product updateProduct(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters},  @Param("authorization") String authorization);
+  Product updateProduct(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 
 
   /**
@@ -150,7 +150,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/merge-patch+json",
     "Accept: application/json",
   })
-  ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters});
+  ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters);
 
   @RequestLine("PATCH /products/{productId}")
   @Headers({
@@ -158,7 +158,7 @@ public interface ManageProductApi extends ApiClient.Api {
     "Content-Type: application/merge-patch+json",
     "Accept: application/json",
   })
-  ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId}, @javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters},  @Param("authorization") String authorization);
+  ApiResponse<Product> updateProductWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @javax.annotation.Nonnull ProductCreationOrUpdateParameters productCreationOrUpdateParameters,  @Param("authorization") String authorization);
 
 
 }

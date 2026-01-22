@@ -30,7 +30,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  String login(@javax.annotation.Nonnull Credential credential});
+  String login(@javax.annotation.Nonnull Credential credential);
 
   @RequestLine("POST /session")
   @Headers({
@@ -38,7 +38,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  String login(@javax.annotation.Nonnull Credential credential},  @Param("authorization") String authorization);
+  String login(@javax.annotation.Nonnull Credential credential,  @Param("authorization") String authorization);
 
 
   /**
@@ -53,7 +53,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<String> loginWithHttpInfo(@javax.annotation.Nonnull Credential credential});
+  ApiResponse<String> loginWithHttpInfo(@javax.annotation.Nonnull Credential credential);
 
   @RequestLine("POST /session")
   @Headers({
@@ -61,7 +61,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<String> loginWithHttpInfo(@javax.annotation.Nonnull Credential credential},  @Param("authorization") String authorization);
+  ApiResponse<String> loginWithHttpInfo(@javax.annotation.Nonnull Credential credential,  @Param("authorization") String authorization);
 
 
 
@@ -76,7 +76,7 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  void logout(@Param("sessionId") @javax.annotation.Nonnull Long sessionId}, @Param("authorization") @javax.annotation.Nullable String authorization});
+  void logout(@Param("sessionId") @javax.annotation.Nonnull Long sessionId, @Param("authorization") @javax.annotation.Nullable String authorization);
 
   @RequestLine("DELETE /session/{sessionId}")
   @Headers({
@@ -84,7 +84,7 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  void logout(@Param("sessionId") @javax.annotation.Nonnull Long sessionId}, @Param("authorization") @javax.annotation.Nullable String authorization},  @Param("authorization") String authorization);
+  void logout(@Param("sessionId") @javax.annotation.Nonnull Long sessionId, @Param("authorization") @javax.annotation.Nullable String authorization,  @Param("authorization") String authorization);
 
 
   /**
@@ -99,7 +99,7 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") @javax.annotation.Nonnull Long sessionId}, @Param("authorization") @javax.annotation.Nullable String authorization});
+  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") @javax.annotation.Nonnull Long sessionId, @Param("authorization") @javax.annotation.Nullable String authorization);
 
   @RequestLine("DELETE /session/{sessionId}")
   @Headers({
@@ -107,7 +107,7 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") @javax.annotation.Nonnull Long sessionId}, @Param("authorization") @javax.annotation.Nullable String authorization},  @Param("authorization") String authorization);
+  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") @javax.annotation.Nonnull Long sessionId, @Param("authorization") @javax.annotation.Nullable String authorization,  @Param("authorization") String authorization);
 
 
 }

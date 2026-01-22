@@ -68,14 +68,14 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  List<Pet> listPets(@Param("limit") @javax.annotation.Nullable Integer limit});
+  List<Pet> listPets(@Param("limit") @javax.annotation.Nullable Integer limit);
 
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  List<Pet> listPets(@Param("limit") @javax.annotation.Nullable Integer limit},  @Param("authorization") String authorization);
+  List<Pet> listPets(@Param("limit") @javax.annotation.Nullable Integer limit,  @Param("authorization") String authorization);
 
 
   /**
@@ -89,14 +89,14 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") @javax.annotation.Nullable Integer limit});
+  ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") @javax.annotation.Nullable Integer limit);
 
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") @javax.annotation.Nullable Integer limit},  @Param("authorization") String authorization);
+  ApiResponse<List<Pet>> listPetsWithHttpInfo(@Param("limit") @javax.annotation.Nullable Integer limit,  @Param("authorization") String authorization);
 
   /**
    * List all pets
@@ -115,14 +115,14 @@ public interface PetsApi extends ApiClient.Api {
    */
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
-  "Accept: [Ljava.lang.String;@7cc586a8",
+  "Accept: application/json",
   })
   List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
 
   @RequestLine("GET /pets?limit={limit}")
   @Headers({
           "Authorization: {authorization}",
-  "Accept: [Ljava.lang.String;@7cc586a8",
+  "Accept: application/json",
   })
   List<Pet> listPets(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -140,14 +140,14 @@ public interface PetsApi extends ApiClient.Api {
       */
       @RequestLine("GET /pets?limit={limit}")
       @Headers({
-    "Accept: [Ljava.lang.String;@7cc586a8",
+    "Accept: application/json",
       })
    ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams);
 
       @RequestLine("GET /pets?limit={limit}")
       @Headers({
           "Authorization: {authorization}",
-    "Accept: [Ljava.lang.String;@7cc586a8",
+    "Accept: application/json",
       })
    ApiResponse<List<Pet>> listPetsWithHttpInfo(@QueryMap(encoded=true) ListPetsQueryParams queryParams, @Param("authorization") String authorization);
 
@@ -173,14 +173,14 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  Pet showPetById(@Param("petId") @javax.annotation.Nonnull String petId});
+  Pet showPetById(@Param("petId") @javax.annotation.Nonnull String petId);
 
   @RequestLine("GET /pets/{petId}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  Pet showPetById(@Param("petId") @javax.annotation.Nonnull String petId},  @Param("authorization") String authorization);
+  Pet showPetById(@Param("petId") @javax.annotation.Nonnull String petId,  @Param("authorization") String authorization);
 
 
   /**
@@ -194,14 +194,14 @@ public interface PetsApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") @javax.annotation.Nonnull String petId});
+  ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") @javax.annotation.Nonnull String petId);
 
   @RequestLine("GET /pets/{petId}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") @javax.annotation.Nonnull String petId},  @Param("authorization") String authorization);
+  ApiResponse<Pet> showPetByIdWithHttpInfo(@Param("petId") @javax.annotation.Nonnull String petId,  @Param("authorization") String authorization);
 
 
 }
