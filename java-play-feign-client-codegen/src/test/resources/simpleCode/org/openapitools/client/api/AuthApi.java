@@ -14,7 +14,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 @RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface AuthApi extends ApiClient.Api {
 
@@ -30,7 +30,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  String login(Credential credential);
+  String login(@javax.annotation.Nonnull Credential credential});
 
   @RequestLine("POST /session")
   @Headers({
@@ -38,7 +38,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  String login(Credential credential,  @Param("authorization") String authorization);
+  String login(@javax.annotation.Nonnull Credential credential},  @Param("authorization") String authorization);
 
 
   /**
@@ -53,7 +53,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<String> loginWithHttpInfo(Credential credential);
+  ApiResponse<String> loginWithHttpInfo(@javax.annotation.Nonnull Credential credential});
 
   @RequestLine("POST /session")
   @Headers({
@@ -61,7 +61,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<String> loginWithHttpInfo(Credential credential,  @Param("authorization") String authorization);
+  ApiResponse<String> loginWithHttpInfo(@javax.annotation.Nonnull Credential credential},  @Param("authorization") String authorization);
 
 
 
@@ -76,7 +76,7 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization);
+  void logout(@Param("sessionId") @javax.annotation.Nonnull Long sessionId}, @Param("authorization") @javax.annotation.Nullable String authorization});
 
   @RequestLine("DELETE /session/{sessionId}")
   @Headers({
@@ -84,7 +84,7 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  void logout(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("authorization") String authorization);
+  void logout(@Param("sessionId") @javax.annotation.Nonnull Long sessionId}, @Param("authorization") @javax.annotation.Nullable String authorization},  @Param("authorization") String authorization);
 
 
   /**
@@ -99,7 +99,7 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization);
+  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") @javax.annotation.Nonnull Long sessionId}, @Param("authorization") @javax.annotation.Nullable String authorization});
 
   @RequestLine("DELETE /session/{sessionId}")
   @Headers({
@@ -107,7 +107,7 @@ public interface AuthApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") Long sessionId, @Param("authorization") String authorization,  @Param("authorization") String authorization);
+  ApiResponse<Void> logoutWithHttpInfo(@Param("sessionId") @javax.annotation.Nonnull Long sessionId}, @Param("authorization") @javax.annotation.Nullable String authorization},  @Param("authorization") String authorization);
 
 
 }

@@ -3,10 +3,8 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openapitools.codegen.ClientOptInput;
 import org.openapitools.codegen.DefaultGenerator;
-import org.openapitools.codegen.MockDefaultGenerator;
 import org.junit.Test;
 import org.openapitools.codegen.config.CodegenConfigurator;
-import org.apache.commons.io.DirectoryWalker;
 
 import java.io.File;
 import java.io.FileWriter;

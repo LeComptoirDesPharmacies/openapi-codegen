@@ -14,7 +14,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 @RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface NotificationApi extends ApiClient.Api {
 
@@ -32,7 +32,7 @@ public interface NotificationApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
+  List<NotificationSending> getNotifications(@Param("authorization") @javax.annotation.Nullable String authorization}, @Param("number") @javax.annotation.Nullable Long number}, @Param("page") @javax.annotation.Nullable Long page});
 
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
@@ -40,7 +40,7 @@ public interface NotificationApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @Param("authorization") String authorization);
+  List<NotificationSending> getNotifications(@Param("authorization") @javax.annotation.Nullable String authorization}, @Param("number") @javax.annotation.Nullable Long number}, @Param("page") @javax.annotation.Nullable Long page},  @Param("authorization") String authorization);
 
 
   /**
@@ -57,7 +57,7 @@ public interface NotificationApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page);
+  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") @javax.annotation.Nullable String authorization}, @Param("number") @javax.annotation.Nullable Long number}, @Param("page") @javax.annotation.Nullable Long page});
 
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
@@ -65,7 +65,7 @@ public interface NotificationApi extends ApiClient.Api {
     "Accept: application/json",
     "authorization: {authorization}"
   })
-  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @Param("number") Long number, @Param("page") Long page,  @Param("authorization") String authorization);
+  ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") @javax.annotation.Nullable String authorization}, @Param("number") @javax.annotation.Nullable Long number}, @Param("page") @javax.annotation.Nullable Long page},  @Param("authorization") String authorization);
 
   /**
    * Request all notifications
@@ -86,18 +86,18 @@ public interface NotificationApi extends ApiClient.Api {
    */
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
-  "Accept: application/json",
+  "Accept: [Ljava.lang.String;@5d52e3ef",
       "authorization: {authorization}"
   })
-  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
+  List<NotificationSending> getNotifications(@Param("authorization") @javax.annotation.Nullable String authorization}, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
 
   @RequestLine("GET /notification?number={number}&page={page}")
   @Headers({
           "Authorization: {authorization}",
-  "Accept: application/json",
+  "Accept: [Ljava.lang.String;@5d52e3ef",
       "authorization: {authorization}"
   })
-  List<NotificationSending> getNotifications(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @Param("authorization") String authorization);
+  List<NotificationSending> getNotifications(@Param("authorization") @javax.annotation.Nullable String authorization}, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @Param("authorization") String authorization);
 
   /**
   * Request all notifications
@@ -115,29 +115,29 @@ public interface NotificationApi extends ApiClient.Api {
       */
       @RequestLine("GET /notification?number={number}&page={page}")
       @Headers({
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@5d52e3ef",
           "authorization: {authorization}"
       })
-   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
+   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") @javax.annotation.Nullable String authorization}, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams);
 
       @RequestLine("GET /notification?number={number}&page={page}")
       @Headers({
           "Authorization: {authorization}",
-    "Accept: application/json",
+    "Accept: [Ljava.lang.String;@5d52e3ef",
           "authorization: {authorization}"
       })
-   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") String authorization, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @Param("authorization") String authorization);
+   ApiResponse<List<NotificationSending>> getNotificationsWithHttpInfo(@Param("authorization") @javax.annotation.Nullable String authorization}, @QueryMap(encoded=true) GetNotificationsQueryParams queryParams, @Param("authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
    * <code>getNotifications</code> method in a fluent style.
    */
   public static class GetNotificationsQueryParams extends HashMap<String, Object> {
-    public GetNotificationsQueryParams number(final Long value) {
+    public GetNotificationsQueryParams number(@javax.annotation.Nullable final Long value) {
       put("number", EncodingUtils.encode(value));
       return this;
     }
-    public GetNotificationsQueryParams page(final Long value) {
+    public GetNotificationsQueryParams page(@javax.annotation.Nullable final Long value) {
       put("page", EncodingUtils.encode(value));
       return this;
     }

@@ -30,26 +30,27 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   HttpLink.JSON_PROPERTY_HREF
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class HttpLink {
   public static final String JSON_PROPERTY_HREF = "href";
+  @javax.annotation.Nonnull
   private URI href;
 
   public HttpLink() {
   }
 
-  public HttpLink href(URI href) {
+  public HttpLink href(@javax.annotation.Nonnull URI href) {
     
     this.href = href;
     return this;
   }
 
-   /**
+  /**
    * Any URI that is using http or https protocol
    * @return href
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_HREF)
+  @JsonProperty(value = JSON_PROPERTY_HREF, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public URI getHref() {
@@ -57,11 +58,12 @@ public class HttpLink {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_HREF)
+  @JsonProperty(value = JSON_PROPERTY_HREF, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHref(URI href) {
+  public void setHref(@javax.annotation.Nonnull URI href) {
     this.href = href;
   }
+
 
   @Override
   public boolean equals(Object o) {

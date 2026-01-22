@@ -30,29 +30,31 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   RefreshSessionCredential.JSON_PROPERTY_GRANT_TYPE,
   RefreshSessionCredential.JSON_PROPERTY_REFRESH_TOKEN
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class RefreshSessionCredential {
   public static final String JSON_PROPERTY_GRANT_TYPE = "grantType";
+  @javax.annotation.Nonnull
   private String grantType;
 
   public static final String JSON_PROPERTY_REFRESH_TOKEN = "refreshToken";
+  @javax.annotation.Nonnull
   private String refreshToken;
 
   public RefreshSessionCredential() {
   }
 
-  public RefreshSessionCredential grantType(String grantType) {
+  public RefreshSessionCredential grantType(@javax.annotation.Nonnull String grantType) {
     
     this.grantType = grantType;
     return this;
   }
 
-   /**
+  /**
    * Action allowed by the request
    * @return grantType
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_GRANT_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getGrantType() {
@@ -60,25 +62,25 @@ public class RefreshSessionCredential {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_GRANT_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_GRANT_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setGrantType(String grantType) {
+  public void setGrantType(@javax.annotation.Nonnull String grantType) {
     this.grantType = grantType;
   }
 
 
-  public RefreshSessionCredential refreshToken(String refreshToken) {
+  public RefreshSessionCredential refreshToken(@javax.annotation.Nonnull String refreshToken) {
     
     this.refreshToken = refreshToken;
     return this;
   }
 
-   /**
+  /**
    * Get refreshToken
    * @return refreshToken
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_REFRESH_TOKEN)
+  @JsonProperty(value = JSON_PROPERTY_REFRESH_TOKEN, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getRefreshToken() {
@@ -86,11 +88,12 @@ public class RefreshSessionCredential {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_REFRESH_TOKEN)
+  @JsonProperty(value = JSON_PROPERTY_REFRESH_TOKEN, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setRefreshToken(String refreshToken) {
+  public void setRefreshToken(@javax.annotation.Nonnull String refreshToken) {
     this.refreshToken = refreshToken;
   }
+
 
   @Override
   public boolean equals(Object o) {
