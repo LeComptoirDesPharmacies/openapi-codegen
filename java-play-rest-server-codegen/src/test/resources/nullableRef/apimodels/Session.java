@@ -15,11 +15,9 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class Session   {
   @JsonProperty("user")
-  
-
+  @Valid
   private JsonNullable<User> user = JsonNullable.undefined();
 
   public Session user(User user) {
@@ -31,6 +29,8 @@ public class Session   {
    * Get user
    * @return user
   **/
+  @Valid
+
   public JsonNullable<User> getUser() {
     return user;
   }

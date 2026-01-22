@@ -13,11 +13,9 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class LOrder   {
   @JsonProperty("reference")
-  
-
+  @Valid
   private String reference;
 
   public LOrder reference(String reference) {
@@ -29,6 +27,7 @@ public class LOrder   {
    * 
    * @return reference
   **/
+  
   public String getReference() {
     return reference;
   }

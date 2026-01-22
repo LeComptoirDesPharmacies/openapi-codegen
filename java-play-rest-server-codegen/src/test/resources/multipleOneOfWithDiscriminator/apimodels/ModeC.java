@@ -18,12 +18,9 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class ModeC extends Mode implements AnyIdentifiedMode {
   @JsonProperty("anyPropB")
-  @NotNull
-
-
+  @Valid
   private String anyPropB;
 
   public ModeC anyPropB(String anyPropB) {
@@ -35,6 +32,8 @@ public class ModeC extends Mode implements AnyIdentifiedMode {
    * Get anyPropB
    * @return anyPropB
   **/
+  @NotNull
+
   public String getAnyPropB() {
     return anyPropB;
   }

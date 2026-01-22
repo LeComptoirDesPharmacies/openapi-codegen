@@ -18,18 +18,13 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class LoginCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
   @JsonProperty("login")
-  @NotNull
-
-
+  @Valid
   private String login;
 
   @JsonProperty("password")
-  @NotNull
-
-
+  @Valid
   private String password;
 
   public LoginCredential login(String login) {
@@ -41,6 +36,8 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
    * User e-mail
    * @return login
   **/
+  @NotNull
+
   public String getLogin() {
     return login;
   }
@@ -58,6 +55,8 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
    * User password
    * @return password
   **/
+  @NotNull
+
   public String getPassword() {
     return password;
   }

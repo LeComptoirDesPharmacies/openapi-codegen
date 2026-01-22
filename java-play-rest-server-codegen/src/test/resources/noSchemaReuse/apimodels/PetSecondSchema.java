@@ -14,11 +14,9 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class PetSecondSchema   {
   @JsonProperty("name")
-  
-
+  @Valid
   private String name;
 
   public PetSecondSchema name(String name) {
@@ -30,6 +28,7 @@ public class PetSecondSchema   {
    * Get name
    * @return name
   **/
+  
   public String getName() {
     return name;
   }

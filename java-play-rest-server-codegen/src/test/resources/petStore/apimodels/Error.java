@@ -13,18 +13,13 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class Error   {
   @JsonProperty("code")
-  @NotNull
-
-
+  @Valid
   private Integer code;
 
   @JsonProperty("message")
-  @NotNull
-
-
+  @Valid
   private String message;
 
   public Error code(Integer code) {
@@ -36,6 +31,8 @@ public class Error   {
    * Get code
    * @return code
   **/
+  @NotNull
+
   public Integer getCode() {
     return code;
   }
@@ -53,6 +50,8 @@ public class Error   {
    * Get message
    * @return message
   **/
+  @NotNull
+
   public String getMessage() {
     return message;
   }

@@ -18,12 +18,9 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class RefreshSessionCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
   @JsonProperty("refreshToken")
-  @NotNull
-
-
+  @Valid
   private String refreshToken;
 
   public RefreshSessionCredential refreshToken(String refreshToken) {
@@ -35,6 +32,8 @@ public class RefreshSessionCredential extends AuthenticationCredential implement
    * Get refreshToken
    * @return refreshToken
   **/
+  @NotNull
+
   public String getRefreshToken() {
     return refreshToken;
   }

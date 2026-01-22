@@ -16,12 +16,9 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class LOrderNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
-  
-@Valid
-
+  @Valid
   private LOrder ad;
 
   public LOrderNotificationSending ad(LOrder ad) {
@@ -33,6 +30,8 @@ public class LOrderNotificationSending extends NotificationSending  {
    * Get ad
    * @return ad
   **/
+  @Valid
+
   public LOrder getAd() {
     return ad;
   }

@@ -15,24 +15,17 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class Pet   {
   @JsonProperty("id")
-  @NotNull
-
-
+  @Valid
   private Long id;
 
   @JsonProperty("firstSchema")
-  
-@Valid
-
+  @Valid
   private PetFirstSchema firstSchema;
 
   @JsonProperty("secondSchema")
-  
-@Valid
-
+  @Valid
   private PetSecondSchema secondSchema;
 
   public Pet id(Long id) {
@@ -44,6 +37,8 @@ public class Pet   {
    * Get id
    * @return id
   **/
+  @NotNull
+
   public Long getId() {
     return id;
   }
@@ -61,6 +56,8 @@ public class Pet   {
    * Get firstSchema
    * @return firstSchema
   **/
+  @Valid
+
   public PetFirstSchema getFirstSchema() {
     return firstSchema;
   }
@@ -78,6 +75,8 @@ public class Pet   {
    * Get secondSchema
    * @return secondSchema
   **/
+  @Valid
+
   public PetSecondSchema getSecondSchema() {
     return secondSchema;
   }

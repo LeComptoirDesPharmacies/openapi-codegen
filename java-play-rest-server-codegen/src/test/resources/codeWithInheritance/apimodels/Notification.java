@@ -17,7 +17,6 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class Notification   {
   /**
    * Notification type
@@ -122,29 +121,23 @@ public class Notification   {
     }
   }
   @JsonProperty("name")
-  
-
+  @Valid
   private NameEnum name;
 
   @JsonProperty("readableName")
-  
-
+  @Valid
   private String readableName;
 
   @JsonProperty("subject")
-  
-
+  @Valid
   private String subject;
 
   @JsonProperty("content")
-  
-
+  @Valid
   private String content;
 
   @JsonProperty("notificationSendings")
-  
-@Valid
-
+  @Valid
   private List<@Valid NotificationSending> notificationSendings = null;
 
   public Notification name(NameEnum name) {
@@ -156,6 +149,7 @@ public class Notification   {
    * Notification type
    * @return name
   **/
+  
   public NameEnum getName() {
     return name;
   }
@@ -173,6 +167,7 @@ public class Notification   {
    * Human readable name
    * @return readableName
   **/
+  
   public String getReadableName() {
     return readableName;
   }
@@ -190,6 +185,7 @@ public class Notification   {
    * 
    * @return subject
   **/
+  
   public String getSubject() {
     return subject;
   }
@@ -207,6 +203,7 @@ public class Notification   {
    * 
    * @return content
   **/
+  
   public String getContent() {
     return content;
   }
@@ -232,6 +229,7 @@ public class Notification   {
    * Get notificationSendings
    * @return notificationSendings
   **/
+  
   public List<@Valid NotificationSending> getNotificationSendings() {
     return notificationSendings;
   }

@@ -13,16 +13,13 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class Credential   {
   @JsonProperty("login")
-  
-
+  @Valid
   private String login;
 
   @JsonProperty("password")
-  
-
+  @Valid
   private String password;
 
   public Credential login(String login) {
@@ -34,6 +31,7 @@ public class Credential   {
    * User e-mail
    * @return login
   **/
+  
   public String getLogin() {
     return login;
   }
@@ -51,6 +49,7 @@ public class Credential   {
    * User password
    * @return password
   **/
+  
   public String getPassword() {
     return password;
   }

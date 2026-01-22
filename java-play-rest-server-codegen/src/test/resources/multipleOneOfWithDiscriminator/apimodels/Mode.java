@@ -13,13 +13,9 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
--
 public class Mode   {
   @JsonProperty("distributionType")
-  @NotNull
-@Pattern(regexp="^(A|B|C)$")
-
-
+  @Valid
   private  @Pattern(regexp="^(A|B|C)$")String distributionType;
 
   public Mode distributionType(String distributionType) {
@@ -31,6 +27,8 @@ public class Mode   {
    * Type of distribution
    * @return distributionType
   **/
+  @NotNull
+ @Pattern(regexp="^(A|B|C)$")
   public  @Pattern(regexp="^(A|B|C)$")String getDistributionType() {
     return distributionType;
   }
