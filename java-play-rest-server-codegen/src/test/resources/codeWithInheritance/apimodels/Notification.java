@@ -121,24 +121,19 @@ public class Notification   {
     }
   }
   @JsonProperty("name")
-  @Valid
-  private NameEnum name;
+  private  NameEnum name;
 
   @JsonProperty("readableName")
-  @Valid
-  private String readableName;
+  private  String readableName;
 
   @JsonProperty("subject")
-  @Valid
-  private String subject;
+  private  String subject;
 
   @JsonProperty("content")
-  @Valid
-  private String content;
+  private  String content;
 
   @JsonProperty("notificationSendings")
-  @Valid
-  private List<@Valid NotificationSending> notificationSendings = null;
+  private @Valid List<@Valid NotificationSending> notificationSendings = null;
 
   public Notification name(NameEnum name) {
     this.name = name;
@@ -149,7 +144,6 @@ public class Notification   {
    * Notification type
    * @return name
   **/
-  
   public NameEnum getName() {
     return name;
   }
@@ -167,7 +161,6 @@ public class Notification   {
    * Human readable name
    * @return readableName
   **/
-  
   public String getReadableName() {
     return readableName;
   }
@@ -185,7 +178,6 @@ public class Notification   {
    * 
    * @return subject
   **/
-  
   public String getSubject() {
     return subject;
   }
@@ -203,7 +195,6 @@ public class Notification   {
    * 
    * @return content
   **/
-  
   public String getContent() {
     return content;
   }
@@ -229,7 +220,6 @@ public class Notification   {
    * Get notificationSendings
    * @return notificationSendings
   **/
-  
   public List<@Valid NotificationSending> getNotificationSendings() {
     return notificationSendings;
   }

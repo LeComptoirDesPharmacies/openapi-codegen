@@ -77,7 +77,7 @@ public class SearchSaleOfferApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result getSaleOffersByStatus(Http.Request request, SaleOfferStatus.EnumWrapper saleOfferStatus) throws IOException {
+    public Result getSaleOffersByStatus(Http.Request request,  @NotNull @Valid SaleOfferStatus.EnumWrapper saleOfferStatus) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)

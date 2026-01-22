@@ -14,6 +14,6 @@ import javax.validation.Valid;
 
 @SuppressWarnings("RedundantThrows")
 public interface SearchSaleOfferApiControllerImpInterface {
-    JavaResponse<Void> getSaleOffersByStatus(Http.Request request, SaleOfferStatus saleOfferStatus);
+    JavaResponse<Void> getSaleOffersByStatus(Http.Request request,  @NotNull @Valid SaleOfferStatus saleOfferStatus);
 
 }

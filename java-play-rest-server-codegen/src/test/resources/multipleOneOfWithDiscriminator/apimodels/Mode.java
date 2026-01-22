@@ -15,8 +15,7 @@ import javax.validation.Valid;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Mode   {
   @JsonProperty("distributionType")
-  @Valid
-  private  @Pattern(regexp="^(A|B|C)$")String distributionType;
+  private  @NotNull @Pattern(regexp="^(A|B|C)$") String distributionType;
 
   public Mode distributionType(String distributionType) {
     this.distributionType = distributionType;
@@ -27,9 +26,7 @@ public class Mode   {
    * Type of distribution
    * @return distributionType
   **/
-  @NotNull
- @Pattern(regexp="^(A|B|C)$")
-  public  @Pattern(regexp="^(A|B|C)$")String getDistributionType() {
+  public String getDistributionType() {
     return distributionType;
   }
 

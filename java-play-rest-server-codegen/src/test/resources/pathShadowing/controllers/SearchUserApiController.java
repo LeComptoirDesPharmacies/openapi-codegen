@@ -76,7 +76,7 @@ public class SearchUserApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result getUser(Http.Request request, Long userId) throws IOException {
+    public Result getUser(Http.Request request,  @NotNull Long userId) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)

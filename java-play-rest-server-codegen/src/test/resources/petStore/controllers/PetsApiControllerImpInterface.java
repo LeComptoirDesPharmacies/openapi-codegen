@@ -17,8 +17,8 @@ import javax.validation.Valid;
 public interface PetsApiControllerImpInterface {
     JavaResponse<Void> createPets(Http.Request request);
 
-    JavaResponse<List<Pet>> listPets(Http.Request request, Integer limit);
+    JavaResponse<List<Pet>> listPets(Http.Request request,  Integer limit);
 
-    JavaResponse<Pet> showPetById(Http.Request request, String petId);
+    JavaResponse<Pet> showPetById(Http.Request request,  @NotNull String petId);
 
 }

@@ -16,8 +16,7 @@ import javax.validation.Valid;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class PetSecondSchema   {
   @JsonProperty("name")
-  @Valid
-  private String name;
+  private  String name;
 
   public PetSecondSchema name(String name) {
     this.name = name;
@@ -28,7 +27,6 @@ public class PetSecondSchema   {
    * Get name
    * @return name
   **/
-  
   public String getName() {
     return name;
   }

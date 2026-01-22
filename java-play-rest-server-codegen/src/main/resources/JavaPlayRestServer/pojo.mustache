@@ -33,11 +33,9 @@ public class {{classname}} {{#parent}}extends {{{.}}}{{/parent}} {{#vendorExtens
   {{{vendorExtensions.x-field-extra-annotation}}}
   {{/vendorExtensions.x-field-extra-annotation}}
   {{#isContainer}}
-  {{#useBeanValidation}}@Valid{{/useBeanValidation}}
   private {{>nullableDataTypeBeanValidation}} {{name}} = {{#isNullable}}JsonNullable.undefined(){{/isNullable}}{{^isNullable}}{{#required}}{{{defaultValue}}}{{/required}}{{^required}}null{{/required}}{{/isNullable}};
   {{/isContainer}}
   {{^isContainer}}
-  {{#useBeanValidation}}@Valid{{/useBeanValidation}}
   private {{>nullableDataTypeBeanValidation}} {{name}}{{#isNullable}} = JsonNullable.undefined(){{/isNullable}}{{^isNullable}}{{#defaultValue}} = {{{.}}}{{/defaultValue}}{{/isNullable}};
   {{/isContainer}}
 
@@ -90,13 +88,7 @@ public class {{classname}} {{#parent}}extends {{{.}}}{{/parent}} {{#vendorExtens
   {{#vendorExtensions.extraAnnotation}}
   {{{vendorExtensions.extraAnnotation}}}
   {{/vendorExtensions.extraAnnotation}}
-  {{#useBeanValidation}}
-  {{>beanValidation}}{{! prevent indent}}
-  {{/useBeanValidation}}
-  {{^useBeanValidation}}
-  {{#required}}@NotNull{{/required}}
-  {{/useBeanValidation}}
-  public {{>nullableDataTypeBeanValidation}} {{getter}}() {
+  public {{>nullableDataType}} {{getter}}() {
     return {{name}};
   }
 

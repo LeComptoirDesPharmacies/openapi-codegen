@@ -16,8 +16,7 @@ import javax.validation.Valid;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class NotificationSending   {
   @JsonProperty("notification")
-  @Valid
-  private Notification notification;
+  private  @Valid Notification notification;
 
   public NotificationSending notification(Notification notification) {
     this.notification = notification;
@@ -28,8 +27,6 @@ public class NotificationSending   {
    * Get notification
    * @return notification
   **/
-  @Valid
-
   public Notification getNotification() {
     return notification;
   }

@@ -13,6 +13,6 @@ import javax.validation.Valid;
 
 @SuppressWarnings("RedundantThrows")
 public interface SearchSaleOfferApiControllerImpInterface {
-    JavaResponse<String> getSaleOffers(Http.Request request, List<String> stEq);
+    JavaResponse<String> getSaleOffers(Http.Request request,  @Valid List<String> stEq);
 
 }

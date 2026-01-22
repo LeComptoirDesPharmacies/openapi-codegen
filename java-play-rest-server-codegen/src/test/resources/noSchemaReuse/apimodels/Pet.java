@@ -17,16 +17,13 @@ import javax.validation.Valid;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
-  @Valid
-  private Long id;
+  private  @NotNull Long id;
 
   @JsonProperty("firstSchema")
-  @Valid
-  private PetFirstSchema firstSchema;
+  private  @Valid PetFirstSchema firstSchema;
 
   @JsonProperty("secondSchema")
-  @Valid
-  private PetSecondSchema secondSchema;
+  private  @Valid PetSecondSchema secondSchema;
 
   public Pet id(Long id) {
     this.id = id;
@@ -37,8 +34,6 @@ public class Pet   {
    * Get id
    * @return id
   **/
-  @NotNull
-
   public Long getId() {
     return id;
   }
@@ -56,8 +51,6 @@ public class Pet   {
    * Get firstSchema
    * @return firstSchema
   **/
-  @Valid
-
   public PetFirstSchema getFirstSchema() {
     return firstSchema;
   }
@@ -75,8 +68,6 @@ public class Pet   {
    * Get secondSchema
    * @return secondSchema
   **/
-  @Valid
-
   public PetSecondSchema getSecondSchema() {
     return secondSchema;
   }

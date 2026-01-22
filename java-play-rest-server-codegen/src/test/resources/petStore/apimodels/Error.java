@@ -15,12 +15,10 @@ import javax.validation.Valid;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Error   {
   @JsonProperty("code")
-  @Valid
-  private Integer code;
+  private  @NotNull Integer code;
 
   @JsonProperty("message")
-  @Valid
-  private String message;
+  private  @NotNull String message;
 
   public Error code(Integer code) {
     this.code = code;
@@ -31,8 +29,6 @@ public class Error   {
    * Get code
    * @return code
   **/
-  @NotNull
-
   public Integer getCode() {
     return code;
   }
@@ -50,8 +46,6 @@ public class Error   {
    * Get message
    * @return message
   **/
-  @NotNull
-
   public String getMessage() {
     return message;
   }

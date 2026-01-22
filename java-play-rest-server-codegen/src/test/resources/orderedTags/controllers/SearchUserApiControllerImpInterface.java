@@ -13,6 +13,6 @@ import javax.validation.Valid;
 
 @SuppressWarnings("RedundantThrows")
 public interface SearchUserApiControllerImpInterface {
-    JavaResponse<Void> getUser(Http.Request request, Long userId);
+    JavaResponse<Void> getUser(Http.Request request,  @NotNull Long userId);
 
 }

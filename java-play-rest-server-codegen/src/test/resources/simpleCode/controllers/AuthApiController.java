@@ -109,7 +109,7 @@ public class AuthApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result logout(Http.Request request, Long sessionId) throws IOException {
+    public Result logout(Http.Request request,  @NotNull Long sessionId) throws IOException {
         String authorization = null;
         try {
             String valueauthorization = request.header("authorization").orElse(null);

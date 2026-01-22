@@ -20,12 +20,10 @@ import javax.validation.Valid;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LoginCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
   @JsonProperty("login")
-  @Valid
-  private String login;
+  private  @NotNull String login;
 
   @JsonProperty("password")
-  @Valid
-  private String password;
+  private  @NotNull String password;
 
   public LoginCredential login(String login) {
     this.login = login;
@@ -36,8 +34,6 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
    * User e-mail
    * @return login
   **/
-  @NotNull
-
   public String getLogin() {
     return login;
   }
@@ -55,8 +51,6 @@ public class LoginCredential extends AuthenticationCredential implements AnyAuth
    * User password
    * @return password
   **/
-  @NotNull
-
   public String getPassword() {
     return password;
   }

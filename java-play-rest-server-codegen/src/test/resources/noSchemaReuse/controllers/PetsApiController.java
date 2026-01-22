@@ -144,7 +144,7 @@ public class PetsApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result showPetById(Http.Request request, String petId) throws IOException {
+    public Result showPetById(Http.Request request,  @NotNull String petId) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)

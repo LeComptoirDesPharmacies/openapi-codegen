@@ -16,6 +16,6 @@ import javax.validation.Valid;
 public interface AuthApiControllerImpInterface {
     JavaResponse<String> login(Http.Request request, Credential credential);
 
-    JavaResponse<Void> logout(Http.Request request, Long sessionId, String authorization);
+    JavaResponse<Void> logout(Http.Request request,  @NotNull Long sessionId, String authorization);
 
 }
