@@ -16,8 +16,9 @@ import javax.validation.Valid;
 /**
  * RefreshSessionCredential
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
+-
 public class RefreshSessionCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
   @JsonProperty("refreshToken")
   @NotNull

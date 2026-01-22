@@ -14,6 +14,7 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
+-
 public class LoginCredentialAllOf   {
   @JsonProperty("login")
   @NotNull
