@@ -8,6 +8,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * PetSecondSchema
  */
@@ -15,6 +16,8 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class PetSecondSchema   {
   @JsonProperty("name")
+  
+
   private String name;
 
   public PetSecondSchema name(String name) {

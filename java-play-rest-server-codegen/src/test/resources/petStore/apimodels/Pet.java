@@ -7,6 +7,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * Pet
  */
@@ -14,12 +15,20 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
+  @NotNull
+
+
   private Long id;
 
   @JsonProperty("name")
+  @NotNull
+
+
   private String name;
 
   @JsonProperty("tag")
+  
+
   private String tag;
 
   public Pet id(Long id) {

@@ -7,6 +7,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * Ad
  */
@@ -14,6 +15,8 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Ad   {
   @JsonProperty("reference")
+  
+
   private String reference;
 
   public Ad reference(String reference) {

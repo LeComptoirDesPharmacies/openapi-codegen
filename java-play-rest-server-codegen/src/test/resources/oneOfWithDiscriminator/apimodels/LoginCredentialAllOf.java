@@ -8,6 +8,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * LoginCredentialAllOf
  */
@@ -15,9 +16,15 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LoginCredentialAllOf   {
   @JsonProperty("login")
+  @NotNull
+
+
   private String login;
 
   @JsonProperty("password")
+  @NotNull
+
+
   private String password;
 
   public LoginCredentialAllOf login(String login) {

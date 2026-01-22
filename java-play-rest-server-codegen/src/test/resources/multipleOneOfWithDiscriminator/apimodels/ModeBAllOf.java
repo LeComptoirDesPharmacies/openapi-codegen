@@ -8,6 +8,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * ModeBAllOf
  */
@@ -15,6 +16,9 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeBAllOf   {
   @JsonProperty("anyPropC")
+  @NotNull
+
+
   private String anyPropC;
 
   public ModeBAllOf anyPropC(String anyPropC) {

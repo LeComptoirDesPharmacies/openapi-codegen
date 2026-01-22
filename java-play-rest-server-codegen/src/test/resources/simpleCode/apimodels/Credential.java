@@ -7,6 +7,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * Credential
  */
@@ -14,9 +15,13 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Credential   {
   @JsonProperty("login")
+  
+
   private String login;
 
   @JsonProperty("password")
+  
+
   private String password;
 
   public Credential login(String login) {

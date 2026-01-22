@@ -9,6 +9,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * LOrderNotificationSendingAllOf
  */
@@ -16,6 +17,9 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrderNotificationSendingAllOf   {
   @JsonProperty("ad")
+  
+@Valid
+
   private LOrder ad;
 
   public LOrderNotificationSendingAllOf ad(LOrder ad) {

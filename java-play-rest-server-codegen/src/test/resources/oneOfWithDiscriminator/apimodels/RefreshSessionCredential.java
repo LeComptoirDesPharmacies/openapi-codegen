@@ -12,6 +12,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * RefreshSessionCredential
  */
@@ -19,6 +20,9 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class RefreshSessionCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
   @JsonProperty("refreshToken")
+  @NotNull
+
+
   private String refreshToken;
 
   public RefreshSessionCredential refreshToken(String refreshToken) {

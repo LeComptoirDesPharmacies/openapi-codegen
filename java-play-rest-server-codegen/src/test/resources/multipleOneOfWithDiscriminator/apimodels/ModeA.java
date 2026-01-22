@@ -12,6 +12,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * ModeA
  */
@@ -19,6 +20,9 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeA extends Mode implements AnyMode {
   @JsonProperty("anyPropA")
+  @NotNull
+
+
   private String anyPropA;
 
   public ModeA anyPropA(String anyPropA) {

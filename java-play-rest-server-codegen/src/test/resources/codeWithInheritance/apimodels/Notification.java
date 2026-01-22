@@ -10,6 +10,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * Notification
  */
@@ -120,19 +121,29 @@ public class Notification   {
   }
 
   @JsonProperty("name")
+  
+
   private NameEnum name;
 
   @JsonProperty("readableName")
+  
+
   private String readableName;
 
   @JsonProperty("subject")
+  
+
   private String subject;
 
   @JsonProperty("content")
+  
+
   private String content;
 
   @JsonProperty("notificationSendings")
-  @Valid
+  
+@Valid
+
   private List<NotificationSending> notificationSendings = null;
 
   public Notification name(NameEnum name) {
@@ -208,7 +219,7 @@ public class Notification   {
     return this;
   }
 
-  public Notification addNotificationSendingsItem(NotificationSending notificationSendingsItem) {
+  public Notification addItem(NotificationSending notificationSendingsItem) {
     if (this.notificationSendings == null) {
       this.notificationSendings = new ArrayList<>();
     }

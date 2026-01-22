@@ -12,6 +12,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * LoginCredential
  */
@@ -19,9 +20,15 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LoginCredential extends AuthenticationCredential implements AnyAuthenticationCredential {
   @JsonProperty("login")
+  @NotNull
+
+
   private String login;
 
   @JsonProperty("password")
+  @NotNull
+
+
   private String password;
 
   public LoginCredential login(String login) {

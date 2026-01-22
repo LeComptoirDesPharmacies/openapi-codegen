@@ -8,6 +8,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * ModeAAllOf
  */
@@ -15,6 +16,9 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeAAllOf   {
   @JsonProperty("anyPropA")
+  @NotNull
+
+
   private String anyPropA;
 
   public ModeAAllOf anyPropA(String anyPropA) {

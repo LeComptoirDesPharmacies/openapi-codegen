@@ -11,7 +11,7 @@ import play.mvc.PathBindable;
 /**
  * Is this sale offer enabled or not
  */
-public enum SaleOfferStatus{
+public enum SaleOfferStatus {
   
   WAITING_FOR_PRODUCT("WAITING_FOR_PRODUCT"),
   
@@ -29,7 +29,7 @@ public enum SaleOfferStatus{
 
   private final String value;
 
- SaleOfferStatus(String value) {
+  SaleOfferStatus(String value) {
     this.value = value;
   }
 
@@ -50,7 +50,7 @@ public enum SaleOfferStatus{
   }
 
 
-    public static class EnumWrapper implements PathBindable<EnumWrapper> {
+  public static class EnumWrapper implements PathBindable<EnumWrapper> {
 
         private SaleOfferStatus value;
         //getter setter
@@ -76,3 +76,4 @@ public enum SaleOfferStatus{
         }
     }
 }
+
