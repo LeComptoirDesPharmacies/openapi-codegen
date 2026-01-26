@@ -7,28 +7,21 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * Pet
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
-  @NotNull
-
-
-  private Long id;
+  private  @NotNull Long id;
 
   @JsonProperty("name")
-  @NotNull
-
-
-  private String name;
+  private  @NotNull String name;
 
   @JsonProperty("tag")
-  
-
-  private String tag;
+  private  String tag;
 
   public Pet id(Long id) {
     this.id = id;
@@ -39,8 +32,6 @@ public class Pet   {
    * Get id
    * @return id
   **/
-  @NotNull
-
   public Long getId() {
     return id;
   }
@@ -58,8 +49,6 @@ public class Pet   {
    * Get name
    * @return name
   **/
-  @NotNull
-
   public String getName() {
     return name;
   }
@@ -77,7 +66,6 @@ public class Pet   {
    * Get tag
    * @return tag
   **/
-  
   public String getTag() {
     return tag;
   }

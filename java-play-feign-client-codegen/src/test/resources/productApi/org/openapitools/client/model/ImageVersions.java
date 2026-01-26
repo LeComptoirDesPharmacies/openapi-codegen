@@ -35,41 +35,47 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   ImageVersions.JSON_PROPERTY_XLARGE,
   ImageVersions.JSON_PROPERTY_ORIGINAL
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class ImageVersions {
   public static final String JSON_PROPERTY_XSMALL = "xsmall";
+  @javax.annotation.Nullable
   private URI xsmall;
 
   public static final String JSON_PROPERTY_SMALL = "small";
+  @javax.annotation.Nullable
   private URI small;
 
   public static final String JSON_PROPERTY_MEDIUM = "medium";
+  @javax.annotation.Nullable
   private URI medium;
 
   public static final String JSON_PROPERTY_LARGE = "large";
+  @javax.annotation.Nullable
   private URI large;
 
   public static final String JSON_PROPERTY_XLARGE = "xlarge";
+  @javax.annotation.Nullable
   private URI xlarge;
 
   public static final String JSON_PROPERTY_ORIGINAL = "original";
+  @javax.annotation.Nullable
   private URI original;
 
   public ImageVersions() {
   }
 
-  public ImageVersions xsmall(URI xsmall) {
+  public ImageVersions xsmall(@javax.annotation.Nullable URI xsmall) {
     
     this.xsmall = xsmall;
     return this;
   }
 
-   /**
+  /**
    * URI to S3 file (width 100px, height computed with original image aspect ratio)
    * @return xsmall
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_XSMALL)
+  @JsonProperty(value = JSON_PROPERTY_XSMALL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public URI getXsmall() {
@@ -77,25 +83,25 @@ public class ImageVersions {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_XSMALL)
+  @JsonProperty(value = JSON_PROPERTY_XSMALL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setXsmall(URI xsmall) {
+  public void setXsmall(@javax.annotation.Nullable URI xsmall) {
     this.xsmall = xsmall;
   }
 
 
-  public ImageVersions small(URI small) {
+  public ImageVersions small(@javax.annotation.Nullable URI small) {
     
     this.small = small;
     return this;
   }
 
-   /**
+  /**
    * URI to S3 file (width 350px, height computed with original image aspect ratio)
    * @return small
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SMALL)
+  @JsonProperty(value = JSON_PROPERTY_SMALL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public URI getSmall() {
@@ -103,25 +109,25 @@ public class ImageVersions {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_SMALL)
+  @JsonProperty(value = JSON_PROPERTY_SMALL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSmall(URI small) {
+  public void setSmall(@javax.annotation.Nullable URI small) {
     this.small = small;
   }
 
 
-  public ImageVersions medium(URI medium) {
+  public ImageVersions medium(@javax.annotation.Nullable URI medium) {
     
     this.medium = medium;
     return this;
   }
 
-   /**
+  /**
    * URI to S3 file (width 1024px, height computed with original image aspect ratio)
    * @return medium
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MEDIUM)
+  @JsonProperty(value = JSON_PROPERTY_MEDIUM, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public URI getMedium() {
@@ -129,25 +135,25 @@ public class ImageVersions {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MEDIUM)
+  @JsonProperty(value = JSON_PROPERTY_MEDIUM, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMedium(URI medium) {
+  public void setMedium(@javax.annotation.Nullable URI medium) {
     this.medium = medium;
   }
 
 
-  public ImageVersions large(URI large) {
+  public ImageVersions large(@javax.annotation.Nullable URI large) {
     
     this.large = large;
     return this;
   }
 
-   /**
+  /**
    * URI to S3 file (width 1920px, height computed with original image aspect ratio)
    * @return large
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LARGE)
+  @JsonProperty(value = JSON_PROPERTY_LARGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public URI getLarge() {
@@ -155,25 +161,25 @@ public class ImageVersions {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LARGE)
+  @JsonProperty(value = JSON_PROPERTY_LARGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLarge(URI large) {
+  public void setLarge(@javax.annotation.Nullable URI large) {
     this.large = large;
   }
 
 
-  public ImageVersions xlarge(URI xlarge) {
+  public ImageVersions xlarge(@javax.annotation.Nullable URI xlarge) {
     
     this.xlarge = xlarge;
     return this;
   }
 
-   /**
+  /**
    * URI to S3 file (width 3840px, height computed with original image aspect ratio)
    * @return xlarge
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_XLARGE)
+  @JsonProperty(value = JSON_PROPERTY_XLARGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public URI getXlarge() {
@@ -181,25 +187,25 @@ public class ImageVersions {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_XLARGE)
+  @JsonProperty(value = JSON_PROPERTY_XLARGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setXlarge(URI xlarge) {
+  public void setXlarge(@javax.annotation.Nullable URI xlarge) {
     this.xlarge = xlarge;
   }
 
 
-  public ImageVersions original(URI original) {
+  public ImageVersions original(@javax.annotation.Nullable URI original) {
     
     this.original = original;
     return this;
   }
 
-   /**
+  /**
    * URI to S3 file (Original size)
    * @return original
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORIGINAL)
+  @JsonProperty(value = JSON_PROPERTY_ORIGINAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public URI getOriginal() {
@@ -207,11 +213,12 @@ public class ImageVersions {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORIGINAL)
+  @JsonProperty(value = JSON_PROPERTY_ORIGINAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOriginal(URI original) {
+  public void setOriginal(@javax.annotation.Nullable URI original) {
     this.original = original;
   }
+
 
   @Override
   public boolean equals(Object o) {

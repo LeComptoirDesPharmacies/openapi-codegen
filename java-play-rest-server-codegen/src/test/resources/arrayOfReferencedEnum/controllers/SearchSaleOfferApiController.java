@@ -39,11 +39,11 @@ import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 import com.typesafe.config.Config;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @actions.ForwardHeader
-
 public class SearchSaleOfferApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
@@ -109,7 +109,7 @@ public class SearchSaleOfferApiController extends Controller {
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result getSaleOffersByStatus(Http.Request request, SaleOfferStatus.EnumWrapper saleOfferStatus) throws IOException {
+    public Result getSaleOffersByStatus(Http.Request request,  @NotNull @Valid SaleOfferStatus.EnumWrapper saleOfferStatus) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)

@@ -22,7 +22,6 @@ import org.openapitools.client.model.Ad;
 import org.openapitools.client.model.Notification;
 import org.junit.jupiter.api.Test;
 
-
 /**
  * Model tests for AdNotificationSending
  */

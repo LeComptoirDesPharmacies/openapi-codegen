@@ -13,17 +13,15 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * ModeB
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   @JsonProperty("anyPropC")
-  @NotNull
-
-
-  private String anyPropC;
+  private  @NotNull String anyPropC;
 
   public ModeB anyPropC(String anyPropC) {
     this.anyPropC = anyPropC;
@@ -34,8 +32,6 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
    * Get anyPropC
    * @return anyPropC
   **/
-  @NotNull
-
   public String getAnyPropC() {
     return anyPropC;
   }

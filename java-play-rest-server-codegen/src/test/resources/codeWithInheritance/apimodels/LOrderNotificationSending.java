@@ -10,17 +10,15 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * LOrderNotificationSending
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrderNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
-  
-@Valid
-
-  private LOrder ad;
+  private  @Valid LOrder ad;
 
   public LOrderNotificationSending ad(LOrder ad) {
     this.ad = ad;
@@ -31,8 +29,6 @@ public class LOrderNotificationSending extends NotificationSending  {
    * Get ad
    * @return ad
   **/
-  
-@Valid
   public LOrder getAd() {
     return ad;
   }

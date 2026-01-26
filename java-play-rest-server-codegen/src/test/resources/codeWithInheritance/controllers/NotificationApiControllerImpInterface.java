@@ -10,9 +10,10 @@ import play.libs.Files.TemporaryFile;
 import openapitools.JavaResponse;
 
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 
 @SuppressWarnings("RedundantThrows")
 public interface NotificationApiControllerImpInterface {
-    JavaResponse<List<NotificationSending>> getNotifications(Http.Request request, String authorization,  @Min(1) @Max(10)Long number,  @Min(1) @Max(10)Long page);
+    JavaResponse<List<NotificationSending>> getNotifications(Http.Request request, String authorization,  @DecimalMin("1") @DecimalMax("10") Long number,  @DecimalMin("1") @DecimalMax("10") Long page);
 
 }

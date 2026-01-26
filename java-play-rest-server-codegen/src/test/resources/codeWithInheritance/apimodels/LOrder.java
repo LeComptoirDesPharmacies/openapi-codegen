@@ -7,16 +7,15 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * LOrder
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrder   {
   @JsonProperty("reference")
-  
-
-  private String reference;
+  private  String reference;
 
   public LOrder reference(String reference) {
     this.reference = reference;
@@ -27,7 +26,6 @@ public class LOrder   {
    * 
    * @return reference
   **/
-  
   public String getReference() {
     return reference;
   }

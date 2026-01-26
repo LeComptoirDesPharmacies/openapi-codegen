@@ -14,7 +14,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 @RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface AuthApi extends ApiClient.Api {
 
@@ -29,7 +29,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void login(AnyAuthenticationCredential anyAuthenticationCredential);
+  void login(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential);
 
   @RequestLine("POST /token")
   @Headers({
@@ -37,7 +37,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  void login(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
+  void login(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 
 
   /**
@@ -51,7 +51,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential);
+  ApiResponse<Void> loginWithHttpInfo(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential);
 
   @RequestLine("POST /token")
   @Headers({
@@ -59,7 +59,7 @@ public interface AuthApi extends ApiClient.Api {
     "Content-Type: application/json",
     "Accept: application/json",
   })
-  ApiResponse<Void> loginWithHttpInfo(AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
+  ApiResponse<Void> loginWithHttpInfo(@javax.annotation.Nonnull AnyAuthenticationCredential anyAuthenticationCredential,  @Param("authorization") String authorization);
 
 
 }

@@ -7,23 +7,18 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * Error
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Error   {
   @JsonProperty("code")
-  @NotNull
-
-
-  private Integer code;
+  private  @NotNull Integer code;
 
   @JsonProperty("message")
-  @NotNull
-
-
-  private String message;
+  private  @NotNull String message;
 
   public Error code(Integer code) {
     this.code = code;
@@ -34,8 +29,6 @@ public class Error   {
    * Get code
    * @return code
   **/
-  @NotNull
-
   public Integer getCode() {
     return code;
   }
@@ -53,8 +46,6 @@ public class Error   {
    * Get message
    * @return message
   **/
-  @NotNull
-
   public String getMessage() {
     return message;
   }

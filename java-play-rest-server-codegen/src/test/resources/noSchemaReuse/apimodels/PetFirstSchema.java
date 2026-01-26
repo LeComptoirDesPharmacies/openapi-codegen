@@ -8,16 +8,15 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * PetFirstSchema
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class PetFirstSchema   {
   @JsonProperty("name")
-  
-
-  private String name;
+  private  String name;
 
   public PetFirstSchema name(String name) {
     this.name = name;
@@ -28,7 +27,6 @@ public class PetFirstSchema   {
    * Get name
    * @return name
   **/
-  
   public String getName() {
     return name;
   }

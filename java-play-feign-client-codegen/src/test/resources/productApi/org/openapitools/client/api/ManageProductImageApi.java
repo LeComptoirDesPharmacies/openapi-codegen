@@ -14,7 +14,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 @RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface ManageProductImageApi extends ApiClient.Api {
 
@@ -30,7 +30,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Content-Type: multipart/form-data",
     "Accept: application/json",
   })
-  void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images);
+  void createProductImage(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("images") @javax.annotation.Nullable List<File> images);
 
   @RequestLine("POST /products/{productId}/images")
   @Headers({
@@ -38,7 +38,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Content-Type: multipart/form-data",
     "Accept: application/json",
   })
-  void createProductImage(@Param("productId") Long productId, @Param("images") List<File> images,  @Param("authorization") String authorization);
+  void createProductImage(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("images") @javax.annotation.Nullable List<File> images,  @Param("authorization") String authorization);
 
 
   /**
@@ -53,7 +53,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Content-Type: multipart/form-data",
     "Accept: application/json",
   })
-  ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images);
+  ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("images") @javax.annotation.Nullable List<File> images);
 
   @RequestLine("POST /products/{productId}/images")
   @Headers({
@@ -61,7 +61,7 @@ public interface ManageProductImageApi extends ApiClient.Api {
     "Content-Type: multipart/form-data",
     "Accept: application/json",
   })
-  ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") Long productId, @Param("images") List<File> images,  @Param("authorization") String authorization);
+  ApiResponse<Void> createProductImageWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("images") @javax.annotation.Nullable List<File> images,  @Param("authorization") String authorization);
 
 
 
@@ -75,14 +75,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId);
+  void deleteProductImage(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("imageId") @javax.annotation.Nonnull Long imageId);
 
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  void deleteProductImage(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
+  void deleteProductImage(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("imageId") @javax.annotation.Nonnull Long imageId,  @Param("authorization") String authorization);
 
 
   /**
@@ -96,14 +96,14 @@ public interface ManageProductImageApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId);
+  ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("imageId") @javax.annotation.Nonnull Long imageId);
 
   @RequestLine("DELETE /products/{productId}/images/{imageId}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") Long productId, @Param("imageId") Long imageId,  @Param("authorization") String authorization);
+  ApiResponse<Void> deleteProductImageWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("imageId") @javax.annotation.Nonnull Long imageId,  @Param("authorization") String authorization);
 
 
 }

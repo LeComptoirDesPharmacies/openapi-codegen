@@ -8,17 +8,15 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * NotificationSending
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class NotificationSending   {
   @JsonProperty("notification")
-  
-@Valid
-
-  private Notification notification;
+  private  @Valid Notification notification;
 
   public NotificationSending notification(Notification notification) {
     this.notification = notification;
@@ -29,8 +27,6 @@ public class NotificationSending   {
    * Get notification
    * @return notification
   **/
-  
-@Valid
   public Notification getNotification() {
     return notification;
   }

@@ -15,7 +15,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 @RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface SearchProductProscriptionApi extends ApiClient.Api {
 
@@ -33,14 +33,14 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+  PaginatedProductProscriptions getProductProscriptions(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("orderBy") @javax.annotation.Nullable String orderBy, @Param("p") @javax.annotation.Nullable Integer p, @Param("pp") @javax.annotation.Nullable Integer pp);
 
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
+  PaginatedProductProscriptions getProductProscriptions(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("orderBy") @javax.annotation.Nullable String orderBy, @Param("p") @javax.annotation.Nullable Integer p, @Param("pp") @javax.annotation.Nullable Integer pp,  @Param("authorization") String authorization);
 
 
   /**
@@ -57,14 +57,14 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("orderBy") @javax.annotation.Nullable String orderBy, @Param("p") @javax.annotation.Nullable Integer p, @Param("pp") @javax.annotation.Nullable Integer pp);
 
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
+  ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @Param("orderBy") @javax.annotation.Nullable String orderBy, @Param("p") @javax.annotation.Nullable Integer p, @Param("pp") @javax.annotation.Nullable Integer pp,  @Param("authorization") String authorization);
 
   /**
    * Get product proscriptions
@@ -88,14 +88,14 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
   @Headers({
   "Accept: application/json",
   })
-  PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
+  PaginatedProductProscriptions getProductProscriptions(@Param("productId") @javax.annotation.Nonnull Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
 
   @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
           "Authorization: {authorization}",
   "Accept: application/json",
   })
-  PaginatedProductProscriptions getProductProscriptions(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
+  PaginatedProductProscriptions getProductProscriptions(@Param("productId") @javax.annotation.Nonnull Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
 
   /**
   * Get product proscriptions
@@ -116,29 +116,29 @@ public interface SearchProductProscriptionApi extends ApiClient.Api {
       @Headers({
     "Accept: application/json",
       })
-   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
+   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams);
 
       @RequestLine("GET /products/{productId}/proscriptions?orderBy={orderBy}&p={p}&pp={pp}")
       @Headers({
           "Authorization: {authorization}",
     "Accept: application/json",
       })
-   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
+   ApiResponse<PaginatedProductProscriptions> getProductProscriptionsWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId, @QueryMap(encoded=true) GetProductProscriptionsQueryParams queryParams, @Param("authorization") String authorization);
 
    /**
    * A convenience class for generating query parameters for the
    * <code>getProductProscriptions</code> method in a fluent style.
    */
   public static class GetProductProscriptionsQueryParams extends HashMap<String, Object> {
-    public GetProductProscriptionsQueryParams orderBy(final String value) {
+    public GetProductProscriptionsQueryParams orderBy(@javax.annotation.Nullable final String value) {
       put("orderBy", EncodingUtils.encode(value));
       return this;
     }
-    public GetProductProscriptionsQueryParams p(final Integer value) {
+    public GetProductProscriptionsQueryParams p(@javax.annotation.Nullable final Integer value) {
       put("p", EncodingUtils.encode(value));
       return this;
     }
-    public GetProductProscriptionsQueryParams pp(final Integer value) {
+    public GetProductProscriptionsQueryParams pp(@javax.annotation.Nullable final Integer value) {
       put("pp", EncodingUtils.encode(value));
       return this;
     }

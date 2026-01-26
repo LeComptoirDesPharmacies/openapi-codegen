@@ -17,7 +17,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 @RestContext(serviceName = "lcdp-monolith-service", prefix = "/api/v1")
 public interface SearchProductApi extends ApiClient.Api {
 
@@ -32,14 +32,14 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  Product getProduct(@Param("productId") Long productId);
+  Product getProduct(@Param("productId") @javax.annotation.Nonnull Long productId);
 
   @RequestLine("GET /products/{productId}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  Product getProduct(@Param("productId") Long productId,  @Param("authorization") String authorization);
+  Product getProduct(@Param("productId") @javax.annotation.Nonnull Long productId,  @Param("authorization") String authorization);
 
 
   /**
@@ -53,14 +53,14 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Product> getProductWithHttpInfo(@Param("productId") Long productId);
+  ApiResponse<Product> getProductWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId);
 
   @RequestLine("GET /products/{productId}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<Product> getProductWithHttpInfo(@Param("productId") Long productId,  @Param("authorization") String authorization);
+  ApiResponse<Product> getProductWithHttpInfo(@Param("productId") @javax.annotation.Nonnull Long productId,  @Param("authorization") String authorization);
 
 
 
@@ -83,14 +83,14 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  PaginatedProducts getProducts(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+  PaginatedProducts getProducts(@Param("q") @javax.annotation.Nullable String q, @Param("vidalPackageEq") @javax.annotation.Nullable Long vidalPackageEq, @Param("stEq") @javax.annotation.Nullable List<ProductStatus> stEq, @Param("ptEq") @javax.annotation.Nullable String ptEq, @Param("sptEq") @javax.annotation.Nullable String sptEq, @Param("labEq") @javax.annotation.Nullable List<Long> labEq, @Param("sWaitingSaleOfferCountGte") @javax.annotation.Nullable Integer sWaitingSaleOfferCountGte, @Param("orderBy") @javax.annotation.Nullable String orderBy, @Param("p") @javax.annotation.Nullable Integer p, @Param("pp") @javax.annotation.Nullable Integer pp);
 
   @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  PaginatedProducts getProducts(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
+  PaginatedProducts getProducts(@Param("q") @javax.annotation.Nullable String q, @Param("vidalPackageEq") @javax.annotation.Nullable Long vidalPackageEq, @Param("stEq") @javax.annotation.Nullable List<ProductStatus> stEq, @Param("ptEq") @javax.annotation.Nullable String ptEq, @Param("sptEq") @javax.annotation.Nullable String sptEq, @Param("labEq") @javax.annotation.Nullable List<Long> labEq, @Param("sWaitingSaleOfferCountGte") @javax.annotation.Nullable Integer sWaitingSaleOfferCountGte, @Param("orderBy") @javax.annotation.Nullable String orderBy, @Param("p") @javax.annotation.Nullable Integer p, @Param("pp") @javax.annotation.Nullable Integer pp,  @Param("authorization") String authorization);
 
 
   /**
@@ -113,14 +113,14 @@ public interface SearchProductApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp);
+  ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@Param("q") @javax.annotation.Nullable String q, @Param("vidalPackageEq") @javax.annotation.Nullable Long vidalPackageEq, @Param("stEq") @javax.annotation.Nullable List<ProductStatus> stEq, @Param("ptEq") @javax.annotation.Nullable String ptEq, @Param("sptEq") @javax.annotation.Nullable String sptEq, @Param("labEq") @javax.annotation.Nullable List<Long> labEq, @Param("sWaitingSaleOfferCountGte") @javax.annotation.Nullable Integer sWaitingSaleOfferCountGte, @Param("orderBy") @javax.annotation.Nullable String orderBy, @Param("p") @javax.annotation.Nullable Integer p, @Param("pp") @javax.annotation.Nullable Integer pp);
 
   @RequestLine("GET /products?q={q}&vidalPackage[eq]={vidalPackageEq}&st[eq]={stEq}&pt[eq]={ptEq}&spt[eq]={sptEq}&lab[eq]={labEq}&sWaitingSaleOfferCount[gte]={sWaitingSaleOfferCountGte}&orderBy={orderBy}&p={p}&pp={pp}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@Param("q") String q, @Param("vidalPackageEq") Long vidalPackageEq, @Param("stEq") List<ProductStatus> stEq, @Param("ptEq") String ptEq, @Param("sptEq") String sptEq, @Param("labEq") List<Long> labEq, @Param("sWaitingSaleOfferCountGte") Integer sWaitingSaleOfferCountGte, @Param("orderBy") String orderBy, @Param("p") Integer p, @Param("pp") Integer pp,  @Param("authorization") String authorization);
+  ApiResponse<PaginatedProducts> getProductsWithHttpInfo(@Param("q") @javax.annotation.Nullable String q, @Param("vidalPackageEq") @javax.annotation.Nullable Long vidalPackageEq, @Param("stEq") @javax.annotation.Nullable List<ProductStatus> stEq, @Param("ptEq") @javax.annotation.Nullable String ptEq, @Param("sptEq") @javax.annotation.Nullable String sptEq, @Param("labEq") @javax.annotation.Nullable List<Long> labEq, @Param("sWaitingSaleOfferCountGte") @javax.annotation.Nullable Integer sWaitingSaleOfferCountGte, @Param("orderBy") @javax.annotation.Nullable String orderBy, @Param("p") @javax.annotation.Nullable Integer p, @Param("pp") @javax.annotation.Nullable Integer pp,  @Param("authorization") String authorization);
 
   /**
    * Search for products with his name or status
@@ -198,43 +198,43 @@ public interface SearchProductApi extends ApiClient.Api {
    * <code>getProducts</code> method in a fluent style.
    */
   public static class GetProductsQueryParams extends HashMap<String, Object> {
-    public GetProductsQueryParams q(final String value) {
+    public GetProductsQueryParams q(@javax.annotation.Nullable final String value) {
       put("q", EncodingUtils.encode(value));
       return this;
     }
-    public GetProductsQueryParams vidalPackageEq(final Long value) {
+    public GetProductsQueryParams vidalPackageEq(@javax.annotation.Nullable final Long value) {
       put("vidalPackage[eq]", EncodingUtils.encode(value));
       return this;
     }
-    public GetProductsQueryParams stEq(final List<ProductStatus> value) {
+    public GetProductsQueryParams stEq(@javax.annotation.Nullable final List<ProductStatus> value) {
       put("st[eq]", EncodingUtils.encodeCollection(value, "multi"));
       return this;
     }
-    public GetProductsQueryParams ptEq(final String value) {
+    public GetProductsQueryParams ptEq(@javax.annotation.Nullable final String value) {
       put("pt[eq]", EncodingUtils.encode(value));
       return this;
     }
-    public GetProductsQueryParams sptEq(final String value) {
+    public GetProductsQueryParams sptEq(@javax.annotation.Nullable final String value) {
       put("spt[eq]", EncodingUtils.encode(value));
       return this;
     }
-    public GetProductsQueryParams labEq(final List<Long> value) {
+    public GetProductsQueryParams labEq(@javax.annotation.Nullable final List<Long> value) {
       put("lab[eq]", EncodingUtils.encodeCollection(value, "multi"));
       return this;
     }
-    public GetProductsQueryParams sWaitingSaleOfferCountGte(final Integer value) {
+    public GetProductsQueryParams sWaitingSaleOfferCountGte(@javax.annotation.Nullable final Integer value) {
       put("sWaitingSaleOfferCount[gte]", EncodingUtils.encode(value));
       return this;
     }
-    public GetProductsQueryParams orderBy(final String value) {
+    public GetProductsQueryParams orderBy(@javax.annotation.Nullable final String value) {
       put("orderBy", EncodingUtils.encode(value));
       return this;
     }
-    public GetProductsQueryParams p(final Integer value) {
+    public GetProductsQueryParams p(@javax.annotation.Nullable final Integer value) {
       put("p", EncodingUtils.encode(value));
       return this;
     }
-    public GetProductsQueryParams pp(final Integer value) {
+    public GetProductsQueryParams pp(@javax.annotation.Nullable final Integer value) {
       put("pp", EncodingUtils.encode(value));
       return this;
     }

@@ -9,29 +9,21 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * Pet
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Pet   {
   @JsonProperty("id")
-  @NotNull
-
-
-  private Long id;
+  private  @NotNull Long id;
 
   @JsonProperty("firstSchema")
-  
-@Valid
-
-  private PetFirstSchema firstSchema;
+  private  @Valid PetFirstSchema firstSchema;
 
   @JsonProperty("secondSchema")
-  
-@Valid
-
-  private PetSecondSchema secondSchema;
+  private  @Valid PetSecondSchema secondSchema;
 
   public Pet id(Long id) {
     this.id = id;
@@ -42,8 +34,6 @@ public class Pet   {
    * Get id
    * @return id
   **/
-  @NotNull
-
   public Long getId() {
     return id;
   }
@@ -61,8 +51,6 @@ public class Pet   {
    * Get firstSchema
    * @return firstSchema
   **/
-  
-@Valid
   public PetFirstSchema getFirstSchema() {
     return firstSchema;
   }
@@ -80,8 +68,6 @@ public class Pet   {
    * Get secondSchema
    * @return secondSchema
   **/
-  
-@Valid
   public PetSecondSchema getSecondSchema() {
     return secondSchema;
   }

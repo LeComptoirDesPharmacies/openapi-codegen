@@ -31,29 +31,31 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   VidalPackageLink.JSON_PROPERTY_HREF,
   VidalPackageLink.JSON_PROPERTY_ID
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class VidalPackageLink {
   public static final String JSON_PROPERTY_HREF = "href";
+  @javax.annotation.Nonnull
   private URI href;
 
   public static final String JSON_PROPERTY_ID = "id";
+  @javax.annotation.Nullable
   private Long id;
 
   public VidalPackageLink() {
   }
 
-  public VidalPackageLink href(URI href) {
+  public VidalPackageLink href(@javax.annotation.Nonnull URI href) {
     
     this.href = href;
     return this;
   }
 
-   /**
+  /**
    * Any URI that is using http or https protocol
    * @return href
-  **/
+   */
   @javax.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_HREF)
+  @JsonProperty(value = JSON_PROPERTY_HREF, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public URI getHref() {
@@ -61,25 +63,25 @@ public class VidalPackageLink {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_HREF)
+  @JsonProperty(value = JSON_PROPERTY_HREF, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHref(URI href) {
+  public void setHref(@javax.annotation.Nonnull URI href) {
     this.href = href;
   }
 
 
-  public VidalPackageLink id(Long id) {
+  public VidalPackageLink id(@javax.annotation.Nullable Long id) {
     
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * Identifier of the vidal package
    * @return id
-  **/
+   */
   @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Long getId() {
@@ -87,11 +89,12 @@ public class VidalPackageLink {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setId(Long id) {
+  public void setId(@javax.annotation.Nullable Long id) {
     this.id = id;
   }
+
 
   @Override
   public boolean equals(Object o) {

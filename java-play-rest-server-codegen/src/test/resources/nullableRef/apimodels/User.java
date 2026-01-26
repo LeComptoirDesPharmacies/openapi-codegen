@@ -7,21 +7,18 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * User
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class User   {
   @JsonProperty("login")
-  
-
-  private String login;
+  private  String login;
 
   @JsonProperty("password")
-  
-
-  private String password;
+  private  String password;
 
   public User login(String login) {
     this.login = login;
@@ -32,7 +29,6 @@ public class User   {
    * User e-mail
    * @return login
   **/
-  
   public String getLogin() {
     return login;
   }
@@ -50,7 +46,6 @@ public class User   {
    * User password
    * @return password
   **/
-  
   public String getPassword() {
     return password;
   }
