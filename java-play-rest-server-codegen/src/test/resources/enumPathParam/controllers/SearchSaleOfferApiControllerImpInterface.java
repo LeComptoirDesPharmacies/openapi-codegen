@@ -10,9 +10,10 @@ import play.libs.Files.TemporaryFile;
 import openapitools.JavaResponse;
 
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 
 @SuppressWarnings("RedundantThrows")
 public interface SearchSaleOfferApiControllerImpInterface {
-    JavaResponse<Void> getSaleOffersByStatus(Http.Request request, SaleOfferStatus saleOfferStatus);
+    JavaResponse<Void> getSaleOffersByStatus(Http.Request request,  @NotNull @Valid SaleOfferStatus saleOfferStatus);
 
 }

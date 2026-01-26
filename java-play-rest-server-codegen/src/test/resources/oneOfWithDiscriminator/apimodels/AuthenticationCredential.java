@@ -7,6 +7,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * AuthenticationCredential
  */
@@ -14,10 +15,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class AuthenticationCredential   {
   @JsonProperty("grantType")
-    @NotNull
-      @Pattern(regexp="^(password|refresh_token)$")
-                      
-              private String grantType;
+  private  @NotNull @Pattern(regexp="^(password|refresh_token)$") String grantType;
 
   public AuthenticationCredential grantType(String grantType) {
     this.grantType = grantType;
@@ -28,9 +26,6 @@ public class AuthenticationCredential   {
    * Action allowed by the request
    * @return grantType
   **/
-  @NotNull
-@Pattern(regexp="^(password|refresh_token)$")
-
   public String getGrantType() {
     return grantType;
   }

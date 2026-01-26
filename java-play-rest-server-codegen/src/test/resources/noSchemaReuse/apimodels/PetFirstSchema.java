@@ -8,6 +8,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * PetFirstSchema
  */
@@ -15,8 +16,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class PetFirstSchema   {
   @JsonProperty("name")
-                          
-              private String name;
+  private  String name;
 
   public PetFirstSchema name(String name) {
     this.name = name;
@@ -27,7 +27,6 @@ public class PetFirstSchema   {
    * Get name
    * @return name
   **/
-  
   public String getName() {
     return name;
   }

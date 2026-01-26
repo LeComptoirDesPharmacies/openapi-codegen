@@ -13,7 +13,8 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface SearchUserFeatureApi extends ApiClient.Api {
 
 

@@ -50,6 +50,7 @@ import java.util.concurrent.CompletableFuture;
 
 {{#useBeanValidation}}
 import {{javaxPackage}}.validation.constraints.*;
+import {{javaxPackage}}.validation.Valid;
 import com.typesafe.config.Config;
 {{/useBeanValidation}}
 
@@ -57,6 +58,7 @@ import com.typesafe.config.Config;
 import openapitools.OpenAPIUtils.ApiAction;
 {{/wrapCalls}}
 {{>generatedAnnotation}}
+
 {{>additionalControllerTypeAnnotations}}
 {{#operations}}
 public class {{classname}}Controller extends Controller {
@@ -334,11 +336,11 @@ public class {{classname}}Controller extends Controller {
                 return ok();
         {{/controllerOnly}}
         {{^controllerOnly}}
-        {{>responseToResult}}
+        {{>responseToResult}}{{! prevent indent}}
         {{/controllerOnly}}
         {{/useInterfaces}}
         {{^useInterfaces}}
-        {{>responseToResult}}
+        {{>responseToResult}}{{! prevent indent}}
         {{/useInterfaces}}
 
     }

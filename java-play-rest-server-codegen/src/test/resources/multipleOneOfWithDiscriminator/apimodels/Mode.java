@@ -7,6 +7,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * Mode
  */
@@ -14,10 +15,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Mode   {
   @JsonProperty("distributionType")
-    @NotNull
-      @Pattern(regexp="^(A|B|C)$")
-                      
-              private String distributionType;
+  private  @NotNull @Pattern(regexp="^(A|B|C)$") String distributionType;
 
   public Mode distributionType(String distributionType) {
     this.distributionType = distributionType;
@@ -28,9 +26,6 @@ public class Mode   {
    * Type of distribution
    * @return distributionType
   **/
-  @NotNull
-@Pattern(regexp="^(A|B|C)$")
-
   public String getDistributionType() {
     return distributionType;
   }

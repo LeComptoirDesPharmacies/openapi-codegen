@@ -10,6 +10,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * AdNotificationSending
  */
@@ -17,8 +18,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class AdNotificationSending extends NotificationSending  {
   @JsonProperty("ad")
-                          
-                  private Ad ad;
+  private  @Valid Ad ad;
 
   public AdNotificationSending ad(Ad ad) {
     this.ad = ad;
@@ -29,7 +29,6 @@ public class AdNotificationSending extends NotificationSending  {
    * Get ad
    * @return ad
   **/
-  
   public Ad getAd() {
     return ad;
   }

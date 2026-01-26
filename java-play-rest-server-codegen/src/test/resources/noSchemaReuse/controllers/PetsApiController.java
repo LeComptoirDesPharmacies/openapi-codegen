@@ -39,9 +39,11 @@ import openapitools.OpenAPIUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 import com.typesafe.config.Config;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")@actions.ForwardHeader
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@actions.ForwardHeader
 public class PetsApiController extends Controller {
 
     /** Same default static as play.mvc.Results **/
@@ -84,14 +86,15 @@ public class PetsApiController extends Controller {
             LOG.warn(e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
-                try {
-                                            JavaResponse<Void> obj = imp.createPets(request);
-                                    return this.buildResult(obj);
-                                }
-                catch (RestException restException) {
-                    return this.buildResult(restException.buildResponse());
-                }
-                
+        try {
+            JavaResponse<Void> obj = imp.createPets(request);
+            return this.buildResult(obj);
+        }
+        catch (RestException restException) {
+            return this.buildResult(restException.buildResponse());
+        }
+
+
     }
 
     
@@ -112,35 +115,36 @@ public class PetsApiController extends Controller {
             LOG.warn(e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
-                try {
-                            JavaResponse<List<Pet>> obj = imp.listPets(request, limit);
-                                
-                if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
-                    Object content = obj.getContent();
-                    if (content instanceof Collection contentCollection) {
-                        for (Object curItem : contentCollection) {
-                            OpenAPIUtils.validate(curItem);
-                        }
-                    } else if (content instanceof Map<?, ?> contentMap) {
-                        for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
-                            OpenAPIUtils.validate(entry.getValue());
-                        }
-                    } else {
-                        OpenAPIUtils.validate(content);
-                    }
+        try {
+            JavaResponse<List<Pet>> obj = imp.listPets(request, limit);
+
+        if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
+            Object content = obj.getContent();
+            if (content instanceof Collection contentCollection) {
+                for (Object curItem : contentCollection) {
+                    OpenAPIUtils.validate(curItem);
                 }
-        
-                                                                    return this.buildResult(obj);
-                                        }
-                catch (RestException restException) {
-                    return this.buildResult(restException.buildResponse());
+            } else if (content instanceof Map<?, ?> contentMap) {
+                for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
+                    OpenAPIUtils.validate(entry.getValue());
                 }
-                
+            } else {
+                OpenAPIUtils.validate(content);
+            }
+        }
+
+            return this.buildResult(obj);
+        }
+        catch (RestException restException) {
+            return this.buildResult(restException.buildResponse());
+        }
+
+
     }
 
     
     @BodyParser.Of(CustomBodyParser.class)
-    public Result showPetById(Http.Request request, String petId) throws IOException {
+    public Result showPetById(Http.Request request,  @NotNull String petId) throws IOException {
         try {
             // NOTHING TO DO
         } catch (Exception e)
@@ -149,30 +153,31 @@ public class PetsApiController extends Controller {
             LOG.warn(e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
-                try {
-                            JavaResponse<Pet> obj = imp.showPetById(request, petId);
-                                
-                if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
-                    Object content = obj.getContent();
-                    if (content instanceof Collection contentCollection) {
-                        for (Object curItem : contentCollection) {
-                            OpenAPIUtils.validate(curItem);
-                        }
-                    } else if (content instanceof Map<?, ?> contentMap) {
-                        for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
-                            OpenAPIUtils.validate(entry.getValue());
-                        }
-                    } else {
-                        OpenAPIUtils.validate(content);
-                    }
+        try {
+            JavaResponse<Pet> obj = imp.showPetById(request, petId);
+
+        if (Objects.nonNull(obj.getContentType()) && configuration.getBoolean("useOutputBeanValidation")) {
+            Object content = obj.getContent();
+            if (content instanceof Collection contentCollection) {
+                for (Object curItem : contentCollection) {
+                    OpenAPIUtils.validate(curItem);
                 }
-        
-                                                                    return this.buildResult(obj);
-                                        }
-                catch (RestException restException) {
-                    return this.buildResult(restException.buildResponse());
+            } else if (content instanceof Map<?, ?> contentMap) {
+                for (Map.Entry<?, ?> entry : contentMap.entrySet()) {
+                    OpenAPIUtils.validate(entry.getValue());
                 }
-                
+            } else {
+                OpenAPIUtils.validate(content);
+            }
+        }
+
+            return this.buildResult(obj);
+        }
+        catch (RestException restException) {
+            return this.buildResult(restException.buildResponse());
+        }
+
+
     }
 
     private Result buildResult(JavaResponse response)

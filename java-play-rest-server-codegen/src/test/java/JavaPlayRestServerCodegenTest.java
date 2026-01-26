@@ -36,7 +36,9 @@ public class JavaPlayRestServerCodegenTest {
                 {"test/resources/xRestrict", "openapi"},
                 {"test/resources/arrayParamWithDefault", "openapi"},
                 {"test/resources/headerDefaultValue", "openapi"},
-                {"test/resources/noSchemaReuse", "openapi"}
+                {"test/resources/noSchemaReuse", "openapi"},
+                {"test/resources/beanValidation", "openapi"},
+                {"test/resources/allOfInheritance", "openapi"}
         });
     }
 
@@ -48,7 +50,6 @@ public class JavaPlayRestServerCodegenTest {
         this.filePath = filePath;
         this.yamlName = yamlName;
     }
-
 
     @Test
     public void generateCodegen() throws IOException
@@ -77,19 +78,8 @@ public class JavaPlayRestServerCodegenTest {
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("java-play-rest-server")
                 .setAdditionalProperties(properties)
-                .addInlineSchemaOption("SKIP_SCHEMA_REUSE", "true")
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
-
-        configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true")
-                .addAdditionalProperty("refactorAllOfSchemas", "true")
-                .addAdditionalProperty("useAllOf", "true")
-                .addAdditionalProperty("skipEmptyModels", "false")
-                .addAdditionalProperty("generateModels", "true")
-                .addAdditionalProperty("modelOutOfAlphabeticalOrder", "true");
-        configurator.addAdditionalProperty("refactorAllOfInlineSchemas", "true");
-        configurator.addOpenapiNormalizer("REFACTOR_ALLOF_WITH_PROPERTIES_ONLY", "true");
-
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent

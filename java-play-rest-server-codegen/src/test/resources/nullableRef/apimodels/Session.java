@@ -9,6 +9,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * Session
  */
@@ -16,8 +17,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Session   {
   @JsonProperty("user")
-                          
-                  private JsonNullable<@Valid User> user = JsonNullable.undefined();
+  private JsonNullable< @Valid User> user = JsonNullable.undefined();
 
   public Session user(User user) {
     this.user = JsonNullable.of(user);
@@ -28,12 +28,11 @@ public class Session   {
    * Get user
    * @return user
   **/
-  
-  public JsonNullable<@Valid User> getUser() {
+  public JsonNullable<User> getUser() {
     return user;
   }
 
-  public void setUser(JsonNullable<@Valid User> user) {
+  public void setUser(JsonNullable<User> user) {
     this.user = user;
   }
 

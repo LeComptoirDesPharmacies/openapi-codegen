@@ -12,6 +12,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * ModeC
  */
@@ -19,9 +20,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeC extends Mode implements AnyIdentifiedMode {
   @JsonProperty("anyPropB")
-    @NotNull
-                          
-              private String anyPropB;
+  private  @NotNull String anyPropB;
 
   public ModeC anyPropB(String anyPropB) {
     this.anyPropB = anyPropB;
@@ -32,8 +31,6 @@ public class ModeC extends Mode implements AnyIdentifiedMode {
    * Get anyPropB
    * @return anyPropB
   **/
-  @NotNull
-
   public String getAnyPropB() {
     return anyPropB;
   }

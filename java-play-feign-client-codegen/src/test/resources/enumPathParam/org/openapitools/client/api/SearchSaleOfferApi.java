@@ -14,7 +14,8 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface SearchSaleOfferApi extends ApiClient.Api {
 
 
@@ -27,14 +28,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
+  void getSaleOffersByStatus(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
   "Authorization: {authorization}",
     "Accept: application/json",
   })
-  void getSaleOffersByStatus(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
+  void getSaleOffersByStatus(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
 
   /**
@@ -47,14 +48,14 @@ public interface SearchSaleOfferApi extends ApiClient.Api {
   @Headers({
     "Accept: application/json",
   })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus);
+  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus);
 
   @RequestLine("GET /sale-offers/{saleOfferStatus}")
   @Headers({
       "Authorization: {authorization}",
     "Accept: application/json",
   })
-  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
+  ApiResponse<Void> getSaleOffersByStatusWithHttpInfo(@Param("saleOfferStatus") @javax.annotation.Nonnull SaleOfferStatus saleOfferStatus,  @Param("authorization") String authorization);
 
 
 }

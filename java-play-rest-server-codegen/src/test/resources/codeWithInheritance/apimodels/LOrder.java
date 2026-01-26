@@ -7,6 +7,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Objects;
 import javax.validation.constraints.*;
+import javax.validation.Valid;
 /**
  * LOrder
  */
@@ -14,8 +15,7 @@ import javax.validation.constraints.*;
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class LOrder   {
   @JsonProperty("reference")
-                          
-              private String reference;
+  private  String reference;
 
   public LOrder reference(String reference) {
     this.reference = reference;
@@ -26,7 +26,6 @@ public class LOrder   {
    * 
    * @return reference
   **/
-  
   public String getReference() {
     return reference;
   }

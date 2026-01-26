@@ -31,7 +31,7 @@ class CustomBuild(build_py):
       shutil.copy(str(openapi_generator_cli_jar), toplevel_package)
 
 setup(
-  name="python-fastapi-rest-server-codegen",
+  name="python_fastapi_rest_server_codegen",
   version_config={
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
