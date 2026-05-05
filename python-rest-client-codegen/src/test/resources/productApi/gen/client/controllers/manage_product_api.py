@@ -307,7 +307,7 @@ class ManageProductApi:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/products',
+            resource_path='/v1/products',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -600,7 +600,7 @@ class ManageProductApi:
 
         return self.api_client.param_serialize(
             method='PUT',
-            resource_path='/products/{productId}/vidal-package',
+            resource_path='/v1/products/{productId}/vidal-package',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -899,7 +899,7 @@ class ManageProductApi:
 
         return self.api_client.param_serialize(
             method='PATCH',
-            resource_path='/products/{productId}',
+            resource_path='/v1/products/{productId}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

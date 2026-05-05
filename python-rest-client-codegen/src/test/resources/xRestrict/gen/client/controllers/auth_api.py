@@ -261,7 +261,7 @@ class AuthApi:
 
         return self.api_client.param_serialize(
             method='DELETE',
-            resource_path='/route',
+            resource_path='/v1/route',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -508,7 +508,7 @@ class AuthApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/route',
+            resource_path='/v1/route',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -755,7 +755,7 @@ class AuthApi:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/route',
+            resource_path='/v1/route',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
