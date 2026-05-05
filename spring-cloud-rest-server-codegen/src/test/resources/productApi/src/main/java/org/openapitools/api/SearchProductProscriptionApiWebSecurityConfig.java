@@ -29,7 +29,7 @@ public class SearchProductProscriptionApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainSearchProductProscriptionApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/proscriptions")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/v1/products/{productId}/proscriptions")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -37,7 +37,7 @@ public class SearchProductProscriptionApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/proscriptions")
+                    .requestMatchers(HttpMethod.GET, "/v1/products/{productId}/proscriptions")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR"

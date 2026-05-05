@@ -1,6 +1,6 @@
 # gen.client.ManageProductApi
 
-All URIs are relative to *https://www.lcdp.ovh/api/v1*
+All URIs are relative to *https://api.lcdp.ovh/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -27,10 +27,10 @@ from gen.client.models.product_creation_or_update_parameters import ProductCreat
 from gen.client.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://www.lcdp.ovh/api/v1
+# Defining the host is optional and defaults to https://api.lcdp.ovh/v1
 # See configuration.py for a list of all supported configuration parameters.
 configuration = gen.client.Configuration(
-    host = "https://www.lcdp.ovh/api/v1"
+    host = "https://api.lcdp.ovh/v1"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -106,10 +106,10 @@ from gen.client.models.update_vidal_package_parameters import UpdateVidalPackage
 from gen.client.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://www.lcdp.ovh/api/v1
+# Defining the host is optional and defaults to https://api.lcdp.ovh/v1
 # See configuration.py for a list of all supported configuration parameters.
 configuration = gen.client.Configuration(
-    host = "https://www.lcdp.ovh/api/v1"
+    host = "https://api.lcdp.ovh/v1"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -188,10 +188,10 @@ from gen.client.models.product_creation_or_update_parameters import ProductCreat
 from gen.client.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://www.lcdp.ovh/api/v1
+# Defining the host is optional and defaults to https://api.lcdp.ovh/v1
 # See configuration.py for a list of all supported configuration parameters.
 configuration = gen.client.Configuration(
-    host = "https://www.lcdp.ovh/api/v1"
+    host = "https://api.lcdp.ovh/v1"
 )
 
 # The client must configure the authentication and authorization parameters

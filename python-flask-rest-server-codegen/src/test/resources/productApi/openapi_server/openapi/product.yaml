@@ -6,14 +6,14 @@ info:
   license:
     name: Apache 2.0
     url: http://www.apache.org/licenses/LICENSE-2.0.html
-  termsOfService: https://www.lecomptoirdespharmacies.fr/mentions-legales
+  termsOfService: https://api.lecomptoirdespharmacies.fr/mentions-legales
   title: lcdp-monolith-service
   version: 1.0.0
 servers:
-- url: https://www.lcdp.ovh/api/v1
-- url: https://www.lecomptoirdespharmacies.fr/api/v1
-- url: http://www.lcdp.local/api/v1
-- url: http://localhost:7072/api/v1
+- url: https://api.lcdp.ovh/v1
+- url: https://api.lecomptoirdespharmacies.fr/v1
+- url: http://api.lcdp.local/v1
+- url: http://localhost:7072/v1
 tags:
 - description: Get product's types
   name: SearchProductMetadata

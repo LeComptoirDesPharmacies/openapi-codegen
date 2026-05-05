@@ -80,6 +80,7 @@ public class JavaPlayRestServerCodegenTest {
                 .setAdditionalProperties(properties)
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
+
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
         generator.setGenerateMetadata(false); // Avoid generating metadata as they are platform line ending dependent

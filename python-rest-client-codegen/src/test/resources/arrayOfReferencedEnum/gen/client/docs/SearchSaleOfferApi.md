@@ -1,6 +1,6 @@
 # gen.client.SearchSaleOfferApi
 
-All URIs are relative to *https://lecomptoirdespharmacies.fr/v1*
+All URIs are relative to *https://api.lecomptoirdespharmacies.fr/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -24,10 +24,10 @@ from gen.client.models.sale_offer_status import SaleOfferStatus
 from gen.client.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://lecomptoirdespharmacies.fr/v1
+# Defining the host is optional and defaults to https://api.lecomptoirdespharmacies.fr/v1
 # See configuration.py for a list of all supported configuration parameters.
 configuration = gen.client.Configuration(
-    host = "https://lecomptoirdespharmacies.fr/v1"
+    host = "https://api.lecomptoirdespharmacies.fr/v1"
 )
 
 
@@ -91,10 +91,10 @@ from gen.client.models.sale_offer_status import SaleOfferStatus
 from gen.client.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://lecomptoirdespharmacies.fr/v1
+# Defining the host is optional and defaults to https://api.lecomptoirdespharmacies.fr/v1
 # See configuration.py for a list of all supported configuration parameters.
 configuration = gen.client.Configuration(
-    host = "https://lecomptoirdespharmacies.fr/v1"
+    host = "https://api.lecomptoirdespharmacies.fr/v1"
 )
 
 

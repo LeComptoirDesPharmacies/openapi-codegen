@@ -22,7 +22,7 @@ public class RestRequest {
     /**
      * Méthode générique permettant l'envoie d'une requête vers un service avec un token JWT dans l'entête HTTP
      *
-     * @param url URL à atteindre, exemple: http://localhost:9000/auth/api/v1/session/logout
+     * @param url URL à atteindre, exemple: http://localhost:9000/auth/v1/session/logout
      * @param request Objet à envoyer
      * @param httpMethod Méthode Http, exemple HttpMethod.DELETE, HttpMethod.GET, ...
      * @param responseType Classe de réponse, exemple: String.class

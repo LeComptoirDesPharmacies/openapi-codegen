@@ -79,7 +79,7 @@ class Configuration:
                  ) -> None:
         """Constructor
         """
-        self._base_path = "https://www.lcdp.ovh/api/v1" if host is None else host
+        self._base_path = "https://api.lcdp.ovh/v1" if host is None else host
         """Default Base url
         """
         self.server_index = 0 if server_index is None and host is None else server_index
@@ -404,19 +404,19 @@ class Configuration:
         """
         return [
             {
-                'url': "https://www.lcdp.ovh/api/v1",
+                'url': "https://api.lcdp.ovh/v1",
                 'description': "No description provided",
             },
             {
-                'url': "https://www.lecomptoirdespharmacies.fr/api/v1",
+                'url': "https://api.lecomptoirdespharmacies.fr/v1",
                 'description': "No description provided",
             },
             {
-                'url': "http://www.lcdp.local/api/v1",
+                'url': "http://api.lcdp.local/v1",
                 'description': "No description provided",
             },
             {
-                'url': "http://localhost:7072/api/v1",
+                'url': "http://localhost:7072/v1",
                 'description': "No description provided",
             }
         ]

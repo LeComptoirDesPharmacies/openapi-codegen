@@ -29,8 +29,8 @@ public class SearchProductMetadataApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainSearchProductMetadataApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/api/v1/products/secondary-types")
-                            .requestMatchers(HttpMethod.GET, "/api/v1/products/types")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/v1/products/secondary-types")
+                            .requestMatchers(HttpMethod.GET, "/v1/products/types")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -38,7 +38,7 @@ public class SearchProductMetadataApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/secondary-types")
+                    .requestMatchers(HttpMethod.GET, "/v1/products/secondary-types")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
@@ -56,7 +56,7 @@ public class SearchProductMetadataApiWebSecurityConfig {
                             "LITIGATION"
                             )
                                               ))
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/types")
+                    .requestMatchers(HttpMethod.GET, "/v1/products/types")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 

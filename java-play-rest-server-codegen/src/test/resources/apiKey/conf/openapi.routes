@@ -5,7 +5,7 @@
 
 
 #Functions for ManageRfi API
-POST     /api/v1/rfis                     controllers.ManageRfiApiController.createRfi(request: Request)
+POST     /v1/rfis                     controllers.ManageRfiApiController.createRfi(request: Request)
 
 # Map static resources from the /public folder to the /assets URL path
 GET           /assets/*file                                  controllers.Assets.public(path="", file: Asset)

@@ -29,7 +29,7 @@ public class ManageRfiApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainManageRfiApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/api/v1/rfis")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/v1/rfis")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -37,7 +37,7 @@ public class ManageRfiApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.POST, "/api/v1/rfis")
+                    .requestMatchers(HttpMethod.POST, "/v1/rfis")
                         .permitAll()
                 )
             ;

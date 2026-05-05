@@ -29,8 +29,8 @@ public class SearchProductImageApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainSearchProductImageApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images/{imageId}")
-                            .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/v1/products/{productId}/images/{imageId}")
+                            .requestMatchers(HttpMethod.GET, "/v1/products/{productId}/images")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -38,7 +38,7 @@ public class SearchProductImageApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images/{imageId}")
+                    .requestMatchers(HttpMethod.GET, "/v1/products/{productId}/images/{imageId}")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
@@ -46,7 +46,7 @@ public class SearchProductImageApiWebSecurityConfig {
                             "LABORATORY"
                             )
                                               ))
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}/images")
+                    .requestMatchers(HttpMethod.GET, "/v1/products/{productId}/images")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 

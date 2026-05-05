@@ -37,7 +37,7 @@ import javax.annotation.Generated;
 @Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
 @Validated
 @Tag(name = "ManageProductProscription", description = "Modify product proscription")
-@RequestMapping("${openapi.lcdpMonolithService.base-path:/api/v1}")
+@RequestMapping("${openapi.lcdpMonolithService.base-path:/v1}")
 public interface ManageProductProscriptionApi {
 
     /**
