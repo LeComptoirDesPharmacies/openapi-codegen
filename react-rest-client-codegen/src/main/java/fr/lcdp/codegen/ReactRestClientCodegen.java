@@ -7,6 +7,7 @@ import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.TypeScriptFetchClientCodegen;
 import org.openapitools.codegen.utils.ModelUtils;
 
+import java.io.File;
 import java.util.*;
 
 public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
@@ -51,6 +52,10 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   public void processOpts() {
     super.processOpts();
 
+      String sourceDir = "";
+      if (this.additionalProperties.containsKey("npmName")) {
+          sourceDir = "src" + File.separator;
+      }
 
     this.enumPropertyNaming = CodegenConstants.ENUM_PROPERTY_NAMING_TYPE.UPPERCASE;
 
@@ -63,7 +68,7 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
     supportingFiles.removeIf(supportingFile -> {
       return supportingFile.getTemplateFile().equals("runtime.mustache");
     });
-    this.supportingFiles.add(new SupportingFile("custom-rrcc/runtime.mustache", "src", "runtime.ts"));
+    this.supportingFiles.add(new SupportingFile("custom-rrcc/runtime.mustache", sourceDir, "runtime.ts"));
   }
 
   @Override

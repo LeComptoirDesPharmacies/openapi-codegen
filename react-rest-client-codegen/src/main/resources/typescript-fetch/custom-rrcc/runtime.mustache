@@ -345,7 +345,10 @@ export function canConsumeForm(consumes: Consume[]): boolean {
 }
 
 
-export function toDateISOString(date: Date): string {
+export function toDateISOString<D extends Date | null | undefined>(
+    date: D,
+): D extends Date ? string : D;
+export function toDateISOString(date: Date | null | undefined): string | null | undefined {
     if (date === undefined) {
         return undefined;
     }
@@ -421,7 +424,7 @@ export class VoidApiResponse {
 
 export interface BlobWithMeta {
   blob: Blob;
-  filename: string;
+  filename?: string;
 }
 
 export function instanceOfBlobWithMeta(object: any): object is BlobWithMeta {
@@ -439,20 +442,18 @@ export class BlobWithMetaApiResponse {
     };
   };
 
-  private extractFilename(headers: Headers) : string {
+  private extractFilename(headers: Headers): string | undefined {
     const headerName = 'Content-Disposition';
-    if (headers.has(headerName)) {
-      const headerValue = headers.get(headerName);
-      const filenameRegex = /filename\*?=['"]?(?:UTF-\d['"]*)?([^;\r\n"']*)['"]?;?/;
-      const matches = filenameRegex.exec(headerValue);
-      if (matches != null && matches[1]) {
-        return matches[1];
-      } else {
-        return undefined;
-      }
-    } else {
+    const headerValue = headers.get(headerName);
+    if (headerValue == null) {
       return undefined;
     }
+    const filenameRegex = /filename\*?=['"]?(?:UTF-\d['"]*)?([^;\r\n"']*)['"]?;?/;
+    const matches = filenameRegex.exec(headerValue);
+    if (matches != null && matches[1]) {
+      return matches[1];
+    }
+    return undefined;
   }
 }
 
