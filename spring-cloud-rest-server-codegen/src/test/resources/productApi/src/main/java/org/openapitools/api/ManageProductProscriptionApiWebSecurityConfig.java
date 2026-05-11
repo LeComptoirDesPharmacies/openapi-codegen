@@ -29,8 +29,8 @@ public class ManageProductProscriptionApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainManageProductProscriptionApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/proscriptions")
-                            .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/proscriptions/{proscriptionId}")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/v1/products/{productId}/proscriptions")
+                            .requestMatchers(HttpMethod.DELETE, "/v1/products/{productId}/proscriptions/{proscriptionId}")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -38,13 +38,13 @@ public class ManageProductProscriptionApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/proscriptions")
+                    .requestMatchers(HttpMethod.POST, "/v1/products/{productId}/proscriptions")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR"
                             )
                                               ))
-                    .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/proscriptions/{proscriptionId}")
+                    .requestMatchers(HttpMethod.DELETE, "/v1/products/{productId}/proscriptions/{proscriptionId}")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR"

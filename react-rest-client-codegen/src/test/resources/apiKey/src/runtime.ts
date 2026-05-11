@@ -13,7 +13,7 @@
  */
 
 
-export const BASE_PATH = "/api/v1";
+export const BASE_PATH = "/v1";
 
 export interface ConfigurationParameters {
     basePath?: string; // override base path

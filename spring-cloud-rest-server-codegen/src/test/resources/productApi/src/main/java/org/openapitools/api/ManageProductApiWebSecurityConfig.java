@@ -29,9 +29,9 @@ public class ManageProductApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainManageProductApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/api/v1/products")
-                            .requestMatchers(HttpMethod.PUT, "/api/v1/products/{productId}/vidal-package")
-                            .requestMatchers(HttpMethod.PATCH, "/api/v1/products/{productId}")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/v1/products")
+                            .requestMatchers(HttpMethod.PUT, "/v1/products/{productId}/vidal-package")
+                            .requestMatchers(HttpMethod.PATCH, "/v1/products/{productId}")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -39,7 +39,7 @@ public class ManageProductApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.POST, "/api/v1/products")
+                    .requestMatchers(HttpMethod.POST, "/v1/products")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
@@ -57,7 +57,7 @@ public class ManageProductApiWebSecurityConfig {
                             "LITIGATION"
                             )
                                               ))
-                    .requestMatchers(HttpMethod.PUT, "/api/v1/products/{productId}/vidal-package")
+                    .requestMatchers(HttpMethod.PUT, "/v1/products/{productId}/vidal-package")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
@@ -75,7 +75,7 @@ public class ManageProductApiWebSecurityConfig {
                             "LITIGATION"
                             )
                                               ))
-                    .requestMatchers(HttpMethod.PATCH, "/api/v1/products/{productId}")
+                    .requestMatchers(HttpMethod.PATCH, "/v1/products/{productId}")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 

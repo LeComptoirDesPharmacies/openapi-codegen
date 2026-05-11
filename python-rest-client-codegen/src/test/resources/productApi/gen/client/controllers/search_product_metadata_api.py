@@ -270,7 +270,7 @@ class SearchProductMetadataApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/products/secondary-types',
+            resource_path='/v1/products/secondary-types',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -517,7 +517,7 @@ class SearchProductMetadataApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/products/types',
+            resource_path='/v1/products/types',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

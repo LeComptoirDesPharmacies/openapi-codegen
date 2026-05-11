@@ -32,7 +32,7 @@ from openapi_server.models.product_status import ProductStatus
 from openapi_server.models.rest_error import RestError
 from openapi_server.security_api import get_token_bearerAuth
 
-router = APIRouter(prefix="/api/v1")
+router = APIRouter(prefix="/v1")
 
 ns_pkg = openapi_server.impl
 for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):

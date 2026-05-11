@@ -291,7 +291,7 @@ class SearchProductApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/products/{productId}',
+            resource_path='/v1/products/{productId}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -710,7 +710,7 @@ class SearchProductApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/products',
+            resource_path='/v1/products',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -946,7 +946,7 @@ class SearchProductApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/products/testFreeAccess',
+            resource_path='/v1/products/testFreeAccess',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

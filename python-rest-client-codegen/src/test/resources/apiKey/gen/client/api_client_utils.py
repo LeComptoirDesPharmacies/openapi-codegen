@@ -13,7 +13,7 @@ class CustomApiClient(ApiClient):
     SERVICE_NAME = 'LCDP REST API'
     
     # ManageRfiApi
-    CREATE_RFI_URI = {'uri': '/api/v1/rfis', 'method': 'POST'}
+    CREATE_RFI_URI = {'uri': '/v1/rfis', 'method': 'POST'}
 
     def __init__(self, configuration=None, header_name=None, header_value=None, cookie=None):
         super().__init__(configuration, header_name, header_value, cookie)

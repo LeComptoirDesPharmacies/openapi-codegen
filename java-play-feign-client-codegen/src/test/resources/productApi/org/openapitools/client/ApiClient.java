@@ -44,7 +44,7 @@ public class ApiClient {
   public interface Api {}
 
   protected ObjectMapper objectMapper;
-  protected String basePath = "https://www.lcdp.ovh/api/v1";
+  protected String basePath = "https://api.lcdp.ovh/v1";
   protected Map<String, RequestInterceptor> apiAuthorizations;
   protected Feign.Builder feignBuilder;
 

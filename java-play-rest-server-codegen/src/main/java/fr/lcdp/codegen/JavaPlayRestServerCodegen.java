@@ -99,6 +99,7 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
     openapiNormalizer().put("REF_AS_PARENT_IN_ALLOF", "true");
     inlineSchemaOption.put("SKIP_SCHEMA_REUSE", "true"); // Do not reuse inline schema (See: https://github.com/OpenAPITools/openapi-generator/issues/15497)
 
+
     //Custom options for this generator
     cliOptions.add(CliOption.newString(ADDITIONAL_CONTROLLER_TYPE_ANNOTATIONS, "Additional annotations for controller type(class level annotations)"));
 

@@ -340,7 +340,7 @@ class SearchProductProscriptionApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/products/{productId}/proscriptions',
+            resource_path='/v1/products/{productId}/proscriptions',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

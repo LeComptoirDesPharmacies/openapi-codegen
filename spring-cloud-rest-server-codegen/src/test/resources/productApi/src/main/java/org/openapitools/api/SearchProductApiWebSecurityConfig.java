@@ -29,9 +29,9 @@ public class SearchProductApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainSearchProductApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}")
-                            .requestMatchers(HttpMethod.GET, "/api/v1/products")
-                            .requestMatchers(HttpMethod.GET, "/api/v1/products/testFreeAccess")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.GET, "/v1/products/{productId}")
+                            .requestMatchers(HttpMethod.GET, "/v1/products")
+                            .requestMatchers(HttpMethod.GET, "/v1/products/testFreeAccess")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -39,7 +39,7 @@ public class SearchProductApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/{productId}")
+                    .requestMatchers(HttpMethod.GET, "/v1/products/{productId}")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
@@ -57,7 +57,7 @@ public class SearchProductApiWebSecurityConfig {
                             "LITIGATION"
                             )
                                               ))
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products")
+                    .requestMatchers(HttpMethod.GET, "/v1/products")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
@@ -75,7 +75,7 @@ public class SearchProductApiWebSecurityConfig {
                             "LITIGATION"
                             )
                                               ))
-                    .requestMatchers(HttpMethod.GET, "/api/v1/products/testFreeAccess")
+                    .requestMatchers(HttpMethod.GET, "/v1/products/testFreeAccess")
                         .permitAll()
                 )
             ;

@@ -6,11 +6,11 @@ info:
   license:
     name: Apache 2.0
     url: http://www.apache.org/licenses/LICENSE-2.0.html
-  termsOfService: https://www.lecomptoirdespharmacies.fr/mentions-legales
+  termsOfService: https://api.lecomptoirdespharmacies.fr/mentions-legales
   title: LCDP REST API
   version: 1.0.0
 servers:
-- url: https://lecomptoirdespharmacies.fr/api/v1
+- url: https://api.lecomptoirdespharmacies.fr/v1
 tags:
 - description: Client request for information
   name: ManageRfi

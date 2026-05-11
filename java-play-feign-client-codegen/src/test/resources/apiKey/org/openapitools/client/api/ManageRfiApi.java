@@ -14,7 +14,7 @@ import feign.*;
 import utils.RestContext;
 
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
-@RestContext(serviceName = "LCDP REST API", prefix = "/api/v1")
+@RestContext(serviceName = "LCDP REST API", prefix = "/v1")
 public interface ManageRfiApi extends ApiClient.Api {
 
 

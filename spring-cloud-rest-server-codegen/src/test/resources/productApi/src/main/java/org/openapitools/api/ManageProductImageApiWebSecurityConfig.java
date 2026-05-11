@@ -29,8 +29,8 @@ public class ManageProductImageApiWebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChainManageProductImageApi(HttpSecurity http) throws Exception {
         http
-            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/images")
-                            .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/images/{imageId}")
+            .securityMatchers(matchers -> matchers.requestMatchers(HttpMethod.POST, "/v1/products/{productId}/images")
+                            .requestMatchers(HttpMethod.DELETE, "/v1/products/{productId}/images/{imageId}")
                             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .csrf(AbstractHttpConfigurer::disable)
@@ -38,7 +38,7 @@ public class ManageProductImageApiWebSecurityConfig {
             .with(new JwtSecurityConfigurer(jwtTokenProvider), Customizer.withDefaults())
             .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
                 authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.POST, "/api/v1/products/{productId}/images")
+                    .requestMatchers(HttpMethod.POST, "/v1/products/{productId}/images")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
@@ -46,7 +46,7 @@ public class ManageProductImageApiWebSecurityConfig {
                             "LABORATORY"
                             )
                                               ))
-                    .requestMatchers(HttpMethod.DELETE, "/api/v1/products/{productId}/images/{imageId}")
+                    .requestMatchers(HttpMethod.DELETE, "/v1/products/{productId}/images/{imageId}")
                         .access(allOf(
                         hasAnyRole(
                             "ADMINISTRATOR", 
