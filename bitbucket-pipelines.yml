@@ -41,11 +41,11 @@ pipelines:
               - maven
             name: Build & Deploy the LCDP CODEGEN to Maven
             script:
-              # build and deploy jar
-              - mvn deploy -f java-play-feign-client-codegen/pom.xml
-              - mvn deploy -f java-play-rest-server-codegen/pom.xml
-              - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
-              - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
+              # build and deploy jar (wrapper fails the step when wagon-git push is rejected)
+              - bash scripts/mvn-deploy-strict.sh java-play-feign-client-codegen/pom.xml
+              - bash scripts/mvn-deploy-strict.sh java-play-rest-server-codegen/pom.xml
+              - bash scripts/mvn-deploy-strict.sh spring-cloud-feign-client-codegen/pom.xml
+              - bash scripts/mvn-deploy-strict.sh spring-cloud-rest-server-codegen/pom.xml
         - step:
             name: Build & Deploy the LCDP CODEGEN to NPM
             script:
@@ -108,11 +108,11 @@ pipelines:
               - maven
             name: Build & Deploy the LCDP CODEGEN to Maven
             script:
-              # build and deploy jar
-              - mvn deploy -f java-play-feign-client-codegen/pom.xml
-              - mvn deploy -f java-play-rest-server-codegen/pom.xml
-              - mvn deploy -f spring-cloud-feign-client-codegen/pom.xml
-              - mvn deploy -f spring-cloud-rest-server-codegen/pom.xml
+              # build and deploy jar (wrapper fails the step when wagon-git push is rejected)
+              - bash scripts/mvn-deploy-strict.sh java-play-feign-client-codegen/pom.xml
+              - bash scripts/mvn-deploy-strict.sh java-play-rest-server-codegen/pom.xml
+              - bash scripts/mvn-deploy-strict.sh spring-cloud-feign-client-codegen/pom.xml
+              - bash scripts/mvn-deploy-strict.sh spring-cloud-rest-server-codegen/pom.xml
         - step:
             name: Build & Deploy the LCDP CODEGEN to NPM
             script:
