@@ -12,12 +12,15 @@
  * Do not edit the class manually.
  */
 
+
 import * as runtime from '../runtime';
+import type {
+  AnyAuthenticationCredential,
+} from '../models/index';
 import {
-    type AnyAuthenticationCredential,
     AnyAuthenticationCredentialFromJSON,
     AnyAuthenticationCredentialToJSON,
-} from '../models/AnyAuthenticationCredential';
+} from '../models/index';
 
 export interface LoginRequest {
     anyAuthenticationCredential: AnyAuthenticationCredential;

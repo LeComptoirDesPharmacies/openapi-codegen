@@ -48,25 +48,22 @@ export function AnyAuthenticationCredentialFromJSONTyped(json: any, ignoreDiscri
         case 'refresh_token':
             return Object.assign({}, RefreshSessionCredentialFromJSONTyped(json, true), { grantType: 'refresh_token' } as const);
         default:
-            return json;
+            throw new Error(`No variant of AnyAuthenticationCredential exists with 'grantType=${json['grantType']}'`);
     }
 }
 
-export function AnyAuthenticationCredentialToJSON(json: any): any {
-    return AnyAuthenticationCredentialToJSONTyped(json, false);
-}
-
-export function AnyAuthenticationCredentialToJSONTyped(value?: AnyAuthenticationCredential | null, ignoreDiscriminator: boolean = false): any {
+export function AnyAuthenticationCredentialToJSON(value?: AnyAuthenticationCredential | null): any {
     if (value == null) {
         return value;
     }
     switch (value['grantType']) {
         case 'password':
-            return Object.assign({}, LoginCredentialToJSON(value), { grantType: 'password' } as const);
+            return LoginCredentialToJSON(value);
         case 'refresh_token':
-            return Object.assign({}, RefreshSessionCredentialToJSON(value), { grantType: 'refresh_token' } as const);
+            return RefreshSessionCredentialToJSON(value);
         default:
-            return value;
+            throw new Error(`No variant of AnyAuthenticationCredential exists with 'grantType=${value['grantType']}'`);
     }
+
 }
 

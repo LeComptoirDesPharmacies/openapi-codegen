@@ -63,15 +63,10 @@ export function LaboratoryLinkFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function LaboratoryLinkToJSON(json: any): LaboratoryLink {
-    return LaboratoryLinkToJSONTyped(json, false);
-}
-
-export function LaboratoryLinkToJSONTyped(value?: LaboratoryLink | null, ignoreDiscriminator: boolean = false): any {
+export function LaboratoryLinkToJSON(value?: LaboratoryLink | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'href': value['href'],

@@ -31,7 +31,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   LoginCredential.JSON_PROPERTY_LOGIN,
   LoginCredential.JSON_PROPERTY_PASSWORD
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.22.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class LoginCredential {
   public static final String JSON_PROPERTY_GRANT_TYPE = "grantType";
   @javax.annotation.Nonnull
@@ -161,7 +161,10 @@ public class LoginCredential {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    return o == null ? "null" : o.toString().replace("\n", "\n    ");
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
   }
 
 }

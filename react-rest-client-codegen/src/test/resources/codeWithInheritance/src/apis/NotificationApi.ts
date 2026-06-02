@@ -12,12 +12,15 @@
  * Do not edit the class manually.
  */
 
+
 import * as runtime from '../runtime';
+import type {
+  NotificationSending,
+} from '../models/index';
 import {
-    type NotificationSending,
     NotificationSendingFromJSON,
     NotificationSendingToJSON,
-} from '../models/NotificationSending';
+} from '../models/index';
 
 export interface GetNotificationsRequest {
     authorization?: string;

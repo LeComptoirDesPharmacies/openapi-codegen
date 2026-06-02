@@ -26,9 +26,6 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
-from pydantic import Field, StrictStr
-from typing import Any, List, Optional
-from typing_extensions import Annotated
 from openapi_server.models.notification_sending import NotificationSending
 
 
@@ -53,12 +50,9 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def get_notifications(
     request: Request,
-    authorization: Optional[StrictStr] = Header(None, description="")
-,
-    number: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="Number of notifications")] = Query(None, description="Number of notifications", alias="number", ge=1, le=10)
-,
-    page: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="Page number to search for")] = Query(None, description="Page number to search for", alias="page", ge=1, le=10)
-,
+    authorization: str = Header(None, description=""),
+    number: int = Query(None, description="Number of notifications", alias="number", ge=1, le=10),
+    page: int = Query(None, description="Page number to search for", alias="page", ge=1, le=10),
 ) -> List[NotificationSending]:
     """"""
     if not BaseNotificationApi.subclasses:

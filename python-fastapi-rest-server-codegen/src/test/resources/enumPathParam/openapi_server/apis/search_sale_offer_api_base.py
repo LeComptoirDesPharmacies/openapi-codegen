@@ -3,7 +3,6 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from typing import Any
 from openapi_server.models.sale_offer_status import SaleOfferStatus
 
 
@@ -16,6 +15,6 @@ class BaseSearchSaleOfferApi:
     async def get_sale_offers_by_status(
         self,
         context,
-        saleOfferStatus: SaleOfferStatus,
+        saleOfferStatus: ,
     ) -> None:
         ...

@@ -26,7 +26,6 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
-from typing import Any, List
 from openapi_server.models.product_secondary_type import ProductSecondaryType
 from openapi_server.models.product_type import ProductType
 from openapi_server.models.rest_error import RestError
@@ -37,29 +36,6 @@ router = APIRouter(prefix="/v1")
 ns_pkg = openapi_server.impl
 for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     importlib.import_module(name)
-
-
-@router.get(
-    "/products/types",
-    responses={
-        200: {"model": List[ProductType], "description": "Product&#39;s types found"},
-        403: {"description": "Access denied"},
-        4XX: {"model": RestError, "description": "Bad Request"},
-    },
-    tags=["SearchProductMetadata"],
-    summary="Get product types",
-    response_model_by_alias=True,
-)
-async def get_product_types(
-    request: Request,
-    token_bearerAuth: TokenModel = Security(
-        get_token_bearerAuth
-    ),
-) -> List[ProductType]:
-    if not BaseSearchProductMetadataApi.subclasses:
-        raise HTTPException(status_code=500, detail="Not implemented")
-    context = create_context(request, token_bearerAuth=token_bearerAuth,)
-    return await BaseSearchProductMetadataApi.subclasses[0]().get_product_types(context, )
 
 
 @router.get(
@@ -83,3 +59,26 @@ async def get_product_secondary_types(
         raise HTTPException(status_code=500, detail="Not implemented")
     context = create_context(request, token_bearerAuth=token_bearerAuth,)
     return await BaseSearchProductMetadataApi.subclasses[0]().get_product_secondary_types(context, )
+
+
+@router.get(
+    "/products/types",
+    responses={
+        200: {"model": List[ProductType], "description": "Product&#39;s types found"},
+        403: {"description": "Access denied"},
+        4XX: {"model": RestError, "description": "Bad Request"},
+    },
+    tags=["SearchProductMetadata"],
+    summary="Get product types",
+    response_model_by_alias=True,
+)
+async def get_product_types(
+    request: Request,
+    token_bearerAuth: TokenModel = Security(
+        get_token_bearerAuth
+    ),
+) -> List[ProductType]:
+    if not BaseSearchProductMetadataApi.subclasses:
+        raise HTTPException(status_code=500, detail="Not implemented")
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseSearchProductMetadataApi.subclasses[0]().get_product_types(context, )

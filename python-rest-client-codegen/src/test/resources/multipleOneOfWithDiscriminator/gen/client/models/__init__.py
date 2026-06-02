@@ -12,6 +12,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 # import models into model package
 from gen.client.models.any_identified_mode import AnyIdentifiedMode
 from gen.client.models.any_mode import AnyMode
@@ -19,4 +20,3 @@ from gen.client.models.mode import Mode
 from gen.client.models.mode_a import ModeA
 from gen.client.models.mode_b import ModeB
 from gen.client.models.mode_c import ModeC
-

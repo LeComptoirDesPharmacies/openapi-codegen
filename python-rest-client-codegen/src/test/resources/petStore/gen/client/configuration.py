@@ -1,3 +1,5 @@
+# coding: utf-8
+
 """
     Swagger Petstore
 
@@ -11,122 +13,20 @@
 
 
 import copy
-import http.client as httplib
 import logging
 from logging import FileHandler
 import multiprocessing
 import sys
-from typing import Any, ClassVar, Dict, List, Literal, Optional, TypedDict, Union
-from typing_extensions import NotRequired, Self
-
+from typing import Optional
 import urllib3
 
+import http.client as httplib
 
 JSON_SCHEMA_VALIDATION_KEYWORDS = {
     'multipleOf', 'maximum', 'exclusiveMaximum',
     'minimum', 'exclusiveMinimum', 'maxLength',
     'minLength', 'pattern', 'maxItems', 'minItems'
 }
-
-ServerVariablesT = Dict[str, str]
-
-GenericAuthSetting = TypedDict(
-    "GenericAuthSetting",
-    {
-        "type": str,
-        "in": str,
-        "key": str,
-        "value": str,
-    },
-)
-
-
-OAuth2AuthSetting = TypedDict(
-    "OAuth2AuthSetting",
-    {
-        "type": Literal["oauth2"],
-        "in": Literal["header"],
-        "key": Literal["Authorization"],
-        "value": str,
-    },
-)
-
-
-APIKeyAuthSetting = TypedDict(
-    "APIKeyAuthSetting",
-    {
-        "type": Literal["api_key"],
-        "in": str,
-        "key": str,
-        "value": Optional[str],
-    },
-)
-
-
-BasicAuthSetting = TypedDict(
-    "BasicAuthSetting",
-    {
-        "type": Literal["basic"],
-        "in": Literal["header"],
-        "key": Literal["Authorization"],
-        "value": Optional[str],
-    },
-)
-
-
-BearerFormatAuthSetting = TypedDict(
-    "BearerFormatAuthSetting",
-    {
-        "type": Literal["bearer"],
-        "in": Literal["header"],
-        "format": Literal["JWT"],
-        "key": Literal["Authorization"],
-        "value": str,
-    },
-)
-
-
-BearerAuthSetting = TypedDict(
-    "BearerAuthSetting",
-    {
-        "type": Literal["bearer"],
-        "in": Literal["header"],
-        "key": Literal["Authorization"],
-        "value": str,
-    },
-)
-
-
-HTTPSignatureAuthSetting = TypedDict(
-    "HTTPSignatureAuthSetting",
-    {
-        "type": Literal["http-signature"],
-        "in": Literal["header"],
-        "key": Literal["Authorization"],
-        "value": None,
-    },
-)
-
-
-AuthSettings = TypedDict(
-    "AuthSettings",
-    {
-    },
-    total=False,
-)
-
-
-class HostSettingVariable(TypedDict):
-    description: str
-    default_value: str
-    enum_values: List[str]
-
-
-class HostSetting(TypedDict):
-    url: str
-    description: str
-    variables: NotRequired[Dict[str, HostSettingVariable]]
-
 
 class Configuration:
     """This class contains various settings of the API client.
@@ -155,62 +55,26 @@ class Configuration:
       string values to replace variables in templated server configuration.
       The validation of enums is performed for variables with defined enum
       values before.
-    :param verify_ssl: bool - Set this to false to skip verifying SSL certificate
-      when calling API from https server.
     :param ssl_ca_cert: str - the path to a file of concatenated CA certificates
       in PEM format.
-    :param retries: int | urllib3.util.retry.Retry - Retry configuration.
-    :param ca_cert_data: verify the peer using concatenated CA certificate data
-      in PEM (str) or DER (bytes) format.
-    :param cert_file: the path to a client certificate file, for mTLS.
-    :param key_file: the path to a client key file, for mTLS.
-    :param assert_hostname: Set this to True/False to enable/disable SSL hostname verification.
-    :param tls_server_name: SSL/TLS Server Name Indication (SNI). Set this to the SNI value expected by the server.
-    :param connection_pool_maxsize: Connection pool max size. None in the constructor is coerced to 100 for async and cpu_count * 5 for sync.
-    :param proxy: Proxy URL.
-    :param proxy_headers: Proxy headers.
-    :param safe_chars_for_path_param: Safe characters for path parameter encoding.
-    :param client_side_validation: Enable client-side validation. Default True.
-    :param socket_options: Options to pass down to the underlying urllib3 socket.
-    :param datetime_format: Datetime format string for serialization.
-    :param date_format: Date format string for serialization.
+    :param retries: Number of retries for API requests.
 
     """
 
-    _default: ClassVar[Optional[Self]] = None
+    _default = None
 
-    def __init__(
-        self,
-        host: Optional[str]=None,
-        api_key: Optional[Dict[str, str]]=None,
-        api_key_prefix: Optional[Dict[str, str]]=None,
-        username: Optional[str]=None,
-        password: Optional[str]=None,
-        access_token: Optional[str]=None,
-        server_index: Optional[int]=None,
-        server_variables: Optional[ServerVariablesT]=None,
-        server_operation_index: Optional[Dict[int, int]]=None,
-        server_operation_variables: Optional[Dict[int, ServerVariablesT]]=None,
-        ignore_operation_servers: bool=False,
-        ssl_ca_cert: Optional[str]=None,
-        retries: Optional[Union[int, urllib3.util.retry.Retry]] = None,
-        ca_cert_data: Optional[Union[str, bytes]] = None,
-        cert_file: Optional[str]=None,
-        key_file: Optional[str]=None,
-        verify_ssl: bool=True,
-        assert_hostname: Optional[bool]=None,
-        tls_server_name: Optional[str]=None,
-        connection_pool_maxsize: Optional[int]=None,
-        proxy: Optional[str]=None,
-        proxy_headers: Optional[Any]=None,
-        safe_chars_for_path_param: str='',
-        client_side_validation: bool=True,
-        socket_options: Optional[Any]=None,
-        datetime_format: str="%Y-%m-%dT%H:%M:%S.%f%z",
-        date_format: str="%Y-%m-%d",
-        *,
-        debug: Optional[bool] = None,
-    ) -> None:
+    def __init__(self, host=None,
+                 api_key=None, api_key_prefix=None,
+                 username=None, password=None,
+                 access_token=None,
+                 server_index=None, server_variables=None,
+                 server_operation_index=None, server_operation_variables=None,
+                 ignore_operation_servers=False,
+                 ssl_ca_cert=None,
+                 retries=None,
+                 *,
+                 debug: Optional[bool] = None
+                 ) -> None:
         """Constructor
         """
         self._base_path = "http://petstore.swagger.io/v1" if host is None else host
@@ -277,7 +141,7 @@ class Configuration:
         """Debug switch
         """
 
-        self.verify_ssl = verify_ssl
+        self.verify_ssl = True
         """SSL/TLS verification
            Set this to false to skip verifying SSL certificate when calling API
            from https server.
@@ -285,57 +149,56 @@ class Configuration:
         self.ssl_ca_cert = ssl_ca_cert
         """Set this to customize the certificate file to verify the peer.
         """
-        self.ca_cert_data = ca_cert_data
-        """Set this to verify the peer using PEM (str) or DER (bytes)
-           certificate data.
-        """
-        self.cert_file = cert_file
+        self.cert_file = None
         """client certificate file
         """
-        self.key_file = key_file
+        self.key_file = None
         """client key file
         """
-        self.assert_hostname = assert_hostname
+        self.assert_hostname = None
         """Set this to True/False to enable/disable SSL hostname verification.
         """
-        self.tls_server_name = tls_server_name
+        self.tls_server_name = None
         """SSL/TLS Server Name Indication (SNI)
            Set this to the SNI value expected by the server.
         """
 
-        self.connection_pool_maxsize = connection_pool_maxsize if connection_pool_maxsize is not None else multiprocessing.cpu_count() * 5
+        self.connection_pool_maxsize = multiprocessing.cpu_count() * 5
         """urllib3 connection pool's maximum number of connections saved
-           per pool. None in the constructor is coerced to cpu_count * 5.
+           per pool. urllib3 uses 1 connection as default value, but this is
+           not the best value when you are making a lot of possibly parallel
+           requests to the same host, which is often the case here.
+           cpu_count * 5 is used as default value to increase performance.
         """
 
-        self.proxy = proxy
+        self.proxy: Optional[str] = None
         """Proxy URL
         """
-        self.proxy_headers = proxy_headers
+        self.proxy_headers = None
         """Proxy headers
         """
-        self.safe_chars_for_path_param = safe_chars_for_path_param
+        self.safe_chars_for_path_param = ''
         """Safe chars for path_param
         """
         self.retries = retries
-        """Retry configuration
+        """Adding retries to override urllib3 default value 3
         """
         # Enable client side validation
-        self.client_side_validation = client_side_validation
+        self.client_side_validation = True
 
-        self.socket_options = socket_options
+        self.socket_options = None
         """Options to pass down to the underlying urllib3 socket
         """
 
-        self.datetime_format = datetime_format
+        self.datetime_format = "%Y-%m-%dT%H:%M:%S.%f%z"
         """datetime format
         """
 
-        self.date_format = date_format
+        self.date_format = "%Y-%m-%d"
         """date format
         """
 
-    def __deepcopy__(self, memo:  Dict[int, Any]) -> Self:
+    def __deepcopy__(self, memo):
         cls = self.__class__
         result = cls.__new__(cls)
         memo[id(self)] = result
@@ -349,11 +212,11 @@ class Configuration:
         result.debug = self.debug
         return result
 
-    def __setattr__(self, name: str, value: Any) -> None:
+    def __setattr__(self, name, value):
         object.__setattr__(self, name, value)
 
     @classmethod
-    def set_default(cls, default: Optional[Self]) -> None:
+    def set_default(cls, default):
         """Set default instance of configuration.
 
         It stores default configuration, which can be
@@ -364,7 +227,7 @@ class Configuration:
         cls._default = default
 
     @classmethod
-    def get_default_copy(cls) -> Self:
+    def get_default_copy(cls):
         """Deprecated. Please use `get_default` instead.
 
         Deprecated. Please use `get_default` instead.
@@ -374,7 +237,7 @@ class Configuration:
         return cls.get_default()
 
     @classmethod
-    def get_default(cls) -> Self:
+    def get_default(cls):
         """Return the default configuration.
 
         This method returns newly created, based on default constructor,
@@ -384,11 +247,11 @@ class Configuration:
         :return: The configuration object.
         """
         if cls._default is None:
-            cls._default = cls()
+            cls._default = Configuration()
         return cls._default
 
     @property
-    def logger_file(self) -> Optional[str]:
+    def logger_file(self):
         """The logger file.
 
         If the logger_file is None, then add stream handler and remove file
@@ -400,7 +263,7 @@ class Configuration:
         return self.__logger_file
 
     @logger_file.setter
-    def logger_file(self, value: Optional[str]) -> None:
+    def logger_file(self, value):
         """The logger file.
 
         If the logger_file is None, then add stream handler and remove file
@@ -419,7 +282,7 @@ class Configuration:
                 logger.addHandler(self.logger_file_handler)
 
     @property
-    def debug(self) -> bool:
+    def debug(self):
         """Debug status
 
         :param value: The debug status, True or False.
@@ -428,7 +291,7 @@ class Configuration:
         return self.__debug
 
     @debug.setter
-    def debug(self, value: bool) -> None:
+    def debug(self, value):
         """Debug status
 
         :param value: The debug status, True or False.
@@ -450,7 +313,7 @@ class Configuration:
             httplib.HTTPConnection.debuglevel = 0
 
     @property
-    def logger_format(self) -> str:
+    def logger_format(self):
         """The logger format.
 
         The logger_formatter will be updated when sets logger_format.
@@ -461,7 +324,7 @@ class Configuration:
         return self.__logger_format
 
     @logger_format.setter
-    def logger_format(self, value: str) -> None:
+    def logger_format(self, value):
         """The logger format.
 
         The logger_formatter will be updated when sets logger_format.
@@ -472,7 +335,7 @@ class Configuration:
         self.__logger_format = value
         self.logger_formatter = logging.Formatter(self.__logger_format)
 
-    def get_api_key_with_prefix(self, identifier: str, alias: Optional[str]=None) -> Optional[str]:
+    def get_api_key_with_prefix(self, identifier, alias=None):
         """Gets API key (with prefix if set).
 
         :param identifier: The identifier of apiKey.
@@ -489,9 +352,7 @@ class Configuration:
             else:
                 return key
 
-        return None
-
-    def get_basic_auth_token(self) -> Optional[str]:
+    def get_basic_auth_token(self):
         """Gets HTTP basic authentication header (string).
 
         :return: The token for basic HTTP authentication.
@@ -502,20 +363,19 @@ class Configuration:
         password = ""
         if self.password is not None:
             password = self.password
-
         return urllib3.util.make_headers(
             basic_auth=username + ':' + password
         ).get('authorization')
 
-    def auth_settings(self)-> AuthSettings:
+    def auth_settings(self):
         """Gets Auth Settings dict for api client.
 
         :return: The Auth Settings information dict.
         """
-        auth: AuthSettings = {}
+        auth = {}
         return auth
 
-    def to_debug_report(self) -> str:
+    def to_debug_report(self):
         """Gets the essential information for debugging.
 
         :return: The report for debugging.
@@ -527,7 +387,7 @@ class Configuration:
                "SDK Package Version: 1.0.0".\
                format(env=sys.platform, pyversion=sys.version)
 
-    def get_host_settings(self) -> List[HostSetting]:
+    def get_host_settings(self):
         """Gets an array of host settings
 
         :return: An array of host settings
@@ -539,12 +399,7 @@ class Configuration:
             }
         ]
 
-    def get_host_from_settings(
-        self,
-        index: Optional[int],
-        variables: Optional[ServerVariablesT]=None,
-        servers: Optional[List[HostSetting]]=None,
-    ) -> str:
+    def get_host_from_settings(self, index, variables=None, servers=None):
         """Gets host URL based on the index and variables
         :param index: array index of the host settings
         :param variables: hash of variable and the corresponding value
@@ -572,7 +427,6 @@ class Configuration:
                 variable_name, variable['default_value'])
 
             if 'enum_values' in variable \
-                    and variable['enum_values'] \
                     and used_value not in variable['enum_values']:
                 raise ValueError(
                     "The variable `{0}` in the host URL has invalid value "
@@ -585,12 +439,12 @@ class Configuration:
         return url
 
     @property
-    def host(self) -> str:
+    def host(self):
         """Return generated host."""
         return self.get_host_from_settings(self.server_index, variables=self.server_variables)
 
     @host.setter
-    def host(self, value: str) -> None:
+    def host(self, value):
         """Fix base path."""
         self._base_path = value
         self.server_index = None

@@ -48,15 +48,10 @@ export function UpdateVidalPackageParametersFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function UpdateVidalPackageParametersToJSON(json: any): UpdateVidalPackageParameters {
-    return UpdateVidalPackageParametersToJSONTyped(json, false);
-}
-
-export function UpdateVidalPackageParametersToJSONTyped(value?: UpdateVidalPackageParameters | null, ignoreDiscriminator: boolean = false): any {
+export function UpdateVidalPackageParametersToJSON(value?: UpdateVidalPackageParameters | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'vidalPackageId': value['vidalPackageId'],

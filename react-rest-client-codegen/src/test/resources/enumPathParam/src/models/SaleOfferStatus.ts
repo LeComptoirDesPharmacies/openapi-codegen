@@ -52,7 +52,3 @@ export function SaleOfferStatusToJSON(value?: SaleOfferStatus | null): any {
     return value as any;
 }
 
-export function SaleOfferStatusToJSONTyped(value: any, ignoreDiscriminator: boolean): SaleOfferStatus {
-    return value as SaleOfferStatus;
-}
-

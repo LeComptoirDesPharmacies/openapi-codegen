@@ -48,25 +48,22 @@ export function AnyIdentifiedModeFromJSONTyped(json: any, ignoreDiscriminator: b
         case 'B':
             return Object.assign({}, ModeBFromJSONTyped(json, true), { distributionType: 'B' } as const);
         default:
-            return json;
+            throw new Error(`No variant of AnyIdentifiedMode exists with 'distributionType=${json['distributionType']}'`);
     }
 }
 
-export function AnyIdentifiedModeToJSON(json: any): any {
-    return AnyIdentifiedModeToJSONTyped(json, false);
-}
-
-export function AnyIdentifiedModeToJSONTyped(value?: AnyIdentifiedMode | null, ignoreDiscriminator: boolean = false): any {
+export function AnyIdentifiedModeToJSON(value?: AnyIdentifiedMode | null): any {
     if (value == null) {
         return value;
     }
     switch (value['distributionType']) {
         case 'A':
-            return Object.assign({}, ModeCToJSON(value), { distributionType: 'A' } as const);
+            return ModeCToJSON(value);
         case 'B':
-            return Object.assign({}, ModeBToJSON(value), { distributionType: 'B' } as const);
+            return ModeBToJSON(value);
         default:
-            return value;
+            throw new Error(`No variant of AnyIdentifiedMode exists with 'distributionType=${value['distributionType']}'`);
     }
+
 }
 

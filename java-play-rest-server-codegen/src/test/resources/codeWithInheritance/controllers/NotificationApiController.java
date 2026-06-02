@@ -42,7 +42,7 @@ import javax.validation.constraints.*;
 import javax.validation.Valid;
 import com.typesafe.config.Config;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.22.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
 @actions.ForwardHeader
 public class NotificationApiController extends Controller {
 

@@ -18,7 +18,6 @@ import {
     UserFromJSON,
     UserFromJSONTyped,
     UserToJSON,
-    UserToJSONTyped,
 } from './User';
 
 /**
@@ -56,15 +55,10 @@ export function SessionFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
     };
 }
 
-export function SessionToJSON(json: any): Session {
-    return SessionToJSONTyped(json, false);
-}
-
-export function SessionToJSONTyped(value?: Session | null, ignoreDiscriminator: boolean = false): any {
+export function SessionToJSON(value?: Session | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'user': UserToJSON(value['user']),
