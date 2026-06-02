@@ -4,26 +4,27 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * Statistics
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class Statistics {
 
-  private Integer waitingSaleOfferCount;
+  private @Nullable Integer waitingSaleOfferCount;
 
-  public Statistics waitingSaleOfferCount(Integer waitingSaleOfferCount) {
+  public Statistics waitingSaleOfferCount(@Nullable Integer waitingSaleOfferCount) {
     this.waitingSaleOfferCount = waitingSaleOfferCount;
     return this;
   }
@@ -31,15 +32,16 @@ public class Statistics {
   /**
    * Get waitingSaleOfferCount
    * @return waitingSaleOfferCount
-  */
+   */
   
   @Schema(name = "waitingSaleOfferCount", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("waitingSaleOfferCount")
-  public Integer getWaitingSaleOfferCount() {
+  public @Nullable Integer getWaitingSaleOfferCount() {
     return waitingSaleOfferCount;
   }
 
-  public void setWaitingSaleOfferCount(Integer waitingSaleOfferCount) {
+  @JsonProperty("waitingSaleOfferCount")
+  public void setWaitingSaleOfferCount(@Nullable Integer waitingSaleOfferCount) {
     this.waitingSaleOfferCount = waitingSaleOfferCount;
   }
 
@@ -73,11 +75,8 @@ public class Statistics {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

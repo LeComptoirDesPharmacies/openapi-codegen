@@ -4,24 +4,25 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import org.springframework.lang.Nullable;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * LoginCredential
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class LoginCredential implements AnyAuthenticationCredential {
 
   private String grantType;
@@ -51,7 +52,7 @@ public class LoginCredential implements AnyAuthenticationCredential {
   /**
    * Action allowed by the request
    * @return grantType
-  */
+   */
   @NotNull @Pattern(regexp = "^(password|refresh_token)$") 
   @Schema(name = "grantType", description = "Action allowed by the request", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("grantType")
@@ -59,6 +60,7 @@ public class LoginCredential implements AnyAuthenticationCredential {
     return grantType;
   }
 
+  @JsonProperty("grantType")
   public void setGrantType(String grantType) {
     this.grantType = grantType;
   }
@@ -71,7 +73,7 @@ public class LoginCredential implements AnyAuthenticationCredential {
   /**
    * User e-mail
    * @return login
-  */
+   */
   @NotNull 
   @Schema(name = "login", description = "User e-mail", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("login")
@@ -79,6 +81,7 @@ public class LoginCredential implements AnyAuthenticationCredential {
     return login;
   }
 
+  @JsonProperty("login")
   public void setLogin(String login) {
     this.login = login;
   }
@@ -91,7 +94,7 @@ public class LoginCredential implements AnyAuthenticationCredential {
   /**
    * User password
    * @return password
-  */
+   */
   @NotNull 
   @Schema(name = "password", description = "User password", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("password")
@@ -99,6 +102,7 @@ public class LoginCredential implements AnyAuthenticationCredential {
     return password;
   }
 
+  @JsonProperty("password")
   public void setPassword(String password) {
     this.password = password;
   }
@@ -137,11 +141,8 @@ public class LoginCredential implements AnyAuthenticationCredential {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

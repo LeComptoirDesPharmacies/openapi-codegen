@@ -6,28 +6,29 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import org.openapitools.model.LOrder;
 import org.openapitools.model.Notification;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * LOrderNotificationSending
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class LOrderNotificationSending {
 
-  private Notification notification;
+  private @Nullable Notification notification;
 
-  private LOrder ad;
+  private @Nullable LOrder ad;
 
-  public LOrderNotificationSending notification(Notification notification) {
+  public LOrderNotificationSending notification(@Nullable Notification notification) {
     this.notification = notification;
     return this;
   }
@@ -35,19 +36,20 @@ public class LOrderNotificationSending {
   /**
    * Get notification
    * @return notification
-  */
+   */
   @Valid 
   @Schema(name = "notification", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("notification")
-  public Notification getNotification() {
+  public @Nullable Notification getNotification() {
     return notification;
   }
 
-  public void setNotification(Notification notification) {
+  @JsonProperty("notification")
+  public void setNotification(@Nullable Notification notification) {
     this.notification = notification;
   }
 
-  public LOrderNotificationSending ad(LOrder ad) {
+  public LOrderNotificationSending ad(@Nullable LOrder ad) {
     this.ad = ad;
     return this;
   }
@@ -55,15 +57,16 @@ public class LOrderNotificationSending {
   /**
    * Get ad
    * @return ad
-  */
+   */
   @Valid 
   @Schema(name = "ad", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("ad")
-  public LOrder getAd() {
+  public @Nullable LOrder getAd() {
     return ad;
   }
 
-  public void setAd(LOrder ad) {
+  @JsonProperty("ad")
+  public void setAd(@Nullable LOrder ad) {
     this.ad = ad;
   }
 
@@ -99,11 +102,8 @@ public class LOrderNotificationSending {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 
