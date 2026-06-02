@@ -5,26 +5,27 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import org.openapitools.model.Notification;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * NotificationSending
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class NotificationSending {
 
-  private Notification notification;
+  private @Nullable Notification notification;
 
-  public NotificationSending notification(Notification notification) {
+  public NotificationSending notification(@Nullable Notification notification) {
     this.notification = notification;
     return this;
   }
@@ -32,15 +33,16 @@ public class NotificationSending {
   /**
    * Get notification
    * @return notification
-  */
+   */
   @Valid 
   @Schema(name = "notification", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("notification")
-  public Notification getNotification() {
+  public @Nullable Notification getNotification() {
     return notification;
   }
 
-  public void setNotification(Notification notification) {
+  @JsonProperty("notification")
+  public void setNotification(@Nullable Notification notification) {
     this.notification = notification;
   }
 
@@ -74,11 +76,8 @@ public class NotificationSending {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

@@ -4,26 +4,27 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * Ad
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class Ad {
 
-  private String reference;
+  private @Nullable String reference;
 
-  public Ad reference(String reference) {
+  public Ad reference(@Nullable String reference) {
     this.reference = reference;
     return this;
   }
@@ -31,15 +32,16 @@ public class Ad {
   /**
    * 
    * @return reference
-  */
+   */
   
   @Schema(name = "reference", description = "", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("reference")
-  public String getReference() {
+  public @Nullable String getReference() {
     return reference;
   }
 
-  public void setReference(String reference) {
+  @JsonProperty("reference")
+  public void setReference(@Nullable String reference) {
     this.reference = reference;
   }
 
@@ -73,11 +75,8 @@ public class Ad {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 
