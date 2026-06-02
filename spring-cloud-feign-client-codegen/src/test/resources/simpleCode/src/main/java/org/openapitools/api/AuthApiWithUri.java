@@ -37,17 +37,21 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "auth", description = "Authentication/Authorization of users")
 public interface AuthApiWithUri {
-    @RequestMapping(method = RequestMethod.POST)
 
+    String PATH_LOGIN = "/session";
+
+    @RequestMapping(method = RequestMethod.POST)
     ResponseEntity<String> login(
-    	URI baseUri
+        URI baseUri
         , @Parameter(name = "Credential", description = "Credentials to use in order to create the session", required = true) @Valid @RequestBody Credential credential
     );
 
-    @RequestMapping(method = RequestMethod.DELETE)
 
+    String PATH_LOGOUT = "/session/{sessionId}";
+
+    @RequestMapping(method = RequestMethod.DELETE)
     ResponseEntity<Void> logout(
-    	URI baseUri
+        URI baseUri
         , @Parameter(name = "authorization", description = "", in = ParameterIn.HEADER) @RequestHeader(value = "authorization", required = false) @Nullable String authorization
     );
 

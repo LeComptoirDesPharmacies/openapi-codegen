@@ -35,10 +35,12 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "searchUserFeature", description = "Search in user features")
 public interface SearchUserFeatureApiWithUri {
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_USER_FEATURES = "/users/features";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<Void> getUserFeatures(
-    	URI baseUri
+        URI baseUri
         
     );
 

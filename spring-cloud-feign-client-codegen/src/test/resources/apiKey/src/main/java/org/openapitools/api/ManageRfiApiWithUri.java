@@ -35,10 +35,12 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "ManageRfi", description = "Client request for information")
 public interface ManageRfiApiWithUri {
-    @RequestMapping(method = RequestMethod.POST)
 
+    String PATH_CREATE_RFI = "/rfis";
+
+    @RequestMapping(method = RequestMethod.POST)
     ResponseEntity<Void> createRfi(
-    	URI baseUri
+        URI baseUri
         
     );
 

@@ -37,17 +37,21 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "searchSaleOffer", description = "Search sale offer")
 public interface SearchSaleOfferApiWithUri {
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_SALE_OFFERS = "/sale-offers";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<String> getSaleOffers(
-    	URI baseUri
+        URI baseUri
         
     );
 
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_SALE_OFFERS_BY_STATUS = "/sale-offers/{saleOfferStatus}";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<Void> getSaleOffersByStatus(
-    	URI baseUri
+        URI baseUri
         
     );
 

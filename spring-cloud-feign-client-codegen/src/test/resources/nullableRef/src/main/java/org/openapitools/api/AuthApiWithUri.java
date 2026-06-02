@@ -36,10 +36,12 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "auth", description = "Authentication/Authorization of users")
 public interface AuthApiWithUri {
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_SESSIONS = "/sessions";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<List<Session>> getSessions(
-    	URI baseUri
+        URI baseUri
         
     );
 

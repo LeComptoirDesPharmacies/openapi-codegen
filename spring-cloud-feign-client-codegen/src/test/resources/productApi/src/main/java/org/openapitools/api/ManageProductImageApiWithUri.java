@@ -36,17 +36,21 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "ManageProductImage", description = "Modify products images")
 public interface ManageProductImageApiWithUri {
-    @RequestMapping(method = RequestMethod.POST)
 
+    String PATH_CREATE_PRODUCT_IMAGE = "/products/{productId}/images";
+
+    @RequestMapping(method = RequestMethod.POST)
     ResponseEntity<Void> createProductImage(
-    	URI baseUri
+        URI baseUri
         , @Parameter(name = "images", description = "File to upload related to image type (Max 10 Mo)") @RequestPart(value = "images", required = false) List<MultipartFile> images
     );
 
-    @RequestMapping(method = RequestMethod.DELETE)
 
+    String PATH_DELETE_PRODUCT_IMAGE = "/products/{productId}/images/{imageId}";
+
+    @RequestMapping(method = RequestMethod.DELETE)
     ResponseEntity<Void> deleteProductImage(
-    	URI baseUri
+        URI baseUri
         
     );
 

@@ -40,24 +40,30 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "ManageProduct", description = "The product update")
 public interface ManageProductApiWithUri {
-    @RequestMapping(method = RequestMethod.POST)
 
+    String PATH_CREATE_PRODUCT = "/products";
+
+    @RequestMapping(method = RequestMethod.POST)
     ResponseEntity<Product> createProduct(
-    	URI baseUri
+        URI baseUri
         , @Parameter(name = "ProductCreationOrUpdateParameters", description = "Product to add", required = true) @Valid @RequestBody ProductCreationOrUpdateParameters productCreationOrUpdateParameters
     );
 
-    @RequestMapping(method = RequestMethod.PUT)
 
+    String PATH_SET_PRODUCT_VIDAL_PACKAGE = "/products/{productId}/vidal-package";
+
+    @RequestMapping(method = RequestMethod.PUT)
     ResponseEntity<Void> setProductVidalPackage(
-    	URI baseUri
+        URI baseUri
         , @Parameter(name = "UpdateVidalPackageParameters", description = "") @Valid @RequestBody(required = false) @Nullable UpdateVidalPackageParameters updateVidalPackageParameters
     );
 
-    @RequestMapping(method = RequestMethod.PATCH)
 
+    String PATH_UPDATE_PRODUCT = "/products/{productId}";
+
+    @RequestMapping(method = RequestMethod.PATCH)
     ResponseEntity<Product> updateProduct(
-    	URI baseUri
+        URI baseUri
         , @Parameter(name = "ProductCreationOrUpdateParameters", description = "Modifications to apply", required = true) @Valid @RequestBody ProductCreationOrUpdateParameters productCreationOrUpdateParameters
     );
 

@@ -37,17 +37,21 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "SearchProductImage", description = "Search products images")
 public interface SearchProductImageApiWithUri {
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_PRODUCT_IMAGE = "/products/{productId}/images/{imageId}";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<Image> getProductImage(
-    	URI baseUri
+        URI baseUri
         
     );
 
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_PRODUCT_IMAGES = "/products/{productId}/images";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<List<Image>> getProductImages(
-    	URI baseUri
+        URI baseUri
         
     );
 

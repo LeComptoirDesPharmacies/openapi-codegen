@@ -35,24 +35,30 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "auth", description = "Authentication/Authorization of users")
 public interface AuthApiWithUri {
-    @RequestMapping(method = RequestMethod.DELETE)
 
+    String PATH_DELETE_ROUTE = "/route";
+
+    @RequestMapping(method = RequestMethod.DELETE)
     ResponseEntity<Void> deleteRoute(
-    	URI baseUri
+        URI baseUri
         
     );
+
+
+    String PATH_GET_ROUTE = "/route";
 
     @RequestMapping(method = RequestMethod.GET)
-
     ResponseEntity<String> getRoute(
-    	URI baseUri
+        URI baseUri
         
     );
 
-    @RequestMapping(method = RequestMethod.POST)
 
+    String PATH_POST_ROUTE = "/route";
+
+    @RequestMapping(method = RequestMethod.POST)
     ResponseEntity<String> postRoute(
-    	URI baseUri
+        URI baseUri
         
     );
 

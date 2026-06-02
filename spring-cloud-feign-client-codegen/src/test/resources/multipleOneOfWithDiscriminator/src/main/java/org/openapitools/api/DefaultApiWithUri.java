@@ -36,10 +36,12 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "Default", description = "the Default API")
 public interface DefaultApiWithUri {
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_MODE = "/modes";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<AnyMode> getMode(
-    	URI baseUri
+        URI baseUri
         
     );
 

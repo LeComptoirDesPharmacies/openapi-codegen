@@ -39,17 +39,21 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "ManageProductProscription", description = "Modify product proscription")
 public interface ManageProductProscriptionApiWithUri {
-    @RequestMapping(method = RequestMethod.POST)
 
+    String PATH_CREATE_PRODUCT_PROSCRIPTION = "/products/{productId}/proscriptions";
+
+    @RequestMapping(method = RequestMethod.POST)
     ResponseEntity<ProductProscription> createProductProscription(
-    	URI baseUri
+        URI baseUri
         , @Parameter(name = "ProductProscriptionCreationParameters", description = "") @Valid @RequestBody(required = false) @Nullable ProductProscriptionCreationParameters productProscriptionCreationParameters
     );
 
-    @RequestMapping(method = RequestMethod.DELETE)
 
+    String PATH_DELETE_PRODUCT_PROSCRIPTION = "/products/{productId}/proscriptions/{proscriptionId}";
+
+    @RequestMapping(method = RequestMethod.DELETE)
     ResponseEntity<Void> deleteProductProscription(
-    	URI baseUri
+        URI baseUri
         
     );
 
