@@ -3,6 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
+from typing import Any
 from openapi_server.security_api import get_token_apiKeyAuth, get_token_captchaApiKey, get_token_bearerAuth
 
 class BaseManageRfiApi:

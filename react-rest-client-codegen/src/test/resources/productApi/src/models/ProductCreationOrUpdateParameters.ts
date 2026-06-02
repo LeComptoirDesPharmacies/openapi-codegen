@@ -18,24 +18,28 @@ import {
     ProductMarketStatusFromJSON,
     ProductMarketStatusFromJSONTyped,
     ProductMarketStatusToJSON,
+    ProductMarketStatusToJSONTyped,
 } from './ProductMarketStatus';
 import type { ProductStatus } from './ProductStatus';
 import {
     ProductStatusFromJSON,
     ProductStatusFromJSONTyped,
     ProductStatusToJSON,
+    ProductStatusToJSONTyped,
 } from './ProductStatus';
 import type { Barcodes } from './Barcodes';
 import {
     BarcodesFromJSON,
     BarcodesFromJSONTyped,
     BarcodesToJSON,
+    BarcodesToJSONTyped,
 } from './Barcodes';
 import type { ProductDispensationPlace } from './ProductDispensationPlace';
 import {
     ProductDispensationPlaceFromJSON,
     ProductDispensationPlaceFromJSONTyped,
     ProductDispensationPlaceToJSON,
+    ProductDispensationPlaceToJSONTyped,
 } from './ProductDispensationPlace';
 
 /**
@@ -231,10 +235,15 @@ export function ProductCreationOrUpdateParametersFromJSONTyped(json: any, ignore
     };
 }
 
-export function ProductCreationOrUpdateParametersToJSON(value?: ProductCreationOrUpdateParameters | null): any {
+export function ProductCreationOrUpdateParametersToJSON(json: any): ProductCreationOrUpdateParameters {
+    return ProductCreationOrUpdateParametersToJSONTyped(json, false);
+}
+
+export function ProductCreationOrUpdateParametersToJSONTyped(value?: ProductCreationOrUpdateParameters | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'vidalPackageId': value['vidalPackageId'],

@@ -12,18 +12,17 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  PaginatedProductProscriptions,
-  RestError,
-} from '../models/index';
 import {
+    type PaginatedProductProscriptions,
     PaginatedProductProscriptionsFromJSON,
     PaginatedProductProscriptionsToJSON,
+} from '../models/PaginatedProductProscriptions';
+import {
+    type RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models/index';
+} from '../models/RestError';
 
 export interface GetProductProscriptionsRequest {
     productId: number;

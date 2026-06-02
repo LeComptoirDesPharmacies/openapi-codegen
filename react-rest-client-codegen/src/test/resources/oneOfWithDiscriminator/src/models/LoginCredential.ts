@@ -65,10 +65,15 @@ export function LoginCredentialFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function LoginCredentialToJSON(value?: LoginCredential | null): any {
+export function LoginCredentialToJSON(json: any): LoginCredential {
+    return LoginCredentialToJSONTyped(json, false);
+}
+
+export function LoginCredentialToJSONTyped(value?: LoginCredential | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'grantType': value['grantType'],

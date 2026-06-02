@@ -47,3 +47,7 @@ export function ProductDispensationPlaceToJSON(value?: ProductDispensationPlace 
     return value as any;
 }
 
+export function ProductDispensationPlaceToJSONTyped(value: any, ignoreDiscriminator: boolean): ProductDispensationPlace {
+    return value as ProductDispensationPlace;
+}
+

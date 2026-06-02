@@ -22,14 +22,14 @@ export interface RestError {
     /**
      * Unique code to identify an error : * `CODE000` - Using outdated resource * `CODE001` - Invalid credentials * `CODE002` - Cannot renew token * `CODE003` - Invalid User CGV * `CODE004` - Resource already exists * `CODE005` - User account is disabled * `CODE006` - Invalid schedule * `CODE007` - Wrong Address according CHRONOPOST * `CODE008` - Invalid Mangopay Mandate * `CODE009` - Invalid Status * `CODE010` - Empty Meta-Order * `CODE011` - Empty User Address * `CODE012` - Empty User Legal Name * `CODE013` - Invalid quantities * `CODE014` - Invalid Meta-Order * `CODE015` - Can not release quantity greater than claimed * `CODE016` - Can not release a negative quantity of items
      * 
-     * @type {string}
+     * @type {RestErrorCodeEnum}
      * @memberof RestError
      */
     code: RestErrorCodeEnum;
     /**
      * Unique code to identify an error : * `MESSAGE000` - Using outdated resource * `MESSAGE001` - Invalid credentials * `MESSAGE002` - Cannot renew token * `MESSAGE003` - Invalid User CGV * `MESSAGE004` - Resource already exists * `MESSAGE005` - User account is disabled * `MESSAGE006` - Invalid schedule * `MESSAGE007` - Wrong Address according CHRONOPOST * `MESSAGE008` - Invalid Mangopay Mandate * `MESSAGE009` - Invalid Status * `MESSAGE010` - Empty Meta-Order * `MESSAGE011` - Empty User Address * `MESSAGE012` - Empty User Legal Name * `MESSAGE013` - Invalid quantities * `MESSAGE014` - Invalid Meta-Order * `MESSAGE015` - Can not release quantity greater than claimed * `MESSAGE016` - Can not release a negative quantity of items
      * 
-     * @type {string}
+     * @type {RestErrorMessageEnum}
      * @memberof RestError
      */
     message: RestErrorMessageEnum;
@@ -109,10 +109,15 @@ export function RestErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function RestErrorToJSON(value?: RestError | null): any {
+export function RestErrorToJSON(json: any): RestError {
+    return RestErrorToJSONTyped(json, false);
+}
+
+export function RestErrorToJSONTyped(value?: RestError | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'code': value['code'],

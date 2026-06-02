@@ -16,7 +16,7 @@ import javax.validation.Valid;
 /**
  * ModeA
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.22.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeA extends Mode implements AnyMode {
   @JsonProperty("anyPropA")
@@ -74,10 +74,7 @@ public class ModeA extends Mode implements AnyMode {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

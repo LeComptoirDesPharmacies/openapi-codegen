@@ -12,21 +12,22 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  ProductSecondaryType,
-  ProductType,
-  RestError,
-} from '../models/index';
 import {
+    type ProductSecondaryType,
     ProductSecondaryTypeFromJSON,
     ProductSecondaryTypeToJSON,
+} from '../models/ProductSecondaryType';
+import {
+    type ProductType,
     ProductTypeFromJSON,
     ProductTypeToJSON,
+} from '../models/ProductType';
+import {
+    type RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models/index';
+} from '../models/RestError';
 
 /**
  * 

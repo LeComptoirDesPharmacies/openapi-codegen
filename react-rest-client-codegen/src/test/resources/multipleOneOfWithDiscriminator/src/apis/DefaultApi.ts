@@ -12,15 +12,12 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  AnyMode,
-} from '../models/index';
 import {
+    type AnyMode,
     AnyModeFromJSON,
     AnyModeToJSON,
-} from '../models/index';
+} from '../models/AnyMode';
 
 /**
  * 

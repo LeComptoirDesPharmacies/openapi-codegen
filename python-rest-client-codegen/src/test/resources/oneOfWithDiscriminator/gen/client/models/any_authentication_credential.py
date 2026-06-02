@@ -106,16 +106,6 @@ class AnyAuthenticationCredential(BaseModel):
             instance.actual_instance = RefreshSessionCredential.from_json(json_str)
             return instance
 
-        # check if data type is `LoginCredential`
-        if _data_type == "LoginCredential":
-            instance.actual_instance = LoginCredential.from_json(json_str)
-            return instance
-
-        # check if data type is `RefreshSessionCredential`
-        if _data_type == "RefreshSessionCredential":
-            instance.actual_instance = RefreshSessionCredential.from_json(json_str)
-            return instance
-
         # deserialize data into LoginCredential
         try:
             instance.actual_instance = LoginCredential.from_json(json_str)

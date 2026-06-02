@@ -105,16 +105,6 @@ class AnyMode(BaseModel):
             instance.actual_instance = ModeB.from_json(json_str)
             return instance
 
-        # check if data type is `ModeA`
-        if _data_type == "ModeA":
-            instance.actual_instance = ModeA.from_json(json_str)
-            return instance
-
-        # check if data type is `ModeB`
-        if _data_type == "ModeB":
-            instance.actual_instance = ModeB.from_json(json_str)
-            return instance
-
         # deserialize data into ModeA
         try:
             instance.actual_instance = ModeA.from_json(json_str)

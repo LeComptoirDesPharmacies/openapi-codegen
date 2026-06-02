@@ -13,7 +13,8 @@ Method | HTTP request | Description
 
 Create a product proscription
 
-**! WARNING !** this method can change the status of one or more sales-offers 
+**! WARNING !** this method can change the status of one or more sales-offers
+
 
 ### Example
 

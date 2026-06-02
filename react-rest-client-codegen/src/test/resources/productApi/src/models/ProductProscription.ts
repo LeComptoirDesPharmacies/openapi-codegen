@@ -62,10 +62,15 @@ export function ProductProscriptionFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ProductProscriptionToJSON(value?: ProductProscription | null): any {
+export function ProductProscriptionToJSON(json: any): ProductProscription {
+    return ProductProscriptionToJSONTyped(json, false);
+}
+
+export function ProductProscriptionToJSONTyped(value?: ProductProscription | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

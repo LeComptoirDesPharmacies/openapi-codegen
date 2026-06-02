@@ -26,6 +26,9 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
+from pydantic import Field, StrictInt
+from typing import Any, Optional
+from typing_extensions import Annotated
 from openapi_server.models.product_proscription import ProductProscription
 from openapi_server.models.product_proscription_creation_parameters import ProductProscriptionCreationParameters
 from openapi_server.models.rest_error import RestError
@@ -53,8 +56,10 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def create_product_proscription(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request"),
-    product_proscription_creation_parameters: ProductProscriptionCreationParameters = Body(None, description=""),
+    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+,
+    product_proscription_creation_parameters: Optional[ProductProscriptionCreationParameters] = Body(None, description="")
+,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),
@@ -80,8 +85,10 @@ async def create_product_proscription(
 )
 async def delete_product_proscription(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request"),
-    proscriptionId: int = Path(..., description="The id of the product proscription"),
+    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+,
+    proscriptionId: Annotated[StrictInt, Field(description="The id of the product proscription")] = Path(..., description="The id of the product proscription")
+,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),

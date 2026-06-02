@@ -26,6 +26,8 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
+from pydantic import StrictStr
+from typing import Any
 from openapi_server.security_api import get_token_bearerAuth
 
 router = APIRouter(prefix="/v1")
@@ -33,29 +35,6 @@ router = APIRouter(prefix="/v1")
 ns_pkg = openapi_server.impl
 for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     importlib.import_module(name)
-
-
-@router.delete(
-    "/route",
-    responses={
-        400: {"description": "Invalid ID supplied"},
-        404: {"description": "User not found"},
-    },
-    tags=["auth"],
-    summary="Delete route",
-    response_model_by_alias=True,
-)
-async def delete_route(
-    request: Request,
-    token_bearerAuth: TokenModel = Security(
-        get_token_bearerAuth
-    ),
-) -> None:
-    """"""
-    if not BaseAuthApi.subclasses:
-        raise HTTPException(status_code=500, detail="Not implemented")
-    context = create_context(request, token_bearerAuth=token_bearerAuth,)
-    return await BaseAuthApi.subclasses[0]().delete_route(context, )
 
 
 @router.get(
@@ -102,3 +81,26 @@ async def post_route(
         raise HTTPException(status_code=500, detail="Not implemented")
     context = create_context(request, token_bearerAuth=token_bearerAuth,)
     return await BaseAuthApi.subclasses[0]().post_route(context, )
+
+
+@router.delete(
+    "/route",
+    responses={
+        400: {"description": "Invalid ID supplied"},
+        404: {"description": "User not found"},
+    },
+    tags=["auth"],
+    summary="Delete route",
+    response_model_by_alias=True,
+)
+async def delete_route(
+    request: Request,
+    token_bearerAuth: TokenModel = Security(
+        get_token_bearerAuth
+    ),
+) -> None:
+    """"""
+    if not BaseAuthApi.subclasses:
+        raise HTTPException(status_code=500, detail="Not implemented")
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseAuthApi.subclasses[0]().delete_route(context, )

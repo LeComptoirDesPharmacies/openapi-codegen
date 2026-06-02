@@ -18,6 +18,7 @@ import {
     NotificationFromJSON,
     NotificationFromJSONTyped,
     NotificationToJSON,
+    NotificationToJSONTyped,
 } from './Notification';
 
 /**
@@ -55,10 +56,15 @@ export function NotificationSendingFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function NotificationSendingToJSON(value?: NotificationSending | null): any {
+export function NotificationSendingToJSON(json: any): NotificationSending {
+    return NotificationSendingToJSONTyped(json, false);
+}
+
+export function NotificationSendingToJSONTyped(value?: NotificationSending | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'notification': NotificationToJSON(value['notification']),

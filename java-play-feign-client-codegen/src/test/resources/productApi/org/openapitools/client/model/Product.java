@@ -72,7 +72,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Product.JSON_PROPERTY_RESTRICTED,
   Product.JSON_PROPERTY_PROSCRIPTIONS
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class Product {
   public static final String JSON_PROPERTY_ANY_TYPE = "anyType";
   private JsonNullable<Object> anyType = JsonNullable.<Object>of(null);
@@ -1101,10 +1101,7 @@ public class Product {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 }

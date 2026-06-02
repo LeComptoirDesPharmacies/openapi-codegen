@@ -3,6 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
+from typing import List
 from openapi_server.models.session import Session
 
 

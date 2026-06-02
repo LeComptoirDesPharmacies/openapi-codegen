@@ -18,6 +18,7 @@ import {
     PagingMetadataFromJSON,
     PagingMetadataFromJSONTyped,
     PagingMetadataToJSON,
+    PagingMetadataToJSONTyped,
 } from './PagingMetadata';
 
 /**
@@ -56,10 +57,15 @@ export function PaginatedObjectFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function PaginatedObjectToJSON(value?: PaginatedObject | null): any {
+export function PaginatedObjectToJSON(json: any): PaginatedObject {
+    return PaginatedObjectToJSONTyped(json, false);
+}
+
+export function PaginatedObjectToJSONTyped(value?: PaginatedObject | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'metadata': PagingMetadataToJSON(value['metadata']),

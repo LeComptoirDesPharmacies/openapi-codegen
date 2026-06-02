@@ -18,12 +18,14 @@ import {
     PagingMetadataFromJSON,
     PagingMetadataFromJSONTyped,
     PagingMetadataToJSON,
+    PagingMetadataToJSONTyped,
 } from './PagingMetadata';
 import type { Product } from './Product';
 import {
     ProductFromJSON,
     ProductFromJSONTyped,
     ProductToJSON,
+    ProductToJSONTyped,
 } from './Product';
 
 /**
@@ -70,10 +72,15 @@ export function PaginatedProductsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function PaginatedProductsToJSON(value?: PaginatedProducts | null): any {
+export function PaginatedProductsToJSON(json: any): PaginatedProducts {
+    return PaginatedProductsToJSONTyped(json, false);
+}
+
+export function PaginatedProductsToJSONTyped(value?: PaginatedProducts | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'metadata': PagingMetadataToJSON(value['metadata']),

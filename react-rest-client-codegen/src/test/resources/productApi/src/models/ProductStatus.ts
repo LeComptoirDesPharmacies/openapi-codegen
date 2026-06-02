@@ -49,3 +49,7 @@ export function ProductStatusToJSON(value?: ProductStatus | null): any {
     return value as any;
 }
 
+export function ProductStatusToJSONTyped(value: any, ignoreDiscriminator: boolean): ProductStatus {
+    return value as ProductStatus;
+}
+
