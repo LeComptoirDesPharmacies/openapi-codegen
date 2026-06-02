@@ -26,7 +26,6 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
-from typing import Any
 from openapi_server.security_api import get_token_apiKeyAuth, get_token_captchaApiKey, get_token_bearerAuth
 
 router = APIRouter(prefix="/v1")

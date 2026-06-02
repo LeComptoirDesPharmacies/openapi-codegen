@@ -18,77 +18,66 @@ import {
     ProductSecondaryTypeFromJSON,
     ProductSecondaryTypeFromJSONTyped,
     ProductSecondaryTypeToJSON,
-    ProductSecondaryTypeToJSONTyped,
 } from './ProductSecondaryType';
 import type { LaboratoryLink } from './LaboratoryLink';
 import {
     LaboratoryLinkFromJSON,
     LaboratoryLinkFromJSONTyped,
     LaboratoryLinkToJSON,
-    LaboratoryLinkToJSONTyped,
 } from './LaboratoryLink';
 import type { ProductType } from './ProductType';
 import {
     ProductTypeFromJSON,
     ProductTypeFromJSONTyped,
     ProductTypeToJSON,
-    ProductTypeToJSONTyped,
 } from './ProductType';
 import type { Vat } from './Vat';
 import {
     VatFromJSON,
     VatFromJSONTyped,
     VatToJSON,
-    VatToJSONTyped,
 } from './Vat';
 import type { VidalPackageLink } from './VidalPackageLink';
 import {
     VidalPackageLinkFromJSON,
     VidalPackageLinkFromJSONTyped,
     VidalPackageLinkToJSON,
-    VidalPackageLinkToJSONTyped,
 } from './VidalPackageLink';
 import type { ProductMarketStatus } from './ProductMarketStatus';
 import {
     ProductMarketStatusFromJSON,
     ProductMarketStatusFromJSONTyped,
     ProductMarketStatusToJSON,
-    ProductMarketStatusToJSONTyped,
 } from './ProductMarketStatus';
 import type { ProductStatus } from './ProductStatus';
 import {
     ProductStatusFromJSON,
     ProductStatusFromJSONTyped,
     ProductStatusToJSON,
-    ProductStatusToJSONTyped,
 } from './ProductStatus';
 import type { Barcodes } from './Barcodes';
 import {
     BarcodesFromJSON,
     BarcodesFromJSONTyped,
     BarcodesToJSON,
-    BarcodesToJSONTyped,
 } from './Barcodes';
 import type { HttpLink } from './HttpLink';
 import {
     HttpLinkFromJSON,
     HttpLinkFromJSONTyped,
     HttpLinkToJSON,
-    HttpLinkToJSONTyped,
 } from './HttpLink';
 import type { ProductDispensationPlace } from './ProductDispensationPlace';
 import {
     ProductDispensationPlaceFromJSON,
     ProductDispensationPlaceFromJSONTyped,
     ProductDispensationPlaceToJSON,
-    ProductDispensationPlaceToJSONTyped,
 } from './ProductDispensationPlace';
 import type { Statistics } from './Statistics';
 import {
     StatisticsFromJSON,
     StatisticsFromJSONTyped,
     StatisticsToJSON,
-    StatisticsToJSONTyped,
 } from './Statistics';
 
 /**
@@ -310,15 +299,10 @@ export function ProductFromJSONTyped(json: any, ignoreDiscriminator: boolean): P
     };
 }
 
-export function ProductToJSON(json: any): Product {
-    return ProductToJSONTyped(json, false);
-}
-
-export function ProductToJSONTyped(value?: Product | null, ignoreDiscriminator: boolean = false): any {
+export function ProductToJSON(value?: Product | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'anyType': value['anyType'],

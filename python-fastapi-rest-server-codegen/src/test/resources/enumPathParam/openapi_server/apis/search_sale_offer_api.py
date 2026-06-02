@@ -26,7 +26,6 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
-from typing import Any
 from openapi_server.models.sale_offer_status import SaleOfferStatus
 
 
@@ -50,8 +49,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def get_sale_offers_by_status(
     request: Request,
-    saleOfferStatus: SaleOfferStatus = Path(..., description="")
-,
+    saleOfferStatus:  = Path(..., description=""),
 ) -> None:
     if not BaseSearchSaleOfferApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")

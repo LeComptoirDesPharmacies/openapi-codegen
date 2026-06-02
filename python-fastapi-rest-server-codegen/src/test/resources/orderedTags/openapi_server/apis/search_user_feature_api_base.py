@@ -3,7 +3,6 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from typing import Any
 
 
 class BaseSearchUserFeatureApi:

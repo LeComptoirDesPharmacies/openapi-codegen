@@ -1,23 +1,19 @@
 /* tslint:disable */
 /* eslint-disable */
 {{>licenseInfo}}
-
 {{#models}}
 {{#model}}
 {{#isEnum}}
 {{>modelEnum}}
-
 {{/isEnum}}
 {{^isEnum}}
 {{#oneOf}}
 {{#-first}}
 {{>modelOneOf}}
-
 {{/-first}}
 {{/oneOf}}
 {{^oneOf}}
 {{>custom-rrcc/modelGeneric}}
-
 {{/oneOf}}
 {{/isEnum}}
 {{/model}}

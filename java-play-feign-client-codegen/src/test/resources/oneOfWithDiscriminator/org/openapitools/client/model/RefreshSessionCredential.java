@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   RefreshSessionCredential.JSON_PROPERTY_GRANT_TYPE,
   RefreshSessionCredential.JSON_PROPERTY_REFRESH_TOKEN
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.22.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class RefreshSessionCredential {
   public static final String JSON_PROPERTY_GRANT_TYPE = "grantType";
   @javax.annotation.Nonnull
@@ -128,7 +128,10 @@ public class RefreshSessionCredential {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    return o == null ? "null" : o.toString().replace("\n", "\n    ");
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
   }
 
 }

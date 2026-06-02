@@ -12,17 +12,18 @@
  * Do not edit the class manually.
  */
 
+
 import * as runtime from '../runtime';
+import type {
+  Image,
+  RestError,
+} from '../models/index';
 import {
-    type Image,
     ImageFromJSON,
     ImageToJSON,
-} from '../models/Image';
-import {
-    type RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models/RestError';
+} from '../models/index';
 
 export interface GetProductImageRequest {
     productId: number;

@@ -12,27 +12,24 @@
  * Do not edit the class manually.
  */
 
+
 import * as runtime from '../runtime';
+import type {
+  Product,
+  ProductCreationOrUpdateParameters,
+  RestError,
+  UpdateVidalPackageParameters,
+} from '../models/index';
 import {
-    type Product,
     ProductFromJSON,
     ProductToJSON,
-} from '../models/Product';
-import {
-    type ProductCreationOrUpdateParameters,
     ProductCreationOrUpdateParametersFromJSON,
     ProductCreationOrUpdateParametersToJSON,
-} from '../models/ProductCreationOrUpdateParameters';
-import {
-    type RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models/RestError';
-import {
-    type UpdateVidalPackageParameters,
     UpdateVidalPackageParametersFromJSON,
     UpdateVidalPackageParametersToJSON,
-} from '../models/UpdateVidalPackageParameters';
+} from '../models/index';
 
 export interface CreateProductRequest {
     productCreationOrUpdateParameters: ProductCreationOrUpdateParameters;

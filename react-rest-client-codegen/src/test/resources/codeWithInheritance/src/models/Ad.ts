@@ -48,15 +48,10 @@ export function AdFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ad {
     };
 }
 
-export function AdToJSON(json: any): Ad {
-    return AdToJSONTyped(json, false);
-}
-
-export function AdToJSONTyped(value?: Ad | null, ignoreDiscriminator: boolean = false): any {
+export function AdToJSON(value?: Ad | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'reference': value['reference'],

@@ -18,7 +18,6 @@ import {
     NotificationSendingFromJSON,
     NotificationSendingFromJSONTyped,
     NotificationSendingToJSON,
-    NotificationSendingToJSONTyped,
 } from './NotificationSending';
 
 /**
@@ -29,7 +28,7 @@ import {
 export interface Notification {
     /**
      * Notification type
-     * @type {NotificationNameEnum}
+     * @type {string}
      * @memberof Notification
      */
     name?: NotificationNameEnum;
@@ -131,15 +130,10 @@ export function NotificationFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function NotificationToJSON(json: any): Notification {
-    return NotificationToJSONTyped(json, false);
-}
-
-export function NotificationToJSONTyped(value?: Notification | null, ignoreDiscriminator: boolean = false): any {
+export function NotificationToJSON(value?: Notification | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'name': value['name'],

@@ -62,15 +62,10 @@ export function VatFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vat {
     };
 }
 
-export function VatToJSON(json: any): Vat {
-    return VatToJSONTyped(json, false);
-}
-
-export function VatToJSONTyped(value?: Vat | null, ignoreDiscriminator: boolean = false): any {
+export function VatToJSON(value?: Vat | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'id': value['id'],

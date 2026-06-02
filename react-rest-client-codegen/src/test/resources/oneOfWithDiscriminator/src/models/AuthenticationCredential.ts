@@ -49,15 +49,10 @@ export function AuthenticationCredentialFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function AuthenticationCredentialToJSON(json: any): AuthenticationCredential {
-    return AuthenticationCredentialToJSONTyped(json, false);
-}
-
-export function AuthenticationCredentialToJSONTyped(value?: AuthenticationCredential | null, ignoreDiscriminator: boolean = false): any {
+export function AuthenticationCredentialToJSON(value?: AuthenticationCredential | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'grantType': value['grantType'],

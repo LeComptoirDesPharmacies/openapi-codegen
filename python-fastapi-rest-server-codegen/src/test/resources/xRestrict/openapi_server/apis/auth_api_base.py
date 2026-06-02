@@ -3,8 +3,6 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import StrictStr
-from typing import Any
 from openapi_server.security_api import get_token_bearerAuth
 
 class BaseAuthApi:
@@ -13,6 +11,14 @@ class BaseAuthApi:
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
         BaseAuthApi.subclasses = BaseAuthApi.subclasses + (cls,)
+    async def delete_route(
+        self,
+        context,
+    ) -> None:
+        """"""
+        ...
+
+
     async def get_route(
         self,
         context,
@@ -25,13 +31,5 @@ class BaseAuthApi:
         self,
         context,
     ) -> str:
-        """"""
-        ...
-
-
-    async def delete_route(
-        self,
-        context,
-    ) -> None:
         """"""
         ...

@@ -32,7 +32,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   PagingMetadata.JSON_PROPERTY_TOTAL_VISIBLE,
   PagingMetadata.JSON_PROPERTY_TOTAL_FOUND
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.22.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
 public class PagingMetadata {
   public static final String JSON_PROPERTY_PAGE = "page";
   @javax.annotation.Nonnull
@@ -198,7 +198,10 @@ public class PagingMetadata {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    return o == null ? "null" : o.toString().replace("\n", "\n    ");
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
   }
 
 }

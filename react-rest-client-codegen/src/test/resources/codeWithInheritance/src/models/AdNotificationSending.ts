@@ -18,14 +18,12 @@ import {
     AdFromJSON,
     AdFromJSONTyped,
     AdToJSON,
-    AdToJSONTyped,
 } from './Ad';
 import type { Notification } from './Notification';
 import {
     NotificationFromJSON,
     NotificationFromJSONTyped,
     NotificationToJSON,
-    NotificationToJSONTyped,
 } from './Notification';
 
 /**
@@ -70,15 +68,10 @@ export function AdNotificationSendingFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function AdNotificationSendingToJSON(json: any): AdNotificationSending {
-    return AdNotificationSendingToJSONTyped(json, false);
-}
-
-export function AdNotificationSendingToJSONTyped(value?: AdNotificationSending | null, ignoreDiscriminator: boolean = false): any {
+export function AdNotificationSendingToJSON(value?: AdNotificationSending | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'notification': NotificationToJSON(value['notification']),

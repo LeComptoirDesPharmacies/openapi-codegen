@@ -51,7 +51,3 @@ export function ProductMarketStatusToJSON(value?: ProductMarketStatus | null): a
     return value as any;
 }
 
-export function ProductMarketStatusToJSONTyped(value: any, ignoreDiscriminator: boolean): ProductMarketStatus {
-    return value as ProductMarketStatus;
-}
-

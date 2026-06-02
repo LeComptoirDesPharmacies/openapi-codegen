@@ -83,15 +83,10 @@ export function ImageVersionsFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ImageVersionsToJSON(json: any): ImageVersions {
-    return ImageVersionsToJSONTyped(json, false);
-}
-
-export function ImageVersionsToJSONTyped(value?: ImageVersions | null, ignoreDiscriminator: boolean = false): any {
+export function ImageVersionsToJSON(value?: ImageVersions | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'xsmall': value['xsmall'],

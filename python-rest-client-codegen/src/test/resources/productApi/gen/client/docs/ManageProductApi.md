@@ -14,19 +14,7 @@ Method | HTTP request | Description
 
 Create product from product form
 
-Required parameters for creation of vidal synchronized product :
- - vidalPackageId
-
-Required parameters for creation of product from scratch :
- - name
- - barcodes
- - dci
- - laboratoryId
- - unitWeight
- - vatId
- - unitPrice
- - typeId
-
+Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId 
 
 ### Example
 
@@ -187,13 +175,7 @@ void (empty response body)
 
 Update product from product form
 
-Administrator can update every fields (override allowed)
-Other users can only update the following fields if empty :
-  - unitWeight
-  - vat
-  - unitPrice
-  - type
-
+Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type 
 
 ### Example
 

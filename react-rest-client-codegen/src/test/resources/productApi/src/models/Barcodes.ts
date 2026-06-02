@@ -62,15 +62,10 @@ export function BarcodesFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function BarcodesToJSON(json: any): Barcodes {
-    return BarcodesToJSONTyped(json, false);
-}
-
-export function BarcodesToJSONTyped(value?: Barcodes | null, ignoreDiscriminator: boolean = false): any {
+export function BarcodesToJSON(value?: Barcodes | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'cip': value['cip'],

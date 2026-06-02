@@ -12,12 +12,15 @@
  * Do not edit the class manually.
  */
 
+
 import * as runtime from '../runtime';
+import type {
+  Session,
+} from '../models/index';
 import {
-    type Session,
     SessionFromJSON,
     SessionToJSON,
-} from '../models/Session';
+} from '../models/index';
 
 /**
  * 
