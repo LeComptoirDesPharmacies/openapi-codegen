@@ -18,6 +18,7 @@ import {
     ImageVersionsFromJSON,
     ImageVersionsFromJSONTyped,
     ImageVersionsToJSON,
+    ImageVersionsToJSONTyped,
 } from './ImageVersions';
 
 /**
@@ -69,10 +70,15 @@ export function ImageFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ima
     };
 }
 
-export function ImageToJSON(value?: Image | null): any {
+export function ImageToJSON(json: any): Image {
+    return ImageToJSONTyped(json, false);
+}
+
+export function ImageToJSONTyped(value?: Image | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

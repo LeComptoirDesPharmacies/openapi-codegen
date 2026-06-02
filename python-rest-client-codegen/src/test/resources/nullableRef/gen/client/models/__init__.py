@@ -13,7 +13,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from gen.client.models.session import Session
 from gen.client.models.user import User
+

@@ -40,14 +40,14 @@ class RestError(BaseModel):
     @field_validator('code')
     def code_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in ('CODE000', 'CODE001', 'CODE002', 'CODE003', 'CODE004', 'CODE005', 'CODE006', 'CODE007', 'CODE008', 'CODE009', 'CODE010', 'CODE011', 'CODE012', 'CODE013', 'CODE014', 'CODE015', 'CODE016'):
+        if value not in ('CODE000', 'CODE001', 'CODE002', 'CODE003', 'CODE004', 'CODE005', 'CODE006', 'CODE007', 'CODE008', 'CODE009', 'CODE010', 'CODE011', 'CODE012', 'CODE013', 'CODE014', 'CODE015', 'CODE016',):
             raise ValueError("must be one of enum values ('CODE000', 'CODE001', 'CODE002', 'CODE003', 'CODE004', 'CODE005', 'CODE006', 'CODE007', 'CODE008', 'CODE009', 'CODE010', 'CODE011', 'CODE012', 'CODE013', 'CODE014', 'CODE015', 'CODE016')")
         return value
 
     @field_validator('message')
     def message_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in ('Using outdated resource', 'Login failed', 'Cannot renew token', 'Invalid User CGV', 'Resource already exists', 'User account is disabled', 'Invalid schedule', 'Wrong Address according CHRONOPOST', 'Invalid Mangopay Mandate', 'Invalid Status', 'Empty Meta-Order', 'Empty User Address', 'Empty User Legal Name', 'Invalid quantities', 'Invalid Meta-Order', 'Can not release quantity greater than claimed', 'Can not release a negative quantity of items'):
+        if value not in ('Using outdated resource', 'Login failed', 'Cannot renew token', 'Invalid User CGV', 'Resource already exists', 'User account is disabled', 'Invalid schedule', 'Wrong Address according CHRONOPOST', 'Invalid Mangopay Mandate', 'Invalid Status', 'Empty Meta-Order', 'Empty User Address', 'Empty User Legal Name', 'Invalid quantities', 'Invalid Meta-Order', 'Can not release quantity greater than claimed', 'Can not release a negative quantity of items',):
             raise ValueError("must be one of enum values ('Using outdated resource', 'Login failed', 'Cannot renew token', 'Invalid User CGV', 'Resource already exists', 'User account is disabled', 'Invalid schedule', 'Wrong Address according CHRONOPOST', 'Invalid Mangopay Mandate', 'Invalid Status', 'Empty Meta-Order', 'Empty User Address', 'Empty User Legal Name', 'Invalid quantities', 'Invalid Meta-Order', 'Can not release quantity greater than claimed', 'Can not release a negative quantity of items')")
         return value
 

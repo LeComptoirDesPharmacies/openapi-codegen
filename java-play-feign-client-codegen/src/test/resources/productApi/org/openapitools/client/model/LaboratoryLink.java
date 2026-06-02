@@ -32,7 +32,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   LaboratoryLink.JSON_PROPERTY_ID,
   LaboratoryLink.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class LaboratoryLink {
   public static final String JSON_PROPERTY_HREF = "href";
   @javax.annotation.Nonnull
@@ -162,10 +162,7 @@ public class LaboratoryLink {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 }

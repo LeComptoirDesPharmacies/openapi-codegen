@@ -26,6 +26,9 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
+from pydantic import Field
+from typing import Any
+from typing_extensions import Annotated
 from openapi_server.models.any_authentication_credential import AnyAuthenticationCredential
 
 
@@ -47,7 +50,8 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def login(
     request: Request,
-    any_authentication_credential: AnyAuthenticationCredential = Body(None, description="Credentials to use in order to create the session"),
+    any_authentication_credential: Annotated[AnyAuthenticationCredential, Field(description="Credentials to use in order to create the session")] = Body(None, description="Credentials to use in order to create the session")
+,
 ) -> None:
     """"""
     if not BaseAuthApi.subclasses:

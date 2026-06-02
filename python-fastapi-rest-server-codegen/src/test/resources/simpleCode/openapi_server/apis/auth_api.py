@@ -26,6 +26,9 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
+from pydantic import Field, StrictInt, StrictStr
+from typing import Any, Optional
+from typing_extensions import Annotated
 from openapi_server.models.credential import Credential
 
 
@@ -48,7 +51,8 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def login(
     request: Request,
-    credential: Credential = Body(None, description="Credentials to use in order to create the session"),
+    credential: Annotated[Credential, Field(description="Credentials to use in order to create the session")] = Body(None, description="Credentials to use in order to create the session")
+,
 ) -> str:
     """"""
     if not BaseAuthApi.subclasses:
@@ -69,8 +73,10 @@ async def login(
 )
 async def logout(
     request: Request,
-    sessionId: int = Path(..., description="Session id to delete"),
-    authorization: str = Header(None, description=""),
+    sessionId: Annotated[StrictInt, Field(description="Session id to delete")] = Path(..., description="Session id to delete")
+,
+    authorization: Optional[StrictStr] = Header(None, description="")
+,
 ) -> None:
     """"""
     if not BaseAuthApi.subclasses:

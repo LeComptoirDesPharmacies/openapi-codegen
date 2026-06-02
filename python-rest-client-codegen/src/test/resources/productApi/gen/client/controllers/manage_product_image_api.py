@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     lcdp-monolith-service
 
@@ -12,13 +10,14 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBytes, StrictInt, StrictStr
-from typing import List, Optional, Union
+from typing import List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from gen.client.api_client import ApiClient, RequestSerialized
@@ -43,7 +42,7 @@ class ManageProductImageApi:
     def create_product_image(
         self,
         product_id: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
-        images: Annotated[Optional[Annotated[List[Union[StrictBytes, StrictStr]], Field(min_length=1)]], Field(description="File to upload related to image type (Max 10 Mo)")] = None,
+        images: Annotated[Optional[Annotated[List[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]], Field(min_length=1)]], Field(description="File to upload related to image type (Max 10 Mo)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,7 +62,7 @@ class ManageProductImageApi:
         :param product_id: The id of the product concerned by the request (required)
         :type product_id: int
         :param images: File to upload related to image type (Max 10 Mo)
-        :type images: List[bytearray]
+        :type images: List[bytes]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -117,7 +116,7 @@ class ManageProductImageApi:
     def create_product_image_with_http_info(
         self,
         product_id: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
-        images: Annotated[Optional[Annotated[List[Union[StrictBytes, StrictStr]], Field(min_length=1)]], Field(description="File to upload related to image type (Max 10 Mo)")] = None,
+        images: Annotated[Optional[Annotated[List[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]], Field(min_length=1)]], Field(description="File to upload related to image type (Max 10 Mo)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -137,7 +136,7 @@ class ManageProductImageApi:
         :param product_id: The id of the product concerned by the request (required)
         :type product_id: int
         :param images: File to upload related to image type (Max 10 Mo)
-        :type images: List[bytearray]
+        :type images: List[bytes]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -191,7 +190,7 @@ class ManageProductImageApi:
     def create_product_image_without_preload_content(
         self,
         product_id: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
-        images: Annotated[Optional[Annotated[List[Union[StrictBytes, StrictStr]], Field(min_length=1)]], Field(description="File to upload related to image type (Max 10 Mo)")] = None,
+        images: Annotated[Optional[Annotated[List[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]], Field(min_length=1)]], Field(description="File to upload related to image type (Max 10 Mo)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -211,7 +210,7 @@ class ManageProductImageApi:
         :param product_id: The id of the product concerned by the request (required)
         :type product_id: int
         :param images: File to upload related to image type (Max 10 Mo)
-        :type images: List[bytearray]
+        :type images: List[bytes]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -277,7 +276,9 @@ class ManageProductImageApi:
         _query_params: List[Tuple[str, str]] = []
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
-        _files: Dict[str, Union[str, bytes]] = {}
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
         _body_params: Optional[bytes] = None
 
         # process the path parameters
@@ -563,7 +564,9 @@ class ManageProductImageApi:
         _query_params: List[Tuple[str, str]] = []
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
-        _files: Dict[str, Union[str, bytes]] = {}
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
         _body_params: Optional[bytes] = None
 
         # process the path parameters

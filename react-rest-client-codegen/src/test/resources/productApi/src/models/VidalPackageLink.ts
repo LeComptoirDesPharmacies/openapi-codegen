@@ -56,10 +56,15 @@ export function VidalPackageLinkFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function VidalPackageLinkToJSON(value?: VidalPackageLink | null): any {
+export function VidalPackageLinkToJSON(json: any): VidalPackageLink {
+    return VidalPackageLinkToJSONTyped(json, false);
+}
+
+export function VidalPackageLinkToJSONTyped(value?: VidalPackageLink | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'href': value['href'],

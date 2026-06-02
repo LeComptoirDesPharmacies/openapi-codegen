@@ -55,10 +55,15 @@ export function ProductTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function ProductTypeToJSON(value?: ProductType | null): any {
+export function ProductTypeToJSON(json: any): ProductType {
+    return ProductTypeToJSONTyped(json, false);
+}
+
+export function ProductTypeToJSONTyped(value?: ProductType | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

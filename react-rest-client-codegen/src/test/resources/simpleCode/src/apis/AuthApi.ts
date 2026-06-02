@@ -12,15 +12,12 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Credential,
-} from '../models/index';
 import {
+    type Credential,
     CredentialFromJSON,
     CredentialToJSON,
-} from '../models/index';
+} from '../models/Credential';
 
 export interface LoginRequest {
     credential: Credential;

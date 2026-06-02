@@ -15,7 +15,7 @@ import javax.validation.Valid;
 /**
  * Notification
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.22.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Notification   {
   /**
@@ -270,10 +270,7 @@ public class Notification   {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

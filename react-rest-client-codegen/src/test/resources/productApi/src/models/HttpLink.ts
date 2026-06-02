@@ -49,10 +49,15 @@ export function HttpLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function HttpLinkToJSON(value?: HttpLink | null): any {
+export function HttpLinkToJSON(json: any): HttpLink {
+    return HttpLinkToJSONTyped(json, false);
+}
+
+export function HttpLinkToJSONTyped(value?: HttpLink | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'href': value['href'],

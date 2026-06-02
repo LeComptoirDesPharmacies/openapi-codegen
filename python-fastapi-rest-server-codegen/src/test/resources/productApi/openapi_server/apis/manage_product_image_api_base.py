@@ -3,6 +3,9 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
+from pydantic import Field, StrictBytes, StrictInt, StrictStr
+from typing import Any, List, Optional, Tuple, Union
+from typing_extensions import Annotated
 from openapi_server.security_api import get_token_bearerAuth
 
 class BaseManageProductImageApi:
@@ -14,8 +17,8 @@ class BaseManageProductImageApi:
     async def create_product_image(
         self,
         context,
-        productId: int,
-        images: List[file],
+        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
+        images: Annotated[Optional[Annotated[List[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]], Field(min_length=1)]], Field(description="File to upload related to image type (Max 10 Mo)")],
     ) -> None:
         ...
 
@@ -23,7 +26,7 @@ class BaseManageProductImageApi:
     async def delete_product_image(
         self,
         context,
-        productId: int,
-        imageId: int,
+        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
+        imageId: Annotated[StrictInt, Field(description="The id of the product image concerned by the request")],
     ) -> None:
         ...

@@ -57,10 +57,15 @@ export function RefreshSessionCredentialFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RefreshSessionCredentialToJSON(value?: RefreshSessionCredential | null): any {
+export function RefreshSessionCredentialToJSON(json: any): RefreshSessionCredential {
+    return RefreshSessionCredentialToJSONTyped(json, false);
+}
+
+export function RefreshSessionCredentialToJSONTyped(value?: RefreshSessionCredential | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'grantType': value['grantType'],

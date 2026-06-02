@@ -48,10 +48,15 @@ export function LOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): LO
     };
 }
 
-export function LOrderToJSON(value?: LOrder | null): any {
+export function LOrderToJSON(json: any): LOrder {
+    return LOrderToJSONTyped(json, false);
+}
+
+export function LOrderToJSONTyped(value?: LOrder | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'reference': value['reference'],

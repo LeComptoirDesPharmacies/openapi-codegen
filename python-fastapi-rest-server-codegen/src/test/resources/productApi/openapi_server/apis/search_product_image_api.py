@@ -26,6 +26,9 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
+from pydantic import Field, StrictInt
+from typing import Any, List
+from typing_extensions import Annotated
 from openapi_server.models.image import Image
 from openapi_server.models.rest_error import RestError
 from openapi_server.security_api import get_token_bearerAuth
@@ -35,32 +38,6 @@ router = APIRouter(prefix="/v1")
 ns_pkg = openapi_server.impl
 for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     importlib.import_module(name)
-
-
-@router.get(
-    "/products/{productId}/images/{imageId}",
-    responses={
-        200: {"model": Image, "description": "successful operation"},
-        403: {"description": "Access denied"},
-        404: {"description": "Product not found"},
-        4XX: {"model": RestError, "description": "Bad Request"},
-    },
-    tags=["SearchProductImage"],
-    summary="Return product&#39;s images",
-    response_model_by_alias=True,
-)
-async def get_product_image(
-    request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request"),
-    imageId: int = Path(..., description="The id of the product image concerned by the request"),
-    token_bearerAuth: TokenModel = Security(
-        get_token_bearerAuth
-    ),
-) -> Image:
-    if not BaseSearchProductImageApi.subclasses:
-        raise HTTPException(status_code=500, detail="Not implemented")
-    context = create_context(request, token_bearerAuth=token_bearerAuth,)
-    return await BaseSearchProductImageApi.subclasses[0]().get_product_image(context, productId, imageId)
 
 
 @router.get(
@@ -77,7 +54,8 @@ async def get_product_image(
 )
 async def get_product_images(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request"),
+    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),
@@ -86,3 +64,31 @@ async def get_product_images(
         raise HTTPException(status_code=500, detail="Not implemented")
     context = create_context(request, token_bearerAuth=token_bearerAuth,)
     return await BaseSearchProductImageApi.subclasses[0]().get_product_images(context, productId)
+
+
+@router.get(
+    "/products/{productId}/images/{imageId}",
+    responses={
+        200: {"model": Image, "description": "successful operation"},
+        403: {"description": "Access denied"},
+        404: {"description": "Product not found"},
+        4XX: {"model": RestError, "description": "Bad Request"},
+    },
+    tags=["SearchProductImage"],
+    summary="Return product&#39;s images",
+    response_model_by_alias=True,
+)
+async def get_product_image(
+    request: Request,
+    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+,
+    imageId: Annotated[StrictInt, Field(description="The id of the product image concerned by the request")] = Path(..., description="The id of the product image concerned by the request")
+,
+    token_bearerAuth: TokenModel = Security(
+        get_token_bearerAuth
+    ),
+) -> Image:
+    if not BaseSearchProductImageApi.subclasses:
+        raise HTTPException(status_code=500, detail="Not implemented")
+    context = create_context(request, token_bearerAuth=token_bearerAuth,)
+    return await BaseSearchProductImageApi.subclasses[0]().get_product_image(context, productId, imageId)

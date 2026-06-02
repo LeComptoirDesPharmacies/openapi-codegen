@@ -18,12 +18,14 @@ import {
     LOrderFromJSON,
     LOrderFromJSONTyped,
     LOrderToJSON,
+    LOrderToJSONTyped,
 } from './LOrder';
 import type { Notification } from './Notification';
 import {
     NotificationFromJSON,
     NotificationFromJSONTyped,
     NotificationToJSON,
+    NotificationToJSONTyped,
 } from './Notification';
 
 /**
@@ -68,10 +70,15 @@ export function LOrderNotificationSendingFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function LOrderNotificationSendingToJSON(value?: LOrderNotificationSending | null): any {
+export function LOrderNotificationSendingToJSON(json: any): LOrderNotificationSending {
+    return LOrderNotificationSendingToJSONTyped(json, false);
+}
+
+export function LOrderNotificationSendingToJSONTyped(value?: LOrderNotificationSending | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'notification': NotificationToJSON(value['notification']),

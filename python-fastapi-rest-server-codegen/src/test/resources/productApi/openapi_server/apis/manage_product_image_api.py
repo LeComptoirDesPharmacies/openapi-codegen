@@ -26,6 +26,9 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
+from pydantic import Field, StrictBytes, StrictInt, StrictStr
+from typing import Any, List, Optional, Tuple, Union
+from typing_extensions import Annotated
 from openapi_server.security_api import get_token_bearerAuth
 
 router = APIRouter(prefix="/v1")
@@ -50,8 +53,10 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def create_product_image(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request"),
-    images: List[file] = Form(None, description="File to upload related to image type (Max 10 Mo)"),
+    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+,
+    images: Annotated[Optional[Annotated[List[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]], Field(min_length=1)]], Field(description="File to upload related to image type (Max 10 Mo)")] = Form(None, description="File to upload related to image type (Max 10 Mo)")
+,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),
@@ -76,8 +81,10 @@ async def create_product_image(
 )
 async def delete_product_image(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request"),
-    imageId: int = Path(..., description="The id of the product image concerned by the request"),
+    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+,
+    imageId: Annotated[StrictInt, Field(description="The id of the product image concerned by the request")] = Path(..., description="The id of the product image concerned by the request")
+,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
     ),

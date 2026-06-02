@@ -55,10 +55,9 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
   public void processOpts() {
     super.processOpts();
 
-    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("pom.mustache"));
-    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("pom-sb3.mustache"));
-    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("pom-sb4.mustache"));
-    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("README.mustache"));
+      // Since 7.x the pom can come from pom.mustache, pom-sb3.mustache or pom-sb4.mustache depending on the Spring Boot version
+      supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().matches("pom(-sb[34])?\\.mustache"));
+      supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("README.mustache"));
 
 
     // Modify ClientConfiguration to load token from spring security context

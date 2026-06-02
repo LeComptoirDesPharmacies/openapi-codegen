@@ -12,15 +12,12 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Pet,
-} from '../models/index';
 import {
+    type Pet,
     PetFromJSON,
     PetToJSON,
-} from '../models/index';
+} from '../models/Pet';
 
 export interface ListPetsRequest {
     limit?: number;

@@ -55,10 +55,15 @@ export function ProductSecondaryTypeFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function ProductSecondaryTypeToJSON(value?: ProductSecondaryType | null): any {
+export function ProductSecondaryTypeToJSON(json: any): ProductSecondaryType {
+    return ProductSecondaryTypeToJSONTyped(json, false);
+}
+
+export function ProductSecondaryTypeToJSONTyped(value?: ProductSecondaryType | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

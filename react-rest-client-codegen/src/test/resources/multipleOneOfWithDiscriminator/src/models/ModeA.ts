@@ -57,10 +57,15 @@ export function ModeAFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mod
     };
 }
 
-export function ModeAToJSON(value?: ModeA | null): any {
+export function ModeAToJSON(json: any): ModeA {
+    return ModeAToJSONTyped(json, false);
+}
+
+export function ModeAToJSONTyped(value?: ModeA | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'distributionType': value['distributionType'],

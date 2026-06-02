@@ -9,15 +9,16 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import org.openapitools.model.LoginCredential;
 import org.openapitools.model.RefreshSessionCredential;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 
 @JsonIgnoreProperties(
@@ -27,12 +28,10 @@ import javax.annotation.Generated;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "grantType", visible = true)
 @JsonSubTypes({
   @JsonSubTypes.Type(value = LoginCredential.class, name = "password"),
-  @JsonSubTypes.Type(value = RefreshSessionCredential.class, name = "refresh_token"),
-  @JsonSubTypes.Type(value = LoginCredential.class, name = "LoginCredential"),
-  @JsonSubTypes.Type(value = RefreshSessionCredential.class, name = "RefreshSessionCredential")
+  @JsonSubTypes.Type(value = RefreshSessionCredential.class, name = "refresh_token")
 })
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public interface AnyAuthenticationCredential {
     public String getGrantType();
 }

@@ -58,7 +58,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   ProductCreationOrUpdateParameters.JSON_PROPERTY_IS_OTC,
   ProductCreationOrUpdateParameters.JSON_PROPERTY_IS_DRUG_IN_SPORT
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class ProductCreationOrUpdateParameters {
   public static final String JSON_PROPERTY_VIDAL_PACKAGE_ID = "vidalPackageId";
   private JsonNullable<Long> vidalPackageId = JsonNullable.<Long>undefined();
@@ -888,10 +888,7 @@ public class ProductCreationOrUpdateParameters {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 }
