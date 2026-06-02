@@ -38,24 +38,30 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "pets", description = "the pets API")
 public interface PetsApiWithUri {
+
+    String PATH_CREATE_PETS = "/pets";
+
     @RequestMapping(method = RequestMethod.POST)
-
     ResponseEntity<Void> createPets(
-    	URI baseUri
+        URI baseUri
         
     );
 
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_LIST_PETS = "/pets";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<List<Pet>> listPets(
-    	URI baseUri
+        URI baseUri
         
     );
 
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_SHOW_PET_BY_ID = "/pets/{petId}";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<Pet> showPetById(
-    	URI baseUri
+        URI baseUri
         
     );
 

@@ -36,10 +36,12 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "auth", description = "the auth API")
 public interface AuthApiWithUri {
-    @RequestMapping(method = RequestMethod.POST)
 
+    String PATH_LOGIN = "/token";
+
+    @RequestMapping(method = RequestMethod.POST)
     ResponseEntity<Void> login(
-    	URI baseUri
+        URI baseUri
         , @Parameter(name = "AnyAuthenticationCredential", description = "Credentials to use in order to create the session", required = true) @Valid @RequestBody AnyAuthenticationCredential anyAuthenticationCredential
     );
 

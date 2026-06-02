@@ -38,17 +38,21 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "SearchProductMetadata", description = "Get product's types")
 public interface SearchProductMetadataApiWithUri {
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_PRODUCT_SECONDARY_TYPES = "/products/secondary-types";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<List<ProductSecondaryType>> getProductSecondaryTypes(
-    	URI baseUri
+        URI baseUri
         
     );
 
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_PRODUCT_TYPES = "/products/types";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<List<ProductType>> getProductTypes(
-    	URI baseUri
+        URI baseUri
         
     );
 

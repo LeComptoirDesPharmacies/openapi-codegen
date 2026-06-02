@@ -40,24 +40,30 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "SearchProduct", description = "The product reader")
 public interface SearchProductApiWithUri {
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_PRODUCT = "/products/{productId}";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<Product> getProduct(
-    	URI baseUri
+        URI baseUri
         
     );
 
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_PRODUCTS = "/products";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<PaginatedProducts> getProducts(
-    	URI baseUri
+        URI baseUri
         
     );
 
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_TEST_FREE_ACCESS = "/products/testFreeAccess";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<Void> testFreeAccess(
-    	URI baseUri
+        URI baseUri
         
     );
 

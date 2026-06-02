@@ -37,10 +37,12 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "notification", description = "Manage notifications")
 public interface NotificationApiWithUri {
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_NOTIFICATIONS = "/notification";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<List<NotificationSending>> getNotifications(
-    	URI baseUri
+        URI baseUri
         , @Parameter(name = "authorization", description = "", in = ParameterIn.HEADER) @RequestHeader(value = "authorization", required = false) @Nullable String authorization
     );
 

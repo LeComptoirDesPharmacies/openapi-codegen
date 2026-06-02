@@ -38,10 +38,12 @@ import jakarta.annotation.Generated;
 @Validated
 @Tag(name = "SearchProductProscription", description = "Search products proscription")
 public interface SearchProductProscriptionApiWithUri {
-    @RequestMapping(method = RequestMethod.GET)
 
+    String PATH_GET_PRODUCT_PROSCRIPTIONS = "/products/{productId}/proscriptions";
+
+    @RequestMapping(method = RequestMethod.GET)
     ResponseEntity<PaginatedProductProscriptions> getProductProscriptions(
-    	URI baseUri
+        URI baseUri
         
     );
 
