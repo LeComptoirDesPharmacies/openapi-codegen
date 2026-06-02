@@ -73,15 +73,10 @@ export function PagingMetadataFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function PagingMetadataToJSON(json: any): PagingMetadata {
-    return PagingMetadataToJSONTyped(json, false);
-}
-
-export function PagingMetadataToJSONTyped(value?: PagingMetadata | null, ignoreDiscriminator: boolean = false): any {
+export function PagingMetadataToJSON(value?: PagingMetadata | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'page': value['page'],

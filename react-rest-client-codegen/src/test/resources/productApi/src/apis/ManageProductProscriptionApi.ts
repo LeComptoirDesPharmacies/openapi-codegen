@@ -12,22 +12,21 @@
  * Do not edit the class manually.
  */
 
+
 import * as runtime from '../runtime';
+import type {
+  ProductProscription,
+  ProductProscriptionCreationParameters,
+  RestError,
+} from '../models/index';
 import {
-    type ProductProscription,
     ProductProscriptionFromJSON,
     ProductProscriptionToJSON,
-} from '../models/ProductProscription';
-import {
-    type ProductProscriptionCreationParameters,
     ProductProscriptionCreationParametersFromJSON,
     ProductProscriptionCreationParametersToJSON,
-} from '../models/ProductProscriptionCreationParameters';
-import {
-    type RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models/RestError';
+} from '../models/index';
 
 export interface CreateProductProscriptionRequest {
     productId: number;

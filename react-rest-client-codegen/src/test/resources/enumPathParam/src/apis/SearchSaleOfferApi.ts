@@ -12,12 +12,15 @@
  * Do not edit the class manually.
  */
 
+
 import * as runtime from '../runtime';
+import type {
+  SaleOfferStatus,
+} from '../models/index';
 import {
-    type SaleOfferStatus,
     SaleOfferStatusFromJSON,
     SaleOfferStatusToJSON,
-} from '../models/SaleOfferStatus';
+} from '../models/index';
 
 export interface GetSaleOffersByStatusRequest {
     saleOfferStatus: SaleOfferStatus;

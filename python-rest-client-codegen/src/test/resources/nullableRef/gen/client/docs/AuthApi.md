@@ -10,6 +10,8 @@ Method | HTTP request | Description
 # **get_sessions**
 > List[Session] get_sessions()
 
+
+
 ### Example
 
 

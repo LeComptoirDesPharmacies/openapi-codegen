@@ -10,6 +10,8 @@ Method | HTTP request | Description
 # **get_mode**
 > AnyMode get_mode()
 
+
+
 ### Example
 
 

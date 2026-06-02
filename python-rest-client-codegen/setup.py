@@ -22,12 +22,14 @@ class CustomBuild(build_py):
     # Run classic build that will convert ghost_package to toplevel
     build_py.run(self)
 
-    # Find toplevel and add files in it. mvn package produces both the codegen jar and (via
-    # maven-dependency-plugin) the matching openapi-generator-cli.jar in target/, so copying
-    # target/*.jar bundles everything the generator needs at runtime.
+    # Find toplevel and add files in it
     toplevel_package = os.path.join(self.build_lib, TOP_LEVEL_PACKAGE_NAME)
     for file in glob.glob("target/*.jar"):
       shutil.copy(file, toplevel_package)
+
+    import openapi_generator_cli
+    with pkg_resources.path(openapi_generator_cli, "openapi-generator-cli.jar") as openapi_generator_cli_jar:
+      shutil.copy(str(openapi_generator_cli_jar), toplevel_package)
 
 setup(
   name="python_rest_client_codegen",
@@ -35,11 +37,11 @@ setup(
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
   install_requires=[
-    # 7.22.0-generated models use Pydantic v2.11+ APIs (validate_by_name / validate_by_alias)
-    'pydantic>=2.11'
+    'pydantic==2.9.2'
   ],
   setup_requires=[
-    'setuptools-git-versioning==1.4.0'
+    'setuptools-git-versioning==1.4.0',
+    'python-openapi-generator-cli-jar==7.8.0'
   ],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data = {

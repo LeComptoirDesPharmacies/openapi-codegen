@@ -48,15 +48,10 @@ export function ProductProscriptionCreationParametersFromJSONTyped(json: any, ig
     };
 }
 
-export function ProductProscriptionCreationParametersToJSON(json: any): ProductProscriptionCreationParameters {
-    return ProductProscriptionCreationParametersToJSONTyped(json, false);
-}
-
-export function ProductProscriptionCreationParametersToJSONTyped(value?: ProductProscriptionCreationParameters | null, ignoreDiscriminator: boolean = false): any {
+export function ProductProscriptionCreationParametersToJSON(value?: ProductProscriptionCreationParameters | null): any {
     if (value == null) {
         return value;
     }
-
     return {
         
         'batch': value['batch'],

@@ -26,7 +26,6 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
-from typing import List
 from openapi_server.models.session import Session
 
 

@@ -3,9 +3,6 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictInt, StrictStr
-from typing import Any, Optional
-from typing_extensions import Annotated
 from openapi_server.models.credential import Credential
 
 
@@ -18,7 +15,7 @@ class BaseAuthApi:
     async def login(
         self,
         context,
-        credential: Annotated[Credential, Field(description="Credentials to use in order to create the session")],
+        credential: Credential,
     ) -> str:
         """"""
         ...
@@ -27,8 +24,8 @@ class BaseAuthApi:
     async def logout(
         self,
         context,
-        sessionId: Annotated[StrictInt, Field(description="Session id to delete")],
-        authorization: Optional[StrictStr],
+        sessionId: int,
+        authorization: str,
     ) -> None:
         """"""
         ...

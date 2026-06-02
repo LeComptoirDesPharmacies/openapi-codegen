@@ -25,7 +25,6 @@ from gen.client.models.paging_metadata import PagingMetadata
 from gen.client.models.product_proscription import ProductProscription
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class PaginatedProductProscriptions(BaseModel):
     """
@@ -36,8 +35,7 @@ class PaginatedProductProscriptions(BaseModel):
     __properties: ClassVar[List[str]] = ["metadata", "records"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
         json_encoders={
@@ -52,7 +50,8 @@ class PaginatedProductProscriptions(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
