@@ -56,7 +56,10 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
     super.processOpts();
 
     supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("pom.mustache"));
+    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("pom-sb3.mustache"));
+    supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("pom-sb4.mustache"));
     supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("README.mustache"));
+
 
     // Modify ClientConfiguration to load token from spring security context
     supportingFiles.removeIf(supportingFile -> supportingFile.getTemplateFile().equals("clientConfiguration.mustache"));
