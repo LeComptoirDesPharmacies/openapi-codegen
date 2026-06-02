@@ -5,36 +5,37 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import java.net.URI;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * ImageVersions
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public class ImageVersions {
 
-  private URI xsmall;
+  private @Nullable URI xsmall;
 
-  private URI small;
+  private @Nullable URI small;
 
-  private URI medium;
+  private @Nullable URI medium;
 
-  private URI large;
+  private @Nullable URI large;
 
-  private URI xlarge;
+  private @Nullable URI xlarge;
 
-  private URI original;
+  private @Nullable URI original;
 
-  public ImageVersions xsmall(URI xsmall) {
+  public ImageVersions xsmall(@Nullable URI xsmall) {
     this.xsmall = xsmall;
     return this;
   }
@@ -42,19 +43,20 @@ public class ImageVersions {
   /**
    * URI to S3 file (width 100px, height computed with original image aspect ratio)
    * @return xsmall
-  */
+   */
   @Valid 
   @Schema(name = "xsmall", description = "URI to S3 file (width 100px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("xsmall")
-  public URI getXsmall() {
+  public @Nullable URI getXsmall() {
     return xsmall;
   }
 
-  public void setXsmall(URI xsmall) {
+  @JsonProperty("xsmall")
+  public void setXsmall(@Nullable URI xsmall) {
     this.xsmall = xsmall;
   }
 
-  public ImageVersions small(URI small) {
+  public ImageVersions small(@Nullable URI small) {
     this.small = small;
     return this;
   }
@@ -62,19 +64,20 @@ public class ImageVersions {
   /**
    * URI to S3 file (width 350px, height computed with original image aspect ratio)
    * @return small
-  */
+   */
   @Valid 
   @Schema(name = "small", description = "URI to S3 file (width 350px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("small")
-  public URI getSmall() {
+  public @Nullable URI getSmall() {
     return small;
   }
 
-  public void setSmall(URI small) {
+  @JsonProperty("small")
+  public void setSmall(@Nullable URI small) {
     this.small = small;
   }
 
-  public ImageVersions medium(URI medium) {
+  public ImageVersions medium(@Nullable URI medium) {
     this.medium = medium;
     return this;
   }
@@ -82,19 +85,20 @@ public class ImageVersions {
   /**
    * URI to S3 file (width 1024px, height computed with original image aspect ratio)
    * @return medium
-  */
+   */
   @Valid 
   @Schema(name = "medium", description = "URI to S3 file (width 1024px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("medium")
-  public URI getMedium() {
+  public @Nullable URI getMedium() {
     return medium;
   }
 
-  public void setMedium(URI medium) {
+  @JsonProperty("medium")
+  public void setMedium(@Nullable URI medium) {
     this.medium = medium;
   }
 
-  public ImageVersions large(URI large) {
+  public ImageVersions large(@Nullable URI large) {
     this.large = large;
     return this;
   }
@@ -102,19 +106,20 @@ public class ImageVersions {
   /**
    * URI to S3 file (width 1920px, height computed with original image aspect ratio)
    * @return large
-  */
+   */
   @Valid 
   @Schema(name = "large", description = "URI to S3 file (width 1920px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("large")
-  public URI getLarge() {
+  public @Nullable URI getLarge() {
     return large;
   }
 
-  public void setLarge(URI large) {
+  @JsonProperty("large")
+  public void setLarge(@Nullable URI large) {
     this.large = large;
   }
 
-  public ImageVersions xlarge(URI xlarge) {
+  public ImageVersions xlarge(@Nullable URI xlarge) {
     this.xlarge = xlarge;
     return this;
   }
@@ -122,19 +127,20 @@ public class ImageVersions {
   /**
    * URI to S3 file (width 3840px, height computed with original image aspect ratio)
    * @return xlarge
-  */
+   */
   @Valid 
   @Schema(name = "xlarge", description = "URI to S3 file (width 3840px, height computed with original image aspect ratio)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("xlarge")
-  public URI getXlarge() {
+  public @Nullable URI getXlarge() {
     return xlarge;
   }
 
-  public void setXlarge(URI xlarge) {
+  @JsonProperty("xlarge")
+  public void setXlarge(@Nullable URI xlarge) {
     this.xlarge = xlarge;
   }
 
-  public ImageVersions original(URI original) {
+  public ImageVersions original(@Nullable URI original) {
     this.original = original;
     return this;
   }
@@ -142,15 +148,16 @@ public class ImageVersions {
   /**
    * URI to S3 file (Original size)
    * @return original
-  */
+   */
   @Valid 
   @Schema(name = "original", description = "URI to S3 file (Original size)", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("original")
-  public URI getOriginal() {
+  public @Nullable URI getOriginal() {
     return original;
   }
 
-  public void setOriginal(URI original) {
+  @JsonProperty("original")
+  public void setOriginal(@Nullable URI original) {
     this.original = original;
   }
 
@@ -194,11 +201,8 @@ public class ImageVersions {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

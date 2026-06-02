@@ -4,22 +4,23 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * All information about current and available pages
  */
 
 @Schema(name = "PagingMetadata", description = "All information about current and available pages")
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public class PagingMetadata {
 
   private Integer page;
@@ -53,14 +54,15 @@ public class PagingMetadata {
    * Current page requested. Start at 0.
    * minimum: 0
    * @return page
-  */
-  @NotNull @Min(0) 
+   */
+  @NotNull @Min(value = 0) 
   @Schema(name = "page", description = "Current page requested. Start at 0.", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("page")
   public Integer getPage() {
     return page;
   }
 
+  @JsonProperty("page")
   public void setPage(Integer page) {
     this.page = page;
   }
@@ -74,14 +76,15 @@ public class PagingMetadata {
    * Number of item per page
    * minimum: 1
    * @return perPage
-  */
-  @NotNull @Min(1) 
+   */
+  @NotNull @Min(value = 1) 
   @Schema(name = "perPage", description = "Number of item per page", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("perPage")
   public Integer getPerPage() {
     return perPage;
   }
 
+  @JsonProperty("perPage")
   public void setPerPage(Integer perPage) {
     this.perPage = perPage;
   }
@@ -95,14 +98,15 @@ public class PagingMetadata {
    * Total number of item visible by the client in the request
    * minimum: 0
    * @return totalVisible
-  */
-  @NotNull @Min(0) 
+   */
+  @NotNull @Min(value = 0) 
   @Schema(name = "totalVisible", description = "Total number of item visible by the client in the request", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("totalVisible")
   public Integer getTotalVisible() {
     return totalVisible;
   }
 
+  @JsonProperty("totalVisible")
   public void setTotalVisible(Integer totalVisible) {
     this.totalVisible = totalVisible;
   }
@@ -116,14 +120,15 @@ public class PagingMetadata {
    * Total number of item found in database
    * minimum: 0
    * @return totalFound
-  */
-  @NotNull @Min(0) 
+   */
+  @NotNull @Min(value = 0) 
   @Schema(name = "totalFound", description = "Total number of item found in database", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("totalFound")
   public Integer getTotalFound() {
     return totalFound;
   }
 
+  @JsonProperty("totalFound")
   public void setTotalFound(Integer totalFound) {
     this.totalFound = totalFound;
   }
@@ -164,11 +169,8 @@ public class PagingMetadata {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

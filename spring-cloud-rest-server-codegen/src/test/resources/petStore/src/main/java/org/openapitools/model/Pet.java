@@ -4,28 +4,29 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * Pet
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public class Pet {
 
   private Long id;
 
   private String name;
 
-  private String tag;
+  private @Nullable String tag;
 
   public Pet() {
     super();
@@ -47,7 +48,7 @@ public class Pet {
   /**
    * Get id
    * @return id
-  */
+   */
   @NotNull 
   @Schema(name = "id", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("id")
@@ -55,6 +56,7 @@ public class Pet {
     return id;
   }
 
+  @JsonProperty("id")
   public void setId(Long id) {
     this.id = id;
   }
@@ -67,7 +69,7 @@ public class Pet {
   /**
    * Get name
    * @return name
-  */
+   */
   @NotNull 
   @Schema(name = "name", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("name")
@@ -75,11 +77,12 @@ public class Pet {
     return name;
   }
 
+  @JsonProperty("name")
   public void setName(String name) {
     this.name = name;
   }
 
-  public Pet tag(String tag) {
+  public Pet tag(@Nullable String tag) {
     this.tag = tag;
     return this;
   }
@@ -87,15 +90,16 @@ public class Pet {
   /**
    * Get tag
    * @return tag
-  */
+   */
   
   @Schema(name = "tag", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("tag")
-  public String getTag() {
+  public @Nullable String getTag() {
     return tag;
   }
 
-  public void setTag(String tag) {
+  @JsonProperty("tag")
+  public void setTag(@Nullable String tag) {
     this.tag = tag;
   }
 
@@ -133,11 +137,8 @@ public class Pet {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

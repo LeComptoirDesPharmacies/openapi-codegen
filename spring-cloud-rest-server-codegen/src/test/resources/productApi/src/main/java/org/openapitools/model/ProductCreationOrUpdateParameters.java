@@ -12,37 +12,38 @@ import org.openapitools.model.Barcodes;
 import org.openapitools.model.ProductDispensationPlace;
 import org.openapitools.model.ProductMarketStatus;
 import org.openapitools.model.ProductStatus;
+import org.springframework.lang.Nullable;
 import java.util.NoSuchElementException;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * ProductCreationOrUpdateParameters
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public class ProductCreationOrUpdateParameters {
 
   private JsonNullable<Long> vidalPackageId = JsonNullable.<Long>undefined();
 
-  private Boolean isAutomaticVidalSyncEnabled;
+  private @Nullable Boolean isAutomaticVidalSyncEnabled;
 
-  private Barcodes barcodes;
+  private @Nullable Barcodes barcodes;
 
-  private String name;
+  private @Nullable String name;
 
   private JsonNullable<String> shortName = JsonNullable.<String>undefined();
 
   private JsonNullable<String> dci = JsonNullable.<String>undefined();
 
-  private JsonNullable<@DecimalMin("1") BigDecimal> unitWeight = JsonNullable.<BigDecimal>undefined();
+  private JsonNullable<@DecimalMin(value = "1") BigDecimal> unitWeight = JsonNullable.<BigDecimal>undefined();
 
   private JsonNullable<BigDecimal> unitPrice = JsonNullable.<BigDecimal>undefined();
 
@@ -64,11 +65,11 @@ public class ProductCreationOrUpdateParameters {
 
   private JsonNullable<ProductMarketStatus> marketStatus = JsonNullable.<ProductMarketStatus>undefined();
 
-  private ProductStatus status;
+  private @Nullable ProductStatus status;
 
   private JsonNullable<ProductDispensationPlace> dispensationPlace = JsonNullable.<ProductDispensationPlace>undefined();
 
-  private Boolean isOtc;
+  private @Nullable Boolean isOtc;
 
   private JsonNullable<Boolean> isDrugInSport = JsonNullable.<Boolean>undefined();
 
@@ -80,7 +81,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Set vidal package id of product. If vidalPackageId is set:   - Product will be created/synchronized from vidal data.   - More fields can be added to override data (after sync) If vidalPackageId is not set:   - Given product is created/updated without vidal sync Restrictions :   - You should be from role 'ADMINISTRATOR' to update it. 
    * @return vidalPackageId
-  */
+   */
   
   @Schema(name = "vidalPackageId", description = "Set vidal package id of product. If vidalPackageId is set:   - Product will be created/synchronized from vidal data.   - More fields can be added to override data (after sync) If vidalPackageId is not set:   - Given product is created/updated without vidal sync Restrictions :   - You should be from role 'ADMINISTRATOR' to update it. ", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("vidalPackageId")
@@ -92,7 +93,7 @@ public class ProductCreationOrUpdateParameters {
     this.vidalPackageId = vidalPackageId;
   }
 
-  public ProductCreationOrUpdateParameters isAutomaticVidalSyncEnabled(Boolean isAutomaticVidalSyncEnabled) {
+  public ProductCreationOrUpdateParameters isAutomaticVidalSyncEnabled(@Nullable Boolean isAutomaticVidalSyncEnabled) {
     this.isAutomaticVidalSyncEnabled = isAutomaticVidalSyncEnabled;
     return this;
   }
@@ -100,19 +101,20 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Set automatic synchronization to vidal enabled or not. Automatic does not mean periodic here. It means sync can be done without it's clearly asked (Ex: When product is selected in the front end, or when product details export is requested). Triggers (single) synchronization to vidal if set to true. Restrictions :   - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,     you can just set it from true to true to trigger a (single) vidal synchronization. 
    * @return isAutomaticVidalSyncEnabled
-  */
+   */
   
   @Schema(name = "isAutomaticVidalSyncEnabled", description = "Set automatic synchronization to vidal enabled or not. Automatic does not mean periodic here. It means sync can be done without it's clearly asked (Ex: When product is selected in the front end, or when product details export is requested). Triggers (single) synchronization to vidal if set to true. Restrictions :   - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,     you can just set it from true to true to trigger a (single) vidal synchronization. ", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("isAutomaticVidalSyncEnabled")
-  public Boolean getIsAutomaticVidalSyncEnabled() {
+  public @Nullable Boolean getIsAutomaticVidalSyncEnabled() {
     return isAutomaticVidalSyncEnabled;
   }
 
-  public void setIsAutomaticVidalSyncEnabled(Boolean isAutomaticVidalSyncEnabled) {
+  @JsonProperty("isAutomaticVidalSyncEnabled")
+  public void setIsAutomaticVidalSyncEnabled(@Nullable Boolean isAutomaticVidalSyncEnabled) {
     this.isAutomaticVidalSyncEnabled = isAutomaticVidalSyncEnabled;
   }
 
-  public ProductCreationOrUpdateParameters barcodes(Barcodes barcodes) {
+  public ProductCreationOrUpdateParameters barcodes(@Nullable Barcodes barcodes) {
     this.barcodes = barcodes;
     return this;
   }
@@ -120,19 +122,20 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get barcodes
    * @return barcodes
-  */
+   */
   @Valid 
   @Schema(name = "barcodes", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("barcodes")
-  public Barcodes getBarcodes() {
+  public @Nullable Barcodes getBarcodes() {
     return barcodes;
   }
 
-  public void setBarcodes(Barcodes barcodes) {
+  @JsonProperty("barcodes")
+  public void setBarcodes(@Nullable Barcodes barcodes) {
     this.barcodes = barcodes;
   }
 
-  public ProductCreationOrUpdateParameters name(String name) {
+  public ProductCreationOrUpdateParameters name(@Nullable String name) {
     this.name = name;
     return this;
   }
@@ -140,15 +143,16 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get name
    * @return name
-  */
+   */
   
   @Schema(name = "name", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("name")
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public void setName(String name) {
+  @JsonProperty("name")
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 
@@ -160,7 +164,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get shortName
    * @return shortName
-  */
+   */
   
   @Schema(name = "shortName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("shortName")
@@ -180,7 +184,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get dci
    * @return dci
-  */
+   */
   
   @Schema(name = "dci", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("dci")
@@ -201,11 +205,11 @@ public class ProductCreationOrUpdateParameters {
    * Weight of a single unit in grams
    * minimum: 1
    * @return unitWeight
-  */
-  @Valid @DecimalMin("1") 
+   */
+  @Valid @DecimalMin(value = "1") 
   @Schema(name = "unitWeight", description = "Weight of a single unit in grams", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("unitWeight")
-  public JsonNullable<@DecimalMin("1") BigDecimal> getUnitWeight() {
+  public JsonNullable<@DecimalMin(value = "1") BigDecimal> getUnitWeight() {
     return unitWeight;
   }
 
@@ -221,7 +225,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Public price of the product
    * @return unitPrice
-  */
+   */
   @Valid 
   @Schema(name = "unitPrice", description = "Public price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("unitPrice")
@@ -241,7 +245,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Manufacturer price of the product
    * @return manufacturerPrice
-  */
+   */
   @Valid 
   @Schema(name = "manufacturerPrice", description = "Manufacturer price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("manufacturerPrice")
@@ -261,7 +265,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Product Type Identifier
    * @return typeId
-  */
+   */
   
   @Schema(name = "typeId", description = "Product Type Identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("typeId")
@@ -281,7 +285,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Product Secondary Type Identifier
    * @return secondaryTypeId
-  */
+   */
   
   @Schema(name = "secondaryTypeId", description = "Product Secondary Type Identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("secondaryTypeId")
@@ -301,7 +305,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get refundRate
    * @return refundRate
-  */
+   */
   
   @Schema(name = "refundRate", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("refundRate")
@@ -321,7 +325,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Laboratory ID
    * @return laboratoryId
-  */
+   */
   
   @Schema(name = "laboratoryId", description = "Laboratory ID", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("laboratoryId")
@@ -341,7 +345,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * VAT identifier
    * @return vatId
-  */
+   */
   
   @Schema(name = "vatId", description = "VAT identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("vatId")
@@ -361,7 +365,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get narcoticPrescription
    * @return narcoticPrescription
-  */
+   */
   
   @Schema(name = "narcoticPrescription", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("narcoticPrescription")
@@ -381,7 +385,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get storageType
    * @return storageType
-  */
+   */
   
   @Schema(name = "storageType", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("storageType")
@@ -401,7 +405,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get marketStatus
    * @return marketStatus
-  */
+   */
   @Valid 
   @Schema(name = "marketStatus", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("marketStatus")
@@ -413,7 +417,7 @@ public class ProductCreationOrUpdateParameters {
     this.marketStatus = marketStatus;
   }
 
-  public ProductCreationOrUpdateParameters status(ProductStatus status) {
+  public ProductCreationOrUpdateParameters status(@Nullable ProductStatus status) {
     this.status = status;
     return this;
   }
@@ -421,15 +425,16 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get status
    * @return status
-  */
+   */
   @Valid 
   @Schema(name = "status", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("status")
-  public ProductStatus getStatus() {
+  public @Nullable ProductStatus getStatus() {
     return status;
   }
 
-  public void setStatus(ProductStatus status) {
+  @JsonProperty("status")
+  public void setStatus(@Nullable ProductStatus status) {
     this.status = status;
   }
 
@@ -441,7 +446,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get dispensationPlace
    * @return dispensationPlace
-  */
+   */
   @Valid 
   @Schema(name = "dispensationPlace", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("dispensationPlace")
@@ -453,7 +458,7 @@ public class ProductCreationOrUpdateParameters {
     this.dispensationPlace = dispensationPlace;
   }
 
-  public ProductCreationOrUpdateParameters isOtc(Boolean isOtc) {
+  public ProductCreationOrUpdateParameters isOtc(@Nullable Boolean isOtc) {
     this.isOtc = isOtc;
     return this;
   }
@@ -461,15 +466,16 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get isOtc
    * @return isOtc
-  */
+   */
   
   @Schema(name = "isOtc", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("isOtc")
-  public Boolean getIsOtc() {
+  public @Nullable Boolean getIsOtc() {
     return isOtc;
   }
 
-  public void setIsOtc(Boolean isOtc) {
+  @JsonProperty("isOtc")
+  public void setIsOtc(@Nullable Boolean isOtc) {
     this.isOtc = isOtc;
   }
 
@@ -481,7 +487,7 @@ public class ProductCreationOrUpdateParameters {
   /**
    * Get isDrugInSport
    * @return isDrugInSport
-  */
+   */
   
   @Schema(name = "isDrugInSport", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("isDrugInSport")
@@ -574,11 +580,8 @@ public class ProductCreationOrUpdateParameters {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 
