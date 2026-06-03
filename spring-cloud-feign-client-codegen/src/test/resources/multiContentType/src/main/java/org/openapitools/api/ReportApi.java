@@ -38,7 +38,7 @@ import jakarta.annotation.Generated;
 @Tag(name = "report", description = "the report API")
 public interface ReportApi {
 
-    String PATH_CREATE_REPORT_JSON_AS_JSON = "/reports";
+    String PATH_CREATE_REPORT_WITH_JSON_AS_JSON = "/reports";
     /**
      * POST /reports
      *
@@ -46,7 +46,7 @@ public interface ReportApi {
      * @return ok (status code 200)
      */
     @Operation(
-        operationId = "createReportJsonAsJson",
+        operationId = "createReportWithJsonAsJson",
         tags = { "report" },
         responses = {
             @ApiResponse(responseCode = "200", description = "ok", content = {
@@ -56,16 +56,16 @@ public interface ReportApi {
     )
     @RequestMapping(
         method = RequestMethod.POST,
-        value = ReportApi.PATH_CREATE_REPORT_JSON_AS_JSON,
+        value = ReportApi.PATH_CREATE_REPORT_WITH_JSON_AS_JSON,
         produces = { "application/json" },
         consumes = "application/json"
     )
-    ResponseEntity<Receipt> createReportJsonAsJson(
+    ResponseEntity<Receipt> createReportWithJsonAsJson(
         @Parameter(name = "Report", description = "") @Valid @RequestBody(required = false) @Nullable Report report
     );
 
 
-    String PATH_CREATE_REPORT_JSON_AS_PDF = "/reports";
+    String PATH_CREATE_REPORT_WITH_JSON_AS_PDF = "/reports";
     /**
      * POST /reports
      *
@@ -73,7 +73,7 @@ public interface ReportApi {
      * @return ok (status code 200)
      */
     @Operation(
-        operationId = "createReportJsonAsPdf",
+        operationId = "createReportWithJsonAsPdf",
         tags = { "report" },
         responses = {
             @ApiResponse(responseCode = "200", description = "ok", content = {
@@ -83,16 +83,16 @@ public interface ReportApi {
     )
     @RequestMapping(
         method = RequestMethod.POST,
-        value = ReportApi.PATH_CREATE_REPORT_JSON_AS_PDF,
+        value = ReportApi.PATH_CREATE_REPORT_WITH_JSON_AS_PDF,
         produces = { "application/pdf" },
         consumes = "application/json"
     )
-    ResponseEntity<org.springframework.core.io.Resource> createReportJsonAsPdf(
+    ResponseEntity<org.springframework.core.io.Resource> createReportWithJsonAsPdf(
         @Parameter(name = "Report", description = "") @Valid @RequestBody(required = false) @Nullable Report report
     );
 
 
-    String PATH_CREATE_REPORT_XML_AS_JSON = "/reports";
+    String PATH_CREATE_REPORT_WITH_XML_AS_JSON = "/reports";
     /**
      * POST /reports
      *
@@ -100,7 +100,7 @@ public interface ReportApi {
      * @return ok (status code 200)
      */
     @Operation(
-        operationId = "createReportXmlAsJson",
+        operationId = "createReportWithXmlAsJson",
         tags = { "report" },
         responses = {
             @ApiResponse(responseCode = "200", description = "ok", content = {
@@ -110,16 +110,16 @@ public interface ReportApi {
     )
     @RequestMapping(
         method = RequestMethod.POST,
-        value = ReportApi.PATH_CREATE_REPORT_XML_AS_JSON,
+        value = ReportApi.PATH_CREATE_REPORT_WITH_XML_AS_JSON,
         produces = { "application/json" },
         consumes = "application/xml"
     )
-    ResponseEntity<Receipt> createReportXmlAsJson(
+    ResponseEntity<Receipt> createReportWithXmlAsJson(
         @Parameter(name = "Report", description = "") @Valid @RequestBody(required = false) @Nullable ReportXml report
     );
 
 
-    String PATH_CREATE_REPORT_XML_AS_PDF = "/reports";
+    String PATH_CREATE_REPORT_WITH_XML_AS_PDF = "/reports";
     /**
      * POST /reports
      *
@@ -127,7 +127,7 @@ public interface ReportApi {
      * @return ok (status code 200)
      */
     @Operation(
-        operationId = "createReportXmlAsPdf",
+        operationId = "createReportWithXmlAsPdf",
         tags = { "report" },
         responses = {
             @ApiResponse(responseCode = "200", description = "ok", content = {
@@ -137,11 +137,11 @@ public interface ReportApi {
     )
     @RequestMapping(
         method = RequestMethod.POST,
-        value = ReportApi.PATH_CREATE_REPORT_XML_AS_PDF,
+        value = ReportApi.PATH_CREATE_REPORT_WITH_XML_AS_PDF,
         produces = { "application/pdf" },
         consumes = "application/xml"
     )
-    ResponseEntity<org.springframework.core.io.Resource> createReportXmlAsPdf(
+    ResponseEntity<org.springframework.core.io.Resource> createReportWithXmlAsPdf(
         @Parameter(name = "Report", description = "") @Valid @RequestBody(required = false) @Nullable ReportXml report
     );
 

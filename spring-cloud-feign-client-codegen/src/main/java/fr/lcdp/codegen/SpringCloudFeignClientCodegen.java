@@ -229,26 +229,31 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
   }
 
   /**
-   * Finds the first 2xx response that exposes at least two content-types resolving to different
-   * schemas (different {@code dataType}). Returns {@code null} when the operation is unambiguous.
+   * Returns the method response — the response the generator derives the return type from: the lowest
+   * 2xx code, or {@code "default"} — when it exposes at least two content-types resolving to different
+   * schemas (different {@code dataType}). Returns {@code null} otherwise. Mirrors core
+   * {@code DefaultCodegen#findMethodResponseCode} so the split stays consistent with the return type.
    */
   private CodegenResponse findMultiSchemaSuccessResponse(CodegenOperation op) {
     if (op.responses == null) {
       return null;
     }
+    CodegenResponse methodResponse = null;
     for (CodegenResponse resp : op.responses) {
-      if (!resp.is2xx) {
-        continue;
-      }
-      final LinkedHashMap<String, CodegenMediaType> content = resp.getContent();
-      if (content == null || content.size() < 2) {
-        continue;
-      }
-      if (dedupByDataType(content).size() >= 2) {
-        return resp;
+      if (resp.code != null && (resp.code.startsWith("2") || resp.code.equals("default"))) {
+        if (methodResponse == null || methodResponse.code.compareTo(resp.code) > 0) {
+          methodResponse = resp;
+        }
       }
     }
-    return null;
+    if (methodResponse == null) {
+      return null;
+    }
+    final LinkedHashMap<String, CodegenMediaType> content = methodResponse.getContent();
+    if (content == null || content.size() < 2 || dedupByDataType(content).size() < 2) {
+      return null;
+    }
+    return methodResponse;
   }
 
   /** Keeps the first media-type of each distinct resolved Java type, preserving insertion order. */
@@ -440,15 +445,15 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
   /**
    * Deterministic, collision-free operationId for a variant. An axis with a single content-type keeps
    * the base id (e.g. {@code createReport}); as soon as an axis is split, <em>every</em> variant of
-   * that axis is typed explicitly so none is ambiguous: a request media-type appends its subtype token
-   * (e.g. {@code Json}, {@code Xml}) and a response media-type appends {@code As} + its subtype token
-   * (e.g. {@code AsJson}, {@code AsPdf}). The {@code As} marker keeps request and response axes
-   * unambiguous, e.g. {@code createReportXmlAsPdf}.
+   * that axis is typed explicitly so none is ambiguous: a request media-type appends {@code With} + its
+   * subtype token (e.g. {@code WithJson}, {@code WithXml}) and a response media-type appends {@code As}
+   * + its subtype token (e.g. {@code AsJson}, {@code AsPdf}). The {@code With}/{@code As} markers keep
+   * request and response axes unambiguous, e.g. {@code createReportWithXmlAsPdf}.
    */
   private String variantOperationId(String baseId, Axis request, Axis response) {
     final StringBuilder sb = new StringBuilder(baseId);
     if (!request.isIdentity()) {
-      sb.append(camelize(subtypeToken(request.mediaType)));
+      sb.append("With").append(camelize(subtypeToken(request.mediaType)));
     }
     if (!response.isIdentity()) {
       sb.append("As").append(camelize(subtypeToken(response.mediaType)));

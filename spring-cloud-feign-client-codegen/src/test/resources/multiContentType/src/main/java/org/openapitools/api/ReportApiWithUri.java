@@ -40,37 +40,37 @@ import jakarta.annotation.Generated;
 @Tag(name = "report", description = "the report API")
 public interface ReportApiWithUri {
 
-    String PATH_CREATE_REPORT_JSON_AS_JSON = "/reports";
+    String PATH_CREATE_REPORT_WITH_JSON_AS_JSON = "/reports";
 
     @RequestMapping(method = RequestMethod.POST)
-    ResponseEntity<Receipt> createReportJsonAsJson(
+    ResponseEntity<Receipt> createReportWithJsonAsJson(
         URI baseUri
         , @Parameter(name = "Report", description = "") @Valid @RequestBody(required = false) @Nullable Report report
     );
 
 
-    String PATH_CREATE_REPORT_JSON_AS_PDF = "/reports";
+    String PATH_CREATE_REPORT_WITH_JSON_AS_PDF = "/reports";
 
     @RequestMapping(method = RequestMethod.POST)
-    ResponseEntity<org.springframework.core.io.Resource> createReportJsonAsPdf(
+    ResponseEntity<org.springframework.core.io.Resource> createReportWithJsonAsPdf(
         URI baseUri
         , @Parameter(name = "Report", description = "") @Valid @RequestBody(required = false) @Nullable Report report
     );
 
 
-    String PATH_CREATE_REPORT_XML_AS_JSON = "/reports";
+    String PATH_CREATE_REPORT_WITH_XML_AS_JSON = "/reports";
 
     @RequestMapping(method = RequestMethod.POST)
-    ResponseEntity<Receipt> createReportXmlAsJson(
+    ResponseEntity<Receipt> createReportWithXmlAsJson(
         URI baseUri
         , @Parameter(name = "Report", description = "") @Valid @RequestBody(required = false) @Nullable ReportXml report
     );
 
 
-    String PATH_CREATE_REPORT_XML_AS_PDF = "/reports";
+    String PATH_CREATE_REPORT_WITH_XML_AS_PDF = "/reports";
 
     @RequestMapping(method = RequestMethod.POST)
-    ResponseEntity<org.springframework.core.io.Resource> createReportXmlAsPdf(
+    ResponseEntity<org.springframework.core.io.Resource> createReportWithXmlAsPdf(
         URI baseUri
         , @Parameter(name = "Report", description = "") @Valid @RequestBody(required = false) @Nullable ReportXml report
     );
