@@ -4,6 +4,10 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.openapitools.model.Order;
 import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
@@ -16,33 +20,42 @@ import java.util.*;
 import jakarta.annotation.Generated;
 
 /**
- * Receipt
+ * OrderBatch
  */
 
 @Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
-public class Receipt {
+public class OrderBatch {
 
-  private @Nullable String number;
+  @Valid
+  private List<@Valid Order> orders = new ArrayList<>();
 
-  public Receipt number(@Nullable String number) {
-    this.number = number;
+  public OrderBatch orders(List<@Valid Order> orders) {
+    this.orders = orders;
+    return this;
+  }
+
+  public OrderBatch addOrdersItem(Order ordersItem) {
+    if (this.orders == null) {
+      this.orders = new ArrayList<>();
+    }
+    this.orders.add(ordersItem);
     return this;
   }
 
   /**
-   * Get number
-   * @return number
+   * Get orders
+   * @return orders
    */
-  
-  @Schema(name = "number", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("number")
-  public @Nullable String getNumber() {
-    return number;
+  @Valid 
+  @Schema(name = "orders", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("orders")
+  public List<@Valid Order> getOrders() {
+    return orders;
   }
 
-  @JsonProperty("number")
-  public void setNumber(@Nullable String number) {
-    this.number = number;
+  @JsonProperty("orders")
+  public void setOrders(List<@Valid Order> orders) {
+    this.orders = orders;
   }
 
   @Override
@@ -53,20 +66,20 @@ public class Receipt {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    Receipt receipt = (Receipt) o;
-    return Objects.equals(this.number, receipt.number);
+    OrderBatch orderBatch = (OrderBatch) o;
+    return Objects.equals(this.orders, orderBatch.orders);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number);
+    return Objects.hash(orders);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class Receipt {\n");
-    sb.append("    number: ").append(toIndentedString(number)).append("\n");
+    sb.append("class OrderBatch {\n");
+    sb.append("    orders: ").append(toIndentedString(orders)).append("\n");
     sb.append("}");
     return sb.toString();
   }

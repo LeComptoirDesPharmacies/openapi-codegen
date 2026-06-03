@@ -1,70 +1,156 @@
-openapi: 3.0.1
+openapi: "3.0.0"
+servers:
+  - url: 'https://api.lecomptoirdespharmacies.fr/v1'
 info:
-  title: multi content-type demo
-  version: 1.0.0
+  description: "Spec to validate multi content-type request/response splitting"
+  version: "1.0.0"
+  title: "LCDP Orders API"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "SearchOrder"
+  description: "Search orders"
 paths:
-  /reports/{id}:
+  /orders:
     get:
-      operationId: getReport
       tags:
-        - report
+      - "SearchOrder"
+      summary: "Search orders"
+      description: ""
+      operationId: "getOrders"
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
+      - in: "query"
+        name: "p"
+        description: "Page number to search for (start at 0)"
+        schema:
+          type: integer
+          minimum: 0
       responses:
-        '200':
-          description: ok
+        200:
+          description: "successful operation"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Report'
+                $ref: "#/components/schemas/PaginatedOrders"
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/PaginatedOrders"
             application/directlog:
               schema:
                 type: string
                 format: binary
-  /reports:
+        400:
+          description: "Bad Request"
+  /orders/import:
     post:
-      operationId: createReport
       tags:
-        - report
+      - "SearchOrder"
+      summary: "Import orders"
+      description: "Imports orders sent as JSON or CSV, returning a JSON report or a directlog stream."
+      operationId: "importOrders"
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Report'
-          application/xml:
+              $ref: "#/components/schemas/OrderBatch"
+          text/csv:
             schema:
-              $ref: '#/components/schemas/ReportXml'
+              type: string
       responses:
-        '200':
-          description: ok
+        200:
+          description: "successful operation"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Receipt'
-            application/pdf:
+                $ref: "#/components/schemas/ImportReport"
+            application/directlog:
+              schema:
+                type: string
+                format: binary
+  /orders/count:
+    get:
+      tags:
+      - "SearchOrder"
+      summary: "Count orders"
+      description: ""
+      operationId: "countOrders"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                type: integer
+                format: int64
+  /orders/export:
+    get:
+      tags:
+      - "SearchOrder"
+      summary: "Export orders"
+      description: ""
+      operationId: "exportOrders"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/PaginatedOrders"
+            application/directlog:
+              schema:
+                type: string
+                format: binary
+  /orders/log:
+    get:
+      tags:
+      - "SearchOrder"
+      summary: "Stream orders log"
+      description: ""
+      operationId: "streamOrdersLog"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/directlog:
               schema:
                 type: string
                 format: binary
 components:
   schemas:
-    Report:
-      type: object
+    Order:
+      type: "object"
       properties:
-        id:
-          type: string
-        name:
-          type: string
-    ReportXml:
-      type: object
+        reference:
+          type: "string"
+        totalIncludingTaxes:
+          type: "number"
+          format: "double"
+    PaginatedOrders:
+      type: "object"
       properties:
-        ref:
-          type: string
-    Receipt:
-      type: object
+        total:
+          type: "integer"
+          format: "int64"
+        items:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Order"
+    OrderBatch:
+      type: "object"
       properties:
-        number:
-          type: string
+        orders:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Order"
+    ImportReport:
+      type: "object"
+      properties:
+        imported:
+          type: "integer"
+          format: "int32"
+        failed:
+          type: "integer"
+          format: "int32"
