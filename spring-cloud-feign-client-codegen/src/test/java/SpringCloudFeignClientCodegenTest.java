@@ -32,7 +32,8 @@ public class SpringCloudFeignClientCodegenTest {
                 Pair.of("test/resources/oneOfWithDiscriminator", "openapi"),
                 Pair.of("test/resources/orderedTags", "openapi"),
                 Pair.of("test/resources/xRestrict", "openapi"),
-                Pair.of("test/resources/productApi", "product")
+                Pair.of("test/resources/productApi", "product"),
+                Pair.of("test/resources/multiContentType", "openapi")
         );
     }
 
@@ -58,6 +59,7 @@ public class SpringCloudFeignClientCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        properties.put("splitOperationsByContentType", true);
         final CodegenConfigurator configurator = new CodegenConfigurator()
                 .setGeneratorName("spring-cloud-feign-client")
                 .setAdditionalProperties(properties)
