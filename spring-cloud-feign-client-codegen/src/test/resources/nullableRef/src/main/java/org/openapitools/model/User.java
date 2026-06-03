@@ -4,28 +4,29 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * User
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class User {
 
-  private String login;
+  private @Nullable String login;
 
-  private String password;
+  private @Nullable String password;
 
-  public User login(String login) {
+  public User login(@Nullable String login) {
     this.login = login;
     return this;
   }
@@ -33,19 +34,20 @@ public class User {
   /**
    * User e-mail
    * @return login
-  */
+   */
   
   @Schema(name = "login", description = "User e-mail", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("login")
-  public String getLogin() {
+  public @Nullable String getLogin() {
     return login;
   }
 
-  public void setLogin(String login) {
+  @JsonProperty("login")
+  public void setLogin(@Nullable String login) {
     this.login = login;
   }
 
-  public User password(String password) {
+  public User password(@Nullable String password) {
     this.password = password;
     return this;
   }
@@ -53,15 +55,16 @@ public class User {
   /**
    * User password
    * @return password
-  */
+   */
   
   @Schema(name = "password", description = "User password", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("password")
-  public String getPassword() {
+  public @Nullable String getPassword() {
     return password;
   }
 
-  public void setPassword(String password) {
+  @JsonProperty("password")
+  public void setPassword(@Nullable String password) {
     this.password = password;
   }
 
@@ -97,11 +100,8 @@ public class User {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

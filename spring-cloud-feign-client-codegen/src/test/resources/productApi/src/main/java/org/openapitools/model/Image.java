@@ -5,30 +5,31 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import org.openapitools.model.ImageVersions;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * Image
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class Image {
 
-  private Long id;
+  private @Nullable Long id;
 
-  private Boolean active;
+  private @Nullable Boolean active;
 
-  private ImageVersions versions;
+  private @Nullable ImageVersions versions;
 
-  public Image id(Long id) {
+  public Image id(@Nullable Long id) {
     this.id = id;
     return this;
   }
@@ -36,19 +37,20 @@ public class Image {
   /**
    * Image identifier
    * @return id
-  */
+   */
   
   @Schema(name = "id", description = "Image identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("id")
-  public Long getId() {
+  public @Nullable Long getId() {
     return id;
   }
 
-  public void setId(Long id) {
+  @JsonProperty("id")
+  public void setId(@Nullable Long id) {
     this.id = id;
   }
 
-  public Image active(Boolean active) {
+  public Image active(@Nullable Boolean active) {
     this.active = active;
     return this;
   }
@@ -56,19 +58,20 @@ public class Image {
   /**
    * Image is active
    * @return active
-  */
+   */
   
   @Schema(name = "active", description = "Image is active", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("active")
-  public Boolean getActive() {
+  public @Nullable Boolean getActive() {
     return active;
   }
 
-  public void setActive(Boolean active) {
+  @JsonProperty("active")
+  public void setActive(@Nullable Boolean active) {
     this.active = active;
   }
 
-  public Image versions(ImageVersions versions) {
+  public Image versions(@Nullable ImageVersions versions) {
     this.versions = versions;
     return this;
   }
@@ -76,15 +79,16 @@ public class Image {
   /**
    * Get versions
    * @return versions
-  */
+   */
   @Valid 
   @Schema(name = "versions", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("versions")
-  public ImageVersions getVersions() {
+  public @Nullable ImageVersions getVersions() {
     return versions;
   }
 
-  public void setVersions(ImageVersions versions) {
+  @JsonProperty("versions")
+  public void setVersions(@Nullable ImageVersions versions) {
     this.versions = versions;
   }
 
@@ -122,11 +126,8 @@ public class Image {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

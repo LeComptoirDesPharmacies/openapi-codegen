@@ -9,21 +9,22 @@ import java.util.Arrays;
 import java.util.List;
 import org.openapitools.model.PagingMetadata;
 import org.openapitools.model.ProductProscription;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * PaginatedProductProscriptions
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public class PaginatedProductProscriptions {
 
   private PagingMetadata metadata;
@@ -51,7 +52,7 @@ public class PaginatedProductProscriptions {
   /**
    * Get metadata
    * @return metadata
-  */
+   */
   @NotNull @Valid 
   @Schema(name = "metadata", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("metadata")
@@ -59,6 +60,7 @@ public class PaginatedProductProscriptions {
     return metadata;
   }
 
+  @JsonProperty("metadata")
   public void setMetadata(PagingMetadata metadata) {
     this.metadata = metadata;
   }
@@ -79,7 +81,7 @@ public class PaginatedProductProscriptions {
   /**
    * Get records
    * @return records
-  */
+   */
   @NotNull @Valid 
   @Schema(name = "records", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("records")
@@ -87,6 +89,7 @@ public class PaginatedProductProscriptions {
     return records;
   }
 
+  @JsonProperty("records")
   public void setRecords(List<@Valid ProductProscription> records) {
     this.records = records;
   }
@@ -123,11 +126,8 @@ public class PaginatedProductProscriptions {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 
