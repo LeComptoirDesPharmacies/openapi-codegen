@@ -1,6 +1,6 @@
 {
   "name": "@lcdp/node-openapi-generator-cli",
-  "version": "1.10.4",
+  "version": "1.11.0",
   "description": "A npm package wrapper for https://github.com/OpenAPITools/openapi-generator",
   "keywords": [
     "openapi",
@@ -23,9 +23,11 @@
   },
   "license": "Apache-2.0",
   "bin": {
-    "openapi-generator-cli": "./node_modules/.bin/openapi-generator-cli"
+    "openapi-generator-cli": "./node_modules/.bin/openapi-generator-cli",
+    "openapi-batch-generate": "./bin/openapi-batch-generate.mjs"
   },
   "files": [
+    "bin/",
     "conf/openapitools.json",
     "README.md"
   ],
