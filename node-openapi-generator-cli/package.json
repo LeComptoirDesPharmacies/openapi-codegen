@@ -23,9 +23,11 @@
   },
   "license": "Apache-2.0",
   "bin": {
-    "openapi-generator-cli": "./node_modules/.bin/openapi-generator-cli"
+    "openapi-generator-cli": "./node_modules/.bin/openapi-generator-cli",
+    "openapi-batch-generate": "./bin/openapi-batch-generate.mjs"
   },
   "files": [
+    "bin/",
     "conf/openapitools.json",
     "README.md"
   ],

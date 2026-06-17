@@ -1,3 +1,87 @@
+# @lcdp/node-openapi-generator-cli
+
+An npm wrapper around [OpenAPITools/openapi-generator](https://github.com/OpenAPITools/openapi-generator).
+
+It exposes two bins:
+
+- **`openapi-generator-cli`** — the upstream CLI, re-exported as-is.
+- **`openapi-batch-generate`** — a config-driven batch runner (below).
+
+## `openapi-batch-generate`
+
+A generic engine to generate a client for **every spec in a directory** in a
+**single JVM batch** (paying the ~5s JVM startup once instead of per-resource),
+with a version-based cache so repeat installs are a no-op.
+
+Nothing here is project-specific: the input specs, the generator, the optional
+custom JAR, the output layout and the cache key all come from a JSON config that
+the **consumer** package provides. Run it from the consumer package (a
+`postinstall`/`generate` script), where the package manager sets the cwd to that
+package's own directory:
+
+```jsonc
+// package.json of the consumer (e.g. lcdp-api-client)
+{
+  "scripts": {
+    "postinstall": "openapi-batch-generate --config internals/codegen.config.json",
+    "generate":    "openapi-batch-generate --config internals/codegen.config.json --force",
+    "clean":       "openapi-batch-generate --config internals/codegen.config.json --clean"
+  },
+  "devDependencies": {
+    "@lcdp/node-openapi-generator-cli": "^1.11.0"
+  }
+}
+```
+
+### Flags
+
+| Flag | Effect |
+| --- | --- |
+| `--config <path>` | **Required.** Path to the JSON config, relative to the consumer dir. |
+| `--force` | Ignore the version cache and regenerate. |
+| `--clean` | Remove the output dir and the version file, then exit. |
+| `--cwd <dir>` | Override the consumer dir (defaults to `process.cwd()`). |
+
+### Config schema
+
+```jsonc
+{
+  "label": "lcdp-api-client",            // optional, used in log lines
+  "specDir": "@lcdp/api/rest",           // dir of specs: on-disk path, or a
+                                         //   node_modules subpath resolved upwards
+  "specExtension": ".yaml",              // optional, default ".yaml"
+  "skipSpecs": ["common.yaml"],          // optional, filenames to ignore
+  "generatorName": "react-rest-client",  // required, the openapi generator name
+  "customJar": "@lcdp/react-rest-client-codegen/target/react-rest-client-codegen.jar",
+                                         // optional, custom generator JAR
+                                         //   (on-disk or node_modules subpath)
+  "outputDir": "gen",                    // optional, default "gen" (relative to consumer)
+  "entryFile": "index.ts",               // optional; if set, a resource counts as
+                                         //   generated only when this file exists
+  "additionalProperties": {              // optional, passed to the generator
+    "snapshot": false,
+    "supportsES6": true,
+    "modelPropertyNaming": "original",
+    "typescriptThreePlus": true
+  },
+  "cacheKeyPackages": [                  // optional; versions read from the consumer's
+    "@lcdp/api",                         //   package.json (dev)dependencies form the
+    "@lcdp/node-openapi-generator-cli",  //   cache key written to .codegen-version.
+    "@lcdp/react-rest-client-codegen"    //   Omit to disable caching.
+  ],
+  "versionFile": ".codegen-version",     // optional, default ".codegen-version"
+  "openapitools": "openapitools.json"    // optional; defaults to <consumer>/openapitools.json,
+                                         //   else the openapitools.json bundled with this wrapper
+}
+```
+
+### Requirements
+
+- **Java** must be on `PATH`. The version must satisfy the custom generator JAR
+  (e.g. `@lcdp/react-rest-client-codegen` is compiled for **Java 21**).
+
+---
+
 # OpenAPI Generator for the react-rest-client-codegen library
 
 ## Overview
