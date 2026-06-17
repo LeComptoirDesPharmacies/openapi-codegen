@@ -1,8 +1,0 @@
-packages:
-  - 'react-rest-client-codegen'
-  - 'node-openapi-codegen-cli'
-
-minimumReleaseAge: 3600
-gitTagVersion: false
-gitChecks: false
-
