@@ -53,9 +53,9 @@ pipelines:
               - cd react-rest-client-codegen
               - mvn package
               - create-npmrc
-              - pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
+              - pnpm version --allow-same-version ${BITBUCKET_TAG}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
-              - pnpm publish --no-git-checks
+              - pnpm publish
             artifacts:
               - versions/*
         - step:
@@ -64,8 +64,8 @@ pipelines:
               # build and deploy npm
               - cd node-openapi-generator-cli
               - create-npmrc
-              - pnpm version --no-git-tag-version --no-commit-hooks --allow-same-version ${BITBUCKET_TAG}
-              - pnpm publish --no-git-checks
+              - pnpm version --allow-same-version ${BITBUCKET_TAG}
+              - pnpm publish 
         - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
@@ -124,7 +124,7 @@ pipelines:
               - pnpm version patch
               - pnpm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
               - jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
-              - pnpm publish --tag dev --no-git-checks
+              - pnpm publish --tag dev
             artifacts:
               - versions/*
         - step:
@@ -136,7 +136,7 @@ pipelines:
               # Upgrade version to next patch for develop, feature, bugfix and hotfix
               - pnpm version patch
               - pnpm version `awk -F\" '/"version":/ {print $4}' package.json`-${BITBUCKET_BRANCH%%"/"*}.${BITBUCKET_BUILD_NUMBER}
-              - pnpm publish --tag dev --no-git-checks
+              - pnpm publish --tag dev
         - step:
             name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo
             script:
