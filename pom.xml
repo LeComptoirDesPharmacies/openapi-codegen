@@ -121,7 +121,7 @@
             <id>ci-sign</id>
             <activation>
                 <property>
-                    <name>env.MAVEN_GPG_PASSPHRASE</name>
+                    <name>env.GPG_PASSPHRASE</name>
                 </property>
             </activation>
             <build>

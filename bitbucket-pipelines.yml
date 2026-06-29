@@ -41,8 +41,9 @@ pipelines:
               - maven
             name: Build & Deploy the LCDP CODEGEN to Maven
             script:
-              # Import the GPG signing key (Maven Central requires signed artifacts)
-              - echo "$GPG_SECRET_KEY_BASE64" | base64 -d | gpg --batch --import
+              # Import the GPG signing key (Maven Central requires signed artifacts).
+              # GPG_SECRET_KEY holds the raw ASCII-armored private key (multi-line).
+              - printf '%s\n' "$GPG_SECRET_KEY" | gpg --batch --import
               # Auto-release the staging repo for tags only; branches publish SNAPSHOTs
               - if [ -n "$BITBUCKET_TAG" ]; then export AUTO_RELEASE_AFTER_CLOSE=true; else export AUTO_RELEASE_AFTER_CLOSE=false; fi
               # Build, sign and deploy all Java modules to Sonatype Central
@@ -109,8 +110,9 @@ pipelines:
               - maven
             name: Build & Deploy the LCDP CODEGEN to Maven
             script:
-              # Import the GPG signing key (Maven Central requires signed artifacts)
-              - echo "$GPG_SECRET_KEY_BASE64" | base64 -d | gpg --batch --import
+              # Import the GPG signing key (Maven Central requires signed artifacts).
+              # GPG_SECRET_KEY holds the raw ASCII-armored private key (multi-line).
+              - printf '%s\n' "$GPG_SECRET_KEY" | gpg --batch --import
               # Auto-release the staging repo for tags only; branches publish SNAPSHOTs
               - if [ -n "$BITBUCKET_TAG" ]; then export AUTO_RELEASE_AFTER_CLOSE=true; else export AUTO_RELEASE_AFTER_CLOSE=false; fi
               # Build, sign and deploy all Java modules to Sonatype Central
