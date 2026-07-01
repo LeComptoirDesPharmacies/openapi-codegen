@@ -71,7 +71,7 @@ pipelines:
             script:
               # build and deploy PyPi python-rest-client-codegen
               - cd python-rest-client-codegen
-              - python3 -m build
+              - python3 -m build --wheel
               - python3 -m twine upload -u __token__ -p ${PYPI_TOKEN} dist/*
             artifacts:
               - versions/*
@@ -80,13 +80,13 @@ pipelines:
             script:
               # build and deploy PyPi python-fastapi-rest-server-codegen
               - cd python-fastapi-rest-server-codegen
-              - python3 -m build
+              - python3 -m build --wheel
               - python3 -m twine upload -u __token__ -p ${PYPI_TOKEN} dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiCodegenVersion": $version }' > ../versions/pypi.json
               # build and deploy PyPi python-flask-rest-server-codegen
               - cd ../python-flask-rest-server-codegen
-              - python3 -m build
+              - python3 -m build --wheel
               - python3 -m twine upload -u __token__ -p ${PYPI_TOKEN} dist/*
             artifacts:
               - versions/*
@@ -142,7 +142,7 @@ pipelines:
             script:
               # build and deploy PyPi python-rest-client-codegen
               - cd python-rest-client-codegen
-              - python3 -m build
+              - python3 -m build --wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PUSH_GEMFURY_TOKEN} -p ""  dist/*
             artifacts:
               - versions/*
@@ -151,13 +151,13 @@ pipelines:
             script:
               # build and deploy PyPi python-fastapi-rest-server-codegen
               - cd python-fastapi-rest-server-codegen
-              - python3 -m build
+              - python3 -m build --wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PUSH_GEMFURY_TOKEN} -p ""  dist/*
               - >-
                 jq -n --arg version `python3 setup.py --version` '{ "pypiCodegenVersion": $version }' > ../versions/pypi.json
               # build and deploy PyPi python-rest-server-codegen
               - cd ../python-flask-rest-server-codegen
-              - python3 -m build
+              - python3 -m build --wheel
               - python3 -m twine upload --repository-url https://push.fury.io/lcdp -u ${PUSH_GEMFURY_TOKEN} -p ""  dist/*
             artifacts:
               - versions/*
