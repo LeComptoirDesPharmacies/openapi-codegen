@@ -4,26 +4,27 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * UpdateVidalPackageParameters
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public class UpdateVidalPackageParameters {
 
-  private Long vidalPackageId;
+  private @Nullable Long vidalPackageId;
 
-  public UpdateVidalPackageParameters vidalPackageId(Long vidalPackageId) {
+  public UpdateVidalPackageParameters vidalPackageId(@Nullable Long vidalPackageId) {
     this.vidalPackageId = vidalPackageId;
     return this;
   }
@@ -31,15 +32,16 @@ public class UpdateVidalPackageParameters {
   /**
    * Vidal package to set
    * @return vidalPackageId
-  */
+   */
   
   @Schema(name = "vidalPackageId", description = "Vidal package to set", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("vidalPackageId")
-  public Long getVidalPackageId() {
+  public @Nullable Long getVidalPackageId() {
     return vidalPackageId;
   }
 
-  public void setVidalPackageId(Long vidalPackageId) {
+  @JsonProperty("vidalPackageId")
+  public void setVidalPackageId(@Nullable Long vidalPackageId) {
     this.vidalPackageId = vidalPackageId;
   }
 
@@ -73,11 +75,8 @@ public class UpdateVidalPackageParameters {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

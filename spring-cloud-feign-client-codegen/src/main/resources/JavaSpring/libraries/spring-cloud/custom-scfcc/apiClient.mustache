@@ -3,6 +3,6 @@ package {{package}};
 import org.springframework.cloud.openfeign.FeignClient;
 import {{configPackage}}.ClientConfiguration;
 
-@FeignClient(name="{{#appName}}{{.}}{{/appName}}{{^appName}}{{classVarName}}{{/appName}}", contextId="{{baseName}}", url="${{openbrace}}upstream.{{appName}}:{{basePath}}{{closebrace}}", configuration = ClientConfiguration.class, path = "{{contextPath}}")
+@FeignClient(name="${{openbrace}}{{classVarName}}.name:{{#appName}}{{.}}{{/appName}}{{^appName}}{{classVarName}}{{/appName}}{{closebrace}}", {{#useFeignClientContextId}}contextId="${{openbrace}}{{classVarName}}.contextId:{{baseName}}{{closebrace}}",{{/useFeignClientContextId}} {{#useFeignClientUrl}}url="${{openbrace}}upstream.{{appName}}:{{basePath}}{{closebrace}}",{{/useFeignClientUrl}} configuration = ClientConfiguration.class, path = "{{contextPath}}")
 public interface {{classname}}Client extends {{classname}} {
 }

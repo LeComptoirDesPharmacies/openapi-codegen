@@ -5,30 +5,31 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import java.math.BigDecimal;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * Vat
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public class Vat {
 
-  private String id;
+  private @Nullable String id;
 
-  private String name;
+  private @Nullable String name;
 
-  private BigDecimal value;
+  private @Nullable BigDecimal value;
 
-  public Vat id(String id) {
+  public Vat id(@Nullable String id) {
     this.id = id;
     return this;
   }
@@ -36,19 +37,20 @@ public class Vat {
   /**
    * Vat Id
    * @return id
-  */
+   */
   
   @Schema(name = "id", description = "Vat Id", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("id")
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public void setId(String id) {
+  @JsonProperty("id")
+  public void setId(@Nullable String id) {
     this.id = id;
   }
 
-  public Vat name(String name) {
+  public Vat name(@Nullable String name) {
     this.name = name;
     return this;
   }
@@ -56,19 +58,20 @@ public class Vat {
   /**
    * Vat name
    * @return name
-  */
+   */
   
   @Schema(name = "name", description = "Vat name", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("name")
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public void setName(String name) {
+  @JsonProperty("name")
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 
-  public Vat value(BigDecimal value) {
+  public Vat value(@Nullable BigDecimal value) {
     this.value = value;
     return this;
   }
@@ -76,15 +79,16 @@ public class Vat {
   /**
    * Vat value
    * @return value
-  */
+   */
   @Valid 
   @Schema(name = "value", description = "Vat value", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("value")
-  public BigDecimal getValue() {
+  public @Nullable BigDecimal getValue() {
     return value;
   }
 
-  public void setValue(BigDecimal value) {
+  @JsonProperty("value")
+  public void setValue(@Nullable BigDecimal value) {
     this.value = value;
   }
 
@@ -122,11 +126,8 @@ public class Vat {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

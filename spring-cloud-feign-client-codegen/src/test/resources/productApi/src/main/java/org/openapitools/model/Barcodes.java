@@ -6,22 +6,23 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
+import org.springframework.lang.Nullable;
 import java.util.NoSuchElementException;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * Barcodes
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class Barcodes {
 
   private JsonNullable<String> cip = JsonNullable.<String>undefined();
@@ -38,7 +39,7 @@ public class Barcodes {
   /**
    * Get cip
    * @return cip
-  */
+   */
   
   @Schema(name = "cip", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("cip")
@@ -58,7 +59,7 @@ public class Barcodes {
   /**
    * Get cip13
    * @return cip13
-  */
+   */
   
   @Schema(name = "cip13", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("cip13")
@@ -78,7 +79,7 @@ public class Barcodes {
   /**
    * Get ean
    * @return ean
-  */
+   */
   
   @Schema(name = "ean", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("ean")
@@ -135,11 +136,8 @@ public class Barcodes {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

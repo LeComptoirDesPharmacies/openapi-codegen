@@ -4,26 +4,27 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * ProductProscriptionCreationParameters
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public class ProductProscriptionCreationParameters {
 
-  private String batch;
+  private @Nullable String batch;
 
-  public ProductProscriptionCreationParameters batch(String batch) {
+  public ProductProscriptionCreationParameters batch(@Nullable String batch) {
     this.batch = batch;
     return this;
   }
@@ -31,15 +32,16 @@ public class ProductProscriptionCreationParameters {
   /**
    * The batch value
    * @return batch
-  */
+   */
   
   @Schema(name = "batch", description = "The batch value", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("batch")
-  public String getBatch() {
+  public @Nullable String getBatch() {
     return batch;
   }
 
-  public void setBatch(String batch) {
+  @JsonProperty("batch")
+  public void setBatch(@Nullable String batch) {
     this.batch = batch;
   }
 
@@ -73,11 +75,8 @@ public class ProductProscriptionCreationParameters {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

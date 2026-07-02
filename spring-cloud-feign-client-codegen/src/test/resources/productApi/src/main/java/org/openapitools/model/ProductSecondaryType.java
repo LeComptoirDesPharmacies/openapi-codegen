@@ -4,28 +4,29 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * ProductSecondaryType
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
 public class ProductSecondaryType {
 
-  private String id;
+  private @Nullable String id;
 
-  private String name;
+  private @Nullable String name;
 
-  public ProductSecondaryType id(String id) {
+  public ProductSecondaryType id(@Nullable String id) {
     this.id = id;
     return this;
   }
@@ -33,19 +34,20 @@ public class ProductSecondaryType {
   /**
    * Id of the product secondary type
    * @return id
-  */
+   */
   
   @Schema(name = "id", description = "Id of the product secondary type", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("id")
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public void setId(String id) {
+  @JsonProperty("id")
+  public void setId(@Nullable String id) {
     this.id = id;
   }
 
-  public ProductSecondaryType name(String name) {
+  public ProductSecondaryType name(@Nullable String name) {
     this.name = name;
     return this;
   }
@@ -53,15 +55,16 @@ public class ProductSecondaryType {
   /**
    * Readable name for display
    * @return name
-  */
+   */
   
   @Schema(name = "name", description = "Readable name for display", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("name")
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public void setName(String name) {
+  @JsonProperty("name")
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 
@@ -97,11 +100,8 @@ public class ProductSecondaryType {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

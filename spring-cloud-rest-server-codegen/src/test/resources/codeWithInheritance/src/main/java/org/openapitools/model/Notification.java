@@ -9,21 +9,22 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.openapitools.model.NotificationSending;
+import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
-import javax.validation.Valid;
-import javax.validation.constraints.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import java.util.*;
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * Notification
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.6.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
 public class Notification {
 
   /**
@@ -106,7 +107,7 @@ public class Notification {
     
     PHARMAIDE_SB_TEST_EXPIRATION("PHARMAIDE_SB_TEST_EXPIRATION");
 
-    private String value;
+    private final String value;
 
     NameEnum(String value) {
       this.value = value;
@@ -133,18 +134,18 @@ public class Notification {
     }
   }
 
-  private NameEnum name;
+  private @Nullable NameEnum name;
 
-  private String readableName;
+  private @Nullable String readableName;
 
-  private String subject;
+  private @Nullable String subject;
 
-  private String content;
+  private @Nullable String content;
 
   @Valid
   private List<@Valid NotificationSending> notificationSendings = new ArrayList<>();
 
-  public Notification name(NameEnum name) {
+  public Notification name(@Nullable NameEnum name) {
     this.name = name;
     return this;
   }
@@ -152,19 +153,20 @@ public class Notification {
   /**
    * Notification type
    * @return name
-  */
+   */
   
   @Schema(name = "name", description = "Notification type", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("name")
-  public NameEnum getName() {
+  public @Nullable NameEnum getName() {
     return name;
   }
 
-  public void setName(NameEnum name) {
+  @JsonProperty("name")
+  public void setName(@Nullable NameEnum name) {
     this.name = name;
   }
 
-  public Notification readableName(String readableName) {
+  public Notification readableName(@Nullable String readableName) {
     this.readableName = readableName;
     return this;
   }
@@ -172,19 +174,20 @@ public class Notification {
   /**
    * Human readable name
    * @return readableName
-  */
+   */
   
   @Schema(name = "readableName", description = "Human readable name", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("readableName")
-  public String getReadableName() {
+  public @Nullable String getReadableName() {
     return readableName;
   }
 
-  public void setReadableName(String readableName) {
+  @JsonProperty("readableName")
+  public void setReadableName(@Nullable String readableName) {
     this.readableName = readableName;
   }
 
-  public Notification subject(String subject) {
+  public Notification subject(@Nullable String subject) {
     this.subject = subject;
     return this;
   }
@@ -192,19 +195,20 @@ public class Notification {
   /**
    * 
    * @return subject
-  */
+   */
   
   @Schema(name = "subject", description = "", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("subject")
-  public String getSubject() {
+  public @Nullable String getSubject() {
     return subject;
   }
 
-  public void setSubject(String subject) {
+  @JsonProperty("subject")
+  public void setSubject(@Nullable String subject) {
     this.subject = subject;
   }
 
-  public Notification content(String content) {
+  public Notification content(@Nullable String content) {
     this.content = content;
     return this;
   }
@@ -212,15 +216,16 @@ public class Notification {
   /**
    * 
    * @return content
-  */
+   */
   
   @Schema(name = "content", description = "", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("content")
-  public String getContent() {
+  public @Nullable String getContent() {
     return content;
   }
 
-  public void setContent(String content) {
+  @JsonProperty("content")
+  public void setContent(@Nullable String content) {
     this.content = content;
   }
 
@@ -240,7 +245,7 @@ public class Notification {
   /**
    * Get notificationSendings
    * @return notificationSendings
-  */
+   */
   @Valid 
   @Schema(name = "notificationSendings", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("notificationSendings")
@@ -248,6 +253,7 @@ public class Notification {
     return notificationSendings;
   }
 
+  @JsonProperty("notificationSendings")
   public void setNotificationSendings(List<@Valid NotificationSending> notificationSendings) {
     this.notificationSendings = notificationSendings;
   }
@@ -290,11 +296,8 @@ public class Notification {
    * Convert the given object to string with each line indented by 4 spaces
    * (except the first line).
    */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+  private String toIndentedString(@Nullable Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 
