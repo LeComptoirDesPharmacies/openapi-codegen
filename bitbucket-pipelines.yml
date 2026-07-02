@@ -41,11 +41,14 @@ pipelines:
               - maven
             name: Build & Deploy the LCDP CODEGEN to Maven
             script:
-              # build and deploy jar (wrapper fails the step when wagon-git push is rejected)
-              - bash scripts/mvn-deploy-strict.sh java-play-feign-client-codegen/pom.xml
-              - bash scripts/mvn-deploy-strict.sh java-play-rest-server-codegen/pom.xml
-              - bash scripts/mvn-deploy-strict.sh spring-cloud-feign-client-codegen/pom.xml
-              - bash scripts/mvn-deploy-strict.sh spring-cloud-rest-server-codegen/pom.xml
+              # Import the GPG signing key (Maven Central requires signed artifacts).
+              # GPG_SECRET_KEY holds the base64-encoded armored private key
+              # (Bitbucket variables mangle multi-line values, hence base64).
+              - echo "$GPG_SECRET_KEY" | base64 -d | gpg --batch --import
+              # Auto-release the staging repo for tags only; branches publish SNAPSHOTs
+              - if [ -n "$BITBUCKET_TAG" ]; then export AUTO_RELEASE_AFTER_CLOSE=true; else export AUTO_RELEASE_AFTER_CLOSE=false; fi
+              # Build, sign and deploy all Java modules to Sonatype Central
+              - mvn --batch-mode -s ci-settings.xml deploy
         - step:
             name: Build & Deploy the LCDP CODEGEN to NPM
             script:
@@ -108,11 +111,14 @@ pipelines:
               - maven
             name: Build & Deploy the LCDP CODEGEN to Maven
             script:
-              # build and deploy jar (wrapper fails the step when wagon-git push is rejected)
-              - bash scripts/mvn-deploy-strict.sh java-play-feign-client-codegen/pom.xml
-              - bash scripts/mvn-deploy-strict.sh java-play-rest-server-codegen/pom.xml
-              - bash scripts/mvn-deploy-strict.sh spring-cloud-feign-client-codegen/pom.xml
-              - bash scripts/mvn-deploy-strict.sh spring-cloud-rest-server-codegen/pom.xml
+              # Import the GPG signing key (Maven Central requires signed artifacts).
+              # GPG_SECRET_KEY holds the base64-encoded armored private key
+              # (Bitbucket variables mangle multi-line values, hence base64).
+              - echo "$GPG_SECRET_KEY" | base64 -d | gpg --batch --import
+              # Auto-release the staging repo for tags only; branches publish SNAPSHOTs
+              - if [ -n "$BITBUCKET_TAG" ]; then export AUTO_RELEASE_AFTER_CLOSE=true; else export AUTO_RELEASE_AFTER_CLOSE=false; fi
+              # Build, sign and deploy all Java modules to Sonatype Central
+              - mvn --batch-mode -s ci-settings.xml deploy
         - step:
             name: Build & Deploy the LCDP CODEGEN to NPM
             script:
