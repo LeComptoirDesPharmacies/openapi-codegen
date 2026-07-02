@@ -33,7 +33,8 @@ class CustomBuild(build_py):
 
 setup(
   name="python_flask_rest_server_codegen",
-  version_config={
+  setuptools_git_versioning={
+    "enabled": True,
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
   },
   install_requires=[
@@ -44,7 +45,7 @@ setup(
     'pyjwt==2.8.0',
   ],
   setup_requires=[
-    'setuptools-git-versioning==1.4.0',
+    'setuptools-git-versioning==1.9.2',
     'python-openapi-generator-cli-jar==5.3rc1'
   ],
   packages=[TOP_LEVEL_PACKAGE_NAME],

@@ -1,0 +1,14 @@
+[build-system]
+# Toolchain de build figée pour garantir une normalisation de nom stable
+# (PEP 625 : setuptools >= 69 produit toujours la forme underscore, jamais le
+#  tiret de l'ancien safe_name -> plus de doublon sur Gemfury/PyPI).
+# Le build isole l'environnement : on y liste donc TOUTES les dépendances de
+# build, y compris celles importées par le CustomBuild de setup.py.
+# Les métadonnées (name, version) restent définies dans setup.py.
+requires = [
+  "setuptools>=69",
+  "wheel",
+  "setuptools-git-versioning==1.9.2",
+  "python-openapi-generator-cli-jar==5.3rc1",
+]
+build-backend = "setuptools.build_meta"
