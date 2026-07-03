@@ -32,7 +32,7 @@ class CustomBuild(build_py):
       shutil.copy(str(openapi_generator_cli_jar), toplevel_package)
 
 setup(
-  name="python_flask_rest_server_codegen",
+  name="python-flask-rest-server-codegen",
   setuptools_git_versioning={
     "enabled": True,
     "dirty_template": "{tag}.post{ccount}+git.{sha}", # See : https://github.com/dolfinus/setuptools-git-versioning/pull/16#issuecomment-867444549
