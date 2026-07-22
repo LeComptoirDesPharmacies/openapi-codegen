@@ -40,9 +40,9 @@ setup(
   install_requires=[
     'connexion==3.1.0',
     'python_dateutil >= 2.6.0',
-    'Flask == 2.2.5',
-    'Werkzeug == 2.2.2',
-    'pyjwt==2.8.0',
+    'Flask == 3.1.3',
+    'Werkzeug == 3.1.8',
+    'pyjwt==2.13.0',
   ],
   setup_requires=[
     'setuptools-git-versioning==1.9.2',
