@@ -11,7 +11,6 @@
 
     Do not edit the class manually.
 """  # noqa: E501
-
 import os
 from gen.client.configuration import Configuration
 

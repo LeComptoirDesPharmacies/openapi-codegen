@@ -43,7 +43,7 @@ with gen.client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gen.client.ManageProductImageApi(api_client)
     product_id = 56 # int | The id of the product concerned by the request
-    images = None # List[bytearray] | File to upload related to image type (Max 10 Mo) (optional)
+    images = None # List[bytes] | File to upload related to image type (Max 10 Mo) (optional)
 
     try:
         # Upload one or more images
@@ -60,7 +60,7 @@ with gen.client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **int**| The id of the product concerned by the request | 
- **images** | **List[bytearray]**| File to upload related to image type (Max 10 Mo) | [optional] 
+ **images** | **List[bytes]**| File to upload related to image type (Max 10 Mo) | [optional] 
 
 ### Return type
 

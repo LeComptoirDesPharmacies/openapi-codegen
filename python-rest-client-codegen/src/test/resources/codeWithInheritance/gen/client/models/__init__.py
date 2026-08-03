@@ -13,7 +13,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from gen.client.models.ad import Ad
 from gen.client.models.ad_notification_sending import AdNotificationSending
@@ -21,3 +20,4 @@ from gen.client.models.l_order import LOrder
 from gen.client.models.l_order_notification_sending import LOrderNotificationSending
 from gen.client.models.notification import Notification
 from gen.client.models.notification_sending import NotificationSending
+
