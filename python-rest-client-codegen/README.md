@@ -3,6 +3,42 @@
 ## Overview
 This is a boiler-plate project to generate your own project derived from an OpenAPI specification.
 
+## httpx library (LDS-5451)
+
+The generator supports two HTTP libraries:
+
+- **urllib3** (default) — unchanged, used by all existing services.
+- **httpx** (opt-in) — `generate_consumer(spec, out_dir, library="httpx")` or `--library httpx`.
+  The generator then automatically enables `supportHttpxSync`: every operation exposes a
+  synchronous `*_sync` variant in addition to the `async` version.
+
+**Why httpx?** Envoy sidecars close idle connections (1 h timeout); urllib3 reuses those
+dead connections → `ConnectionResetError [104]` (LDS-5451). httpx expires its keepalive
+connections after **5 s of inactivity by default** (`httpx.Limits.keepalive_expiry`), which
+makes the problem structurally impossible. The protection relies on this httpx default: no
+fork of `rest.mustache` is maintained here. For fine-grained keepalive tuning, follow the
+upstream contribution (CliOption `keepaliveExpiry`, same path as
+[#23032](https://github.com/OpenAPITools/openapi-generator/issues/23032) →
+[#24128](https://github.com/OpenAPITools/openapi-generator/pull/24128)).
+
+⚠️ httpx limitations: `Configuration(retries=...)` (urllib3.Retry) is **ignored** by the
+httpx client — clients that depend on a retry policy (e.g. SmartRetry) must stay on urllib3.
+
+## openapi-generator 7.8.0 → 7.24.0 bump notes
+
+**Stock** behavior changes shipped with the bump (to be checked by each service when it
+bumps its `python-rest-client-codegen` dependency):
+
+1. **Multi/csv query params are now encoded**: `parameters_to_url_query` applies `quote()`
+   to values (`ids=a b` → `ids=a%20b`). Check for double-encoding downstream.
+2. **`text/*` responses returned as data**: 7.8 raised `ApiException` for anything other
+   than `text/plain`; 7.24 returns any `text/*` as a string. Error handlers that relied on
+   the exception (e.g. gateway HTML error pages) must be checked.
+3. **`Cookie` header reformatted** for cookie auth (`key="value"` instead of the raw value).
+4. The historical `model.mustache` override (ISO8601 ms `json_encoders`) has been removed:
+   pydantic v2 no longer consults `json_encoders`. The milliseconds convention is still
+   guaranteed on request bodies by `api_client.sanitize_for_serialization`.
+
 ## What's OpenAPI
 The goal of OpenAPI is to define a standard, language-agnostic interface to REST APIs which allows both humans and computers to discover and understand the capabilities of the service without access to source code, documentation, or through network traffic inspection.
 When properly described with OpenAPI, a consumer can understand and interact with the remote service with a minimal amount of implementation logic.
