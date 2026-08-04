@@ -1,0 +1,80 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://api.lecomptoirdespharmacies.fr/v1'
+info:
+  description: "Covers `uniqueItems: true` arrays, which are generated as Set<T> and so
+    take a distinct branch of modelGeneric (FromJSON/ToJSON). Without this fixture that
+    branch is never rendered by any test."
+  version: "1.0.0"
+  title: "LCDP REST API"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "searchBasket"
+  description: "Search basket"
+paths:
+  /baskets/{basketId}:
+    get:
+      tags:
+      - "searchBasket"
+      summary: "Get a basket"
+      operationId: "getBasket"
+      parameters:
+      - in: "path"
+        name: "basketId"
+        required: true
+        schema:
+          type: "integer"
+          format: "int32"
+      responses:
+        200:
+          description: "successful operation"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Basket"
+        404:
+          description: "Not found"
+
+components:
+
+  schemas:
+
+    Basket:
+      type: object
+      properties:
+        id:
+          type: "integer"
+          format: "int32"
+        # Set of models — exercises `new Set(... .map(XFromJSON))`
+        items:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/BasketItem"
+        # Set of primitives — exercises the Array.from branch without a mapper
+        tags:
+          type: array
+          uniqueItems: true
+          items:
+            type: "string"
+        # Set of models, required — same branch with the required variant
+        owners:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/BasketItem"
+      required:
+        - owners
+
+    BasketItem:
+      type: object
+      properties:
+        reference:
+          type: "string"
+        quantity:
+          type: "integer"
+          format: "int32"

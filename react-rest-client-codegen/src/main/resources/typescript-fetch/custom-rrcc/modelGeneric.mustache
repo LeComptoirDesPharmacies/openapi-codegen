@@ -69,7 +69,7 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
         {{^isPrimitiveType}}
         {{#isArray}}
         {{#uniqueItems}}
-        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : new Set((json['{{baseName}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}FromJSON),
+        '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : new Set((json['{{baseName}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}FromJSON)),
         {{/uniqueItems}}
         {{^uniqueItems}}
         '{{name}}': (json['{{baseName}}'] === null || json['{{baseName}}'] === undefined) ? json['{{baseName}}'] : (json['{{baseName}}'] as Array<any>).map({{#items}}{{datatype}}{{/items}}FromJSON),
