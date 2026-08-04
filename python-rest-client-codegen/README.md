@@ -38,6 +38,8 @@ bumps its `python-rest-client-codegen` dependency):
 4. The historical `model.mustache` override (ISO8601 ms `json_encoders`) has been removed:
    pydantic v2 no longer consults `json_encoders`. The milliseconds convention is still
    guaranteed on request bodies by `api_client.sanitize_for_serialization`.
+5. **Consumers must upgrade to `pydantic >= 2.11`** (required by the 7.24 generated
+   client; the wheel's `install_requires` now enforces it).
 
 ## What's OpenAPI
 The goal of OpenAPI is to define a standard, language-agnostic interface to REST APIs which allows both humans and computers to discover and understand the capabilities of the service without access to source code, documentation, or through network traffic inspection.

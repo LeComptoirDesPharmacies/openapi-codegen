@@ -72,8 +72,7 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         // Use discriminator value for class lookup
         this.setUseOneOfDiscriminatorLookup(true);
 
-        // LDS-5451: httpx library also generates the synchronous *_sync wrappers.
-        // Must be set BEFORE super.processOpts() which registers sync_helper.mustache.
+        // Must be set before super.processOpts(), which registers sync_helper.mustache
         if ("httpx".equals(getLibrary())) {
             additionalProperties.put("supportHttpxSync", true);
         }
