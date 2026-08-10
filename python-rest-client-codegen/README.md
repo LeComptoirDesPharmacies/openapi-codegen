@@ -15,10 +15,16 @@ The generator supports two HTTP libraries:
 **Why httpx?** Envoy sidecars close idle connections (1 h timeout); urllib3 reuses those
 dead connections → `ConnectionResetError [104]` (LDS-5451). httpx expires its keepalive
 connections after **5 s of inactivity by default** (`httpx.Limits.keepalive_expiry`), which
-makes the problem structurally impossible. The protection relies on this httpx default: no
-fork of `rest.mustache` is maintained here. For fine-grained keepalive tuning, follow the
-upstream contribution (CliOption `keepaliveExpiry`, same path as
-[#23032](https://github.com/OpenAPITools/openapi-generator/issues/23032) →
+makes the problem structurally impossible.
+
+A **minimal fork** of the stock httpx template is maintained in
+`src/main/resources/python/lcdp/httpx/rest.mustache`. Its single delta vs upstream:
+`httpx.AsyncHTTPTransport(retries=3)`, restoring urllib3's default connection-establishment
+retries (safe for every method). Keepalive expiry itself relies on the httpx default (5 s).
+When re-basing on a newer openapi-generator, re-diff this file against the stock
+`python/httpx/rest.mustache` and keep only that delta. The fork is meant to disappear once
+the upstream contribution lands (CliOptions `keepaliveExpiry` / `transportRetries`, same
+path as [#23032](https://github.com/OpenAPITools/openapi-generator/issues/23032) →
 [#24128](https://github.com/OpenAPITools/openapi-generator/pull/24128)).
 
 ⚠️ httpx limitations: `Configuration(retries=...)` (urllib3.Retry) is **ignored** by the
