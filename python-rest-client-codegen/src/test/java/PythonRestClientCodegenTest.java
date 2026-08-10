@@ -21,27 +21,30 @@ public class PythonRestClientCodegenTest {
     @Parameterized.Parameters(name = "{index} : {0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
-                {"test/resources/petStore", "petstore"},
-                {"test/resources/codeWithInheritance", "openapi"},
-                {"test/resources/enumPathParam", "openapi"},
-                {"test/resources/simpleCode", "openapi"},
-                {"test/resources/apiKey", "openapi"},
-                {"test/resources/arrayOfReferencedEnum", "openapi"},
-                {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
-                {"test/resources/nullableRef", "openapi"},
-                {"test/resources/oneOfWithDiscriminator", "openapi"},
-                {"test/resources/orderedTags", "openapi"},
-                {"test/resources/xRestrict", "openapi"},
-                {"test/resources/productApi", "product"},
+                {"test/resources/petStore", "petstore", null},
+                {"test/resources/codeWithInheritance", "openapi", null},
+                {"test/resources/enumPathParam", "openapi", null},
+                {"test/resources/simpleCode", "openapi", null},
+                {"test/resources/apiKey", "openapi", null},
+                {"test/resources/arrayOfReferencedEnum", "openapi", null},
+                {"test/resources/multipleOneOfWithDiscriminator", "openapi", null},
+                {"test/resources/nullableRef", "openapi", null},
+                {"test/resources/oneOfWithDiscriminator", "openapi", null},
+                {"test/resources/orderedTags", "openapi", null},
+                {"test/resources/xRestrict", "openapi", null},
+                {"test/resources/productApi", "product", null},
+                {"test/resources/httpxClient", "petstore", "httpx"},
         });
     }
 
     private final String filePath;
     private final String yamlName;
+    private final String library;
 
-    public PythonRestClientCodegenTest(String filePath, String yamlName) {
+    public PythonRestClientCodegenTest(String filePath, String yamlName, String library) {
         this.filePath = filePath;
         this.yamlName = yamlName;
+        this.library = library;
     }
 
     @Test
@@ -73,6 +76,10 @@ public class PythonRestClientCodegenTest {
                 .setAdditionalProperties(properties)
                 .setInputSpec(inputPath.toString()+"/"+this.filePath+"/"+this.yamlName+".yaml")
                 .setOutputDir(outputPath.toString().replace("\\", "/"));
+
+        if (this.library != null) {
+            configurator.setLibrary(this.library);
+        }
 
         DefaultGenerator generator = new DefaultGenerator();
         final ClientOptInput clientOptInput = configurator.toClientOptInput();
