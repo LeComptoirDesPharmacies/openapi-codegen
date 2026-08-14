@@ -36,6 +36,7 @@ public class ReactRestClientCodegenTest {
                 {"test/resources/oneOfWithDiscriminator", "openapi"},
                 {"test/resources/orderedTags", "openapi"},
                 {"test/resources/xRestrict", "openapi"},
+                {"test/resources/uniqueItemsArray", "openapi"},
                 {"test/resources/productApi", "product"},
         });
     }
