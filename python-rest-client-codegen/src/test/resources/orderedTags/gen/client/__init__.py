@@ -14,21 +14,39 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 __version__ = "1.0.0"
 
+# Define package exports
+__all__ = [
+    "SearchUserApi",
+    "SearchUserFeatureApi",
+    "ApiResponse",
+    "ApiClient",
+    "Configuration",
+    "OpenApiException",
+    "ApiTypeError",
+    "ApiValueError",
+    "ApiKeyError",
+    "ApiAttributeError",
+    "ApiException",
+    
+]
+
 # import apis into sdk package
-from gen.client.controllers.search_user_api import SearchUserApi
-from gen.client.controllers.search_user_feature_api import SearchUserFeatureApi
+from gen.client.controllers.search_user_api import SearchUserApi as SearchUserApi
+from gen.client.controllers.search_user_feature_api import SearchUserFeatureApi as SearchUserFeatureApi
 
 # import ApiClient
-from gen.client.api_response import ApiResponse
-from gen.client.api_client import ApiClient
-from gen.client.configuration import Configuration
-from gen.client.exceptions import OpenApiException
-from gen.client.exceptions import ApiTypeError
-from gen.client.exceptions import ApiValueError
-from gen.client.exceptions import ApiKeyError
-from gen.client.exceptions import ApiAttributeError
-from gen.client.exceptions import ApiException
+from gen.client.api_response import ApiResponse as ApiResponse
+from gen.client.api_client import ApiClient as ApiClient
+from gen.client.configuration import Configuration as Configuration
+from gen.client.exceptions import OpenApiException as OpenApiException
+from gen.client.exceptions import ApiTypeError as ApiTypeError
+from gen.client.exceptions import ApiValueError as ApiValueError
+from gen.client.exceptions import ApiKeyError as ApiKeyError
+from gen.client.exceptions import ApiAttributeError as ApiAttributeError
+from gen.client.exceptions import ApiException as ApiException
 
 # import models into sdk package
+

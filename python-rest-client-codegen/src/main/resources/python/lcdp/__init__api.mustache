@@ -1,5 +1,19 @@
 # flake8: noqa
 
-# import apis into api package
-{{#apiInfo}}{{#apis}}from {{package}}.{{classFilename}} import {{classname}}
-{{/apis}}{{/apiInfo}}
+{{^lazyImports}}
+{{>lcdp/exports_api}}
+{{/lazyImports}}
+{{#lazyImports}}if __import__("typing").TYPE_CHECKING:
+    {{>lcdp/exports_api}}
+else:
+    from lazy_imports import LazyModule, as_package, load
+
+    load(
+        LazyModule(
+            *as_package(__file__),
+            """{{>lcdp/exports_api}}""",
+            name=__name__,
+            doc=__doc__,
+        )
+    )
+{{/lazyImports}}
