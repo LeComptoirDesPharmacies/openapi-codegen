@@ -102,14 +102,6 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
 
         apiTemplateFiles.remove("api.mustache");
         apiTemplateFiles.put("lcdp/api.mustache", ".py");
-
-        // LDS-5451: httpx rest overlay = stock + connection retries (urllib3 parity)
-        if ("httpx".equals(getLibrary())) {
-            supportingFiles.removeIf(sf -> sf.getTemplateFile() != null
-                    && sf.getTemplateFile().endsWith("rest.mustache"));
-            supportingFiles.add(new SupportingFile("lcdp/httpx/rest.mustache",
-                    packagePath(), "rest.py"));
-        }
     }
 
     private void removeSupportingFile(String templateName)

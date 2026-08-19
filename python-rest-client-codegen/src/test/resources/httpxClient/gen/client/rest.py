@@ -193,17 +193,9 @@ class RESTClientObject:
                 headers=self.proxy_headers
             )
 
-        # LCDP (LDS-5451): urllib3 parity — retry connection-establishment errors
-        # (safe for every method: the request was never sent). Client kwargs move
-        # into the transport because an explicit transport supersedes them.
-        transport = httpx.AsyncHTTPTransport(
-            retries=3,
+        return httpx.AsyncClient(
             limits=limits,
             proxy=proxy,
             verify=self.ssl_context,
-        )
-
-        return httpx.AsyncClient(
-            transport=transport,
             trust_env=True
         )
