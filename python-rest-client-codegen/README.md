@@ -17,12 +17,11 @@ dead connections → `ConnectionResetError [104]` (LDS-5451). httpx expires its 
 connections after **5 s of inactivity by default** (`httpx.Limits.keepalive_expiry`), which
 makes the problem structurally impossible.
 
-A **minimal fork** of the stock httpx `rest.mustache` lives in
-`src/main/resources/python/lcdp/httpx/rest.mustache`. Single delta vs upstream:
-`httpx.AsyncHTTPTransport(retries=3)` (urllib3 connection-retry parity). When bumping
-openapi-generator, re-diff it against the stock `python/httpx/rest.mustache` and keep
-only that delta. To be removed once upstream exposes it (follow-up of
-[#23032](https://github.com/OpenAPITools/openapi-generator/issues/23032)/[#24128](https://github.com/OpenAPITools/openapi-generator/pull/24128)).
+The stock httpx `rest.mustache` is used **unmodified** (no local fork). Note that unlike
+urllib3, httpx does not retry connection-establishment errors by default: transient
+connection failures are currently not retried on httpx clients. Restoring this (a
+`retries` option on the generated transport) is planned as an upstream contribution,
+following [#23032](https://github.com/OpenAPITools/openapi-generator/issues/23032)/[#24128](https://github.com/OpenAPITools/openapi-generator/pull/24128).
 
 ⚠️ httpx limitations: `Configuration(retries=...)` (urllib3.Retry) is **ignored** by the
 httpx client — clients that depend on a retry policy (e.g. SmartRetry) must stay on urllib3.
