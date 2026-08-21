@@ -72,6 +72,11 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         // Use discriminator value for class lookup
         this.setUseOneOfDiscriminatorLookup(true);
 
+        // Must be set before super.processOpts(), which registers sync_helper.mustache
+        if ("httpx".equals(getLibrary())) {
+            additionalProperties.put("supportHttpxSync", true);
+        }
+
         super.processOpts();
 
         // remove unused files
@@ -92,9 +97,6 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
         this.removeSupportingFile("__init__package.mustache");
         supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
 
-        // Override model.mustache to serialize ISO8601 in milliseconds instead of microseconds
-        modelTemplateFiles.remove("model.mustache");
-        modelTemplateFiles.put("lcdp/model.mustache", ".py");
         this.removeSupportingFile("api_client.mustache");
         supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", packagePath(), "api_client.py"));
 
@@ -105,7 +107,7 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
     private void removeSupportingFile(String templateName)
     {
         supportingFiles.removeIf(supportingFile -> {
-            return supportingFile.getTemplateFile().equals(templateName);
+            return templateName.equals(supportingFile.getTemplateFile());
         });
     }
 }

@@ -43,7 +43,7 @@ with gen.client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gen.client.SearchProductProscriptionApi(api_client)
     product_id = 56 # int | The id of the product concerned by the request
-    order_by = BATCH:asc # str | Sort by (optional) (default to BATCH:asc)
+    order_by = 'BATCH:asc' # str | Sort by (optional) (default to 'BATCH:asc')
     p = 56 # int | Page number to search for (start at 0) (optional)
     pp = 56 # int | Number of proscriptions per page (optional)
 
@@ -64,7 +64,7 @@ with gen.client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **int**| The id of the product concerned by the request | 
- **order_by** | **str**| Sort by | [optional] [default to BATCH:asc]
+ **order_by** | **str**| Sort by | [optional] [default to &#39;BATCH:asc&#39;]
  **p** | **int**| Page number to search for (start at 0) | [optional] 
  **pp** | **int**| Number of proscriptions per page | [optional] 
 

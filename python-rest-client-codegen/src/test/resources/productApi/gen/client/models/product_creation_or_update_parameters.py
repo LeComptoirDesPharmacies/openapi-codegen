@@ -18,7 +18,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime, timezone
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
@@ -28,6 +27,7 @@ from gen.client.models.product_market_status import ProductMarketStatus
 from gen.client.models.product_status import ProductStatus
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ProductCreationOrUpdateParameters(BaseModel):
     """
@@ -57,12 +57,10 @@ class ProductCreationOrUpdateParameters(BaseModel):
     __properties: ClassVar[List[str]] = ["vidalPackageId", "isAutomaticVidalSyncEnabled", "barcodes", "name", "shortName", "dci", "unitWeight", "unitPrice", "manufacturerPrice", "typeId", "secondaryTypeId", "refundRate", "laboratoryId", "vatId", "narcoticPrescription", "storageType", "marketStatus", "status", "dispensationPlace", "isOtc", "isDrugInSport"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
-        json_encoders={
-            datetime: lambda dt: dt.isoformat(timespec='milliseconds')
-        }
     )
 
 
@@ -72,8 +70,7 @@ class ProductCreationOrUpdateParameters(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

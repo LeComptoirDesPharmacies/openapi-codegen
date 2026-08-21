@@ -17,47 +17,91 @@
 
 __version__ = "1.0.0"
 
+# Define package exports
+__all__ = [
+    "ManageProductApi",
+    "ManageProductImageApi",
+    "ManageProductProscriptionApi",
+    "SearchProductApi",
+    "SearchProductImageApi",
+    "SearchProductMetadataApi",
+    "SearchProductProscriptionApi",
+    "ApiResponse",
+    "ApiClient",
+    "Configuration",
+    "OpenApiException",
+    "ApiTypeError",
+    "ApiValueError",
+    "ApiKeyError",
+    "ApiAttributeError",
+    "ApiException",
+    "Barcodes",
+    "HttpLink",
+    "Image",
+    "ImageVersions",
+    "LaboratoryLink",
+    "PaginatedObject",
+    "PaginatedProductProscriptions",
+    "PaginatedProducts",
+    "PagingMetadata",
+    "Product",
+    "ProductCreationOrUpdateParameters",
+    "ProductDispensationPlace",
+    "ProductMarketStatus",
+    "ProductProscription",
+    "ProductProscriptionCreationParameters",
+    "ProductSecondaryType",
+    "ProductStatus",
+    "ProductType",
+    "RestError",
+    "Statistics",
+    "UpdateVidalPackageParameters",
+    "Vat",
+    "VidalPackageLink",
+]
+
 # import apis into sdk package
-from gen.client.controllers.manage_product_api import ManageProductApi
-from gen.client.controllers.manage_product_image_api import ManageProductImageApi
-from gen.client.controllers.manage_product_proscription_api import ManageProductProscriptionApi
-from gen.client.controllers.search_product_api import SearchProductApi
-from gen.client.controllers.search_product_image_api import SearchProductImageApi
-from gen.client.controllers.search_product_metadata_api import SearchProductMetadataApi
-from gen.client.controllers.search_product_proscription_api import SearchProductProscriptionApi
+from gen.client.controllers.manage_product_api import ManageProductApi as ManageProductApi
+from gen.client.controllers.manage_product_image_api import ManageProductImageApi as ManageProductImageApi
+from gen.client.controllers.manage_product_proscription_api import ManageProductProscriptionApi as ManageProductProscriptionApi
+from gen.client.controllers.search_product_api import SearchProductApi as SearchProductApi
+from gen.client.controllers.search_product_image_api import SearchProductImageApi as SearchProductImageApi
+from gen.client.controllers.search_product_metadata_api import SearchProductMetadataApi as SearchProductMetadataApi
+from gen.client.controllers.search_product_proscription_api import SearchProductProscriptionApi as SearchProductProscriptionApi
 
 # import ApiClient
-from gen.client.api_response import ApiResponse
-from gen.client.api_client import ApiClient
-from gen.client.configuration import Configuration
-from gen.client.exceptions import OpenApiException
-from gen.client.exceptions import ApiTypeError
-from gen.client.exceptions import ApiValueError
-from gen.client.exceptions import ApiKeyError
-from gen.client.exceptions import ApiAttributeError
-from gen.client.exceptions import ApiException
+from gen.client.api_response import ApiResponse as ApiResponse
+from gen.client.api_client import ApiClient as ApiClient
+from gen.client.configuration import Configuration as Configuration
+from gen.client.exceptions import OpenApiException as OpenApiException
+from gen.client.exceptions import ApiTypeError as ApiTypeError
+from gen.client.exceptions import ApiValueError as ApiValueError
+from gen.client.exceptions import ApiKeyError as ApiKeyError
+from gen.client.exceptions import ApiAttributeError as ApiAttributeError
+from gen.client.exceptions import ApiException as ApiException
 
 # import models into sdk package
-from gen.client.models.barcodes import Barcodes
-from gen.client.models.http_link import HttpLink
-from gen.client.models.image import Image
-from gen.client.models.image_versions import ImageVersions
-from gen.client.models.laboratory_link import LaboratoryLink
-from gen.client.models.paginated_object import PaginatedObject
-from gen.client.models.paginated_product_proscriptions import PaginatedProductProscriptions
-from gen.client.models.paginated_products import PaginatedProducts
-from gen.client.models.paging_metadata import PagingMetadata
-from gen.client.models.product import Product
-from gen.client.models.product_creation_or_update_parameters import ProductCreationOrUpdateParameters
-from gen.client.models.product_dispensation_place import ProductDispensationPlace
-from gen.client.models.product_market_status import ProductMarketStatus
-from gen.client.models.product_proscription import ProductProscription
-from gen.client.models.product_proscription_creation_parameters import ProductProscriptionCreationParameters
-from gen.client.models.product_secondary_type import ProductSecondaryType
-from gen.client.models.product_status import ProductStatus
-from gen.client.models.product_type import ProductType
-from gen.client.models.rest_error import RestError
-from gen.client.models.statistics import Statistics
-from gen.client.models.update_vidal_package_parameters import UpdateVidalPackageParameters
-from gen.client.models.vat import Vat
-from gen.client.models.vidal_package_link import VidalPackageLink
+from gen.client.models.barcodes import Barcodes as Barcodes
+from gen.client.models.http_link import HttpLink as HttpLink
+from gen.client.models.image import Image as Image
+from gen.client.models.image_versions import ImageVersions as ImageVersions
+from gen.client.models.laboratory_link import LaboratoryLink as LaboratoryLink
+from gen.client.models.paginated_object import PaginatedObject as PaginatedObject
+from gen.client.models.paginated_product_proscriptions import PaginatedProductProscriptions as PaginatedProductProscriptions
+from gen.client.models.paginated_products import PaginatedProducts as PaginatedProducts
+from gen.client.models.paging_metadata import PagingMetadata as PagingMetadata
+from gen.client.models.product import Product as Product
+from gen.client.models.product_creation_or_update_parameters import ProductCreationOrUpdateParameters as ProductCreationOrUpdateParameters
+from gen.client.models.product_dispensation_place import ProductDispensationPlace as ProductDispensationPlace
+from gen.client.models.product_market_status import ProductMarketStatus as ProductMarketStatus
+from gen.client.models.product_proscription import ProductProscription as ProductProscription
+from gen.client.models.product_proscription_creation_parameters import ProductProscriptionCreationParameters as ProductProscriptionCreationParameters
+from gen.client.models.product_secondary_type import ProductSecondaryType as ProductSecondaryType
+from gen.client.models.product_status import ProductStatus as ProductStatus
+from gen.client.models.product_type import ProductType as ProductType
+from gen.client.models.rest_error import RestError as RestError
+from gen.client.models.statistics import Statistics as Statistics
+from gen.client.models.update_vidal_package_parameters import UpdateVidalPackageParameters as UpdateVidalPackageParameters
+from gen.client.models.vat import Vat as Vat
+from gen.client.models.vidal_package_link import VidalPackageLink as VidalPackageLink
+

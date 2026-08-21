@@ -17,12 +17,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime, timezone
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Mode(BaseModel):
     """
@@ -31,20 +31,18 @@ class Mode(BaseModel):
     distribution_type: Annotated[str, Field(strict=True)] = Field(description="Type of distribution", alias="distributionType")
     __properties: ClassVar[List[str]] = ["distributionType"]
 
-    @field_validator('distribution_type')
+    @field_validator('distribution_type', mode="before")
     def distribution_type_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^(A|B|C)$", value):
+        if isinstance(value, str) and not re.match(r"^(A|B|C)$", value):
             raise ValueError(r"must validate the regular expression /^(A|B|C)$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
-        json_encoders={
-            datetime: lambda dt: dt.isoformat(timespec='milliseconds')
-        }
     )
 
 
@@ -54,8 +52,7 @@ class Mode(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

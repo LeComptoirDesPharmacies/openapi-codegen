@@ -92,9 +92,10 @@ class AnyAuthenticationCredential(BaseModel):
         match = 0
 
         # use oneOf discriminator to lookup the data type
-        _data_type = json.loads(json_str).get("grantType")
+        _discriminator_property = "grantType"
+        _data_type = json.loads(json_str).get(_discriminator_property)
         if not _data_type:
-            raise ValueError("Failed to lookup data type from the field `grantType` in the input.")
+            raise ValueError(f"Failed to lookup data type from the field `{_discriminator_property}` in the input.")
 
         # check if data type is `LoginCredential`
         if _data_type == "password":
@@ -103,16 +104,6 @@ class AnyAuthenticationCredential(BaseModel):
 
         # check if data type is `RefreshSessionCredential`
         if _data_type == "refresh_token":
-            instance.actual_instance = RefreshSessionCredential.from_json(json_str)
-            return instance
-
-        # check if data type is `LoginCredential`
-        if _data_type == "LoginCredential":
-            instance.actual_instance = LoginCredential.from_json(json_str)
-            return instance
-
-        # check if data type is `RefreshSessionCredential`
-        if _data_type == "RefreshSessionCredential":
             instance.actual_instance = RefreshSessionCredential.from_json(json_str)
             return instance
 

@@ -91,9 +91,10 @@ class AnyMode(BaseModel):
         match = 0
 
         # use oneOf discriminator to lookup the data type
-        _data_type = json.loads(json_str).get("distributionType")
+        _discriminator_property = "distributionType"
+        _data_type = json.loads(json_str).get(_discriminator_property)
         if not _data_type:
-            raise ValueError("Failed to lookup data type from the field `distributionType` in the input.")
+            raise ValueError(f"Failed to lookup data type from the field `{_discriminator_property}` in the input.")
 
         # check if data type is `ModeA`
         if _data_type == "A":
@@ -102,16 +103,6 @@ class AnyMode(BaseModel):
 
         # check if data type is `ModeB`
         if _data_type == "B":
-            instance.actual_instance = ModeB.from_json(json_str)
-            return instance
-
-        # check if data type is `ModeA`
-        if _data_type == "ModeA":
-            instance.actual_instance = ModeA.from_json(json_str)
-            return instance
-
-        # check if data type is `ModeB`
-        if _data_type == "ModeB":
             instance.actual_instance = ModeB.from_json(json_str)
             return instance
 

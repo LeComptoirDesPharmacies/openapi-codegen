@@ -13,7 +13,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from gen.client.models.barcodes import Barcodes
 from gen.client.models.http_link import HttpLink
@@ -38,3 +37,4 @@ from gen.client.models.statistics import Statistics
 from gen.client.models.update_vidal_package_parameters import UpdateVidalPackageParameters
 from gen.client.models.vat import Vat
 from gen.client.models.vidal_package_link import VidalPackageLink
+

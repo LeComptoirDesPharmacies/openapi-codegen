@@ -26,7 +26,7 @@ def get_codegen_path():
     return pkg_resources.path(__package__, "python-rest-client-codegen.jar")
 
 
-def generate_consumer(api_spec_file_name, out_dir):
+def generate_consumer(api_spec_file_name, out_dir, library=None):
   with get_api_path(api_spec_file_name) as api_spec_file_path:
     api_name = get_api_name_from_spec_file_path(api_spec_file_path)
 
@@ -37,7 +37,7 @@ def generate_consumer(api_spec_file_name, out_dir):
       openapi_codegen_java_classpath = compute_codegen_java_classpath(cli_jar_path, client_codegen_jar_path)
 
       execute_consumer_codegen(openapi_codegen_java_classpath, client_codegen_jar_path.stem, api_spec_file_abs_path,
-                              out_dir, "api.consume.gen", api_name)
+                              out_dir, "api.consume.gen", api_name, library=library)
 
 def get_api_name_from_spec_file_path(api_spec_file_path):
   api_name = os.path.basename(api_spec_file_path).split(".")[0]
@@ -51,9 +51,11 @@ def compute_codegen_java_classpath(cli_jar_path, codegen_jar_path):
 
 def execute_consumer_codegen(openapi_codegen_java_classpath, codegen_name,
                               api_spec_file_path, outdir,
-                              package_name, api_name):
+                              package_name, api_name, library=None):
   """
-    Consumer is generated in leaf
+    Consumer is generated in leaf.
+    library: HTTP library used by openapi-generator (generator default: urllib3).
+             Pass "httpx" for an httpx-sync client (LDS-5451, opt-in per spec).
   """
 
   properties = [
@@ -65,6 +67,10 @@ def execute_consumer_codegen(openapi_codegen_java_classpath, codegen_name,
   additional_properties = [
     "generateSourceCodeOnly=true", # Used on client generation to not build setup.py, etc...
   ]
+
+  # Opt-in (LDS-5451): urllib3 default unchanged; "httpx" also enables the *_sync wrappers.
+  if library:
+    properties += ["--library", library]
 
   execute_codegen_command(openapi_codegen_java_classpath, codegen_name, api_spec_file_path, outdir, properties,
                             additional_properties)

@@ -131,7 +131,7 @@ with gen.client.ApiClient(configuration) as api_client:
     spt_eq = 'spt_eq_example' # str | Secondary product type to search on (optional)
     lab_eq = [56] # List[int] | Laboratory to search on (can be given multiple time which result in a OR condition) (optional)
     s_waiting_sale_offer_count_gte = 56 # int | Waiting sale offers count greater than or equal (optional)
-    order_by = CREATED_AT:desc # str | Sort by (optional) (default to CREATED_AT:desc)
+    order_by = 'CREATED_AT:desc' # str | Sort by (optional) (default to 'CREATED_AT:desc')
     p = 56 # int | Page number to search for (start at 0) (optional)
     pp = 56 # int | Number of user per page (optional)
 
@@ -158,7 +158,7 @@ Name | Type | Description  | Notes
  **spt_eq** | **str**| Secondary product type to search on | [optional] 
  **lab_eq** | [**List[int]**](int.md)| Laboratory to search on (can be given multiple time which result in a OR condition) | [optional] 
  **s_waiting_sale_offer_count_gte** | **int**| Waiting sale offers count greater than or equal | [optional] 
- **order_by** | **str**| Sort by | [optional] [default to CREATED_AT:desc]
+ **order_by** | **str**| Sort by | [optional] [default to &#39;CREATED_AT:desc&#39;]
  **p** | **int**| Page number to search for (start at 0) | [optional] 
  **pp** | **int**| Number of user per page | [optional] 
 
