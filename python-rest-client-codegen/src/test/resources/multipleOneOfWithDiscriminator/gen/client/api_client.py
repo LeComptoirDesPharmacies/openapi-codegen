@@ -417,7 +417,10 @@ class ApiClient:
                 data = response_text
         elif re.match(r'^application/(json|[\w!#$&.+\-^_]+\+json)\s*(;|$)', content_type, re.IGNORECASE):
             if response_text == "":
-                data = ""
+                # An empty JSON body carries nothing to deserialize. None makes __deserialize
+                # short-circuit, whereas "" is handed over to the declared response type and
+                # makes pydantic raise a ValidationError that hides the actual response.
+                data = None
             else:
                 data = json.loads(response_text)
         elif re.match(r'^text\/[a-z.+-]+\s*(;|$)', content_type, re.IGNORECASE):
