@@ -33,6 +33,10 @@ bumps its `python-rest-client-codegen` dependency):
 
 1. **Multi/csv query params are now encoded**: `parameters_to_url_query` applies `quote()`
    to values (`ids=a b` → `ids=a%20b`). Check for double-encoding downstream.
+   LCDP delta on top: parameter **names** are quoted too (`o[eq]` → `o%5Beq%5D`).
+   Stock 7.24 leaves them raw, which is invalid per RFC 3986; urllib3 silently re-encodes
+   them on the wire but httpx sends them as-is, and the api-gateway then re-encodes the
+   whole query, double-encoding already-quoted values (staging 400 on `orderBy`, LDS-5451).
 2. **`text/*` responses returned as data**: 7.8 raised `ApiException` for anything other
    than `text/plain`; 7.24 returns any `text/*` as a string. Error handlers that relied on
    the exception (e.g. gateway HTML error pages) must be checked.
