@@ -552,7 +552,9 @@ class ApiClient:
             else:
                 new_params.append((k, quote(str(v))))
 
-        return "&".join(["=".join(map(str, item)) for item in new_params])
+        # LCDP: also quote parameter names — bracketed names (e.g. o[eq]) are invalid
+        # raw in an RFC 3986 query and get re-encoded (values double-encoded) by gateways.
+        return "&".join(["=".join((quote(str(k), safe=''), str(v))) for k, v in new_params])
 
     def files_parameters(
         self,
