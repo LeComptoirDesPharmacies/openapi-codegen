@@ -21,7 +21,7 @@ export const ProductStatus = {
     VALIDATED: 'VALIDATED',
     WAITING_FOR_VALIDATION: 'WAITING_FOR_VALIDATION',
     ARCHIVED: 'ARCHIVED',
-    UNIT_PRICE_UPDATED: 'UNIT_PRICE_UPDATED'
+    UNIT_PRICE_UPDATED: 'UNIT_PRICE_UPDATED',
 } as const;
 export type ProductStatus = typeof ProductStatus[keyof typeof ProductStatus];
 
@@ -47,5 +47,9 @@ export function ProductStatusFromJSONTyped(json: any, ignoreDiscriminator: boole
 
 export function ProductStatusToJSON(value?: ProductStatus | null): any {
     return value as any;
+}
+
+export function ProductStatusToJSONTyped(value: any, ignoreDiscriminator: boolean): ProductStatus {
+    return value as ProductStatus;
 }
 

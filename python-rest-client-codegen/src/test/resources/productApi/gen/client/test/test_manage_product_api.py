@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.manage_product_api import ManageProductApi
+from gen.client.controllers.manage_product_api import ManageProductApi
 
 
 class TestManageProductApi(unittest.TestCase):

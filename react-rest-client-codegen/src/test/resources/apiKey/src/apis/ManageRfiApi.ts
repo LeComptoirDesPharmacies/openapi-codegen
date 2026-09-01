@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
 
 /**
@@ -21,9 +20,9 @@ import * as runtime from '../runtime';
 export class ManageRfiApi extends runtime.BaseAPI {
 
     /**
-     * Contact form
+     * Creates request options for createRfi without sending the request
      */
-    async createRfiRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async createRfiRequestOpts(): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -44,19 +43,25 @@ export class ManageRfiApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/rfis`,
-              method: 'POST',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          return new runtime.VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        let urlPath = `/rfis`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Contact form
+     */
+    async createRfiRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.createRfiRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
     }
 
     /**

@@ -19,7 +19,7 @@
  */
 export const ProductDispensationPlace = {
     PHARMACY: 'PHARMACY',
-    HOSPITAL: 'HOSPITAL'
+    HOSPITAL: 'HOSPITAL',
 } as const;
 export type ProductDispensationPlace = typeof ProductDispensationPlace[keyof typeof ProductDispensationPlace];
 
@@ -45,5 +45,9 @@ export function ProductDispensationPlaceFromJSONTyped(json: any, ignoreDiscrimin
 
 export function ProductDispensationPlaceToJSON(value?: ProductDispensationPlace | null): any {
     return value as any;
+}
+
+export function ProductDispensationPlaceToJSONTyped(value: any, ignoreDiscriminator: boolean): ProductDispensationPlace {
+    return value as ProductDispensationPlace;
 }
 

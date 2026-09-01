@@ -12,18 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { LOrder } from './LOrder';
 import {
     LOrderFromJSON,
     LOrderFromJSONTyped,
     LOrderToJSON,
+    LOrderToJSONTyped,
 } from './LOrder';
 import type { Notification } from './Notification';
 import {
     NotificationFromJSON,
     NotificationFromJSONTyped,
     NotificationToJSON,
+    NotificationToJSONTyped,
 } from './Notification';
 
 /**
@@ -34,14 +36,10 @@ import {
 export interface LOrderNotificationSending {
     /**
      * 
-     * @type {Notification}
-     * @memberof LOrderNotificationSending
      */
     notification?: Notification;
     /**
      * 
-     * @type {LOrder}
-     * @memberof LOrderNotificationSending
      */
     ad?: LOrder;
 }
@@ -63,18 +61,24 @@ export function LOrderNotificationSendingFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-        'notification': (json['notification'] === null || json['notification'] === undefined) ? json['notification'] : NotificationFromJSON(json['notification']),
-        'ad': (json['ad'] === null || json['ad'] === undefined) ? json['ad'] : LOrderFromJSON(json['ad']),
+        'notification': json['notification'] == null ? undefined : NotificationFromJSON(json['notification']),
+        'ad': json['ad'] == null ? undefined : LOrderFromJSON(json['ad']),
     };
 }
 
-export function LOrderNotificationSendingToJSON(value?: LOrderNotificationSending | null): any {
+export function LOrderNotificationSendingToJSON(json: any): LOrderNotificationSending {
+    return LOrderNotificationSendingToJSONTyped(json, false);
+}
+
+export function LOrderNotificationSendingToJSONTyped(value?: LOrderNotificationSending | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'notification': NotificationToJSON(value['notification']),
         'ad': LOrderToJSON(value['ad']),
     };
 }
+

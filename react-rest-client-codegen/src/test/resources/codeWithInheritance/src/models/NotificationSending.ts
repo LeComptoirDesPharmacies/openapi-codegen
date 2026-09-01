@@ -12,12 +12,13 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { Notification } from './Notification';
 import {
     NotificationFromJSON,
     NotificationFromJSONTyped,
     NotificationToJSON,
+    NotificationToJSONTyped,
 } from './Notification';
 
 /**
@@ -28,8 +29,6 @@ import {
 export interface NotificationSending {
     /**
      * 
-     * @type {Notification}
-     * @memberof NotificationSending
      */
     notification?: Notification;
 }
@@ -51,16 +50,22 @@ export function NotificationSendingFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-        'notification': (json['notification'] === null || json['notification'] === undefined) ? json['notification'] : NotificationFromJSON(json['notification']),
+        'notification': json['notification'] == null ? undefined : NotificationFromJSON(json['notification']),
     };
 }
 
-export function NotificationSendingToJSON(value?: NotificationSending | null): any {
+export function NotificationSendingToJSON(json: any): NotificationSending {
+    return NotificationSendingToJSONTyped(json, false);
+}
+
+export function NotificationSendingToJSONTyped(value?: NotificationSending | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'notification': NotificationToJSON(value['notification']),
     };
 }
+

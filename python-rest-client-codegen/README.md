@@ -47,6 +47,32 @@ bumps its `python-rest-client-codegen` dependency):
 5. **Consumers must upgrade to `pydantic >= 2.11`** (required by the 7.24 generated
    client; the wheel's `install_requires` now enforces it).
 
+## openapi-generator 7.24.0 → 7.25.0 bump notes
+
+**Stock** behavior changes shipped with the bump (to be checked by each service when it
+bumps its `python-rest-client-codegen` dependency):
+
+1. **API imports are now fully qualified**: `apiPackage` carries the whole package
+   (`gen.client.controllers`, not `controllers`), which fixes the unusable
+   `from controllers.pets_api import PetsApi` in the generated tests (LDS-6104). The LCDP
+   `api_client_utils.mustache` override no longer prefixes it with `packageName`.
+2. **`None` entries are kept when serializing lists**: `to_dict()` emits
+   `x.to_dict() if x is not None else None` instead of skipping the empty ones, so a list
+   with holes keeps its length. Code relying on the old compaction must be checked.
+3. **New `proxy_ssl_context` on `Configuration`**: TLS context for the handshake with the
+   proxy itself, independent of the destination TLS settings. A proxy picked up from the
+   environment is now re-resolved when `host` is assigned.
+4. **The jar now comes from the upstream `openapi-generator-cli` package**: the wheel used to
+   embed the jar shipped by `python-openapi-generator-cli-jar`, which is only published on
+   PyPI up to 7.24.0 (it lags releases by months). `openapi-generator-cli` is the package the
+   OpenAPI Generator team publishes for every release, so the bump no longer waits on a third
+   party. It ships the jar as `openapi-generator.jar`; `setup.py` copies it under the
+   historical `openapi-generator-cli.jar` name, so `ghost_package/codegen.py` and consumers
+   are unchanged. It requires **Python >= 3.10** to build the wheel, where the old package
+   declared no `requires-python` at all. This constrains the build environment only, not the
+   published package, whose `install_requires` is still just `pydantic`. The CI image ships
+   Python 3.12, and the wheel build was verified on it.
+
 ## What's OpenAPI
 The goal of OpenAPI is to define a standard, language-agnostic interface to REST APIs which allows both humans and computers to discover and understand the capabilities of the service without access to source code, documentation, or through network traffic inspection.
 When properly described with OpenAPI, a consumer can understand and interact with the remote service with a minimal amount of implementation logic.

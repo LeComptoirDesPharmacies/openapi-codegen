@@ -12,72 +12,83 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { ProductSecondaryType } from './ProductSecondaryType';
 import {
     ProductSecondaryTypeFromJSON,
     ProductSecondaryTypeFromJSONTyped,
     ProductSecondaryTypeToJSON,
+    ProductSecondaryTypeToJSONTyped,
 } from './ProductSecondaryType';
 import type { LaboratoryLink } from './LaboratoryLink';
 import {
     LaboratoryLinkFromJSON,
     LaboratoryLinkFromJSONTyped,
     LaboratoryLinkToJSON,
+    LaboratoryLinkToJSONTyped,
 } from './LaboratoryLink';
 import type { ProductType } from './ProductType';
 import {
     ProductTypeFromJSON,
     ProductTypeFromJSONTyped,
     ProductTypeToJSON,
+    ProductTypeToJSONTyped,
 } from './ProductType';
 import type { Vat } from './Vat';
 import {
     VatFromJSON,
     VatFromJSONTyped,
     VatToJSON,
+    VatToJSONTyped,
 } from './Vat';
 import type { VidalPackageLink } from './VidalPackageLink';
 import {
     VidalPackageLinkFromJSON,
     VidalPackageLinkFromJSONTyped,
     VidalPackageLinkToJSON,
+    VidalPackageLinkToJSONTyped,
 } from './VidalPackageLink';
 import type { ProductMarketStatus } from './ProductMarketStatus';
 import {
     ProductMarketStatusFromJSON,
     ProductMarketStatusFromJSONTyped,
     ProductMarketStatusToJSON,
+    ProductMarketStatusToJSONTyped,
 } from './ProductMarketStatus';
 import type { ProductStatus } from './ProductStatus';
 import {
     ProductStatusFromJSON,
     ProductStatusFromJSONTyped,
     ProductStatusToJSON,
+    ProductStatusToJSONTyped,
 } from './ProductStatus';
 import type { Barcodes } from './Barcodes';
 import {
     BarcodesFromJSON,
     BarcodesFromJSONTyped,
     BarcodesToJSON,
+    BarcodesToJSONTyped,
 } from './Barcodes';
 import type { HttpLink } from './HttpLink';
 import {
     HttpLinkFromJSON,
     HttpLinkFromJSONTyped,
     HttpLinkToJSON,
+    HttpLinkToJSONTyped,
 } from './HttpLink';
 import type { ProductDispensationPlace } from './ProductDispensationPlace';
 import {
     ProductDispensationPlaceFromJSON,
     ProductDispensationPlaceFromJSONTyped,
     ProductDispensationPlaceToJSON,
+    ProductDispensationPlaceToJSONTyped,
 } from './ProductDispensationPlace';
 import type { Statistics } from './Statistics';
 import {
     StatisticsFromJSON,
     StatisticsFromJSONTyped,
     StatisticsToJSON,
+    StatisticsToJSONTyped,
 } from './Statistics';
 
 /**
@@ -88,164 +99,110 @@ import {
 export interface Product {
     /**
      * 
-     * @type {any}
-     * @memberof Product
      */
     anyType?: any | null;
     /**
      * 
-     * @type {number}
-     * @memberof Product
      */
     id?: number;
     /**
      * 
-     * @type {VidalPackageLink}
-     * @memberof Product
      */
     vidalPackage?: VidalPackageLink | null;
     /**
      * Indicates if automatic synchronization to vidal is enabled
-     * @type {boolean}
-     * @memberof Product
      */
     isAutomaticVidalSyncEnabled?: boolean;
     /**
      * 
-     * @type {Barcodes}
-     * @memberof Product
      */
     barcodes?: Barcodes;
     /**
      * 
-     * @type {string}
-     * @memberof Product
      */
     name?: string;
     /**
      * 
-     * @type {string}
-     * @memberof Product
      */
     shortName?: string | null;
     /**
      * 
-     * @type {string}
-     * @memberof Product
      */
     dci?: string | null;
     /**
      * Weight of a single unit in grams
-     * @type {number}
-     * @memberof Product
      */
     unitWeight?: number | null;
     /**
      * Public price of the product
-     * @type {number}
-     * @memberof Product
      */
     unitPrice?: number | null;
     /**
      * Manufacturer price of the product
-     * @type {number}
-     * @memberof Product
      */
     manufacturerPrice?: number | null;
     /**
      * 
-     * @type {ProductType}
-     * @memberof Product
      */
     type?: ProductType | null;
     /**
      * 
-     * @type {ProductSecondaryType}
-     * @memberof Product
      */
     secondaryType?: ProductSecondaryType | null;
     /**
      * 
-     * @type {LaboratoryLink}
-     * @memberof Product
      */
     laboratory?: LaboratoryLink | null;
     /**
      * 
-     * @type {Vat}
-     * @memberof Product
      */
     vat?: Vat | null;
     /**
      * 
-     * @type {boolean}
-     * @memberof Product
      */
     narcoticPrescription?: boolean | null;
     /**
      * 
-     * @type {string}
-     * @memberof Product
      */
     storageType?: string | null;
     /**
      * 
-     * @type {ProductStatus}
-     * @memberof Product
      */
     status?: ProductStatus | null;
     /**
      * 
-     * @type {ProductMarketStatus}
-     * @memberof Product
      */
     marketStatus?: ProductMarketStatus | null;
     /**
      * 
-     * @type {ProductDispensationPlace}
-     * @memberof Product
      */
     dispensationPlace?: ProductDispensationPlace | null;
     /**
      * 
-     * @type {boolean}
-     * @memberof Product
      */
     isOtc?: boolean;
     /**
      * 
-     * @type {boolean}
-     * @memberof Product
      */
     isDrugInSport?: boolean | null;
     /**
      * 
-     * @type {HttpLink}
-     * @memberof Product
      */
     images?: HttpLink;
     /**
      * Creation date of this product
-     * @type {Date}
-     * @memberof Product
      */
     createdAt?: Date;
     /**
      * 
-     * @type {Statistics}
-     * @memberof Product
      */
     statistics?: Statistics;
     /**
      * If True, can only be sold by LABORATORY. If False, it can be sold by anyone.
-     * @type {boolean}
-     * @memberof Product
      */
     restricted?: boolean;
     /**
      * 
-     * @type {HttpLink}
-     * @memberof Product
      */
     proscriptions?: HttpLink;
 }
@@ -269,40 +226,45 @@ export function ProductFromJSONTyped(json: any, ignoreDiscriminator: boolean): P
     }
     return {
         
-        'anyType': json['anyType'],
-        'id': json['id'],
-        'vidalPackage': (json['vidalPackage'] === null || json['vidalPackage'] === undefined) ? json['vidalPackage'] : VidalPackageLinkFromJSON(json['vidalPackage']),
-        'isAutomaticVidalSyncEnabled': json['isAutomaticVidalSyncEnabled'],
-        'barcodes': (json['barcodes'] === null || json['barcodes'] === undefined) ? json['barcodes'] : BarcodesFromJSON(json['barcodes']),
-        'name': json['name'],
-        'shortName': json['shortName'],
-        'dci': json['dci'],
-        'unitWeight': json['unitWeight'],
-        'unitPrice': json['unitPrice'],
-        'manufacturerPrice': json['manufacturerPrice'],
-        'type': (json['type'] === null || json['type'] === undefined) ? json['type'] : ProductTypeFromJSON(json['type']),
-        'secondaryType': (json['secondaryType'] === null || json['secondaryType'] === undefined) ? json['secondaryType'] : ProductSecondaryTypeFromJSON(json['secondaryType']),
-        'laboratory': (json['laboratory'] === null || json['laboratory'] === undefined) ? json['laboratory'] : LaboratoryLinkFromJSON(json['laboratory']),
-        'vat': (json['vat'] === null || json['vat'] === undefined) ? json['vat'] : VatFromJSON(json['vat']),
-        'narcoticPrescription': json['narcoticPrescription'],
-        'storageType': json['storageType'],
-        'status': (json['status'] === null || json['status'] === undefined) ? json['status'] : ProductStatusFromJSON(json['status']),
-        'marketStatus': (json['marketStatus'] === null || json['marketStatus'] === undefined) ? json['marketStatus'] : ProductMarketStatusFromJSON(json['marketStatus']),
-        'dispensationPlace': (json['dispensationPlace'] === null || json['dispensationPlace'] === undefined) ? json['dispensationPlace'] : ProductDispensationPlaceFromJSON(json['dispensationPlace']),
-        'isOtc': json['isOtc'],
-        'isDrugInSport': json['isDrugInSport'],
-        'images': (json['images'] === null || json['images'] === undefined) ? json['images'] : HttpLinkFromJSON(json['images']),
-        'createdAt':(json['createdAt'] === null || json['createdAt'] === undefined) ? json['createdAt'] : new Date(json['createdAt']),
-        'statistics': (json['statistics'] === null || json['statistics'] === undefined) ? json['statistics'] : StatisticsFromJSON(json['statistics']),
-        'restricted': json['restricted'],
-        'proscriptions': (json['proscriptions'] === null || json['proscriptions'] === undefined) ? json['proscriptions'] : HttpLinkFromJSON(json['proscriptions']),
+        'anyType': json['anyType'] === undefined ? undefined : json['anyType'] === null ? null : json['anyType'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'vidalPackage': json['vidalPackage'] === undefined ? undefined : json['vidalPackage'] === null ? null : VidalPackageLinkFromJSON(json['vidalPackage']),
+        'isAutomaticVidalSyncEnabled': json['isAutomaticVidalSyncEnabled'] == null ? undefined : json['isAutomaticVidalSyncEnabled'],
+        'barcodes': json['barcodes'] == null ? undefined : BarcodesFromJSON(json['barcodes']),
+        'name': json['name'] == null ? undefined : json['name'],
+        'shortName': json['shortName'] === undefined ? undefined : json['shortName'] === null ? null : json['shortName'],
+        'dci': json['dci'] === undefined ? undefined : json['dci'] === null ? null : json['dci'],
+        'unitWeight': json['unitWeight'] === undefined ? undefined : json['unitWeight'] === null ? null : json['unitWeight'],
+        'unitPrice': json['unitPrice'] === undefined ? undefined : json['unitPrice'] === null ? null : json['unitPrice'],
+        'manufacturerPrice': json['manufacturerPrice'] === undefined ? undefined : json['manufacturerPrice'] === null ? null : json['manufacturerPrice'],
+        'type': json['type'] === undefined ? undefined : json['type'] === null ? null : ProductTypeFromJSON(json['type']),
+        'secondaryType': json['secondaryType'] === undefined ? undefined : json['secondaryType'] === null ? null : ProductSecondaryTypeFromJSON(json['secondaryType']),
+        'laboratory': json['laboratory'] === undefined ? undefined : json['laboratory'] === null ? null : LaboratoryLinkFromJSON(json['laboratory']),
+        'vat': json['vat'] === undefined ? undefined : json['vat'] === null ? null : VatFromJSON(json['vat']),
+        'narcoticPrescription': json['narcoticPrescription'] === undefined ? undefined : json['narcoticPrescription'] === null ? null : json['narcoticPrescription'],
+        'storageType': json['storageType'] === undefined ? undefined : json['storageType'] === null ? null : json['storageType'],
+        'status': json['status'] === undefined ? undefined : json['status'] === null ? null : ProductStatusFromJSON(json['status']),
+        'marketStatus': json['marketStatus'] === undefined ? undefined : json['marketStatus'] === null ? null : ProductMarketStatusFromJSON(json['marketStatus']),
+        'dispensationPlace': json['dispensationPlace'] === undefined ? undefined : json['dispensationPlace'] === null ? null : ProductDispensationPlaceFromJSON(json['dispensationPlace']),
+        'isOtc': json['isOtc'] == null ? undefined : json['isOtc'],
+        'isDrugInSport': json['isDrugInSport'] === undefined ? undefined : json['isDrugInSport'] === null ? null : json['isDrugInSport'],
+        'images': json['images'] == null ? undefined : HttpLinkFromJSON(json['images']),
+        'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
+        'statistics': json['statistics'] == null ? undefined : StatisticsFromJSON(json['statistics']),
+        'restricted': json['restricted'] == null ? undefined : json['restricted'],
+        'proscriptions': json['proscriptions'] == null ? undefined : HttpLinkFromJSON(json['proscriptions']),
     };
 }
 
-export function ProductToJSON(value?: Product | null): any {
+export function ProductToJSON(json: any): Product {
+    return ProductToJSONTyped(json, false);
+}
+
+export function ProductToJSONTyped(value?: Product | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'anyType': value['anyType'],
@@ -328,9 +290,10 @@ export function ProductToJSON(value?: Product | null): any {
         'isOtc': value['isOtc'],
         'isDrugInSport': value['isDrugInSport'],
         'images': HttpLinkToJSON(value['images']),
-        'createdAt':(value['createdAt'] === null || value['createdAt'] === undefined) ? value['createdAt'] : (value['createdAt']).toISOString(),
+        'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
         'statistics': StatisticsToJSON(value['statistics']),
         'restricted': value['restricted'],
         'proscriptions': HttpLinkToJSON(value['proscriptions']),
     };
 }
+

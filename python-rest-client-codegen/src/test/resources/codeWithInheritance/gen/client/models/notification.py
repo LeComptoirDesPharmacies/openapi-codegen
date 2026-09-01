@@ -88,8 +88,7 @@ class Notification(BaseModel):
         _items = []
         if self.notification_sendings:
             for _item_notification_sendings in self.notification_sendings:
-                if _item_notification_sendings:
-                    _items.append(_item_notification_sendings.to_dict())
+                _items.append(_item_notification_sendings.to_dict() if _item_notification_sendings is not None else None)
             _dict['notificationSendings'] = _items
         return _dict
 

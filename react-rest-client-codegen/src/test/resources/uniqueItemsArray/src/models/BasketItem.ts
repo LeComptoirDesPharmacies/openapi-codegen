@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,14 +21,10 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface BasketItem {
     /**
      * 
-     * @type {string}
-     * @memberof BasketItem
      */
     reference?: string;
     /**
      * 
-     * @type {number}
-     * @memberof BasketItem
      */
     quantity?: number;
 }
@@ -50,18 +46,24 @@ export function BasketItemFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'reference': json['reference'],
-        'quantity': json['quantity'],
+        'reference': json['reference'] == null ? undefined : json['reference'],
+        'quantity': json['quantity'] == null ? undefined : json['quantity'],
     };
 }
 
-export function BasketItemToJSON(value?: BasketItem | null): any {
+export function BasketItemToJSON(json: any): BasketItem {
+    return BasketItemToJSONTyped(json, false);
+}
+
+export function BasketItemToJSONTyped(value?: BasketItem | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'reference': value['reference'],
         'quantity': value['quantity'],
     };
 }
+

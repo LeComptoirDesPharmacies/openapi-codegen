@@ -12,29 +12,42 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  ProductProscription,
-  ProductProscriptionCreationParameters,
-  RestError,
-} from '../models/index';
 import {
+    type ProductProscription,
     ProductProscriptionFromJSON,
     ProductProscriptionToJSON,
+} from '../models/ProductProscription';
+import {
+    type ProductProscriptionCreationParameters,
     ProductProscriptionCreationParametersFromJSON,
     ProductProscriptionCreationParametersToJSON,
+} from '../models/ProductProscriptionCreationParameters';
+import {
+    type RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models/index';
+} from '../models/RestError';
 
 export interface CreateProductProscriptionRequest {
+    /**
+     * The id of the product concerned by the request
+     */
     productId: number;
+    /**
+     * 
+     */
     productProscriptionCreationParameters?: ProductProscriptionCreationParameters;
 }
 
 export interface DeleteProductProscriptionRequest {
+    /**
+     * The id of the product concerned by the request
+     */
     productId: number;
+    /**
+     * The id of the product proscription
+     */
     proscriptionId: number;
 }
 
@@ -44,10 +57,9 @@ export interface DeleteProductProscriptionRequest {
 export class ManageProductProscriptionApi extends runtime.BaseAPI {
 
     /**
-     * **! WARNING !** this method can change the status of one or more sales-offers 
-     * Create a product proscription
+     * Creates request options for createProductProscription without sending the request
      */
-    async createProductProscriptionRaw(requestParameters: CreateProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProductProscription | runtime.BlobWithMeta>> {
+    async createProductProscriptionRequestOpts(requestParameters: CreateProductProscriptionRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -69,30 +81,35 @@ export class ManageProductProscriptionApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products/{productId}/proscriptions`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-              method: 'POST',
-              headers: headerParameters,
-              query: queryParameters,
-              body: ProductProscriptionCreationParametersToJSON(requestParameters['productProscriptionCreationParameters']),
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/products/{productId}/proscriptions`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => ProductProscriptionFromJSON(jsonValue));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ProductProscriptionCreationParametersToJSON(requestParameters['productProscriptionCreationParameters']),
+        };
+    }
+
+    /**
+     * **! WARNING !** this method can change the status of one or more sales-offers 
+     * Create a product proscription
+     */
+    async createProductProscriptionRaw(requestParameters: CreateProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProductProscription>> {
+        const requestOptions = await this.createProductProscriptionRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => ProductProscriptionFromJSON(jsonValue));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
@@ -100,15 +117,15 @@ export class ManageProductProscriptionApi extends runtime.BaseAPI {
      * **! WARNING !** this method can change the status of one or more sales-offers 
      * Create a product proscription
      */
-    async createProductProscription(requestParameters: CreateProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProductProscription | runtime.BlobWithMeta> {
+    async createProductProscription(requestParameters: CreateProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProductProscription> {
         const response = await this.createProductProscriptionRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Delete this product proscription
+     * Creates request options for deleteProductProscription without sending the request
      */
-    async deleteProductProscriptionRaw(requestParameters: DeleteProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async deleteProductProscriptionRequestOpts(requestParameters: DeleteProductProscriptionRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -135,19 +152,27 @@ export class ManageProductProscriptionApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products/{productId}/proscriptions/{proscriptionId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"proscriptionId"}}`, encodeURIComponent(String(requestParameters['proscriptionId']))),
-              method: 'DELETE',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          return new runtime.VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        let urlPath = `/products/{productId}/proscriptions/{proscriptionId}`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
+        urlPath = urlPath.replace('{proscriptionId}', encodeURIComponent(String(requestParameters['proscriptionId'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Delete this product proscription
+     */
+    async deleteProductProscriptionRaw(requestParameters: DeleteProductProscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteProductProscriptionRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
     }
 
     /**

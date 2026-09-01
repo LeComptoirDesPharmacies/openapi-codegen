@@ -12,12 +12,13 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { ImageVersions } from './ImageVersions';
 import {
     ImageVersionsFromJSON,
     ImageVersionsFromJSONTyped,
     ImageVersionsToJSON,
+    ImageVersionsToJSONTyped,
 } from './ImageVersions';
 
 /**
@@ -28,20 +29,14 @@ import {
 export interface Image {
     /**
      * Image identifier
-     * @type {number}
-     * @memberof Image
      */
     id?: number;
     /**
      * Image is active
-     * @type {boolean}
-     * @memberof Image
      */
     active?: boolean;
     /**
      * 
-     * @type {ImageVersions}
-     * @memberof Image
      */
     versions?: ImageVersions;
 }
@@ -63,16 +58,21 @@ export function ImageFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ima
     }
     return {
         
-        'id': json['id'],
-        'active': json['active'],
-        'versions': (json['versions'] === null || json['versions'] === undefined) ? json['versions'] : ImageVersionsFromJSON(json['versions']),
+        'id': json['id'] == null ? undefined : json['id'],
+        'active': json['active'] == null ? undefined : json['active'],
+        'versions': json['versions'] == null ? undefined : ImageVersionsFromJSON(json['versions']),
     };
 }
 
-export function ImageToJSON(value?: Image | null): any {
+export function ImageToJSON(json: any): Image {
+    return ImageToJSONTyped(json, false);
+}
+
+export function ImageToJSONTyped(value?: Image | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],
@@ -80,3 +80,4 @@ export function ImageToJSON(value?: Image | null): any {
         'versions': ImageVersionsToJSON(value['versions']),
     };
 }
+

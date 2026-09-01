@@ -24,7 +24,7 @@ import jakarta.annotation.Generated;
  * Notification
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class Notification {
 
   /**
@@ -142,7 +142,6 @@ public class Notification {
 
   private @Nullable String content;
 
-  @Valid
   private List<@Valid NotificationSending> notificationSendings = new ArrayList<>();
 
   public Notification name(@Nullable NameEnum name) {

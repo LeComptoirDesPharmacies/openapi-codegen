@@ -23,7 +23,7 @@ export const ProductMarketStatus = {
     PHARMACO: 'PHARMACO',
     NEW: 'NEW',
     DELETED_ONEYEAR: 'DELETED_ONEYEAR',
-    PHARMACO_ONEYEAR: 'PHARMACO_ONEYEAR'
+    PHARMACO_ONEYEAR: 'PHARMACO_ONEYEAR',
 } as const;
 export type ProductMarketStatus = typeof ProductMarketStatus[keyof typeof ProductMarketStatus];
 
@@ -49,5 +49,9 @@ export function ProductMarketStatusFromJSONTyped(json: any, ignoreDiscriminator:
 
 export function ProductMarketStatusToJSON(value?: ProductMarketStatus | null): any {
     return value as any;
+}
+
+export function ProductMarketStatusToJSONTyped(value: any, ignoreDiscriminator: boolean): ProductMarketStatus {
+    return value as ProductMarketStatus;
 }
 

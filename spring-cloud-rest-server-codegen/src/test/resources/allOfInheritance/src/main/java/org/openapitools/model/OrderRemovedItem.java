@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * OrderRemovedItem
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
 public class OrderRemovedItem {
 
   private @Nullable Long id;

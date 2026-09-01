@@ -12,19 +12,25 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  NotificationSending,
-} from '../models/index';
 import {
+    type NotificationSending,
     NotificationSendingFromJSON,
     NotificationSendingToJSON,
-} from '../models/index';
+} from '../models/NotificationSending';
 
 export interface GetNotificationsRequest {
+    /**
+     * 
+     */
     authorization?: string;
+    /**
+     * Number of notifications
+     */
     number?: number;
+    /**
+     * Page number to search for
+     */
     page?: number;
 }
 
@@ -34,10 +40,9 @@ export interface GetNotificationsRequest {
 export class NotificationApi extends runtime.BaseAPI {
 
     /**
-     * 
-     * Request all notifications
+     * Creates request options for getNotifications without sending the request
      */
-    async getNotificationsRaw(requestParameters: GetNotificationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<NotificationSending> | runtime.BlobWithMeta>> {
+    async getNotificationsRequestOpts(requestParameters: GetNotificationsRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         if (requestParameters['number'] != null) {
@@ -54,29 +59,33 @@ export class NotificationApi extends runtime.BaseAPI {
             headerParameters['authorization'] = String(requestParameters['authorization']);
         }
 
-        try {
-          const response = await this.request({
-              path: `/notification`,
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/notification`;
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * 
+     * Request all notifications
+     */
+    async getNotificationsRaw(requestParameters: GetNotificationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<NotificationSending>>> {
+        const requestOptions = await this.getNotificationsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NotificationSendingFromJSON));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
@@ -84,7 +93,7 @@ export class NotificationApi extends runtime.BaseAPI {
      * 
      * Request all notifications
      */
-    async getNotifications(requestParameters: GetNotificationsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<NotificationSending> | runtime.BlobWithMeta> {
+    async getNotifications(requestParameters: GetNotificationsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<NotificationSending>> {
         const response = await this.getNotificationsRaw(requestParameters, initOverrides);
         return await response.value();
     }

@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.search_product_proscription_api import SearchProductProscriptionApi
+from gen.client.controllers.search_product_proscription_api import SearchProductProscriptionApi
 
 
 class TestSearchProductProscriptionApi(unittest.TestCase):

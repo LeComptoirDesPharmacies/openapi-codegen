@@ -24,7 +24,7 @@ export const SaleOfferStatus = {
     REFUSED: 'REFUSED',
     ARCHIVED: 'ARCHIVED',
     HOLIDAY: 'HOLIDAY',
-    ASKING_FOR_INVOICE: 'ASKING_FOR_INVOICE'
+    ASKING_FOR_INVOICE: 'ASKING_FOR_INVOICE',
 } as const;
 export type SaleOfferStatus = typeof SaleOfferStatus[keyof typeof SaleOfferStatus];
 
@@ -50,5 +50,9 @@ export function SaleOfferStatusFromJSONTyped(json: any, ignoreDiscriminator: boo
 
 export function SaleOfferStatusToJSON(value?: SaleOfferStatus | null): any {
     return value as any;
+}
+
+export function SaleOfferStatusToJSONTyped(value: any, ignoreDiscriminator: boolean): SaleOfferStatus {
+    return value as SaleOfferStatus;
 }
 

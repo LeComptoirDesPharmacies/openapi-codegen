@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.search_product_image_api import SearchProductImageApi
+from gen.client.controllers.search_product_image_api import SearchProductImageApi
 
 
 class TestSearchProductImageApi(unittest.TestCase):

@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * A base type of objects representing links to resources.
  * @export
@@ -21,8 +21,6 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface HttpLink {
     /**
      * Any URI that is using http or https protocol
-     * @type {string}
-     * @memberof HttpLink
      */
     href: string;
 }
@@ -49,12 +47,18 @@ export function HttpLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function HttpLinkToJSON(value?: HttpLink | null): any {
+export function HttpLinkToJSON(json: any): HttpLink {
+    return HttpLinkToJSONTyped(json, false);
+}
+
+export function HttpLinkToJSONTyped(value?: HttpLink | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'href': value['href'],
     };
 }
+

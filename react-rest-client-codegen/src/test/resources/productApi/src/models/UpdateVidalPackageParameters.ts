@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,8 +21,6 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface UpdateVidalPackageParameters {
     /**
      * Vidal package to set
-     * @type {number}
-     * @memberof UpdateVidalPackageParameters
      */
     vidalPackageId?: number;
 }
@@ -44,16 +42,22 @@ export function UpdateVidalPackageParametersFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-        'vidalPackageId': json['vidalPackageId'],
+        'vidalPackageId': json['vidalPackageId'] == null ? undefined : json['vidalPackageId'],
     };
 }
 
-export function UpdateVidalPackageParametersToJSON(value?: UpdateVidalPackageParameters | null): any {
+export function UpdateVidalPackageParametersToJSON(json: any): UpdateVidalPackageParameters {
+    return UpdateVidalPackageParametersToJSONTyped(json, false);
+}
+
+export function UpdateVidalPackageParametersToJSONTyped(value?: UpdateVidalPackageParameters | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'vidalPackageId': value['vidalPackageId'],
     };
 }
+

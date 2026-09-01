@@ -12,18 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { PagingMetadata } from './PagingMetadata';
 import {
     PagingMetadataFromJSON,
     PagingMetadataFromJSONTyped,
     PagingMetadataToJSON,
+    PagingMetadataToJSONTyped,
 } from './PagingMetadata';
 import type { ProductProscription } from './ProductProscription';
 import {
     ProductProscriptionFromJSON,
     ProductProscriptionFromJSONTyped,
     ProductProscriptionToJSON,
+    ProductProscriptionToJSONTyped,
 } from './ProductProscription';
 
 /**
@@ -34,14 +36,10 @@ import {
 export interface PaginatedProductProscriptions {
     /**
      * 
-     * @type {PagingMetadata}
-     * @memberof PaginatedProductProscriptions
      */
     metadata: PagingMetadata;
     /**
      * 
-     * @type {Array<ProductProscription>}
-     * @memberof PaginatedProductProscriptions
      */
     records: Array<ProductProscription>;
 }
@@ -65,18 +63,24 @@ export function PaginatedProductProscriptionsFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
-        'metadata': (json['metadata'] === null || json['metadata'] === undefined) ? json['metadata'] : PagingMetadataFromJSON(json['metadata']),
-        'records': (json['records'] === null || json['records'] === undefined) ? json['records'] : (json['records'] as Array<any>).map(ProductProscriptionFromJSON),
+        'metadata': PagingMetadataFromJSON(json['metadata']),
+        'records': ((json['records'] as Array<any>).map(ProductProscriptionFromJSON)),
     };
 }
 
-export function PaginatedProductProscriptionsToJSON(value?: PaginatedProductProscriptions | null): any {
+export function PaginatedProductProscriptionsToJSON(json: any): PaginatedProductProscriptions {
+    return PaginatedProductProscriptionsToJSONTyped(json, false);
+}
+
+export function PaginatedProductProscriptionsToJSONTyped(value?: PaginatedProductProscriptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'metadata': PagingMetadataToJSON(value['metadata']),
-        'records': (value['records'] === null || value['records'] === undefined) ? value['records'] : (value['records'] as Array<any>).map(ProductProscriptionToJSON),
+        'records': ((value['records'] as Array<any>).map(ProductProscriptionToJSON)),
     };
 }
+

@@ -12,12 +12,13 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { PagingMetadata } from './PagingMetadata';
 import {
     PagingMetadataFromJSON,
     PagingMetadataFromJSONTyped,
     PagingMetadataToJSON,
+    PagingMetadataToJSONTyped,
 } from './PagingMetadata';
 
 /**
@@ -28,8 +29,6 @@ import {
 export interface PaginatedObject {
     /**
      * 
-     * @type {PagingMetadata}
-     * @memberof PaginatedObject
      */
     metadata: PagingMetadata;
 }
@@ -52,16 +51,22 @@ export function PaginatedObjectFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        'metadata': (json['metadata'] === null || json['metadata'] === undefined) ? json['metadata'] : PagingMetadataFromJSON(json['metadata']),
+        'metadata': PagingMetadataFromJSON(json['metadata']),
     };
 }
 
-export function PaginatedObjectToJSON(value?: PaginatedObject | null): any {
+export function PaginatedObjectToJSON(json: any): PaginatedObject {
+    return PaginatedObjectToJSONTyped(json, false);
+}
+
+export function PaginatedObjectToJSONTyped(value?: PaginatedObject | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'metadata': PagingMetadataToJSON(value['metadata']),
     };
 }
+

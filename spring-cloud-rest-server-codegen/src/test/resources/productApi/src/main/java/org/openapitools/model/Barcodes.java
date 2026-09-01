@@ -22,7 +22,7 @@ import jakarta.annotation.Generated;
  * Barcodes
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
 public class Barcodes {
 
   private JsonNullable<String> cip = JsonNullable.<String>undefined();
@@ -41,7 +41,7 @@ public class Barcodes {
    * @return cip
    */
   
-  @Schema(name = "cip", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "cip", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("cip")
   public JsonNullable<String> getCip() {
     return cip;
@@ -61,7 +61,7 @@ public class Barcodes {
    * @return cip13
    */
   
-  @Schema(name = "cip13", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "cip13", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("cip13")
   public JsonNullable<String> getCip13() {
     return cip13;
@@ -81,7 +81,7 @@ public class Barcodes {
    * @return ean
    */
   
-  @Schema(name = "ean", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "ean", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("ean")
   public JsonNullable<String> getEan() {
     return ean;

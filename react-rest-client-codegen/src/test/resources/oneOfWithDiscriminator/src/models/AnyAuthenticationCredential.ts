@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { LoginCredential } from './LoginCredential';
 import {
     instanceOfLoginCredential,
@@ -48,22 +49,25 @@ export function AnyAuthenticationCredentialFromJSONTyped(json: any, ignoreDiscri
         case 'refresh_token':
             return Object.assign({}, RefreshSessionCredentialFromJSONTyped(json, true), { grantType: 'refresh_token' } as const);
         default:
-            throw new Error(`No variant of AnyAuthenticationCredential exists with 'grantType=${json['grantType']}'`);
+            return json;
     }
 }
 
-export function AnyAuthenticationCredentialToJSON(value?: AnyAuthenticationCredential | null): any {
+export function AnyAuthenticationCredentialToJSON(json: any): any {
+    return AnyAuthenticationCredentialToJSONTyped(json, false);
+}
+
+export function AnyAuthenticationCredentialToJSONTyped(value?: AnyAuthenticationCredential | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
     switch (value['grantType']) {
         case 'password':
-            return LoginCredentialToJSON(value);
+            return Object.assign({}, LoginCredentialToJSON(value), { 'grantType': 'password' } as const);
         case 'refresh_token':
-            return RefreshSessionCredentialToJSON(value);
+            return Object.assign({}, RefreshSessionCredentialToJSON(value), { 'grantType': 'refresh_token' } as const);
         default:
-            throw new Error(`No variant of AnyAuthenticationCredential exists with 'grantType=${value['grantType']}'`);
+            return value;
     }
-
 }
 

@@ -12,15 +12,12 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Session,
-} from '../models/index';
 import {
+    type Session,
     SessionFromJSON,
     SessionToJSON,
-} from '../models/index';
+} from '../models/Session';
 
 /**
  * 
@@ -28,41 +25,44 @@ import {
 export class AuthApi extends runtime.BaseAPI {
 
     /**
+     * Creates request options for getSessions without sending the request
      */
-    async getSessionsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Session> | runtime.BlobWithMeta>> {
+    async getSessionsRequestOpts(): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        try {
-          const response = await this.request({
-              path: `/sessions`,
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/sessions`;
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(SessionFromJSON));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    async getSessionsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Session>>> {
+        const requestOptions = await this.getSessionsRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(SessionFromJSON));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
     /**
      */
-    async getSessions(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Session> | runtime.BlobWithMeta> {
+    async getSessions(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Session>> {
         const response = await this.getSessionsRaw(initOverrides);
         return await response.value();
     }

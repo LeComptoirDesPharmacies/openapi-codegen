@@ -14,7 +14,7 @@
 
 import unittest
 
-from controllers.pets_api import PetsApi
+from gen.client.controllers.pets_api import PetsApi
 
 
 class TestPetsApi(unittest.IsolatedAsyncioTestCase):

@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,14 +21,10 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface ProductType {
     /**
      * Id of the product type (machine name)
-     * @type {string}
-     * @memberof ProductType
      */
     id?: string;
     /**
      * Readable name for display
-     * @type {string}
-     * @memberof ProductType
      */
     name?: string;
 }
@@ -50,18 +46,24 @@ export function ProductTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
-        'id': json['id'],
-        'name': json['name'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'name': json['name'] == null ? undefined : json['name'],
     };
 }
 
-export function ProductTypeToJSON(value?: ProductType | null): any {
+export function ProductTypeToJSON(json: any): ProductType {
+    return ProductTypeToJSONTyped(json, false);
+}
+
+export function ProductTypeToJSONTyped(value?: ProductType | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],
         'name': value['name'],
     };
 }
+

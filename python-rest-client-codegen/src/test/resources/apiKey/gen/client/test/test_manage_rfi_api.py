@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.manage_rfi_api import ManageRfiApi
+from gen.client.controllers.manage_rfi_api import ManageRfiApi
 
 
 class TestManageRfiApi(unittest.TestCase):
