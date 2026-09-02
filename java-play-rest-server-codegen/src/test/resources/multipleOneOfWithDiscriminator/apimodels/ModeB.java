@@ -1,6 +1,5 @@
 package apimodels;
 
-import apimodels.Mode;
 import apimodels.AnyIdentifiedMode;
 import apimodels.AnyMode;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -19,9 +18,29 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.25.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
+public class ModeB  implements AnyIdentifiedMode, AnyMode {
+  @JsonProperty("distributionType")
+  private  @NotNull @Pattern(regexp="^(A|B|C)$") String distributionType;
+
   @JsonProperty("anyPropC")
   private  @NotNull String anyPropC;
+
+  public ModeB distributionType(String distributionType) {
+    this.distributionType = distributionType;
+    return this;
+  }
+
+   /**
+   * Type of distribution
+   * @return distributionType
+  **/
+  public String getDistributionType() {
+    return distributionType;
+  }
+
+  public void setDistributionType(String distributionType) {
+    this.distributionType = distributionType;
+  }
 
   public ModeB anyPropC(String anyPropC) {
     this.anyPropC = anyPropC;
@@ -50,13 +69,13 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
       return false;
     }
     ModeB modeB = (ModeB) o;
-    return Objects.equals(anyPropC, modeB.anyPropC) &&
-        super.equals(o);
+    return Objects.equals(distributionType, modeB.distributionType) &&
+        Objects.equals(anyPropC, modeB.anyPropC);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(anyPropC, super.hashCode());
+    return Objects.hash(distributionType, anyPropC);
   }
 
   @SuppressWarnings("StringBufferReplaceableByString")
@@ -64,7 +83,8 @@ public class ModeB extends Mode implements AnyIdentifiedMode, AnyMode {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ModeB {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    
+    sb.append("    distributionType: ").append(toIndentedString(distributionType)).append("\n");
     sb.append("    anyPropC: ").append(toIndentedString(anyPropC)).append("\n");
     sb.append("}");
     return sb.toString();

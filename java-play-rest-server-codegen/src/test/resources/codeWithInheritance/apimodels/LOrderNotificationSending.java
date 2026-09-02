@@ -2,7 +2,6 @@ package apimodels;
 
 import apimodels.LOrder;
 import apimodels.Notification;
-import apimodels.NotificationSending;
 import com.fasterxml.jackson.annotation.*;
 import java.util.Set;
 import javax.validation.*;
@@ -16,9 +15,29 @@ import javax.validation.Valid;
  */
 @javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.25.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
-public class LOrderNotificationSending extends NotificationSending  {
+public class LOrderNotificationSending   {
+  @JsonProperty("notification")
+  private  @Valid Notification notification;
+
   @JsonProperty("ad")
   private  @Valid LOrder ad;
+
+  public LOrderNotificationSending notification(Notification notification) {
+    this.notification = notification;
+    return this;
+  }
+
+   /**
+   * Get notification
+   * @return notification
+  **/
+  public Notification getNotification() {
+    return notification;
+  }
+
+  public void setNotification(Notification notification) {
+    this.notification = notification;
+  }
 
   public LOrderNotificationSending ad(LOrder ad) {
     this.ad = ad;
@@ -47,13 +66,13 @@ public class LOrderNotificationSending extends NotificationSending  {
       return false;
     }
     LOrderNotificationSending lorderNotificationSending = (LOrderNotificationSending) o;
-    return Objects.equals(ad, lorderNotificationSending.ad) &&
-        super.equals(o);
+    return Objects.equals(notification, lorderNotificationSending.notification) &&
+        Objects.equals(ad, lorderNotificationSending.ad);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ad, super.hashCode());
+    return Objects.hash(notification, ad);
   }
 
   @SuppressWarnings("StringBufferReplaceableByString")
@@ -61,7 +80,8 @@ public class LOrderNotificationSending extends NotificationSending  {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LOrderNotificationSending {\n");
-    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    
+    sb.append("    notification: ").append(toIndentedString(notification)).append("\n");
     sb.append("    ad: ").append(toIndentedString(ad)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -93,10 +93,12 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
     additionalProperties.put(DATE_LIBRARY, "java8");
     additionalProperties.put(JACKSON, true);
 
-    /**
-     * Enable normalizer
-     */
-    openapiNormalizer().put("REF_AS_PARENT_IN_ALLOF", "true");
+    // REF_AS_PARENT_IN_ALLOF is deliberately NOT enabled: it turns every $ref of an allOf into a
+    // Java parent class, which no other LCDP generator does — on the same spec, spring-cloud
+    // flattens where this one would inherit. An inherited fluent setter returns the parent, which
+    // breaks the chaining our mappers are written with. The rule had been set for LDS-3072 (default
+    // values) and was silently ineffective until 7.25, DefaultGenerator only reading
+    // config.openapiNormalizer() from that version on.
     inlineSchemaOption.put("SKIP_SCHEMA_REUSE", "true"); // Do not reuse inline schema (See: https://github.com/OpenAPITools/openapi-generator/issues/15497)
 
 
