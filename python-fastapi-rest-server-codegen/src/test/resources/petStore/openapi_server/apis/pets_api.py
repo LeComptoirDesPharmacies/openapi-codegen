@@ -26,6 +26,9 @@ from openapi_server.context import create_context
 from typing import Optional
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
+from pydantic import Field, StrictInt, StrictStr
+from typing import Any, List, Optional
+from typing_extensions import Annotated
 from openapi_server.models.error import Error
 from openapi_server.models.pet import Pet
 
@@ -37,11 +40,32 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     importlib.import_module(name)
 
 
+@router.get(
+    "/pets",
+    responses={
+        200: {"model": List[Pet], "description": "A paged array of pets"},
+        "default": {"model": Error, "description": "unexpected error"},
+    },
+    tags=["pets"],
+    summary="List all pets",
+    response_model_by_alias=True,
+)
+async def list_pets(
+    request: Request,
+    limit: Annotated[Optional[StrictInt], Field(description="How many items to return at one time (max 100)")] = Query(None, description="How many items to return at one time (max 100)", alias="limit")
+,
+) -> List[Pet]:
+    if not BasePetsApi.subclasses:
+        raise HTTPException(status_code=500, detail="Not implemented")
+    context = create_context(request, )
+    return await BasePetsApi.subclasses[0]().list_pets(context, limit)
+
+
 @router.post(
     "/pets",
     responses={
         201: {"description": "Null response"},
-        200: {"model": Error, "description": "unexpected error"},
+        "default": {"model": Error, "description": "unexpected error"},
     },
     tags=["pets"],
     summary="Create a pet",
@@ -57,30 +81,10 @@ async def create_pets(
 
 
 @router.get(
-    "/pets",
-    responses={
-        200: {"model": List[Pet], "description": "A paged array of pets"},
-        200: {"model": Error, "description": "unexpected error"},
-    },
-    tags=["pets"],
-    summary="List all pets",
-    response_model_by_alias=True,
-)
-async def list_pets(
-    request: Request,
-    limit: int = Query(None, description="How many items to return at one time (max 100)", alias="limit"),
-) -> List[Pet]:
-    if not BasePetsApi.subclasses:
-        raise HTTPException(status_code=500, detail="Not implemented")
-    context = create_context(request, )
-    return await BasePetsApi.subclasses[0]().list_pets(context, limit)
-
-
-@router.get(
     "/pets/{petId}",
     responses={
         200: {"model": Pet, "description": "Expected response to a valid request"},
-        200: {"model": Error, "description": "unexpected error"},
+        "default": {"model": Error, "description": "unexpected error"},
     },
     tags=["pets"],
     summary="Info for a specific pet",
@@ -88,7 +92,8 @@ async def list_pets(
 )
 async def show_pet_by_id(
     request: Request,
-    petId: str = Path(..., description="The id of the pet to retrieve"),
+    petId: Annotated[StrictStr, Field(description="The id of the pet to retrieve")] = Path(..., description="The id of the pet to retrieve")
+,
 ) -> Pet:
     if not BasePetsApi.subclasses:
         raise HTTPException(status_code=500, detail="Not implemented")

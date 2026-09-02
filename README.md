@@ -15,7 +15,7 @@ le dépôt [lcdp-api](https://bitbucket.org/lecomptoirdespharmacies/lcdp-api)
 | `python-rest-client-codegen` | 7.25.0 | 11 |
 | `java-play-feign-client-codegen` | 7.18.0 | 8 |
 | `java-play-rest-server-codegen` | 7.18.0 | 8 |
-| `python-fastapi-rest-server-codegen` | 7.8.0 | 8 |
+| `python-fastapi-rest-server-codegen` | 7.25.0 | 8 |
 | `python-flask-rest-server-codegen` | 5.3.1 | 8 |
 
 La cible Java d'un module ne peut pas dépasser le runtime Java du consommateur qui
