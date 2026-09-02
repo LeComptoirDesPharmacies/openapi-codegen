@@ -12,7 +12,7 @@ import javax.validation.Valid;
 /**
  * NotificationSending
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.25.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class NotificationSending   {
   @JsonProperty("notification")

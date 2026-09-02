@@ -13,13 +13,17 @@ le dépôt [lcdp-api](https://bitbucket.org/lecomptoirdespharmacies/lcdp-api)
 | `spring-cloud-rest-server-codegen` | 7.25.0 | 21 |
 | `react-rest-client-codegen` | 7.25.0 | 21 |
 | `python-rest-client-codegen` | 7.25.0 | 11 |
-| `java-play-feign-client-codegen` | 7.18.0 | 8 |
-| `java-play-rest-server-codegen` | 7.18.0 | 8 |
+| `java-play-feign-client-codegen` | 7.25.0 | 8 |
+| `java-play-rest-server-codegen` | 7.25.0 | 8 |
 | `python-fastapi-rest-server-codegen` | 7.25.0 | 8 |
 | `python-flask-rest-server-codegen` | 5.3.1 | 8 |
 
 La cible Java d'un module ne peut pas dépasser le runtime Java du consommateur qui
 **exécute** son jar — d'où des cibles différentes d'un module à l'autre :
+
+Seul `python-flask-rest-server-codegen` reste en arrière : son bump demande un chantier à
+part, les templates amont ayant été renommés entre-temps (`security_controller_` ->
+`security_controller`), ce qui ferait perdre silencieusement la surcharge de sécurité LCDP.
 
 - les modules `spring-cloud-*` sont déclarés en dépendance de
   l'`openapi-generator-maven-plugin` : le JDK est celui du build Maven du service. Les services

@@ -17,7 +17,7 @@ import java.net.URI;
 import feign.*;
 import utils.RestContext;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
 @RestContext(serviceName = "lcdp-monolith-service", prefix = "/v1")
 public interface ManageProductApi extends ApiClient.Api {
 
