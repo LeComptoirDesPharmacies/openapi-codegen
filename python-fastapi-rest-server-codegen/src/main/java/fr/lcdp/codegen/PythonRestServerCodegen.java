@@ -2,6 +2,7 @@ package fr.lcdp.codegen;
 
 import io.swagger.v3.oas.models.media.Schema;
 import org.apache.commons.lang3.StringUtils;
+import org.openapitools.codegen.CodegenConstants;
 import org.openapitools.codegen.CodegenProperty;
 import org.openapitools.codegen.CodegenResponse;
 import org.openapitools.codegen.CodegenType;
@@ -70,7 +71,21 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     @Override
     public void processOpts() {
+        // The upstream generator prefixes fastapiImplementationPackage with packageName, which is
+        // right for its own default (a plain 'impl' folder below the generated package) but wrong for
+        // us: our generation wrapper passes a fully qualified package because the implementation lives
+        // in a sibling tree (api.provide.impl.*), not below the generated one (api.provide.gen.*).
+        // A dotted value therefore means 'already qualified, leave it alone'.
+        final Object implementationPackage =
+                additionalProperties.get(CodegenConstants.FASTAPI_IMPLEMENTATION_PACKAGE);
+        final boolean qualifiedImplementationPackage =
+                implementationPackage instanceof String && ((String) implementationPackage).contains(".");
+
         super.processOpts();
+
+        if (qualifiedImplementationPackage) {
+            additionalProperties.put(CodegenConstants.FASTAPI_IMPLEMENTATION_PACKAGE, implementationPackage);
+        }
 
         if (additionalProperties.containsKey(COMMON_PACKAGE_NAME)) {
             commonPackage = (String) additionalProperties.get(COMMON_PACKAGE_NAME);
