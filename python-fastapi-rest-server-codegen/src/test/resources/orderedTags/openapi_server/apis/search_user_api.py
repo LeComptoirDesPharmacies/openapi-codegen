@@ -1,8 +1,11 @@
 # coding: utf-8
 
 from typing import Dict, List  # noqa: F401
+import importlib
+import pkgutil
 
 from openapi_server.apis.search_user_api_base import BaseSearchUserApi
+import openapi_server.impl
 
 from fastapi import (  # noqa: F401
     APIRouter,
@@ -29,6 +32,10 @@ from typing_extensions import Annotated
 
 
 router = APIRouter(prefix="/v1")
+
+ns_pkg = openapi_server.impl
+for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
+    importlib.import_module(name)
 
 
 @router.get(

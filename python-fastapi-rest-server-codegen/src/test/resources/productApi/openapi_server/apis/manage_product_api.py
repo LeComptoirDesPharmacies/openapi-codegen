@@ -1,8 +1,11 @@
 # coding: utf-8
 
 from typing import Dict, List  # noqa: F401
+import importlib
+import pkgutil
 
 from openapi_server.apis.manage_product_api_base import BaseManageProductApi
+import openapi_server.impl
 
 from fastapi import (  # noqa: F401
     APIRouter,
@@ -33,6 +36,10 @@ from openapi_server.models.update_vidal_package_parameters import UpdateVidalPac
 from openapi_server.security_api import get_token_bearerAuth
 
 router = APIRouter(prefix="/v1")
+
+ns_pkg = openapi_server.impl
+for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
+    importlib.import_module(name)
 
 
 @router.patch(

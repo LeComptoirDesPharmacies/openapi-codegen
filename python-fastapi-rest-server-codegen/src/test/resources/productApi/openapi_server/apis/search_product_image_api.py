@@ -1,8 +1,11 @@
 # coding: utf-8
 
 from typing import Dict, List  # noqa: F401
+import importlib
+import pkgutil
 
 from openapi_server.apis.search_product_image_api_base import BaseSearchProductImageApi
+import openapi_server.impl
 
 from fastapi import (  # noqa: F401
     APIRouter,
@@ -31,6 +34,10 @@ from openapi_server.models.rest_error import RestError
 from openapi_server.security_api import get_token_bearerAuth
 
 router = APIRouter(prefix="/v1")
+
+ns_pkg = openapi_server.impl
+for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
+    importlib.import_module(name)
 
 
 @router.get(
