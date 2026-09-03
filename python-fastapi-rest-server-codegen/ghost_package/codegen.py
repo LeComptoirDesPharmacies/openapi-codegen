@@ -64,7 +64,6 @@ def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
     "testPackage=" + api_name + '.tests',
     "apiDocPath=" + api_name + '/docs',
     "modelDocPath=" + api_name + '/docs',
-    "fastapiImplementationPackage=" + package_name_impl + "." + api_name + ".controllers",
     "commonPackageName=" + package_name + ".common",
   ]
 
