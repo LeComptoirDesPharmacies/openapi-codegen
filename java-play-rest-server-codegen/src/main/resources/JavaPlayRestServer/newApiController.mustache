@@ -267,7 +267,7 @@ public class {{classname}}Controller extends Controller {
             {{/defaultValue}}
             {{/collectionFormat}}
             {{^collectionFormat}}
-            String[] value{{paramName}} = (request.body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}"))[0];
+            String[] value{{paramName}} = request.body().asMultipartFormData().asFormUrlEncoded().get("{{baseName}}");
             if (value{{paramName}} != null) {
                 {{paramName}} = {{>conversionBegin}}value{{paramName}}[0]{{>conversionEnd}};
             } else {

@@ -1,0 +1,69 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://api.lecomptoirdespharmacies.fr/v1'
+info:
+  description: "This is the REST API of LCDP products"
+  version: "1.0.0"
+  title: "LCDP REST API"
+  termsOfService: "https://api.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+  - name: "manageUserIdvDocument"
+    description: "Manage users identity verification (IDV) documents"
+paths:
+
+  /users/{userId}/idv-documents:
+    post:
+      tags:
+        - "manageUserIdvDocument"
+      summary: "Send a document to Mangopay for given user"
+      operationId: "createUserIdvDocument"
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/IdvDocumentCreationParameters'
+      responses:
+        204:
+          description: "Document sent to Mangopay"
+        400:
+          description: "Invalid document type or too many files supplied"
+
+components:
+
+  schemas:
+    IdvDocumentCreationParameters:
+      type: object
+      required:
+        - type
+        - upload
+      properties:
+        type:
+          $ref: '#/components/schemas/IdvDocumentType'
+        comment:
+          type: string
+        upload:
+          type: array
+          minItems: 1
+          maxItems: 5
+          items:
+            type: string
+            format: binary
+
+    IdvDocumentType:
+      type: string
+      enum:
+        - IDENTITY
+        - OTHER
