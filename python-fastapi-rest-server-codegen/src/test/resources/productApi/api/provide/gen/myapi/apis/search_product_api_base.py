@@ -28,7 +28,7 @@ class BaseSearchProductApi:
     async def get_product(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
+        productId: int,
     ) -> Product:
         ...
 
@@ -36,15 +36,15 @@ class BaseSearchProductApi:
     async def get_products(
         self,
         context,
-        q: Annotated[Optional[StrictStr], Field(description="Any field in the product contains 'q'")],
-        vidal_package_eq: Annotated[Optional[StrictInt], Field(description="Vidal package equal this one")],
-        st_eq: Annotated[Optional[List[ProductStatus]], Field(description="Filter on status to include in the search (can be given multiple time which result in a OR condition)")],
-        pt_eq: Annotated[Optional[StrictStr], Field(description="Product type to search on")],
-        spt_eq: Annotated[Optional[StrictStr], Field(description="Secondary product type to search on")],
-        lab_eq: Annotated[Optional[List[StrictInt]], Field(description="Laboratory to search on (can be given multiple time which result in a OR condition)")],
-        s_waiting_sale_offer_count_gte: Annotated[Optional[StrictInt], Field(description="Waiting sale offers count greater than or equal")],
-        order_by: Annotated[Optional[StrictStr], Field(description="Sort by")],
-        p: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Page number to search for (start at 0)")],
-        pp: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Number of user per page")],
+        q: str,
+        vidal_package_eq: int,
+        st_eq: List[ProductStatus],
+        pt_eq: str,
+        spt_eq: str,
+        lab_eq: List[int],
+        s_waiting_sale_offer_count_gte: int,
+        order_by: str,
+        p: int,
+        pp: int,
     ) -> PaginatedProducts:
         ...

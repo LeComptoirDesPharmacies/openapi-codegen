@@ -19,9 +19,9 @@ class BaseSearchProductProscriptionApi:
     async def get_product_proscriptions(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
-        order_by: Annotated[Optional[StrictStr], Field(description="Sort by")],
-        p: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Page number to search for (start at 0)")],
-        pp: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Number of proscriptions per page")],
+        productId: int,
+        order_by: str,
+        p: int,
+        pp: int,
     ) -> PaginatedProductProscriptions:
         ...

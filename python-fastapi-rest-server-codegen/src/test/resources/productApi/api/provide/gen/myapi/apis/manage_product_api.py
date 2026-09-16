@@ -57,7 +57,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def update_product(
     request: Request,
-    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+    productId: int = Path(..., description="The id of the product concerned by the request")
 ,
     product_creation_or_update_parameters: Annotated[ProductCreationOrUpdateParameters, Field(description="Modifications to apply")] = Body(..., description="Modifications to apply")
 ,
@@ -113,7 +113,7 @@ async def create_product(
 )
 async def set_product_vidal_package(
     request: Request,
-    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+    productId: int = Path(..., description="The id of the product concerned by the request")
 ,
     update_vidal_package_parameters: Optional[UpdateVidalPackageParameters] = Body(None, description="")
 ,

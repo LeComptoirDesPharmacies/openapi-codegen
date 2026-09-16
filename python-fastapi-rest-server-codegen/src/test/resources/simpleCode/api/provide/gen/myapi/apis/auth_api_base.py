@@ -27,8 +27,8 @@ class BaseAuthApi:
     async def logout(
         self,
         context,
-        sessionId: Annotated[StrictInt, Field(description="Session id to delete")],
-        authorization: Optional[StrictStr],
+        sessionId: int,
+        authorization: str,
     ) -> None:
         """"""
         ...

@@ -50,7 +50,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def get_user(
     request: Request,
-    userId: Annotated[StrictInt, Field(description="The id of the user concerned by the request")] = Path(..., description="The id of the user concerned by the request")
+    userId: int = Path(..., description="The id of the user concerned by the request")
 ,
 ) -> None:
     """"""

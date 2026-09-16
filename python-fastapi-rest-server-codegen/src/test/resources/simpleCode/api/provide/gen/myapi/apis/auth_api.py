@@ -73,9 +73,9 @@ async def login(
 )
 async def logout(
     request: Request,
-    sessionId: Annotated[StrictInt, Field(description="Session id to delete")] = Path(..., description="Session id to delete")
+    sessionId: int = Path(..., description="Session id to delete")
 ,
-    authorization: Optional[StrictStr] = Header(None, description="")
+    authorization: str = Header(None, description="")
 ,
 ) -> None:
     """"""

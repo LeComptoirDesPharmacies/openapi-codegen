@@ -53,11 +53,11 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def get_notifications(
     request: Request,
-    authorization: Optional[StrictStr] = Header(None, description="")
+    authorization: str = Header(None, description="")
 ,
-    number: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="Number of notifications")] = Query(None, description="Number of notifications", alias="number", ge=1, le=10)
+    number: int = Query(None, description="Number of notifications", alias="number", ge=1, le=10)
 ,
-    page: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="Page number to search for")] = Query(None, description="Page number to search for", alias="page", ge=1, le=10)
+    page: int = Query(None, description="Page number to search for", alias="page", ge=1, le=10)
 ,
 ) -> List[NotificationSending]:
     """"""
