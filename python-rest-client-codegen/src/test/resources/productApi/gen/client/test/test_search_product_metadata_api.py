@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.search_product_metadata_api import SearchProductMetadataApi
+from gen.client.controllers.search_product_metadata_api import SearchProductMetadataApi
 
 
 class TestSearchProductMetadataApi(unittest.TestCase):

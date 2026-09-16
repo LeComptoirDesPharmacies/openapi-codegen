@@ -27,8 +27,10 @@ class CustomBuild(build_py):
       shutil.copy(file, toplevel_package)
 
     import openapi_generator_cli
-    with pkg_resources.path(openapi_generator_cli, "openapi-generator-cli.jar") as openapi_generator_cli_jar:
-      shutil.copy(str(openapi_generator_cli_jar), toplevel_package)
+    # The upstream wheel ships the jar as openapi-generator.jar; it keeps the historical
+    # openapi-generator-cli.jar name inside our package, which ghost_package/codegen.py resolves.
+    with pkg_resources.path(openapi_generator_cli, "openapi-generator.jar") as openapi_generator_cli_jar:
+      shutil.copy(str(openapi_generator_cli_jar), os.path.join(toplevel_package, "openapi-generator-cli.jar"))
 
 setup(
   name="python-fastapi-rest-server-codegen",
@@ -45,7 +47,7 @@ setup(
   ],
   setup_requires=[
     'setuptools-git-versioning==1.9.2',
-    'python-openapi-generator-cli-jar==7.8.0'
+    'openapi-generator-cli==7.25.0'
   ],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data={

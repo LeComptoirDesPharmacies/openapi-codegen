@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,20 +21,14 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface Vat {
     /**
      * Vat Id
-     * @type {string}
-     * @memberof Vat
      */
     id?: string;
     /**
      * Vat name
-     * @type {string}
-     * @memberof Vat
      */
     name?: string;
     /**
      * Vat value
-     * @type {number}
-     * @memberof Vat
      */
     value?: number;
 }
@@ -56,16 +50,21 @@ export function VatFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vat {
     }
     return {
         
-        'id': json['id'],
-        'name': json['name'],
-        'value': json['value'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'name': json['name'] == null ? undefined : json['name'],
+        'value': json['value'] == null ? undefined : json['value'],
     };
 }
 
-export function VatToJSON(value?: Vat | null): any {
+export function VatToJSON(json: any): Vat {
+    return VatToJSONTyped(json, false);
+}
+
+export function VatToJSONTyped(value?: Vat | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],
@@ -73,3 +72,4 @@ export function VatToJSON(value?: Vat | null): any {
         'value': value['value'],
     };
 }
+

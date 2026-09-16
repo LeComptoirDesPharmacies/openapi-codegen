@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,8 +21,6 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface ProductProscriptionCreationParameters {
     /**
      * The batch value
-     * @type {string}
-     * @memberof ProductProscriptionCreationParameters
      */
     batch?: string;
 }
@@ -44,16 +42,22 @@ export function ProductProscriptionCreationParametersFromJSONTyped(json: any, ig
     }
     return {
         
-        'batch': json['batch'],
+        'batch': json['batch'] == null ? undefined : json['batch'],
     };
 }
 
-export function ProductProscriptionCreationParametersToJSON(value?: ProductProscriptionCreationParameters | null): any {
+export function ProductProscriptionCreationParametersToJSON(json: any): ProductProscriptionCreationParameters {
+    return ProductProscriptionCreationParametersToJSONTyped(json, false);
+}
+
+export function ProductProscriptionCreationParametersToJSONTyped(value?: ProductProscriptionCreationParameters | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'batch': value['batch'],
     };
 }
+

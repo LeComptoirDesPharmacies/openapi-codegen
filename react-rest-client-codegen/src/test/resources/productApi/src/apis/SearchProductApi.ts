@@ -12,39 +12,75 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  PaginatedProducts,
-  Product,
-  ProductStatus,
-  RestError,
-} from '../models/index';
 import {
+    type PaginatedProducts,
     PaginatedProductsFromJSON,
     PaginatedProductsToJSON,
+} from '../models/PaginatedProducts';
+import {
+    type Product,
     ProductFromJSON,
     ProductToJSON,
+} from '../models/Product';
+import {
+    type ProductStatus,
     ProductStatusFromJSON,
     ProductStatusToJSON,
+} from '../models/ProductStatus';
+import {
+    type RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models/index';
+} from '../models/RestError';
 
 export interface GetProductRequest {
+    /**
+     * The id of the product concerned by the request
+     */
     productId: number;
 }
 
 export interface GetProductsRequest {
+    /**
+     * Any field in the product contains 'q'
+     */
     q?: string;
+    /**
+     * Vidal package equal this one
+     */
     vidalPackageEq?: number;
+    /**
+     * Filter on status to include in the search (can be given multiple time which result in a OR condition)
+     */
     stEq?: Array<ProductStatus>;
+    /**
+     * Product type to search on
+     */
     ptEq?: string;
+    /**
+     * Secondary product type to search on
+     */
     sptEq?: string;
+    /**
+     * Laboratory to search on (can be given multiple time which result in a OR condition)
+     */
     labEq?: Array<number>;
+    /**
+     * Waiting sale offers count greater than or equal
+     */
     sWaitingSaleOfferCountGte?: number;
+    /**
+     * Sort by
+     */
     orderBy?: GetProductsOrderByEnum;
+    /**
+     * Page number to search for (start at 0)
+     */
     p?: number;
+    /**
+     * Number of user per page
+     */
     pp?: number;
 }
 
@@ -54,9 +90,9 @@ export interface GetProductsRequest {
 export class SearchProductApi extends runtime.BaseAPI {
 
     /**
-     * Retrieve a product with ID
+     * Creates request options for getProduct without sending the request
      */
-    async getProductRaw(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Product | runtime.BlobWithMeta>> {
+    async getProductRequestOpts(requestParameters: GetProductRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -76,44 +112,48 @@ export class SearchProductApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products/{productId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/products/{productId}`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Retrieve a product with ID
+     */
+    async getProductRaw(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Product>> {
+        const requestOptions = await this.getProductRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
     /**
      * Retrieve a product with ID
      */
-    async getProduct(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Product | runtime.BlobWithMeta> {
+    async getProduct(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Product> {
         const response = await this.getProductRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Search for products with his name or status
+     * Creates request options for getProducts without sending the request
      */
-    async getProductsRaw(requestParameters: GetProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedProducts | runtime.BlobWithMeta>> {
+    async getProductsRequestOpts(requestParameters: GetProductsRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         if (requestParameters['q'] != null) {
@@ -166,61 +206,70 @@ export class SearchProductApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products`,
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/products`;
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedProductsFromJSON(jsonValue));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Search for products with his name or status
+     */
+    async getProductsRaw(requestParameters: GetProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedProducts>> {
+        const requestOptions = await this.getProductsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedProductsFromJSON(jsonValue));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
     /**
      * Search for products with his name or status
      */
-    async getProducts(requestParameters: GetProductsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedProducts | runtime.BlobWithMeta> {
+    async getProducts(requestParameters: GetProductsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedProducts> {
         const response = await this.getProductsRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for testFreeAccess without sending the request
+     */
+    async testFreeAccessRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/products/testFreeAccess`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
     }
 
     /**
      * Test generation without bearer
      */
     async testFreeAccessRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        const queryParameters: any = {};
+        const requestOptions = await this.testFreeAccessRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
 
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        try {
-          const response = await this.request({
-              path: `/products/testFreeAccess`,
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
-
-          return new runtime.VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
@@ -253,6 +302,6 @@ export const GetProductsOrderByEnum = {
     STATUS_ASC: 'STATUS:asc',
     STATUS_DESC: 'STATUS:desc',
     CREATED_AT_DESC: 'CREATED_AT:desc',
-    CREATED_AT_ASC: 'CREATED_AT:asc'
+    CREATED_AT_ASC: 'CREATED_AT:asc',
 } as const;
 export type GetProductsOrderByEnum = typeof GetProductsOrderByEnum[keyof typeof GetProductsOrderByEnum];

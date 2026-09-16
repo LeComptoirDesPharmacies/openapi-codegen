@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * AuthenticationCredential
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class AuthenticationCredential {
 
   private String grantType;

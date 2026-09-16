@@ -12,17 +12,17 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  AnyAuthenticationCredential,
-} from '../models/index';
 import {
+    type AnyAuthenticationCredential,
     AnyAuthenticationCredentialFromJSON,
     AnyAuthenticationCredentialToJSON,
-} from '../models/index';
+} from '../models/AnyAuthenticationCredential';
 
 export interface LoginRequest {
+    /**
+     * 
+     */
     anyAuthenticationCredential: AnyAuthenticationCredential;
 }
 
@@ -32,10 +32,9 @@ export interface LoginRequest {
 export class AuthApi extends runtime.BaseAPI {
 
     /**
-     * 
-     * Create a new session
+     * Creates request options for login without sending the request
      */
-    async loginRaw(requestParameters: LoginRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async loginRequestOpts(requestParameters: LoginRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['anyAuthenticationCredential'] == null) {
             throw new runtime.RequiredError(
                 'anyAuthenticationCredential',
@@ -49,20 +48,27 @@ export class AuthApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
-        try {
-          const response = await this.request({
-              path: `/token`,
-              method: 'POST',
-              headers: headerParameters,
-              query: queryParameters,
-              body: AnyAuthenticationCredentialToJSON(requestParameters['anyAuthenticationCredential']),
-          }, initOverrides);
 
-          return new runtime.VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        let urlPath = `/token`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: AnyAuthenticationCredentialToJSON(requestParameters['anyAuthenticationCredential']),
+        };
+    }
+
+    /**
+     * 
+     * Create a new session
+     */
+    async loginRaw(requestParameters: LoginRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.loginRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
     }
 
     /**

@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,8 +21,6 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface AuthenticationCredential {
     /**
      * Action allowed by the request
-     * @type {string}
-     * @memberof AuthenticationCredential
      */
     grantType: string;
 }
@@ -49,12 +47,18 @@ export function AuthenticationCredentialFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function AuthenticationCredentialToJSON(value?: AuthenticationCredential | null): any {
+export function AuthenticationCredentialToJSON(json: any): AuthenticationCredential {
+    return AuthenticationCredentialToJSONTyped(json, false);
+}
+
+export function AuthenticationCredentialToJSONTyped(value?: AuthenticationCredential | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'grantType': value['grantType'],
     };
 }
+

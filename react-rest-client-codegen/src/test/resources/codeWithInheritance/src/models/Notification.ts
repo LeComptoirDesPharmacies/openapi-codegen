@@ -12,12 +12,13 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { NotificationSending } from './NotificationSending';
 import {
     NotificationSendingFromJSON,
     NotificationSendingFromJSONTyped,
     NotificationSendingToJSON,
+    NotificationSendingToJSONTyped,
 } from './NotificationSending';
 
 /**
@@ -28,32 +29,22 @@ import {
 export interface Notification {
     /**
      * Notification type
-     * @type {string}
-     * @memberof Notification
      */
     name?: NotificationNameEnum;
     /**
      * Human readable name
-     * @type {string}
-     * @memberof Notification
      */
     readableName?: string;
     /**
      * 
-     * @type {string}
-     * @memberof Notification
      */
     subject?: string;
     /**
      * 
-     * @type {string}
-     * @memberof Notification
      */
     content?: string;
     /**
      * 
-     * @type {Array<NotificationSending>}
-     * @memberof Notification
      */
     notificationSendings?: Array<NotificationSending>;
 }
@@ -100,7 +91,7 @@ export const NotificationNameEnum = {
     GLOBAL_COMMISSION_INVOICE: 'GLOBAL_COMMISSION_INVOICE',
     PHARMAIDE_FIRST_SUBSCRIPTION: 'PHARMAIDE_FIRST_SUBSCRIPTION',
     PHARMAIDE_TEST_TEST_EXPIRATION: 'PHARMAIDE_TEST_TEST_EXPIRATION',
-    PHARMAIDE_SB_TEST_EXPIRATION: 'PHARMAIDE_SB_TEST_EXPIRATION'
+    PHARMAIDE_SB_TEST_EXPIRATION: 'PHARMAIDE_SB_TEST_EXPIRATION',
 } as const;
 export type NotificationNameEnum = typeof NotificationNameEnum[keyof typeof NotificationNameEnum];
 
@@ -122,24 +113,30 @@ export function NotificationFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
-        'name': json['name'],
-        'readableName': json['readableName'],
-        'subject': json['subject'],
-        'content': json['content'],
-        'notificationSendings': (json['notificationSendings'] === null || json['notificationSendings'] === undefined) ? json['notificationSendings'] : (json['notificationSendings'] as Array<any>).map(NotificationSendingFromJSON),
+        'name': json['name'] == null ? undefined : json['name'],
+        'readableName': json['readableName'] == null ? undefined : json['readableName'],
+        'subject': json['subject'] == null ? undefined : json['subject'],
+        'content': json['content'] == null ? undefined : json['content'],
+        'notificationSendings': json['notificationSendings'] == null ? undefined : ((json['notificationSendings'] as Array<any>).map(NotificationSendingFromJSON)),
     };
 }
 
-export function NotificationToJSON(value?: Notification | null): any {
+export function NotificationToJSON(json: any): Notification {
+    return NotificationToJSONTyped(json, false);
+}
+
+export function NotificationToJSONTyped(value?: Notification | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'name': value['name'],
         'readableName': value['readableName'],
         'subject': value['subject'],
         'content': value['content'],
-        'notificationSendings': (value['notificationSendings'] === null || value['notificationSendings'] === undefined) ? value['notificationSendings'] : (value['notificationSendings'] as Array<any>).map(NotificationSendingToJSON),
+        'notificationSendings': value['notificationSendings'] == null ? undefined : ((value['notificationSendings'] as Array<any>).map(NotificationSendingToJSON)),
     };
 }
+

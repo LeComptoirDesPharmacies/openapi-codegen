@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,14 +21,10 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface ProductSecondaryType {
     /**
      * Id of the product secondary type
-     * @type {string}
-     * @memberof ProductSecondaryType
      */
     id?: string;
     /**
      * Readable name for display
-     * @type {string}
-     * @memberof ProductSecondaryType
      */
     name?: string;
 }
@@ -50,18 +46,24 @@ export function ProductSecondaryTypeFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-        'id': json['id'],
-        'name': json['name'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'name': json['name'] == null ? undefined : json['name'],
     };
 }
 
-export function ProductSecondaryTypeToJSON(value?: ProductSecondaryType | null): any {
+export function ProductSecondaryTypeToJSON(json: any): ProductSecondaryType {
+    return ProductSecondaryTypeToJSONTyped(json, false);
+}
+
+export function ProductSecondaryTypeToJSONTyped(value?: ProductSecondaryType | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],
         'name': value['name'],
     };
 }
+

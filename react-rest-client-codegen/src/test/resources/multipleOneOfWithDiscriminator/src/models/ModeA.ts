@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,14 +21,10 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface ModeA {
     /**
      * Type of distribution
-     * @type {string}
-     * @memberof ModeA
      */
     distributionType: string;
     /**
      * 
-     * @type {string}
-     * @memberof ModeA
      */
     anyPropA: string;
 }
@@ -57,13 +53,19 @@ export function ModeAFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mod
     };
 }
 
-export function ModeAToJSON(value?: ModeA | null): any {
+export function ModeAToJSON(json: any): ModeA {
+    return ModeAToJSONTyped(json, false);
+}
+
+export function ModeAToJSONTyped(value?: ModeA | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'distributionType': value['distributionType'],
         'anyPropA': value['anyPropA'],
     };
 }
+

@@ -12,36 +12,54 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Product,
-  ProductCreationOrUpdateParameters,
-  RestError,
-  UpdateVidalPackageParameters,
-} from '../models/index';
 import {
+    type Product,
     ProductFromJSON,
     ProductToJSON,
+} from '../models/Product';
+import {
+    type ProductCreationOrUpdateParameters,
     ProductCreationOrUpdateParametersFromJSON,
     ProductCreationOrUpdateParametersToJSON,
+} from '../models/ProductCreationOrUpdateParameters';
+import {
+    type RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
+} from '../models/RestError';
+import {
+    type UpdateVidalPackageParameters,
     UpdateVidalPackageParametersFromJSON,
     UpdateVidalPackageParametersToJSON,
-} from '../models/index';
+} from '../models/UpdateVidalPackageParameters';
 
 export interface CreateProductRequest {
+    /**
+     * 
+     */
     productCreationOrUpdateParameters: ProductCreationOrUpdateParameters;
 }
 
 export interface SetProductVidalPackageRequest {
+    /**
+     * The id of the product concerned by the request
+     */
     productId: number;
+    /**
+     * 
+     */
     updateVidalPackageParameters?: UpdateVidalPackageParameters;
 }
 
 export interface UpdateProductRequest {
+    /**
+     * The id of the product concerned by the request
+     */
     productId: number;
+    /**
+     * 
+     */
     productCreationOrUpdateParameters: ProductCreationOrUpdateParameters;
 }
 
@@ -51,10 +69,9 @@ export interface UpdateProductRequest {
 export class ManageProductApi extends runtime.BaseAPI {
 
     /**
-     * Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId 
-     * Create product from product form
+     * Creates request options for createProduct without sending the request
      */
-    async createProductRaw(requestParameters: CreateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Product | runtime.BlobWithMeta>> {
+    async createProductRequestOpts(requestParameters: CreateProductRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productCreationOrUpdateParameters'] == null) {
             throw new runtime.RequiredError(
                 'productCreationOrUpdateParameters',
@@ -76,30 +93,34 @@ export class ManageProductApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products`,
-              method: 'POST',
-              headers: headerParameters,
-              query: queryParameters,
-              body: ProductCreationOrUpdateParametersToJSON(requestParameters['productCreationOrUpdateParameters']),
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/products`;
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ProductCreationOrUpdateParametersToJSON(requestParameters['productCreationOrUpdateParameters']),
+        };
+    }
+
+    /**
+     * Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId 
+     * Create product from product form
+     */
+    async createProductRaw(requestParameters: CreateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Product>> {
+        const requestOptions = await this.createProductRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
@@ -107,15 +128,15 @@ export class ManageProductApi extends runtime.BaseAPI {
      * Required parameters for creation of vidal synchronized product :  - vidalPackageId  Required parameters for creation of product from scratch :  - name  - barcodes  - dci  - laboratoryId  - unitWeight  - vatId  - unitPrice  - typeId 
      * Create product from product form
      */
-    async createProduct(requestParameters: CreateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Product | runtime.BlobWithMeta> {
+    async createProduct(requestParameters: CreateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Product> {
         const response = await this.createProductRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Synchronize product against vidal id
+     * Creates request options for setProductVidalPackage without sending the request
      */
-    async setProductVidalPackageRaw(requestParameters: SetProductVidalPackageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async setProductVidalPackageRequestOpts(requestParameters: SetProductVidalPackageRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -137,20 +158,27 @@ export class ManageProductApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products/{productId}/vidal-package`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-              method: 'PUT',
-              headers: headerParameters,
-              query: queryParameters,
-              body: UpdateVidalPackageParametersToJSON(requestParameters['updateVidalPackageParameters']),
-          }, initOverrides);
 
-          return new runtime.VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        let urlPath = `/products/{productId}/vidal-package`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateVidalPackageParametersToJSON(requestParameters['updateVidalPackageParameters']),
+        };
+    }
+
+    /**
+     * Synchronize product against vidal id
+     */
+    async setProductVidalPackageRaw(requestParameters: SetProductVidalPackageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.setProductVidalPackageRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
@@ -161,10 +189,9 @@ export class ManageProductApi extends runtime.BaseAPI {
     }
 
     /**
-     * Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type 
-     * Update product from product form
+     * Creates request options for updateProduct without sending the request
      */
-    async updateProductRaw(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Product | runtime.BlobWithMeta>> {
+    async updateProductRequestOpts(requestParameters: UpdateProductRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -193,30 +220,35 @@ export class ManageProductApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products/{productId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-              method: 'PATCH',
-              headers: headerParameters,
-              query: queryParameters,
-              body: ProductCreationOrUpdateParametersToJSON(requestParameters['productCreationOrUpdateParameters']),
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/products/{productId}`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ProductCreationOrUpdateParametersToJSON(requestParameters['productCreationOrUpdateParameters']),
+        };
+    }
+
+    /**
+     * Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type 
+     * Update product from product form
+     */
+    async updateProductRaw(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Product>> {
+        const requestOptions = await this.updateProductRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => ProductFromJSON(jsonValue));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
@@ -224,7 +256,7 @@ export class ManageProductApi extends runtime.BaseAPI {
      * Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type 
      * Update product from product form
      */
-    async updateProduct(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Product | runtime.BlobWithMeta> {
+    async updateProduct(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Product> {
         const response = await this.updateProductRaw(requestParameters, initOverrides);
         return await response.value();
     }

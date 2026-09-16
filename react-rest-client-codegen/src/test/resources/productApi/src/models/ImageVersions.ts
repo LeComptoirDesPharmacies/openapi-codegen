@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,38 +21,26 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface ImageVersions {
     /**
      * URI to S3 file (width 100px, height computed with original image aspect ratio)
-     * @type {string}
-     * @memberof ImageVersions
      */
     xsmall?: string;
     /**
      * URI to S3 file (width 350px, height computed with original image aspect ratio)
-     * @type {string}
-     * @memberof ImageVersions
      */
     small?: string;
     /**
      * URI to S3 file (width 1024px, height computed with original image aspect ratio)
-     * @type {string}
-     * @memberof ImageVersions
      */
     medium?: string;
     /**
      * URI to S3 file (width 1920px, height computed with original image aspect ratio)
-     * @type {string}
-     * @memberof ImageVersions
      */
     large?: string;
     /**
      * URI to S3 file (width 3840px, height computed with original image aspect ratio)
-     * @type {string}
-     * @memberof ImageVersions
      */
     xlarge?: string;
     /**
      * URI to S3 file (Original size)
-     * @type {string}
-     * @memberof ImageVersions
      */
     original?: string;
 }
@@ -74,19 +62,24 @@ export function ImageVersionsFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         
-        'xsmall': json['xsmall'],
-        'small': json['small'],
-        'medium': json['medium'],
-        'large': json['large'],
-        'xlarge': json['xlarge'],
-        'original': json['original'],
+        'xsmall': json['xsmall'] == null ? undefined : json['xsmall'],
+        'small': json['small'] == null ? undefined : json['small'],
+        'medium': json['medium'] == null ? undefined : json['medium'],
+        'large': json['large'] == null ? undefined : json['large'],
+        'xlarge': json['xlarge'] == null ? undefined : json['xlarge'],
+        'original': json['original'] == null ? undefined : json['original'],
     };
 }
 
-export function ImageVersionsToJSON(value?: ImageVersions | null): any {
+export function ImageVersionsToJSON(json: any): ImageVersions {
+    return ImageVersionsToJSONTyped(json, false);
+}
+
+export function ImageVersionsToJSONTyped(value?: ImageVersions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'xsmall': value['xsmall'],
@@ -97,3 +90,4 @@ export function ImageVersionsToJSON(value?: ImageVersions | null): any {
         'original': value['original'],
     };
 }
+

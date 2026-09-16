@@ -60,11 +60,13 @@ def execute_provider_codegen(openapi_codegen_java_classpath, codegen_name,
 
   additional_properties = [
     "controllerPackage=" + api_name + '.controllers',
-    "packageNameImpl=" + package_name_impl + "." + api_name + ".controllers",
+    # The implementations live in a sibling tree (api.provide.impl.*), outside the generated package:
+    # the generated apis import it as-is and autoload its modules (see useExternalImplementationPackage)
+    "fastapiImplementationPackage=" + package_name_impl + "." + api_name + ".controllers",
+    "useExternalImplementationPackage=true",
     "testPackage=" + api_name + '.tests',
     "apiDocPath=" + api_name + '/docs',
     "modelDocPath=" + api_name + '/docs',
-    "fastapiImplementationPackage=" + package_name_impl + "." + api_name + ".controllers",
     "commonPackageName=" + package_name + ".common",
   ]
 

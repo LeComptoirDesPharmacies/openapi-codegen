@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.manage_product_image_api import ManageProductImageApi
+from gen.client.controllers.manage_product_image_api import ManageProductImageApi
 
 
 class TestManageProductImageApi(unittest.TestCase):

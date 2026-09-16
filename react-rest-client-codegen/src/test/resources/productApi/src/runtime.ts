@@ -12,8 +12,7 @@
  * Do not edit the class manually.
  */
 
-
-export const BASE_PATH = "/v1";
+export const BASE_PATH = "https://api.lcdp.ovh/v1".replace(/\/+$/, "");
 
 export interface ConfigurationParameters {
     basePath?: string; // override base path
@@ -26,7 +25,6 @@ export interface ConfigurationParameters {
     accessToken?: string | Promise<string> | ((name?: string, scopes?: string[]) => string | Promise<string>); // parameter for oauth2 security
     headers?: HTTPHeaders; //header params we want to use on every request
     credentials?: RequestCredentials; //value for the credentials param we want to use on each request
-    referrerPolicy?: ReferrerPolicy; //value for the referrerPolicy param we want to use on each request
 }
 
 export class Configuration {
@@ -81,11 +79,7 @@ export class Configuration {
     }
 
     get credentials(): RequestCredentials | undefined {
-        return this.configuration.credentials ?? "omit";
-    }
-    
-    get referrerPolicy(): ReferrerPolicy | undefined {
-        return this.configuration.referrerPolicy ?? "origin";
+        return this.configuration.credentials;
     }
 }
 
@@ -96,7 +90,7 @@ export const DefaultConfig = new Configuration();
  */
 export class BaseAPI {
 
-    private static readonly jsonRegex = new RegExp('^(:?application\/json|[^;/ \t]+\/[^;/ \t]+[+]json)[ \t]*(:?;.*)?$', 'i');
+    private static readonly jsonRegex = /^(:?application\/json|[^;/ \t]+\/[^;/ \t]+[+]json)[ \t]*(:?;.*)?$/i;
     private middleware: Middleware[];
 
     constructor(protected configuration = DefaultConfig) {
@@ -142,7 +136,7 @@ export class BaseAPI {
         if (response && (response.status >= 200 && response.status < 300)) {
             return response;
         }
-        throw response;
+        throw new ResponseError(response, 'Response returned an error code');
     }
 
     private async createFetchParams(context: RequestOpts, initOverrides?: RequestInit | InitOverrideFunction) {
@@ -167,7 +161,6 @@ export class BaseAPI {
             headers,
             body: context.body,
             credentials: this.configuration.credentials,
-            referrerPolicy: this.configuration.referrerPolicy,
         };
 
         const overriddenInit: RequestInit = {
@@ -222,7 +215,13 @@ export class BaseAPI {
                     }) || response;
                 }
             }
-            throw e;
+            if (response === undefined) {
+              if (e instanceof Error) {
+                throw new FetchError(e, 'The request failed and the interceptors did not return an alternative response');
+              } else {
+                throw e;
+              }
+            }
         }
         for (const middleware of this.middleware) {
             if (middleware.post) {
@@ -261,6 +260,12 @@ export class ResponseError extends Error {
     override name: "ResponseError" = "ResponseError";
     constructor(public response: Response, msg?: string) {
         super(msg);
+
+        // restore prototype chain
+        const actualProto = new.target.prototype;
+        if (Object.setPrototypeOf) {
+            Object.setPrototypeOf(this, actualProto);
+        }
     }
 }
 
@@ -268,6 +273,12 @@ export class FetchError extends Error {
     override name: "FetchError" = "FetchError";
     constructor(public cause: Error, msg?: string) {
         super(msg);
+
+        // restore prototype chain
+        const actualProto = new.target.prototype;
+        if (Object.setPrototypeOf) {
+            Object.setPrototypeOf(this, actualProto);
+        }
     }
 }
 
@@ -275,6 +286,12 @@ export class RequiredError extends Error {
     override name: "RequiredError" = "RequiredError";
     constructor(public field: string, msg?: string) {
         super(msg);
+
+        // restore prototype chain
+        const actualProto = new.target.prototype;
+        if (Object.setPrototypeOf) {
+            Object.setPrototypeOf(this, actualProto);
+        }
     }
 }
 
@@ -329,7 +346,7 @@ function querystringSingleKey(key: string, value: string | number | null | undef
         return querystringSingleKey(key, valueAsArray, keyPrefix);
     }
     if (value instanceof Date) {
-        return `${encodeURIComponent(fullKey)}=${encodeURIComponent(value.toISOString())}`;
+        return `${encodeURIComponent(fullKey)}=${encodeURIComponent(serializeDateTime(value))}`;
     }
     if (value instanceof Object) {
         return querystring(value as HTTPQuery, fullKey);
@@ -337,42 +354,82 @@ function querystringSingleKey(key: string, value: string | number | null | undef
     return `${encodeURIComponent(fullKey)}=${encodeURIComponent(String(value))}`;
 }
 
+export function exists(json: any, key: string) {
+    const value = json[key];
+    return value !== null && value !== undefined;
+}
+
+/**
+ * Every generated date call site routes through these.
+ *
+ * `format: date` is a calendar date, with no time and no offset, so it is converted
+ * against the local calendar on both ends: they have to agree or the date shifts by
+ * a day. `format: date-time` is an instant and uses UTC.
+ */
+export function serializeDateTime(value: Date): string {
+    return value.toISOString();
+}
+
+export function serializeDate(value: Date): string {
+    if (isNaN(value.getTime())) {
+        throw new RangeError('Invalid time value');
+    }
+    const year = ('000' + value.getFullYear()).slice(-4);
+    const month = ('0' + (value.getMonth() + 1)).slice(-2);
+    const day = ('0' + value.getDate()).slice(-2);
+    return `${year}-${month}-${day}`;
+}
+
+
+export function parseDate(value: Date | string): Date {
+    if (value instanceof Date) {
+        return value;
+    }
+    // `new Date("2026-08-05")` would parse as UTC midnight: a different day west of UTC.
+    // Local midnight is the stated day everywhere. setFullYear avoids the 1900 offset the
+    // multi-argument constructor applies to years 0-99.
+    const fullDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+    if (fullDate) {
+        const year = Number(fullDate[1]);
+        const month = Number(fullDate[2]) - 1;
+        const day = Number(fullDate[3]);
+        const date = new Date(0);
+        date.setFullYear(year, month, day);
+        date.setHours(0, 0, 0, 0);
+        // Out-of-range components (or a day the local zone skipped) silently roll over,
+        // which would hand back a date the server never sent.
+        if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
+            return new Date(NaN);
+        }
+        return date;
+    }
+    return new Date(value);
+}
+
+export function parseDateTime(value: any): Date {
+    return new Date(value);
+}
+
 export function mapValues(data: any, fn: (item: any) => any) {
-  return Object.keys(data).reduce(
-    (acc, key) => ({ ...acc, [key]: fn(data[key]) }),
-    {}
-  );
+    const result: { [key: string]: any } = {};
+    for (const key of Object.keys(data)) {
+        result[key] = fn(data[key]);
+    }
+    return result;
+}
+
+// Pass-through serializer for `any`-typed properties in form data. See #1877.
+export function anyToJSON(value: any): any {
+    return value;
 }
 
 export function canConsumeForm(consumes: Consume[]): boolean {
     for (const consume of consumes) {
-        if ('multipart/form-data' === consume.contentType) {
+        if (consume.contentType?.startsWith('multipart/form-data') == true) {
             return true;
         }
     }
     return false;
-}
-
-
-export function toDateISOString<D extends Date | null | undefined>(
-    date: D,
-): D extends Date ? string : D;
-export function toDateISOString(date: Date | null | undefined): string | null | undefined {
-    if (date === undefined) {
-        return undefined;
-    }
-    if (date === null) {
-        return null;
-    }
-
-    return date.toLocaleDateString(
-        'ja-JP',
-        {
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit'
-        }
-    ).replace(/\//gi,'-');
 }
 
 export interface Consume {
@@ -431,24 +488,15 @@ export class VoidApiResponse {
     }
 }
 
-export interface BlobWithMeta {
-  blob: Blob;
-  filename?: string;
-}
-
-export function instanceOfBlobWithMeta(object: any): object is BlobWithMeta {
-  return 'filename' in object && 'blob' in object;
-}
-
-export class BlobWithMetaApiResponse {
+export class FileApiResponse {
   constructor(public raw: Response) {
   }
 
-  async value(): Promise<BlobWithMeta> {
-    return {
-      blob: await this.raw.blob(),
-      filename: this.extractFilename(this.raw.headers),
-    };
+  async value(): Promise<File> {
+    // A File carries its name, which is what Content-Disposition advertises and what the
+    // standard Blob drops. The name is required, so a download the server did not name gets
+    // an empty one rather than an invented value.
+    return new File([await this.raw.blob()], this.extractFilename(this.raw.headers) ?? '');
   };
 
   private extractFilename(headers: Headers): string | undefined {

@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.manage_product_proscription_api import ManageProductProscriptionApi
+from gen.client.controllers.manage_product_proscription_api import ManageProductProscriptionApi
 
 
 class TestManageProductProscriptionApi(unittest.TestCase):

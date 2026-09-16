@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,14 +21,10 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface User {
     /**
      * User e-mail
-     * @type {string}
-     * @memberof User
      */
     login?: string;
     /**
      * User password
-     * @type {string}
-     * @memberof User
      */
     password?: string;
 }
@@ -50,18 +46,24 @@ export function UserFromJSONTyped(json: any, ignoreDiscriminator: boolean): User
     }
     return {
         
-        'login': json['login'],
-        'password': json['password'],
+        'login': json['login'] == null ? undefined : json['login'],
+        'password': json['password'] == null ? undefined : json['password'],
     };
 }
 
-export function UserToJSON(value?: User | null): any {
+export function UserToJSON(json: any): User {
+    return UserToJSONTyped(json, false);
+}
+
+export function UserToJSONTyped(value?: User | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'login': value['login'],
         'password': value['password'],
     };
 }
+

@@ -12,12 +12,13 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { BasketItem } from './BasketItem';
 import {
     BasketItemFromJSON,
     BasketItemFromJSONTyped,
     BasketItemToJSON,
+    BasketItemToJSONTyped,
 } from './BasketItem';
 
 /**
@@ -28,26 +29,18 @@ import {
 export interface Basket {
     /**
      * 
-     * @type {number}
-     * @memberof Basket
      */
     id?: number;
     /**
      * 
-     * @type {Set<BasketItem>}
-     * @memberof Basket
      */
     items?: Set<BasketItem>;
     /**
      * 
-     * @type {Set<string>}
-     * @memberof Basket
      */
     tags?: Set<string>;
     /**
      * 
-     * @type {Set<BasketItem>}
-     * @memberof Basket
      */
     owners: Set<BasketItem>;
 }
@@ -70,22 +63,28 @@ export function BasketFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ba
     }
     return {
         
-        'id': json['id'],
-        'items': (json['items'] === null || json['items'] === undefined) ? json['items'] : new Set((json['items'] as Array<any>).map(BasketItemFromJSON)),
-        'tags': json['tags'],
-        'owners': (json['owners'] === null || json['owners'] === undefined) ? json['owners'] : new Set((json['owners'] as Array<any>).map(BasketItemFromJSON)),
+        'id': json['id'] == null ? undefined : json['id'],
+        'items': json['items'] == null ? undefined : (new Set((json['items'] as Array<any>).map(BasketItemFromJSON))),
+        'tags': json['tags'] == null ? undefined : new Set(json['tags']),
+        'owners': (new Set((json['owners'] as Array<any>).map(BasketItemFromJSON))),
     };
 }
 
-export function BasketToJSON(value?: Basket | null): any {
+export function BasketToJSON(json: any): Basket {
+    return BasketToJSONTyped(json, false);
+}
+
+export function BasketToJSONTyped(value?: Basket | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],
-        'items': (value['items'] === null || value['items'] === undefined) ? value['items'] : Array.from(value['items'] as Set<any>).map(BasketItemToJSON),
-        'tags': (value['tags'] === null || value['tags'] === undefined) ? value['tags'] : Array.from(value['tags'] as Set<any>),
-        'owners': (value['owners'] === null || value['owners'] === undefined) ? value['owners'] : Array.from(value['owners'] as Set<any>).map(BasketItemToJSON),
+        'items': value['items'] == null ? undefined : (Array.from(value['items'] as Set<any>).map(BasketItemToJSON)),
+        'tags': value['tags'] == null ? undefined : Array.from(value['tags'] as Set<any>),
+        'owners': (Array.from(value['owners'] as Set<any>).map(BasketItemToJSON)),
     };
 }
+

@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,8 +21,6 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface Statistics {
     /**
      * 
-     * @type {number}
-     * @memberof Statistics
      */
     waitingSaleOfferCount?: number;
 }
@@ -44,16 +42,22 @@ export function StatisticsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'waitingSaleOfferCount': json['waitingSaleOfferCount'],
+        'waitingSaleOfferCount': json['waitingSaleOfferCount'] == null ? undefined : json['waitingSaleOfferCount'],
     };
 }
 
-export function StatisticsToJSON(value?: Statistics | null): any {
+export function StatisticsToJSON(json: any): Statistics {
+    return StatisticsToJSONTyped(json, false);
+}
+
+export function StatisticsToJSONTyped(value?: Statistics | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'waitingSaleOfferCount': value['waitingSaleOfferCount'],
     };
 }
+

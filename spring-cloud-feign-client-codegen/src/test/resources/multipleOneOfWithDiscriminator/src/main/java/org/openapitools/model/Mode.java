@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * Mode
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class Mode {
 
   private String distributionType;

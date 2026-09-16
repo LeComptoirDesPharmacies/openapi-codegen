@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.notification_api import NotificationApi
+from gen.client.controllers.notification_api import NotificationApi
 
 
 class TestNotificationApi(unittest.TestCase):

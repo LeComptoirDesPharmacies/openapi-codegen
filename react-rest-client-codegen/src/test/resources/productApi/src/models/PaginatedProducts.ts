@@ -12,18 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { PagingMetadata } from './PagingMetadata';
 import {
     PagingMetadataFromJSON,
     PagingMetadataFromJSONTyped,
     PagingMetadataToJSON,
+    PagingMetadataToJSONTyped,
 } from './PagingMetadata';
 import type { Product } from './Product';
 import {
     ProductFromJSON,
     ProductFromJSONTyped,
     ProductToJSON,
+    ProductToJSONTyped,
 } from './Product';
 
 /**
@@ -34,14 +36,10 @@ import {
 export interface PaginatedProducts {
     /**
      * 
-     * @type {PagingMetadata}
-     * @memberof PaginatedProducts
      */
     metadata: PagingMetadata;
     /**
      * 
-     * @type {Array<Product>}
-     * @memberof PaginatedProducts
      */
     records: Array<Product>;
 }
@@ -65,18 +63,24 @@ export function PaginatedProductsFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-        'metadata': (json['metadata'] === null || json['metadata'] === undefined) ? json['metadata'] : PagingMetadataFromJSON(json['metadata']),
-        'records': (json['records'] === null || json['records'] === undefined) ? json['records'] : (json['records'] as Array<any>).map(ProductFromJSON),
+        'metadata': PagingMetadataFromJSON(json['metadata']),
+        'records': ((json['records'] as Array<any>).map(ProductFromJSON)),
     };
 }
 
-export function PaginatedProductsToJSON(value?: PaginatedProducts | null): any {
+export function PaginatedProductsToJSON(json: any): PaginatedProducts {
+    return PaginatedProductsToJSONTyped(json, false);
+}
+
+export function PaginatedProductsToJSONTyped(value?: PaginatedProducts | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'metadata': PagingMetadataToJSON(value['metadata']),
-        'records': (value['records'] === null || value['records'] === undefined) ? value['records'] : (value['records'] as Array<any>).map(ProductToJSON),
+        'records': ((value['records'] as Array<any>).map(ProductToJSON)),
     };
 }
+

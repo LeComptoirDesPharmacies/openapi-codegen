@@ -59,8 +59,6 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
 
     this.enumPropertyNaming = CodegenConstants.ENUM_PROPERTY_NAMING_TYPE.UPPERCASE;
 
-    this.modelTemplateFiles.remove("models.mustache");
-    this.modelTemplateFiles.put("custom-rrcc/models.mustache", ".ts");
 
     this.apiTemplateFiles.remove("apis.mustache");
     this.apiTemplateFiles.put("custom-rrcc/apis.mustache", ".ts");
@@ -74,18 +72,19 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
   @Override
   public String getTypeDeclaration(Schema p) {
     /**
-     * Override Blob with BlobWithMeta
+     * A file is a DOM File rather than a bare Blob: File extends Blob and carries its name,
+     * so FormData sends the right filename on upload and a download can be handed back named.
      */
     String typeDeclaration = super.getTypeDeclaration(p);
-    if (typeDeclaration == "Blob") {
-      return "runtime.BlobWithMeta";
+    if ("Blob".equals(typeDeclaration)) {
+      return "File";
     }
     return typeDeclaration;
   }
 
   private void customizeExtraReservedWords() {
     this.reservedWords.remove("BlobApiResponse");
-    this.reservedWords.add("BlobWithMetaApiResponse");
+    this.reservedWords.add("FileApiResponse");
   }
 
   @Override

@@ -28,7 +28,7 @@ import jakarta.annotation.Generated;
  * ProductCreationOrUpdateParameters
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class ProductCreationOrUpdateParameters {
 
   private JsonNullable<Long> vidalPackageId = JsonNullable.<Long>undefined();
@@ -83,7 +83,7 @@ public class ProductCreationOrUpdateParameters {
    * @return vidalPackageId
    */
   
-  @Schema(name = "vidalPackageId", description = "Set vidal package id of product. If vidalPackageId is set:   - Product will be created/synchronized from vidal data.   - More fields can be added to override data (after sync) If vidalPackageId is not set:   - Given product is created/updated without vidal sync Restrictions :   - You should be from role 'ADMINISTRATOR' to update it. ", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "vidalPackageId", description = "Set vidal package id of product. If vidalPackageId is set:   - Product will be created/synchronized from vidal data.   - More fields can be added to override data (after sync) If vidalPackageId is not set:   - Given product is created/updated without vidal sync Restrictions :   - You should be from role 'ADMINISTRATOR' to update it. ", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("vidalPackageId")
   public JsonNullable<Long> getVidalPackageId() {
     return vidalPackageId;
@@ -166,7 +166,7 @@ public class ProductCreationOrUpdateParameters {
    * @return shortName
    */
   
-  @Schema(name = "shortName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "shortName", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("shortName")
   public JsonNullable<String> getShortName() {
     return shortName;
@@ -186,7 +186,7 @@ public class ProductCreationOrUpdateParameters {
    * @return dci
    */
   
-  @Schema(name = "dci", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "dci", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("dci")
   public JsonNullable<String> getDci() {
     return dci;
@@ -207,7 +207,7 @@ public class ProductCreationOrUpdateParameters {
    * @return unitWeight
    */
   @Valid @DecimalMin(value = "1") 
-  @Schema(name = "unitWeight", description = "Weight of a single unit in grams", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "unitWeight", description = "Weight of a single unit in grams", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("unitWeight")
   public JsonNullable<@DecimalMin(value = "1") BigDecimal> getUnitWeight() {
     return unitWeight;
@@ -227,7 +227,7 @@ public class ProductCreationOrUpdateParameters {
    * @return unitPrice
    */
   @Valid 
-  @Schema(name = "unitPrice", description = "Public price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "unitPrice", description = "Public price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("unitPrice")
   public JsonNullable<BigDecimal> getUnitPrice() {
     return unitPrice;
@@ -247,7 +247,7 @@ public class ProductCreationOrUpdateParameters {
    * @return manufacturerPrice
    */
   @Valid 
-  @Schema(name = "manufacturerPrice", description = "Manufacturer price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "manufacturerPrice", description = "Manufacturer price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("manufacturerPrice")
   public JsonNullable<BigDecimal> getManufacturerPrice() {
     return manufacturerPrice;
@@ -267,7 +267,7 @@ public class ProductCreationOrUpdateParameters {
    * @return typeId
    */
   
-  @Schema(name = "typeId", description = "Product Type Identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "typeId", description = "Product Type Identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("typeId")
   public JsonNullable<String> getTypeId() {
     return typeId;
@@ -287,7 +287,7 @@ public class ProductCreationOrUpdateParameters {
    * @return secondaryTypeId
    */
   
-  @Schema(name = "secondaryTypeId", description = "Product Secondary Type Identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "secondaryTypeId", description = "Product Secondary Type Identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("secondaryTypeId")
   public JsonNullable<String> getSecondaryTypeId() {
     return secondaryTypeId;
@@ -307,7 +307,7 @@ public class ProductCreationOrUpdateParameters {
    * @return refundRate
    */
   
-  @Schema(name = "refundRate", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "refundRate", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("refundRate")
   public JsonNullable<String> getRefundRate() {
     return refundRate;
@@ -327,7 +327,7 @@ public class ProductCreationOrUpdateParameters {
    * @return laboratoryId
    */
   
-  @Schema(name = "laboratoryId", description = "Laboratory ID", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "laboratoryId", description = "Laboratory ID", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("laboratoryId")
   public JsonNullable<Long> getLaboratoryId() {
     return laboratoryId;
@@ -347,7 +347,7 @@ public class ProductCreationOrUpdateParameters {
    * @return vatId
    */
   
-  @Schema(name = "vatId", description = "VAT identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "vatId", description = "VAT identifier", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("vatId")
   public JsonNullable<String> getVatId() {
     return vatId;
@@ -367,7 +367,7 @@ public class ProductCreationOrUpdateParameters {
    * @return narcoticPrescription
    */
   
-  @Schema(name = "narcoticPrescription", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "narcoticPrescription", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("narcoticPrescription")
   public JsonNullable<Boolean> getNarcoticPrescription() {
     return narcoticPrescription;
@@ -387,7 +387,7 @@ public class ProductCreationOrUpdateParameters {
    * @return storageType
    */
   
-  @Schema(name = "storageType", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "storageType", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("storageType")
   public JsonNullable<String> getStorageType() {
     return storageType;
@@ -407,7 +407,7 @@ public class ProductCreationOrUpdateParameters {
    * @return marketStatus
    */
   @Valid 
-  @Schema(name = "marketStatus", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "marketStatus", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("marketStatus")
   public JsonNullable<ProductMarketStatus> getMarketStatus() {
     return marketStatus;
@@ -448,7 +448,7 @@ public class ProductCreationOrUpdateParameters {
    * @return dispensationPlace
    */
   @Valid 
-  @Schema(name = "dispensationPlace", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "dispensationPlace", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("dispensationPlace")
   public JsonNullable<ProductDispensationPlace> getDispensationPlace() {
     return dispensationPlace;
@@ -489,7 +489,7 @@ public class ProductCreationOrUpdateParameters {
    * @return isDrugInSport
    */
   
-  @Schema(name = "isDrugInSport", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "isDrugInSport", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("isDrugInSport")
   public JsonNullable<Boolean> getIsDrugInSport() {
     return isDrugInSport;

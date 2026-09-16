@@ -20,7 +20,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * Is this sale offer enabled or not
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
 public enum SaleOfferStatus {
   
   WAITING_FOR_PRODUCT("WAITING_FOR_PRODUCT"),

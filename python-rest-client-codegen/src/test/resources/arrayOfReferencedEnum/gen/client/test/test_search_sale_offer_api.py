@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.search_sale_offer_api import SearchSaleOfferApi
+from gen.client.controllers.search_sale_offer_api import SearchSaleOfferApi
 
 
 class TestSearchSaleOfferApi(unittest.TestCase):

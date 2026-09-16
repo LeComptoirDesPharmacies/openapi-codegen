@@ -35,7 +35,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   PaginatedProducts.JSON_PROPERTY_METADATA,
   PaginatedProducts.JSON_PROPERTY_RECORDS
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class PaginatedProducts {
   public static final String JSON_PROPERTY_METADATA = "metadata";
   @javax.annotation.Nonnull
@@ -141,10 +141,7 @@ public class PaginatedProducts {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 }

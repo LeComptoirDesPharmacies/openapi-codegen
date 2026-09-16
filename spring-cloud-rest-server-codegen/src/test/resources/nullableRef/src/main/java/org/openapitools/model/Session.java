@@ -23,7 +23,7 @@ import jakarta.annotation.Generated;
  * Session
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
 public class Session {
 
   private JsonNullable<User> user = JsonNullable.<User>undefined();
@@ -38,7 +38,7 @@ public class Session {
    * @return user
    */
   @Valid 
-  @Schema(name = "user", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "user", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("user")
   public JsonNullable<User> getUser() {
     return user;

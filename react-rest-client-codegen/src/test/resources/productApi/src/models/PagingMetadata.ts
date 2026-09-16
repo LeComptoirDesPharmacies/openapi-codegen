@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * All information about current and available pages
  * @export
@@ -21,26 +21,18 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface PagingMetadata {
     /**
      * Current page requested. Start at 0.
-     * @type {number}
-     * @memberof PagingMetadata
      */
     page: number;
     /**
      * Number of item per page
-     * @type {number}
-     * @memberof PagingMetadata
      */
     perPage: number;
     /**
      * Total number of item visible by the client in the request
-     * @type {number}
-     * @memberof PagingMetadata
      */
     totalVisible: number;
     /**
      * Total number of item found in database
-     * @type {number}
-     * @memberof PagingMetadata
      */
     totalFound: number;
 }
@@ -73,10 +65,15 @@ export function PagingMetadataFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function PagingMetadataToJSON(value?: PagingMetadata | null): any {
+export function PagingMetadataToJSON(json: any): PagingMetadata {
+    return PagingMetadataToJSONTyped(json, false);
+}
+
+export function PagingMetadataToJSONTyped(value?: PagingMetadata | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'page': value['page'],
@@ -85,3 +82,4 @@ export function PagingMetadataToJSON(value?: PagingMetadata | null): any {
         'totalFound': value['totalFound'],
     };
 }
+

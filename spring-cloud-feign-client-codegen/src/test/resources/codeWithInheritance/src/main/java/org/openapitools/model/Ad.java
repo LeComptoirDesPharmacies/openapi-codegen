@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * Ad
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class Ad {
 
   private @Nullable String reference;

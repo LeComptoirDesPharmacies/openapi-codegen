@@ -12,30 +12,34 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { ProductMarketStatus } from './ProductMarketStatus';
 import {
     ProductMarketStatusFromJSON,
     ProductMarketStatusFromJSONTyped,
     ProductMarketStatusToJSON,
+    ProductMarketStatusToJSONTyped,
 } from './ProductMarketStatus';
 import type { ProductStatus } from './ProductStatus';
 import {
     ProductStatusFromJSON,
     ProductStatusFromJSONTyped,
     ProductStatusToJSON,
+    ProductStatusToJSONTyped,
 } from './ProductStatus';
 import type { Barcodes } from './Barcodes';
 import {
     BarcodesFromJSON,
     BarcodesFromJSONTyped,
     BarcodesToJSON,
+    BarcodesToJSONTyped,
 } from './Barcodes';
 import type { ProductDispensationPlace } from './ProductDispensationPlace';
 import {
     ProductDispensationPlaceFromJSON,
     ProductDispensationPlaceFromJSONTyped,
     ProductDispensationPlaceToJSON,
+    ProductDispensationPlaceToJSONTyped,
 } from './ProductDispensationPlace';
 
 /**
@@ -54,8 +58,6 @@ export interface ProductCreationOrUpdateParameters {
      * Restrictions :
      *   - You should be from role 'ADMINISTRATOR' to update it.
      * 
-     * @type {number}
-     * @memberof ProductCreationOrUpdateParameters
      */
     vidalPackageId?: number | null;
     /**
@@ -68,122 +70,82 @@ export interface ProductCreationOrUpdateParameters {
      *   - You should be from role 'ADMINISTRATOR' to change its value. Otherwise,
      *     you can just set it from true to true to trigger a (single) vidal synchronization.
      * 
-     * @type {boolean}
-     * @memberof ProductCreationOrUpdateParameters
      */
     isAutomaticVidalSyncEnabled?: boolean;
     /**
      * 
-     * @type {Barcodes}
-     * @memberof ProductCreationOrUpdateParameters
      */
     barcodes?: Barcodes;
     /**
      * 
-     * @type {string}
-     * @memberof ProductCreationOrUpdateParameters
      */
     name?: string;
     /**
      * 
-     * @type {string}
-     * @memberof ProductCreationOrUpdateParameters
      */
     shortName?: string | null;
     /**
      * 
-     * @type {string}
-     * @memberof ProductCreationOrUpdateParameters
      */
     dci?: string | null;
     /**
      * Weight of a single unit in grams
-     * @type {number}
-     * @memberof ProductCreationOrUpdateParameters
      */
     unitWeight?: number | null;
     /**
      * Public price of the product
-     * @type {number}
-     * @memberof ProductCreationOrUpdateParameters
      */
     unitPrice?: number | null;
     /**
      * Manufacturer price of the product
-     * @type {number}
-     * @memberof ProductCreationOrUpdateParameters
      */
     manufacturerPrice?: number | null;
     /**
      * Product Type Identifier
-     * @type {string}
-     * @memberof ProductCreationOrUpdateParameters
      */
     typeId?: string | null;
     /**
      * Product Secondary Type Identifier
-     * @type {string}
-     * @memberof ProductCreationOrUpdateParameters
      */
     secondaryTypeId?: string | null;
     /**
      * 
-     * @type {string}
-     * @memberof ProductCreationOrUpdateParameters
      */
     refundRate?: string | null;
     /**
      * Laboratory ID
-     * @type {number}
-     * @memberof ProductCreationOrUpdateParameters
      */
     laboratoryId?: number | null;
     /**
      * VAT identifier
-     * @type {string}
-     * @memberof ProductCreationOrUpdateParameters
      */
     vatId?: string | null;
     /**
      * 
-     * @type {boolean}
-     * @memberof ProductCreationOrUpdateParameters
      */
     narcoticPrescription?: boolean | null;
     /**
      * 
-     * @type {string}
-     * @memberof ProductCreationOrUpdateParameters
      */
     storageType?: string | null;
     /**
      * 
-     * @type {ProductMarketStatus}
-     * @memberof ProductCreationOrUpdateParameters
      */
     marketStatus?: ProductMarketStatus | null;
     /**
      * 
-     * @type {ProductStatus}
-     * @memberof ProductCreationOrUpdateParameters
      */
     status?: ProductStatus;
     /**
      * 
-     * @type {ProductDispensationPlace}
-     * @memberof ProductCreationOrUpdateParameters
      */
     dispensationPlace?: ProductDispensationPlace | null;
     /**
      * 
-     * @type {boolean}
-     * @memberof ProductCreationOrUpdateParameters
      */
     isOtc?: boolean;
     /**
      * 
-     * @type {boolean}
-     * @memberof ProductCreationOrUpdateParameters
      */
     isDrugInSport?: boolean | null;
 }
@@ -207,34 +169,39 @@ export function ProductCreationOrUpdateParametersFromJSONTyped(json: any, ignore
     }
     return {
         
-        'vidalPackageId': json['vidalPackageId'],
-        'isAutomaticVidalSyncEnabled': json['isAutomaticVidalSyncEnabled'],
-        'barcodes': (json['barcodes'] === null || json['barcodes'] === undefined) ? json['barcodes'] : BarcodesFromJSON(json['barcodes']),
-        'name': json['name'],
-        'shortName': json['shortName'],
-        'dci': json['dci'],
-        'unitWeight': json['unitWeight'],
-        'unitPrice': json['unitPrice'],
-        'manufacturerPrice': json['manufacturerPrice'],
-        'typeId': json['typeId'],
-        'secondaryTypeId': json['secondaryTypeId'],
-        'refundRate': json['refundRate'],
-        'laboratoryId': json['laboratoryId'],
-        'vatId': json['vatId'],
-        'narcoticPrescription': json['narcoticPrescription'],
-        'storageType': json['storageType'],
-        'marketStatus': (json['marketStatus'] === null || json['marketStatus'] === undefined) ? json['marketStatus'] : ProductMarketStatusFromJSON(json['marketStatus']),
-        'status': (json['status'] === null || json['status'] === undefined) ? json['status'] : ProductStatusFromJSON(json['status']),
-        'dispensationPlace': (json['dispensationPlace'] === null || json['dispensationPlace'] === undefined) ? json['dispensationPlace'] : ProductDispensationPlaceFromJSON(json['dispensationPlace']),
-        'isOtc': json['isOtc'],
-        'isDrugInSport': json['isDrugInSport'],
+        'vidalPackageId': json['vidalPackageId'] === undefined ? undefined : json['vidalPackageId'] === null ? null : json['vidalPackageId'],
+        'isAutomaticVidalSyncEnabled': json['isAutomaticVidalSyncEnabled'] == null ? undefined : json['isAutomaticVidalSyncEnabled'],
+        'barcodes': json['barcodes'] == null ? undefined : BarcodesFromJSON(json['barcodes']),
+        'name': json['name'] == null ? undefined : json['name'],
+        'shortName': json['shortName'] === undefined ? undefined : json['shortName'] === null ? null : json['shortName'],
+        'dci': json['dci'] === undefined ? undefined : json['dci'] === null ? null : json['dci'],
+        'unitWeight': json['unitWeight'] === undefined ? undefined : json['unitWeight'] === null ? null : json['unitWeight'],
+        'unitPrice': json['unitPrice'] === undefined ? undefined : json['unitPrice'] === null ? null : json['unitPrice'],
+        'manufacturerPrice': json['manufacturerPrice'] === undefined ? undefined : json['manufacturerPrice'] === null ? null : json['manufacturerPrice'],
+        'typeId': json['typeId'] === undefined ? undefined : json['typeId'] === null ? null : json['typeId'],
+        'secondaryTypeId': json['secondaryTypeId'] === undefined ? undefined : json['secondaryTypeId'] === null ? null : json['secondaryTypeId'],
+        'refundRate': json['refundRate'] === undefined ? undefined : json['refundRate'] === null ? null : json['refundRate'],
+        'laboratoryId': json['laboratoryId'] === undefined ? undefined : json['laboratoryId'] === null ? null : json['laboratoryId'],
+        'vatId': json['vatId'] === undefined ? undefined : json['vatId'] === null ? null : json['vatId'],
+        'narcoticPrescription': json['narcoticPrescription'] === undefined ? undefined : json['narcoticPrescription'] === null ? null : json['narcoticPrescription'],
+        'storageType': json['storageType'] === undefined ? undefined : json['storageType'] === null ? null : json['storageType'],
+        'marketStatus': json['marketStatus'] === undefined ? undefined : json['marketStatus'] === null ? null : ProductMarketStatusFromJSON(json['marketStatus']),
+        'status': json['status'] == null ? undefined : ProductStatusFromJSON(json['status']),
+        'dispensationPlace': json['dispensationPlace'] === undefined ? undefined : json['dispensationPlace'] === null ? null : ProductDispensationPlaceFromJSON(json['dispensationPlace']),
+        'isOtc': json['isOtc'] == null ? undefined : json['isOtc'],
+        'isDrugInSport': json['isDrugInSport'] === undefined ? undefined : json['isDrugInSport'] === null ? null : json['isDrugInSport'],
     };
 }
 
-export function ProductCreationOrUpdateParametersToJSON(value?: ProductCreationOrUpdateParameters | null): any {
+export function ProductCreationOrUpdateParametersToJSON(json: any): ProductCreationOrUpdateParameters {
+    return ProductCreationOrUpdateParametersToJSONTyped(json, false);
+}
+
+export function ProductCreationOrUpdateParametersToJSONTyped(value?: ProductCreationOrUpdateParameters | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'vidalPackageId': value['vidalPackageId'],
@@ -260,3 +227,4 @@ export function ProductCreationOrUpdateParametersToJSON(value?: ProductCreationO
         'isDrugInSport': value['isDrugInSport'],
     };
 }
+

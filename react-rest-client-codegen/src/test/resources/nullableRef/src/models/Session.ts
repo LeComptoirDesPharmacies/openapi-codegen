@@ -12,12 +12,13 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { User } from './User';
 import {
     UserFromJSON,
     UserFromJSONTyped,
     UserToJSON,
+    UserToJSONTyped,
 } from './User';
 
 /**
@@ -28,8 +29,6 @@ import {
 export interface Session {
     /**
      * 
-     * @type {User}
-     * @memberof Session
      */
     user?: User | null;
 }
@@ -51,16 +50,22 @@ export function SessionFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
     }
     return {
         
-        'user': (json['user'] === null || json['user'] === undefined) ? json['user'] : UserFromJSON(json['user']),
+        'user': json['user'] === undefined ? undefined : json['user'] === null ? null : UserFromJSON(json['user']),
     };
 }
 
-export function SessionToJSON(value?: Session | null): any {
+export function SessionToJSON(json: any): Session {
+    return SessionToJSONTyped(json, false);
+}
+
+export function SessionToJSONTyped(value?: Session | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'user': UserToJSON(value['user']),
     };
 }
+
