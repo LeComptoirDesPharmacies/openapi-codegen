@@ -25,6 +25,7 @@ export interface ConfigurationParameters {
     accessToken?: string | Promise<string> | ((name?: string, scopes?: string[]) => string | Promise<string>); // parameter for oauth2 security
     headers?: HTTPHeaders; //header params we want to use on every request
     credentials?: RequestCredentials; //value for the credentials param we want to use on each request
+    referrerPolicy?: ReferrerPolicy; //value for the referrerPolicy param we want to use on each request
 }
 
 export class Configuration {
@@ -79,7 +80,11 @@ export class Configuration {
     }
 
     get credentials(): RequestCredentials | undefined {
-        return this.configuration.credentials;
+        return this.configuration.credentials ?? "omit";
+    }
+
+    get referrerPolicy(): ReferrerPolicy | undefined {
+        return this.configuration.referrerPolicy ?? "origin";
     }
 }
 
@@ -161,6 +166,7 @@ export class BaseAPI {
             headers,
             body: context.body,
             credentials: this.configuration.credentials,
+            referrerPolicy: this.configuration.referrerPolicy,
         };
 
         const overriddenInit: RequestInit = {
