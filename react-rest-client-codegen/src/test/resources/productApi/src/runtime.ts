@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-export const BASE_PATH = "/v1";
+export const BASE_PATH = "https://api.lcdp.ovh/v1".replace(/\/+$/, "");
 
 export interface ConfigurationParameters {
     basePath?: string; // override base path
@@ -25,7 +25,6 @@ export interface ConfigurationParameters {
     accessToken?: string | Promise<string> | ((name?: string, scopes?: string[]) => string | Promise<string>); // parameter for oauth2 security
     headers?: HTTPHeaders; //header params we want to use on every request
     credentials?: RequestCredentials; //value for the credentials param we want to use on each request
-    referrerPolicy?: ReferrerPolicy; //value for the referrerPolicy param we want to use on each request
 }
 
 export class Configuration {
@@ -80,11 +79,7 @@ export class Configuration {
     }
 
     get credentials(): RequestCredentials | undefined {
-        return this.configuration.credentials ?? "omit";
-    }
-
-    get referrerPolicy(): ReferrerPolicy | undefined {
-        return this.configuration.referrerPolicy ?? "origin";
+        return this.configuration.credentials;
     }
 }
 
@@ -141,7 +136,7 @@ export class BaseAPI {
         if (response && (response.status >= 200 && response.status < 300)) {
             return response;
         }
-        throw response;
+        throw new ResponseError(response, 'Response returned an error code');
     }
 
     private async createFetchParams(context: RequestOpts, initOverrides?: RequestInit | InitOverrideFunction) {
@@ -166,7 +161,6 @@ export class BaseAPI {
             headers,
             body: context.body,
             credentials: this.configuration.credentials,
-            referrerPolicy: this.configuration.referrerPolicy,
         };
 
         const overriddenInit: RequestInit = {
@@ -221,7 +215,13 @@ export class BaseAPI {
                     }) || response;
                 }
             }
-            throw e;
+            if (response === undefined) {
+              if (e instanceof Error) {
+                throw new FetchError(e, 'The request failed and the interceptors did not return an alternative response');
+              } else {
+                throw e;
+              }
+            }
         }
         for (const middleware of this.middleware) {
             if (middleware.post) {
