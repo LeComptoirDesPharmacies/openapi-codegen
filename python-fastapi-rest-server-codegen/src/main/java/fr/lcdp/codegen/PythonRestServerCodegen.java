@@ -2,6 +2,7 @@ package fr.lcdp.codegen;
 
 import io.swagger.v3.oas.models.media.Schema;
 import org.apache.commons.lang3.StringUtils;
+import org.openapitools.codegen.CodegenConstants;
 import org.openapitools.codegen.CodegenProperty;
 import org.openapitools.codegen.CodegenResponse;
 import org.openapitools.codegen.CodegenType;
@@ -22,9 +23,21 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     public static final String COMMON_PACKAGE_NAME = "commonPackageName";
 
+    /**
+     * Shim of the option proposed upstream (fork branch
+     * https://github.com/LeComptoirDesPharmacies/openapi-generator/tree/feat/fastapi-external-implementation-package):
+     * when true, fastapiImplementationPackage is a fully qualified package that already exists outside the generated
+     * one (our api.provide.impl.* tree). It is imported as-is instead of being prefixed with packageName (upstream
+     * behaviour since 7.13.0, #20970), and its __init__.py is not generated. To be removed, along with the handling in
+     * processOpts, once the upstream option ships.
+     */
+    public static final String USE_EXTERNAL_IMPLEMENTATION_PACKAGE = "useExternalImplementationPackage";
+
     private static final String BASE_CLASS_SUFFIX = "base";
 
     private String commonPackage = "common";
+
+    private boolean useExternalImplementationPackage = false;
 
     /**
      * Constructor
@@ -70,7 +83,24 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
 
     @Override
     public void processOpts() {
+        // The upstream processOpts prefixes the value with packageName: keep the user value aside
+        final Object externalImplementationPackage = additionalProperties.get(CodegenConstants.FASTAPI_IMPLEMENTATION_PACKAGE);
+        if (additionalProperties.containsKey(USE_EXTERNAL_IMPLEMENTATION_PACKAGE)) {
+            useExternalImplementationPackage = convertPropertyToBooleanAndWriteBack(USE_EXTERNAL_IMPLEMENTATION_PACKAGE);
+        }
+
         super.processOpts();
+
+        if (useExternalImplementationPackage) {
+            // Imported as-is by api.mustache
+            additionalProperties.put(CodegenConstants.FASTAPI_IMPLEMENTATION_PACKAGE, externalImplementationPackage);
+            // The package belongs to the application: nothing to generate in it
+            supportingFiles.removeIf(supportingFile ->
+                supportingFile.getTemplateFile().equals("__init__.mustache")
+                        &&
+                supportingFile.getFolder().equals(StringUtils.substringAfter(apiImplFileFolder(), outputFolder))
+            );
+        }
 
         if (additionalProperties.containsKey(COMMON_PACKAGE_NAME)) {
             commonPackage = (String) additionalProperties.get(COMMON_PACKAGE_NAME);

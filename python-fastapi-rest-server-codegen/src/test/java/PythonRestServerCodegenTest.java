@@ -51,6 +51,12 @@ public class PythonRestServerCodegenTest {
 
         Map<String, Object> properties = new HashMap<>();
         properties.put("hideGenerationTimestamp", true);
+        // Same layout as ghost_package/codegen.py: generated code in api.provide.gen.<api>, implementations
+        // in the sibling package api.provide.impl.<api>.controllers, imported as-is by the generated apis
+        properties.put("packageName", "api.provide.gen.myapi");
+        properties.put("fastapiImplementationPackage", "api.provide.impl.myapi.controllers");
+        properties.put("useExternalImplementationPackage", true);
+        properties.put("commonPackageName", "api.provide.gen.common");
 
         Path inputPath = FileSystems.getDefault().getPath(".")
                 .toAbsolutePath()
