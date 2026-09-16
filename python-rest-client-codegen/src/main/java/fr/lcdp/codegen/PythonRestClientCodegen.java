@@ -5,7 +5,6 @@ import org.openapitools.codegen.languages.PythonClientCodegen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
 
 
 public class PythonRestClientCodegen extends PythonClientCodegen {
@@ -89,13 +88,6 @@ public class PythonRestClientCodegen extends PythonClientCodegen {
 
         // api client utils
         supportingFiles.add(new SupportingFile("lcdp/api_client_utils.mustache", this.packagePath(), "api_client_utils.py"));
-
-        // Fix for https://github.com/OpenAPITools/openapi-generator/issues/3285
-        String apiPath = apiPackage.replace('.', File.separatorChar);
-        this.removeSupportingFile("__init__api.mustache");
-        this.supportingFiles.add(new SupportingFile("lcdp/__init__api.mustache", apiPath, "__init__.py"));
-        this.removeSupportingFile("__init__package.mustache");
-        supportingFiles.add(new SupportingFile("lcdp/__init__package.mustache", packagePath(), "__init__.py"));
 
         this.removeSupportingFile("api_client.mustache");
         supportingFiles.add(new SupportingFile("lcdp/api_client.mustache", packagePath(), "api_client.py"));
