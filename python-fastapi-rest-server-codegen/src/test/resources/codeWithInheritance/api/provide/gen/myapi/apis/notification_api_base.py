@@ -18,9 +18,9 @@ class BaseNotificationApi:
     async def get_notifications(
         self,
         context,
-        authorization: Optional[StrictStr],
-        number: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="Number of notifications")],
-        page: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="Page number to search for")],
+        authorization: str,
+        number: int,
+        page: int,
     ) -> List[NotificationSending]:
         """"""
         ...

@@ -3,6 +3,8 @@ package fr.lcdp.codegen;
 import io.swagger.v3.oas.models.media.Schema;
 import org.apache.commons.lang3.StringUtils;
 import org.openapitools.codegen.CodegenConstants;
+import org.openapitools.codegen.CodegenOperation;
+import org.openapitools.codegen.CodegenParameter;
 import org.openapitools.codegen.CodegenProperty;
 import org.openapitools.codegen.CodegenResponse;
 import org.openapitools.codegen.CodegenType;
@@ -157,6 +159,28 @@ public class PythonRestServerCodegen extends PythonFastAPIServerCodegen {
     }
 
 
+
+    /**
+     * Path, query, header and cookie values always arrive as strings on the wire. Since openapi-generator 7.10
+     * (#19830) they are typed with the pydantic strict types meant for JSON bodies (StrictInt, Field(strict=True)),
+     * which refuse the string coercion and make FastAPI answer 422 on e.g. ?p=12 (upstream #21905). Fixed upstream by
+     * #24793, released after 7.25.0: until the bump to that release, fall back to the coercible dataType for those
+     * parameters, which is what the 7.8 template generated. Body params keep the strict typing.
+     */
+    @Override
+    public OperationsMap postProcessOperationsWithModels(OperationsMap objs, List<ModelMap> allModels) {
+        OperationsMap result = super.postProcessOperationsWithModels(objs, allModels);
+
+        for (CodegenOperation operation : result.getOperations().getOperation()) {
+            for (CodegenParameter parameter : operation.allParams) {
+                if (parameter.isQueryParam || parameter.isPathParam || parameter.isHeaderParam || parameter.isCookieParam) {
+                    parameter.vendorExtensions.put("x-py-typing", parameter.dataType);
+                }
+            }
+        }
+
+        return result;
+    }
 
     @Override
     public void postProcessResponseWithProperty(CodegenResponse response, CodegenProperty property) {

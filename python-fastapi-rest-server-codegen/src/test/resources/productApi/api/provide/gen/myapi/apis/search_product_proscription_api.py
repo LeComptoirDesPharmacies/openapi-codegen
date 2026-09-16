@@ -54,13 +54,13 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def get_product_proscriptions(
     request: Request,
-    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+    productId: int = Path(..., description="The id of the product concerned by the request")
 ,
-    order_by: Annotated[Optional[StrictStr], Field(description="Sort by")] = Query('BATCH:asc', description="Sort by", alias="orderBy")
+    order_by: str = Query('BATCH:asc', description="Sort by", alias="orderBy")
 ,
-    p: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Page number to search for (start at 0)")] = Query(None, description="Page number to search for (start at 0)", alias="p", ge=0)
+    p: int = Query(None, description="Page number to search for (start at 0)", alias="p", ge=0)
 ,
-    pp: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Number of proscriptions per page")] = Query(None, description="Number of proscriptions per page", alias="pp", ge=1, le=50)
+    pp: int = Query(None, description="Number of proscriptions per page", alias="pp", ge=1, le=50)
 ,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth

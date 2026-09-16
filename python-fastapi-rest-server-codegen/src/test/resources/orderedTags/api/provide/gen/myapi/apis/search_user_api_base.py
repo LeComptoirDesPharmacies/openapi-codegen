@@ -17,7 +17,7 @@ class BaseSearchUserApi:
     async def get_user(
         self,
         context,
-        userId: Annotated[StrictInt, Field(description="The id of the user concerned by the request")],
+        userId: int,
     ) -> None:
         """"""
         ...

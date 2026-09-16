@@ -56,7 +56,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def create_product_proscription(
     request: Request,
-    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+    productId: int = Path(..., description="The id of the product concerned by the request")
 ,
     product_proscription_creation_parameters: Optional[ProductProscriptionCreationParameters] = Body(None, description="")
 ,
@@ -85,9 +85,9 @@ async def create_product_proscription(
 )
 async def delete_product_proscription(
     request: Request,
-    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+    productId: int = Path(..., description="The id of the product concerned by the request")
 ,
-    proscriptionId: Annotated[StrictInt, Field(description="The id of the product proscription")] = Path(..., description="The id of the product proscription")
+    proscriptionId: int = Path(..., description="The id of the product proscription")
 ,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth

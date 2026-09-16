@@ -51,7 +51,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def get_sale_offers(
     request: Request,
-    st_eq: Annotated[Optional[List[SaleOfferStatus]], Field(description="Filter on status to include in the search (can be given multiple time which result in a OR condition)")] = Query(None, description="Filter on status to include in the search (can be given multiple time which result in a OR condition)", alias="st[eq]")
+    st_eq: List[SaleOfferStatus] = Query(None, description="Filter on status to include in the search (can be given multiple time which result in a OR condition)", alias="st[eq]")
 ,
 ) -> str:
     """"""

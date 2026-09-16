@@ -52,7 +52,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def list_pets(
     request: Request,
-    limit: Annotated[Optional[StrictInt], Field(description="How many items to return at one time (max 100)")] = Query(None, description="How many items to return at one time (max 100)", alias="limit")
+    limit: int = Query(None, description="How many items to return at one time (max 100)", alias="limit")
 ,
 ) -> List[Pet]:
     if not BasePetsApi.subclasses:
@@ -92,7 +92,7 @@ async def create_pets(
 )
 async def show_pet_by_id(
     request: Request,
-    petId: Annotated[StrictStr, Field(description="The id of the pet to retrieve")] = Path(..., description="The id of the pet to retrieve")
+    petId: str = Path(..., description="The id of the pet to retrieve")
 ,
 ) -> Pet:
     if not BasePetsApi.subclasses:

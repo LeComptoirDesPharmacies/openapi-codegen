@@ -54,7 +54,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def get_product_images(
     request: Request,
-    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+    productId: int = Path(..., description="The id of the product concerned by the request")
 ,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
@@ -80,9 +80,9 @@ async def get_product_images(
 )
 async def get_product_image(
     request: Request,
-    productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
+    productId: int = Path(..., description="The id of the product concerned by the request")
 ,
-    imageId: Annotated[StrictInt, Field(description="The id of the product image concerned by the request")] = Path(..., description="The id of the product image concerned by the request")
+    imageId: int = Path(..., description="The id of the product image concerned by the request")
 ,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth

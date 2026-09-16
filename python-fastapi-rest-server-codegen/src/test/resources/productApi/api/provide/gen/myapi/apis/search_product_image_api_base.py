@@ -19,7 +19,7 @@ class BaseSearchProductImageApi:
     async def get_product_images(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
+        productId: int,
     ) -> List[Image]:
         ...
 
@@ -27,7 +27,7 @@ class BaseSearchProductImageApi:
     async def get_product_image(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
-        imageId: Annotated[StrictInt, Field(description="The id of the product image concerned by the request")],
+        productId: int,
+        imageId: int,
     ) -> Image:
         ...

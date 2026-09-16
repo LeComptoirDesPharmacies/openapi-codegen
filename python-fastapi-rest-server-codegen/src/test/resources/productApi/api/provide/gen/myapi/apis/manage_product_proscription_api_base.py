@@ -20,7 +20,7 @@ class BaseManageProductProscriptionApi:
     async def create_product_proscription(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
+        productId: int,
         product_proscription_creation_parameters: Optional[ProductProscriptionCreationParameters],
     ) -> ProductProscription:
         """**! WARNING !** this method can change the status of one or more sales-offers """
@@ -30,7 +30,7 @@ class BaseManageProductProscriptionApi:
     async def delete_product_proscription(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
-        proscriptionId: Annotated[StrictInt, Field(description="The id of the product proscription")],
+        productId: int,
+        proscriptionId: int,
     ) -> None:
         ...

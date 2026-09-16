@@ -19,7 +19,7 @@ class BasePetsApi:
     async def list_pets(
         self,
         context,
-        limit: Annotated[Optional[StrictInt], Field(description="How many items to return at one time (max 100)")],
+        limit: int,
     ) -> List[Pet]:
         ...
 
@@ -34,6 +34,6 @@ class BasePetsApi:
     async def show_pet_by_id(
         self,
         context,
-        petId: Annotated[StrictStr, Field(description="The id of the pet to retrieve")],
+        petId: str,
     ) -> Pet:
         ...

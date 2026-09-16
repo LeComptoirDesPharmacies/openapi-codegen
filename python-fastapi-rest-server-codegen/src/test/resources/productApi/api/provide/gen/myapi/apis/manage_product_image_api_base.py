@@ -18,7 +18,7 @@ class BaseManageProductImageApi:
     async def create_product_image(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
+        productId: int,
         images: Optional[List[UploadFile]],
     ) -> None:
         ...
@@ -27,7 +27,7 @@ class BaseManageProductImageApi:
     async def delete_product_image(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
-        imageId: Annotated[StrictInt, Field(description="The id of the product image concerned by the request")],
+        productId: int,
+        imageId: int,
     ) -> None:
         ...

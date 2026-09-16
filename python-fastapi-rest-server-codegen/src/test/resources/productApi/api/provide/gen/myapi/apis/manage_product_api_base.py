@@ -21,7 +21,7 @@ class BaseManageProductApi:
     async def update_product(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
+        productId: int,
         product_creation_or_update_parameters: Annotated[ProductCreationOrUpdateParameters, Field(description="Modifications to apply")],
     ) -> Product:
         """Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type """
@@ -40,7 +40,7 @@ class BaseManageProductApi:
     async def set_product_vidal_package(
         self,
         context,
-        productId: Annotated[StrictInt, Field(description="The id of the product concerned by the request")],
+        productId: int,
         update_vidal_package_parameters: Optional[UpdateVidalPackageParameters],
     ) -> None:
         ...
