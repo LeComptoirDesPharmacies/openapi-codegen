@@ -93,9 +93,9 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
     additionalProperties.put(DATE_LIBRARY, "java8");
     additionalProperties.put(JACKSON, true);
 
-    /**
-     * Enable normalizer
-     */
+    // Every $ref of an allOf becomes a Java parent class (LDS-3072). Effective since 7.18 at least:
+    // the monolith relies on the generated inheritance (22 allOf parents in lcdp-api, e.g. HttpLink,
+    // PaginatedObject, OrderItem), so this rule must stay.
     openapiNormalizer().put("REF_AS_PARENT_IN_ALLOF", "true");
     inlineSchemaOption.put("SKIP_SCHEMA_REUSE", "true"); // Do not reuse inline schema (See: https://github.com/OpenAPITools/openapi-generator/issues/15497)
 

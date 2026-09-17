@@ -12,25 +12,33 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Image,
-  RestError,
-} from '../models/index';
 import {
+    type Image,
     ImageFromJSON,
     ImageToJSON,
+} from '../models/Image';
+import {
+    type RestError,
     RestErrorFromJSON,
     RestErrorToJSON,
-} from '../models/index';
+} from '../models/RestError';
 
 export interface GetProductImageRequest {
+    /**
+     * The id of the product concerned by the request
+     */
     productId: number;
+    /**
+     * The id of the product image concerned by the request
+     */
     imageId: number;
 }
 
 export interface GetProductImagesRequest {
+    /**
+     * The id of the product concerned by the request
+     */
     productId: number;
 }
 
@@ -40,9 +48,9 @@ export interface GetProductImagesRequest {
 export class SearchProductImageApi extends runtime.BaseAPI {
 
     /**
-     * Return product\'s images
+     * Creates request options for getProductImage without sending the request
      */
-    async getProductImageRaw(requestParameters: GetProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Image | runtime.BlobWithMeta>> {
+    async getProductImageRequestOpts(requestParameters: GetProductImageRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -69,44 +77,49 @@ export class SearchProductImageApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products/{productId}/images/{imageId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"imageId"}}`, encodeURIComponent(String(requestParameters['imageId']))),
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/products/{productId}/images/{imageId}`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
+        urlPath = urlPath.replace('{imageId}', encodeURIComponent(String(requestParameters['imageId'])));
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => ImageFromJSON(jsonValue));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Return product\'s images
+     */
+    async getProductImageRaw(requestParameters: GetProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Image>> {
+        const requestOptions = await this.getProductImageRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => ImageFromJSON(jsonValue));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
     /**
      * Return product\'s images
      */
-    async getProductImage(requestParameters: GetProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Image | runtime.BlobWithMeta> {
+    async getProductImage(requestParameters: GetProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Image> {
         const response = await this.getProductImageRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Return product\'s images
+     * Creates request options for getProductImages without sending the request
      */
-    async getProductImagesRaw(requestParameters: GetProductImagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Image> | runtime.BlobWithMeta>> {
+    async getProductImagesRequestOpts(requestParameters: GetProductImagesRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -126,36 +139,40 @@ export class SearchProductImageApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products/{productId}/images`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/products/{productId}/images`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ImageFromJSON));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Return product\'s images
+     */
+    async getProductImagesRaw(requestParameters: GetProductImagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Image>>> {
+        const requestOptions = await this.getProductImagesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ImageFromJSON));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
     /**
      * Return product\'s images
      */
-    async getProductImages(requestParameters: GetProductImagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Image> | runtime.BlobWithMeta> {
+    async getProductImages(requestParameters: GetProductImagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Image>> {
         const response = await this.getProductImagesRaw(requestParameters, initOverrides);
         return await response.value();
     }

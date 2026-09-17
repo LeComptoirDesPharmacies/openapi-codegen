@@ -23,10 +23,9 @@ import jakarta.annotation.Generated;
  * OrderBatch
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class OrderBatch {
 
-  @Valid
   private List<@Valid Order> orders = new ArrayList<>();
 
   public OrderBatch orders(List<@Valid Order> orders) {

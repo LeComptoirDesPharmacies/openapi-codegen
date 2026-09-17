@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,8 +21,6 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface LOrder {
     /**
      * 
-     * @type {string}
-     * @memberof LOrder
      */
     reference?: string;
 }
@@ -44,16 +42,22 @@ export function LOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): LO
     }
     return {
         
-        'reference': json['reference'],
+        'reference': json['reference'] == null ? undefined : json['reference'],
     };
 }
 
-export function LOrderToJSON(value?: LOrder | null): any {
+export function LOrderToJSON(json: any): LOrder {
+    return LOrderToJSONTyped(json, false);
+}
+
+export function LOrderToJSONTyped(value?: LOrder | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'reference': value['reference'],
     };
 }
+

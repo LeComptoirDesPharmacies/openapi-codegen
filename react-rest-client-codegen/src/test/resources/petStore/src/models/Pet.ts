@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,20 +21,14 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface Pet {
     /**
      * 
-     * @type {number}
-     * @memberof Pet
      */
     id: number;
     /**
      * 
-     * @type {string}
-     * @memberof Pet
      */
     name: string;
     /**
      * 
-     * @type {string}
-     * @memberof Pet
      */
     tag?: string;
 }
@@ -60,14 +54,19 @@ export function PetFromJSONTyped(json: any, ignoreDiscriminator: boolean): Pet {
         
         'id': json['id'],
         'name': json['name'],
-        'tag': json['tag'],
+        'tag': json['tag'] == null ? undefined : json['tag'],
     };
 }
 
-export function PetToJSON(value?: Pet | null): any {
+export function PetToJSON(json: any): Pet {
+    return PetToJSONTyped(json, false);
+}
+
+export function PetToJSONTyped(value?: Pet | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],
@@ -75,3 +74,4 @@ export function PetToJSON(value?: Pet | null): any {
         'tag': value['tag'],
     };
 }
+

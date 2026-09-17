@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,20 +21,14 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface LoginCredential {
     /**
      * Action allowed by the request
-     * @type {string}
-     * @memberof LoginCredential
      */
     grantType: string;
     /**
      * User e-mail
-     * @type {string}
-     * @memberof LoginCredential
      */
     login: string;
     /**
      * User password
-     * @type {string}
-     * @memberof LoginCredential
      */
     password: string;
 }
@@ -65,10 +59,15 @@ export function LoginCredentialFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function LoginCredentialToJSON(value?: LoginCredential | null): any {
+export function LoginCredentialToJSON(json: any): LoginCredential {
+    return LoginCredentialToJSONTyped(json, false);
+}
+
+export function LoginCredentialToJSONTyped(value?: LoginCredential | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'grantType': value['grantType'],
@@ -76,3 +75,4 @@ export function LoginCredentialToJSON(value?: LoginCredential | null): any {
         'password': value['password'],
     };
 }
+

@@ -24,12 +24,11 @@ import jakarta.annotation.Generated;
  * PaginatedProducts
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class PaginatedProducts {
 
   private PagingMetadata metadata;
 
-  @Valid
   private List<@Valid Product> records = new ArrayList<>();
 
   public PaginatedProducts() {

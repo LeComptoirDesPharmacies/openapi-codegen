@@ -20,7 +20,7 @@ import jakarta.annotation.Generated;
  * RestError
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class RestError {
 
   /**

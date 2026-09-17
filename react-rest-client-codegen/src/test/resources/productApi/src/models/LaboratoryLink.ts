@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,20 +21,14 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface LaboratoryLink {
     /**
      * Any URI that is using http or https protocol
-     * @type {string}
-     * @memberof LaboratoryLink
      */
     href: string;
     /**
      * Identifier of the laboratory
-     * @type {number}
-     * @memberof LaboratoryLink
      */
     id?: number;
     /**
      * Name of the laboratory
-     * @type {string}
-     * @memberof LaboratoryLink
      */
     name?: string;
 }
@@ -58,15 +52,20 @@ export function LaboratoryLinkFromJSONTyped(json: any, ignoreDiscriminator: bool
     return {
         
         'href': json['href'],
-        'id': json['id'],
-        'name': json['name'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'name': json['name'] == null ? undefined : json['name'],
     };
 }
 
-export function LaboratoryLinkToJSON(value?: LaboratoryLink | null): any {
+export function LaboratoryLinkToJSON(json: any): LaboratoryLink {
+    return LaboratoryLinkToJSONTyped(json, false);
+}
+
+export function LaboratoryLinkToJSONTyped(value?: LaboratoryLink | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'href': value['href'],
@@ -74,3 +73,4 @@ export function LaboratoryLinkToJSON(value?: LaboratoryLink | null): any {
         'name': value['name'],
     };
 }
+

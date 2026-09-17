@@ -13,7 +13,7 @@ import javax.validation.Valid;
 /**
  * Session
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.18.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.25.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class Session   {
   @JsonProperty("user")

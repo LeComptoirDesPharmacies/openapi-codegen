@@ -12,21 +12,24 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Pet,
-} from '../models/index';
 import {
+    type Pet,
     PetFromJSON,
     PetToJSON,
-} from '../models/index';
+} from '../models/Pet';
 
 export interface ListPetsRequest {
+    /**
+     * How many items to return at one time (max 100)
+     */
     limit?: number;
 }
 
 export interface ShowPetByIdRequest {
+    /**
+     * The id of the pet to retrieve
+     */
     petId: string;
 }
 
@@ -36,26 +39,32 @@ export interface ShowPetByIdRequest {
 export class PetsApi extends runtime.BaseAPI {
 
     /**
-     * Create a pet
+     * Creates request options for createPets without sending the request
      */
-    async createPetsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async createPetsRequestOpts(): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        try {
-          const response = await this.request({
-              path: `/pets`,
-              method: 'POST',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          return new runtime.VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        let urlPath = `/pets`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Create a pet
+     */
+    async createPetsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.createPetsRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
@@ -66,9 +75,9 @@ export class PetsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List all pets
+     * Creates request options for listPets without sending the request
      */
-    async listPetsRaw(requestParameters: ListPetsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Pet> | runtime.BlobWithMeta>> {
+    async listPetsRequestOpts(requestParameters: ListPetsRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         if (requestParameters['limit'] != null) {
@@ -77,44 +86,47 @@ export class PetsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        try {
-          const response = await this.request({
-              path: `/pets`,
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/pets`;
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List all pets
+     */
+    async listPetsRaw(requestParameters: ListPetsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Pet>>> {
+        const requestOptions = await this.listPetsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(PetFromJSON));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
     /**
      * List all pets
      */
-    async listPets(requestParameters: ListPetsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Pet> | runtime.BlobWithMeta> {
+    async listPets(requestParameters: ListPetsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Pet>> {
         const response = await this.listPetsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Info for a specific pet
+     * Creates request options for showPetById without sending the request
      */
-    async showPetByIdRaw(requestParameters: ShowPetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Pet | runtime.BlobWithMeta>> {
+    async showPetByIdRequestOpts(requestParameters: ShowPetByIdRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['petId'] == null) {
             throw new runtime.RequiredError(
                 'petId',
@@ -126,36 +138,40 @@ export class PetsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        try {
-          const response = await this.request({
-              path: `/pets/{petId}`.replace(`{${"petId"}}`, encodeURIComponent(String(requestParameters['petId']))),
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/pets/{petId}`;
+        urlPath = urlPath.replace('{petId}', encodeURIComponent(String(requestParameters['petId'])));
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Info for a specific pet
+     */
+    async showPetByIdRaw(requestParameters: ShowPetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Pet>> {
+        const requestOptions = await this.showPetByIdRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => PetFromJSON(jsonValue));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
     /**
      * Info for a specific pet
      */
-    async showPetById(requestParameters: ShowPetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Pet | runtime.BlobWithMeta> {
+    async showPetById(requestParameters: ShowPetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Pet> {
         const response = await this.showPetByIdRaw(requestParameters, initOverrides);
         return await response.value();
     }

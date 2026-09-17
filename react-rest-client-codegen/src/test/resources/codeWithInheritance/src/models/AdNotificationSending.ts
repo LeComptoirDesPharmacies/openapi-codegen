@@ -12,18 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 import type { Ad } from './Ad';
 import {
     AdFromJSON,
     AdFromJSONTyped,
     AdToJSON,
+    AdToJSONTyped,
 } from './Ad';
 import type { Notification } from './Notification';
 import {
     NotificationFromJSON,
     NotificationFromJSONTyped,
     NotificationToJSON,
+    NotificationToJSONTyped,
 } from './Notification';
 
 /**
@@ -34,14 +36,10 @@ import {
 export interface AdNotificationSending {
     /**
      * 
-     * @type {Notification}
-     * @memberof AdNotificationSending
      */
     notification?: Notification;
     /**
      * 
-     * @type {Ad}
-     * @memberof AdNotificationSending
      */
     ad?: Ad;
 }
@@ -63,18 +61,24 @@ export function AdNotificationSendingFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'notification': (json['notification'] === null || json['notification'] === undefined) ? json['notification'] : NotificationFromJSON(json['notification']),
-        'ad': (json['ad'] === null || json['ad'] === undefined) ? json['ad'] : AdFromJSON(json['ad']),
+        'notification': json['notification'] == null ? undefined : NotificationFromJSON(json['notification']),
+        'ad': json['ad'] == null ? undefined : AdFromJSON(json['ad']),
     };
 }
 
-export function AdNotificationSendingToJSON(value?: AdNotificationSending | null): any {
+export function AdNotificationSendingToJSON(json: any): AdNotificationSending {
+    return AdNotificationSendingToJSONTyped(json, false);
+}
+
+export function AdNotificationSendingToJSONTyped(value?: AdNotificationSending | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'notification': NotificationToJSON(value['notification']),
         'ad': AdToJSON(value['ad']),
     };
 }
+

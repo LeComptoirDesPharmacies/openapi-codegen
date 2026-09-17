@@ -37,7 +37,7 @@ import jakarta.annotation.Generated;
  * Product
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class Product {
 
   private JsonNullable<Object> anyType = JsonNullable.<Object>undefined();
@@ -105,7 +105,7 @@ public class Product {
    * @return anyType
    */
   
-  @Schema(name = "anyType", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "anyType", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("anyType")
   public JsonNullable<Object> getAnyType() {
     return anyType;
@@ -146,7 +146,7 @@ public class Product {
    * @return vidalPackage
    */
   @Valid 
-  @Schema(name = "vidalPackage", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "vidalPackage", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("vidalPackage")
   public JsonNullable<VidalPackageLink> getVidalPackage() {
     return vidalPackage;
@@ -229,7 +229,7 @@ public class Product {
    * @return shortName
    */
   
-  @Schema(name = "shortName", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "shortName", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("shortName")
   public JsonNullable<String> getShortName() {
     return shortName;
@@ -249,7 +249,7 @@ public class Product {
    * @return dci
    */
   
-  @Schema(name = "dci", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "dci", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("dci")
   public JsonNullable<String> getDci() {
     return dci;
@@ -270,7 +270,7 @@ public class Product {
    * @return unitWeight
    */
   @Valid @DecimalMin(value = "1") 
-  @Schema(name = "unitWeight", description = "Weight of a single unit in grams", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "unitWeight", description = "Weight of a single unit in grams", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("unitWeight")
   public JsonNullable<@DecimalMin(value = "1") BigDecimal> getUnitWeight() {
     return unitWeight;
@@ -290,7 +290,7 @@ public class Product {
    * @return unitPrice
    */
   @Valid 
-  @Schema(name = "unitPrice", description = "Public price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "unitPrice", description = "Public price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("unitPrice")
   public JsonNullable<BigDecimal> getUnitPrice() {
     return unitPrice;
@@ -310,7 +310,7 @@ public class Product {
    * @return manufacturerPrice
    */
   @Valid 
-  @Schema(name = "manufacturerPrice", description = "Manufacturer price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "manufacturerPrice", description = "Manufacturer price of the product", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("manufacturerPrice")
   public JsonNullable<BigDecimal> getManufacturerPrice() {
     return manufacturerPrice;
@@ -330,7 +330,7 @@ public class Product {
    * @return type
    */
   @Valid 
-  @Schema(name = "type", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "type", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("type")
   public JsonNullable<ProductType> getType() {
     return type;
@@ -350,7 +350,7 @@ public class Product {
    * @return secondaryType
    */
   @Valid 
-  @Schema(name = "secondaryType", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "secondaryType", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("secondaryType")
   public JsonNullable<ProductSecondaryType> getSecondaryType() {
     return secondaryType;
@@ -370,7 +370,7 @@ public class Product {
    * @return laboratory
    */
   @Valid 
-  @Schema(name = "laboratory", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "laboratory", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("laboratory")
   public JsonNullable<LaboratoryLink> getLaboratory() {
     return laboratory;
@@ -390,7 +390,7 @@ public class Product {
    * @return vat
    */
   @Valid 
-  @Schema(name = "vat", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "vat", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("vat")
   public JsonNullable<Vat> getVat() {
     return vat;
@@ -410,7 +410,7 @@ public class Product {
    * @return narcoticPrescription
    */
   
-  @Schema(name = "narcoticPrescription", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "narcoticPrescription", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("narcoticPrescription")
   public JsonNullable<Boolean> getNarcoticPrescription() {
     return narcoticPrescription;
@@ -430,7 +430,7 @@ public class Product {
    * @return storageType
    */
   
-  @Schema(name = "storageType", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "storageType", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("storageType")
   public JsonNullable<String> getStorageType() {
     return storageType;
@@ -450,7 +450,7 @@ public class Product {
    * @return status
    */
   @Valid 
-  @Schema(name = "status", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "status", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("status")
   public JsonNullable<ProductStatus> getStatus() {
     return status;
@@ -470,7 +470,7 @@ public class Product {
    * @return marketStatus
    */
   @Valid 
-  @Schema(name = "marketStatus", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "marketStatus", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("marketStatus")
   public JsonNullable<ProductMarketStatus> getMarketStatus() {
     return marketStatus;
@@ -490,7 +490,7 @@ public class Product {
    * @return dispensationPlace
    */
   @Valid 
-  @Schema(name = "dispensationPlace", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "dispensationPlace", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("dispensationPlace")
   public JsonNullable<ProductDispensationPlace> getDispensationPlace() {
     return dispensationPlace;
@@ -531,7 +531,7 @@ public class Product {
    * @return isDrugInSport
    */
   
-  @Schema(name = "isDrugInSport", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "isDrugInSport", requiredMode = Schema.RequiredMode.NOT_REQUIRED, nullable = true)
   @JsonProperty("isDrugInSport")
   public JsonNullable<Boolean> getIsDrugInSport() {
     return isDrugInSport;

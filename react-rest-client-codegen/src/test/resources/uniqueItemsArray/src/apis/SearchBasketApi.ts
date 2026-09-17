@@ -12,17 +12,17 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  Basket,
-} from '../models/index';
 import {
+    type Basket,
     BasketFromJSON,
     BasketToJSON,
-} from '../models/index';
+} from '../models/Basket';
 
 export interface GetBasketRequest {
+    /**
+     * 
+     */
     basketId: number;
 }
 
@@ -32,9 +32,9 @@ export interface GetBasketRequest {
 export class SearchBasketApi extends runtime.BaseAPI {
 
     /**
-     * Get a basket
+     * Creates request options for getBasket without sending the request
      */
-    async getBasketRaw(requestParameters: GetBasketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Basket | runtime.BlobWithMeta>> {
+    async getBasketRequestOpts(requestParameters: GetBasketRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['basketId'] == null) {
             throw new runtime.RequiredError(
                 'basketId',
@@ -46,36 +46,40 @@ export class SearchBasketApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        try {
-          const response = await this.request({
-              path: `/baskets/{basketId}`.replace(`{${"basketId"}}`, encodeURIComponent(String(requestParameters['basketId']))),
-              method: 'GET',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-          
+        let urlPath = `/baskets/{basketId}`;
+        urlPath = urlPath.replace('{basketId}', encodeURIComponent(String(requestParameters['basketId'])));
 
-            return new runtime.JSONApiResponse(response, (jsonValue) => BasketFromJSON(jsonValue));
-          } else if (contentType && contentType.indexOf("text/plain") !== -1){
-              return new runtime.TextApiResponse(response) as any;
-          } else {
-              // TODO : Better handling of others application types
-              return new runtime.BlobWithMetaApiResponse(response);
-          }
-        } catch (response) {
-            console.debug(response);
-            throw response;
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Get a basket
+     */
+    async getBasketRaw(requestParameters: GetBasketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Basket>> {
+        const requestOptions = await this.getBasketRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+        return new runtime.JSONApiResponse(response, (jsonValue) => BasketFromJSON(jsonValue));
+        } else if (contentType && contentType.indexOf("text/plain") !== -1) {
+            return new runtime.TextApiResponse(response) as any;
+        } else {
+            // TODO : Better handling of others application types
+            return new runtime.FileApiResponse(response) as any;
         }
     }
 
     /**
      * Get a basket
      */
-    async getBasket(requestParameters: GetBasketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Basket | runtime.BlobWithMeta> {
+    async getBasket(requestParameters: GetBasketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Basket> {
         const response = await this.getBasketRaw(requestParameters, initOverrides);
         return await response.value();
     }

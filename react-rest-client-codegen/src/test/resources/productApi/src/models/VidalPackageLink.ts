@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,14 +21,10 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface VidalPackageLink {
     /**
      * Any URI that is using http or https protocol
-     * @type {string}
-     * @memberof VidalPackageLink
      */
     href: string;
     /**
      * Identifier of the vidal package
-     * @type {number}
-     * @memberof VidalPackageLink
      */
     id?: number;
 }
@@ -52,17 +48,23 @@ export function VidalPackageLinkFromJSONTyped(json: any, ignoreDiscriminator: bo
     return {
         
         'href': json['href'],
-        'id': json['id'],
+        'id': json['id'] == null ? undefined : json['id'],
     };
 }
 
-export function VidalPackageLinkToJSON(value?: VidalPackageLink | null): any {
+export function VidalPackageLinkToJSON(json: any): VidalPackageLink {
+    return VidalPackageLinkToJSONTyped(json, false);
+}
+
+export function VidalPackageLinkToJSONTyped(value?: VidalPackageLink | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'href': value['href'],
         'id': value['id'],
     };
 }
+

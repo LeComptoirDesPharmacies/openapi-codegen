@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,14 +21,10 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface RefreshSessionCredential {
     /**
      * Action allowed by the request
-     * @type {string}
-     * @memberof RefreshSessionCredential
      */
     grantType: string;
     /**
      * 
-     * @type {string}
-     * @memberof RefreshSessionCredential
      */
     refreshToken: string;
 }
@@ -57,13 +53,19 @@ export function RefreshSessionCredentialFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RefreshSessionCredentialToJSON(value?: RefreshSessionCredential | null): any {
+export function RefreshSessionCredentialToJSON(json: any): RefreshSessionCredential {
+    return RefreshSessionCredentialToJSONTyped(json, false);
+}
+
+export function RefreshSessionCredentialToJSONTyped(value?: RefreshSessionCredential | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'grantType': value['grantType'],
         'refreshToken': value['refreshToken'],
     };
 }
+

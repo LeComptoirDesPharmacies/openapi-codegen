@@ -1,6 +1,6 @@
 package fr.lcdp.codegen;
 
-import org.openapitools.codegen.CliOption;
+import org.openapitools.codegen.CodegenConstants;
 import org.openapitools.codegen.CodegenOperation;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
@@ -10,24 +10,9 @@ import org.openapitools.codegen.model.OperationMap;
 import org.openapitools.codegen.model.OperationsMap;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 
 public class SpringCloudFeignClientCodegen extends SpringCodegen {
-
-  // ===============================================================================================
-  // TEMPORARY: mirrors the opt-in openapi-generator core feature `splitOperationsByContentType`.
-  // When that core option ships in the openapi-generator release this module depends on, delete the
-  // option plumbing below, the postProcessOperationsWithModels override, and ContentTypeOperationSplitter,
-  // then simply pass `splitOperationsByContentType=true`.
-  // ===============================================================================================
-  public static final String SPLIT_OPERATIONS_BY_CONTENT_TYPE = "splitOperationsByContentType";
-
-  private boolean splitOperationsByContentType = false;
-
-  public void setSplitOperationsByContentType(boolean splitOperationsByContentType) {
-    this.splitOperationsByContentType = splitOperationsByContentType;
-  }
 
   /**
    * Configures the type of generator.
@@ -70,10 +55,6 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
     skipDefaultInterface = true;
     this.setLibrary("spring-cloud");
     this.setUseTags(true);
-
-    cliOptions.add(CliOption.newBoolean(SPLIT_OPERATIONS_BY_CONTENT_TYPE,
-        "Generate one method per request/response content-type when an operation exposes several content-types with different schemas.",
-        splitOperationsByContentType));
   }
 
   @Override
@@ -99,35 +80,62 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
     // Modify Api
     this.apiTemplateFiles.put("custom-scfcc/apiWithUri.mustache", "WithUri.java");
 
-    convertPropertyToBooleanAndWriteBack(SPLIT_OPERATIONS_BY_CONTENT_TYPE, this::setSplitOperationsByContentType);
+    // The core reads splitOperationsByContentType from the global properties
+    // (--global-property), which is how it is meant to be turned on. Our consumers set it as a
+    // configOption back when this generator carried the option itself, so honour that spelling
+    // too: dropping it would leave their setting silently no longer splitting (LDS-5795).
+    if (additionalProperties.containsKey(CodegenConstants.SPLIT_OPERATIONS_BY_CONTENT_TYPE)) {
+      setSplitOperationsByContentType(Boolean.parseBoolean(
+          String.valueOf(additionalProperties.get(CodegenConstants.SPLIT_OPERATIONS_BY_CONTENT_TYPE))));
+    }
   }
 
   /**
-   * Splits operations exposing several request/response content-types with different schemas into one
-   * method per content-type, mirroring the opt-in core option {@code splitOperationsByContentType}. All
-   * the logic lives in {@link ContentTypeOperationSplitter}; this override is just the delegation glue and
-   * is meant to be deleted once the core option ships.
+   * Narrows the content-type of each operation variant produced by the core option
+   * {@code splitOperationsByContentType} down to the single media-type that variant is about.
+   *
+   * <p>{@code x-accepts} and {@code x-content-type} are computed by
+   * {@code AbstractJavaCodegen.preprocessOpenAPI}, which runs <em>before</em> the core splits the
+   * operation, so every variant inherits the full media-type list of the operation it came from. The
+   * JavaSpring templates render {@code produces} from {@code x-accepts} and {@code consumes} from
+   * {@code x-content-type} when {@code singleContentTypes} is on (it is, for the spring-cloud library),
+   * and {@code SpringMvcContract} only ever reads {@code produces[0]} — alphabetically first, since
+   * {@code getProducesInfo} returns a sorted set. Left untouched, a variant typed on one media-type
+   * would therefore be called with the {@code Accept} of another one (LDS-5795).
+   *
+   * <p>Delete once the core narrows those extensions itself (upstream follow-up).
    */
   @Override
   public OperationsMap postProcessOperationsWithModels(OperationsMap objs, List<ModelMap> allModels) {
     objs = super.postProcessOperationsWithModels(objs, allModels);
-
-    if (!splitOperationsByContentType) {
-      return objs;
-    }
 
     final OperationMap operations = objs.getOperations();
     if (operations == null || operations.getOperation() == null) {
       return objs;
     }
 
-    final ContentTypeOperationSplitter splitter = new ContentTypeOperationSplitter(this);
-    final List<CodegenOperation> result = new ArrayList<>();
     for (CodegenOperation op : operations.getOperation()) {
-      result.addAll(splitter.split(op));
+      narrowToVariantMediaType(op, CodegenConstants.X_CONTENT_TYPE_VARIANT_RESPONSE, "x-accepts");
+      narrowToVariantMediaType(op, CodegenConstants.X_CONTENT_TYPE_VARIANT_REQUEST, "x-content-type");
     }
-    operations.setOperation(result);
 
     return objs;
+  }
+
+  /**
+   * Rewrites {@code extension} to the single media-type carried by {@code variantExtension}, when the
+   * operation is a variant on that axis. {@code x-accepts} is a media-type array, {@code x-content-type}
+   * a single one, so each is written back in the shape its template expects.
+   */
+  private void narrowToVariantMediaType(CodegenOperation op, String variantExtension, String extension) {
+    final Object mediaType = op.vendorExtensions.get(variantExtension);
+    if (mediaType == null) {
+      return;
+    }
+    if ("x-accepts".equals(extension)) {
+      op.vendorExtensions.put(extension, new String[]{String.valueOf(mediaType)});
+    } else {
+      op.vendorExtensions.put(extension, String.valueOf(mediaType));
+    }
   }
 }

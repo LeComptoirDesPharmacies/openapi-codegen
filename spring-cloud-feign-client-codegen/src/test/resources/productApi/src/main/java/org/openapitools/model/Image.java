@@ -20,7 +20,7 @@ import jakarta.annotation.Generated;
  * Image
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.22.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
 public class Image {
 
   private @Nullable Long id;

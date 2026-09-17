@@ -14,7 +14,7 @@
 
 import unittest
 
-from controllers.default_api import DefaultApi
+from gen.client.controllers.default_api import DefaultApi
 
 
 class TestDefaultApi(unittest.TestCase):

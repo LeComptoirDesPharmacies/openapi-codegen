@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { ModeA } from './ModeA';
 import {
     instanceOfModeA,
@@ -48,22 +49,25 @@ export function AnyModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         case 'B':
             return Object.assign({}, ModeBFromJSONTyped(json, true), { distributionType: 'B' } as const);
         default:
-            throw new Error(`No variant of AnyMode exists with 'distributionType=${json['distributionType']}'`);
+            return json;
     }
 }
 
-export function AnyModeToJSON(value?: AnyMode | null): any {
+export function AnyModeToJSON(json: any): any {
+    return AnyModeToJSONTyped(json, false);
+}
+
+export function AnyModeToJSONTyped(value?: AnyMode | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
     switch (value['distributionType']) {
         case 'A':
-            return ModeAToJSON(value);
+            return Object.assign({}, ModeAToJSON(value), { 'distributionType': 'A' } as const);
         case 'B':
-            return ModeBToJSON(value);
+            return Object.assign({}, ModeBToJSON(value), { 'distributionType': 'B' } as const);
         default:
-            throw new Error(`No variant of AnyMode exists with 'distributionType=${value['distributionType']}'`);
+            return value;
     }
-
 }
 

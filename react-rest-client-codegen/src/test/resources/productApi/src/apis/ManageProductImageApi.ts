@@ -12,16 +12,27 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
 
 export interface CreateProductImageRequest {
+    /**
+     * The id of the product concerned by the request
+     */
     productId: number;
-    images?: Array<runtime.BlobWithMeta>;
+    /**
+     * File to upload related to image type (Max 10 Mo)
+     */
+    images?: Array<File>;
 }
 
 export interface DeleteProductImageRequest {
+    /**
+     * The id of the product concerned by the request
+     */
     productId: number;
+    /**
+     * The id of the product image concerned by the request
+     */
     imageId: number;
 }
 
@@ -31,9 +42,9 @@ export interface DeleteProductImageRequest {
 export class ManageProductImageApi extends runtime.BaseAPI {
 
     /**
-     * Upload one or more images
+     * Creates request options for createProductImage without sending the request
      */
-    async createProductImageRaw(requestParameters: CreateProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async createProductImageRequestOpts(requestParameters: CreateProductImageRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -59,7 +70,7 @@ export class ManageProductImageApi extends runtime.BaseAPI {
         // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
-        let formParams: { append(param: string, value: any, filename?: string): any };
+        let formParams: { append(param: string, value: any): any };
         let useForm = false;
         // use FormData to transmit files using content-type "multipart/form-data"
         useForm = canConsumeForm;
@@ -71,28 +82,31 @@ export class ManageProductImageApi extends runtime.BaseAPI {
 
         if (requestParameters['images'] != null) {
             requestParameters['images'].forEach((element) => {
-                if (useForm && runtime.instanceOfBlobWithMeta(element)) {
-                  formParams.append('images',  element.blob as any, element.filename);
-                } else {
-                  formParams.append('images', element as any);
-                }
+                formParams.append('images', element as any);
             })
         }
 
-        try {
-          const response = await this.request({
-              path: `/products/{productId}/images`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))),
-              method: 'POST',
-              headers: headerParameters,
-              query: queryParameters,
-              body: formParams,
-          }, initOverrides);
 
-          return new runtime.VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        let urlPath = `/products/{productId}/images`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: formParams,
+        };
+    }
+
+    /**
+     * Upload one or more images
+     */
+    async createProductImageRaw(requestParameters: CreateProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.createProductImageRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
@@ -103,9 +117,9 @@ export class ManageProductImageApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove product\'s image
+     * Creates request options for deleteProductImage without sending the request
      */
-    async deleteProductImageRaw(requestParameters: DeleteProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async deleteProductImageRequestOpts(requestParameters: DeleteProductImageRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -132,19 +146,27 @@ export class ManageProductImageApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        try {
-          const response = await this.request({
-              path: `/products/{productId}/images/{imageId}`.replace(`{${"productId"}}`, encodeURIComponent(String(requestParameters['productId']))).replace(`{${"imageId"}}`, encodeURIComponent(String(requestParameters['imageId']))),
-              method: 'DELETE',
-              headers: headerParameters,
-              query: queryParameters,
-          }, initOverrides);
 
-          return new runtime.VoidApiResponse(response);
-        } catch (response) {
-            console.debug(response);
-            throw response;
-        }
+        let urlPath = `/products/{productId}/images/{imageId}`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
+        urlPath = urlPath.replace('{imageId}', encodeURIComponent(String(requestParameters['imageId'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Remove product\'s image
+     */
+    async deleteProductImageRaw(requestParameters: DeleteProductImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteProductImageRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
     }
 
     /**

@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.search_user_api import SearchUserApi
+from gen.client.controllers.search_user_api import SearchUserApi
 
 
 class TestSearchUserApi(unittest.TestCase):

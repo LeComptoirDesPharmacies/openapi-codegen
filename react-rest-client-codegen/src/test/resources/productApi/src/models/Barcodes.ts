@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,20 +21,14 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface Barcodes {
     /**
      * 
-     * @type {string}
-     * @memberof Barcodes
      */
     cip?: string | null;
     /**
      * 
-     * @type {string}
-     * @memberof Barcodes
      */
     cip13?: string | null;
     /**
      * 
-     * @type {string}
-     * @memberof Barcodes
      */
     ean?: string | null;
 }
@@ -56,16 +50,21 @@ export function BarcodesFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
-        'cip': json['cip'],
-        'cip13': json['cip13'],
-        'ean': json['ean'],
+        'cip': json['cip'] === undefined ? undefined : json['cip'] === null ? null : json['cip'],
+        'cip13': json['cip13'] === undefined ? undefined : json['cip13'] === null ? null : json['cip13'],
+        'ean': json['ean'] === undefined ? undefined : json['ean'] === null ? null : json['ean'],
     };
 }
 
-export function BarcodesToJSON(value?: Barcodes | null): any {
+export function BarcodesToJSON(json: any): Barcodes {
+    return BarcodesToJSONTyped(json, false);
+}
+
+export function BarcodesToJSONTyped(value?: Barcodes | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'cip': value['cip'],
@@ -73,3 +72,4 @@ export function BarcodesToJSON(value?: Barcodes | null): any {
         'ean': value['ean'],
     };
 }
+

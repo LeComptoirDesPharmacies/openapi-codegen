@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 /**
  * 
  * @export
@@ -21,20 +21,14 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface ProductProscription {
     /**
      * 
-     * @type {number}
-     * @memberof ProductProscription
      */
     id?: number;
     /**
      * 
-     * @type {string}
-     * @memberof ProductProscription
      */
     batch?: string;
     /**
      * 
-     * @type {Date}
-     * @memberof ProductProscription
      */
     createdAt?: Date;
 }
@@ -56,20 +50,26 @@ export function ProductProscriptionFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-        'id': json['id'],
-        'batch': json['batch'],
-        'createdAt':(json['createdAt'] === null || json['createdAt'] === undefined) ? json['createdAt'] : new Date(json['createdAt']),
+        'id': json['id'] == null ? undefined : json['id'],
+        'batch': json['batch'] == null ? undefined : json['batch'],
+        'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
     };
 }
 
-export function ProductProscriptionToJSON(value?: ProductProscription | null): any {
+export function ProductProscriptionToJSON(json: any): ProductProscription {
+    return ProductProscriptionToJSONTyped(json, false);
+}
+
+export function ProductProscriptionToJSONTyped(value?: ProductProscription | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],
         'batch': value['batch'],
-        'createdAt':(value['createdAt'] === null || value['createdAt'] === undefined) ? value['createdAt'] : (value['createdAt']).toISOString(),
+        'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
     };
 }
+

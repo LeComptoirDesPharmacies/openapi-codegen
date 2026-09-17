@@ -15,7 +15,7 @@
 
 import unittest
 
-from controllers.auth_api import AuthApi
+from gen.client.controllers.auth_api import AuthApi
 
 
 class TestAuthApi(unittest.TestCase):

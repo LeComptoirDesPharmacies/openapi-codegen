@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * 
  * @export
@@ -21,8 +21,6 @@ import { mapValues, toDateISOString, BlobWithMeta } from '../runtime';
 export interface Ad {
     /**
      * 
-     * @type {string}
-     * @memberof Ad
      */
     reference?: string;
 }
@@ -44,16 +42,22 @@ export function AdFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ad {
     }
     return {
         
-        'reference': json['reference'],
+        'reference': json['reference'] == null ? undefined : json['reference'],
     };
 }
 
-export function AdToJSON(value?: Ad | null): any {
+export function AdToJSON(json: any): Ad {
+    return AdToJSONTyped(json, false);
+}
+
+export function AdToJSONTyped(value?: Ad | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'reference': value['reference'],
     };
 }
+
