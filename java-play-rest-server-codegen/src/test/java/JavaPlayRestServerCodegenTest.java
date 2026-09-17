@@ -38,7 +38,8 @@ public class JavaPlayRestServerCodegenTest {
                 {"test/resources/headerDefaultValue", "openapi"},
                 {"test/resources/noSchemaReuse", "openapi"},
                 {"test/resources/beanValidation", "openapi"},
-                {"test/resources/allOfInheritance", "openapi"}
+                {"test/resources/allOfInheritance", "openapi"},
+                {"test/resources/multipartScalarFormParam", "openapi"}
         });
     }
 
