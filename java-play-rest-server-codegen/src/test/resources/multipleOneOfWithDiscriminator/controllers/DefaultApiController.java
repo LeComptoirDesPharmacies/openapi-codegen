@@ -83,7 +83,7 @@ public class DefaultApiController extends Controller {
         } catch (Exception e)
         {
             // An exception occured while decoding input parameters
-            LOG.warn(e.getMessage());
+            LOG.warn("Input decoding failed on GET /modes (getMode): {}", e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {

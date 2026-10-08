@@ -94,7 +94,7 @@ public class PetsApiController extends Controller {
         } catch (Exception e)
         {
             // An exception occured while decoding input parameters
-            LOG.warn(e.getMessage());
+            LOG.warn("Input decoding failed on POST /pets (createPets): {}", e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
@@ -139,7 +139,7 @@ public class PetsApiController extends Controller {
         } catch (Exception e)
         {
             // An exception occured while decoding input parameters
-            LOG.warn(e.getMessage());
+            LOG.warn("Input decoding failed on GET /pets (listPets): {}", e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {

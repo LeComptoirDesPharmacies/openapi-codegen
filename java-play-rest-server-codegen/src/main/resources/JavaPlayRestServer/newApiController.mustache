@@ -321,7 +321,7 @@ public class {{classname}}Controller extends Controller {
         } catch (Exception e)
         {
             // An exception occured while decoding input parameters
-            LOG.warn(e.getMessage());
+            LOG.warn("Input decoding failed on {{httpMethod}} {{{path}}} ({{operationId}}): {}", e.getMessage());
             {{^supportAsync}}
             return Results.status(Http.Status.BAD_REQUEST);
             {{/supportAsync}}

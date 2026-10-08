@@ -1,0 +1,82 @@
+openapi: "3.0.0"
+servers:
+  - url: 'https://api.lecomptoirdespharmacies.fr/v1'
+info:
+  description: "Third-party webhook whose payload is not under our control"
+  version: "1.0.0"
+  title: "LCDP REST API"
+  termsOfService: "https://api.lecomptoirdespharmacies.fr/mentions-legales"
+  contact:
+    email: "contact@lecomptoirdespharmacies.fr"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+tags:
+- name: "hook"
+  description: "Webhook received from a third party"
+paths:
+  /hooks:
+    post:
+      tags:
+      - "hook"
+      summary: "Receive a third-party event"
+      operationId: "hook"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              # The caller owns this contract: undeclared fields must be accepted
+              additionalProperties: true
+              required:
+                - id
+                - event_type
+              properties:
+                id:
+                  type: string
+                event_type:
+                  type: string
+                content:
+                  type: object
+      responses:
+        200:
+          description: "Event accepted"
+  /strict:
+    post:
+      tags:
+      - "hook"
+      summary: "Internal endpoint, strict by default"
+      operationId: "strict"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StrictBody"
+      responses:
+        200:
+          description: "Accepted"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+
+components:
+  schemas:
+    StrictBody:
+      type: object
+      properties:
+        name:
+          type: string
+
+    Envelope:
+      type: object
+      additionalProperties: true
+      properties:
+        id:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
