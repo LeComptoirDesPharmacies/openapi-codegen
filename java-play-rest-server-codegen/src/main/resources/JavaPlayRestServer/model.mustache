@@ -11,6 +11,10 @@ import {{javaxPackage}}.validation.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 {{#models}}
 {{#model}}
+{{#additionalPropertiesType}}
+import java.util.HashMap;
+import java.util.Map;
+{{/additionalPropertiesType}}
 {{#isEnum}}
 {{>enumOuterClass}}
 {{/isEnum}}

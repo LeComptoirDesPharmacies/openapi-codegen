@@ -93,7 +93,7 @@ public class AuthApiController extends Controller {
         } catch (Exception e)
         {
             // An exception occured while decoding input parameters
-            LOG.warn(e.getMessage());
+            LOG.warn("Input decoding failed on POST /session (login): {}", e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
@@ -122,7 +122,7 @@ public class AuthApiController extends Controller {
         } catch (Exception e)
         {
             // An exception occured while decoding input parameters
-            LOG.warn(e.getMessage());
+            LOG.warn("Input decoding failed on DELETE /session/:sessionId (logout): {}", e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
