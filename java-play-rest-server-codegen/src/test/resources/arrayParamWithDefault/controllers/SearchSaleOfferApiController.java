@@ -98,7 +98,7 @@ public class SearchSaleOfferApiController extends Controller {
         } catch (Exception e)
         {
             // An exception occured while decoding input parameters
-            LOG.warn(e.getMessage());
+            LOG.warn("Input decoding failed on GET /sale-offers (getSaleOffers): {}", e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {

@@ -82,7 +82,7 @@ public class SearchUserApiController extends Controller {
         } catch (Exception e)
         {
             // An exception occured while decoding input parameters
-            LOG.warn(e.getMessage());
+            LOG.warn("Input decoding failed on GET /users/:userId (getUser): {}", e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {
@@ -104,7 +104,7 @@ public class SearchUserApiController extends Controller {
         } catch (Exception e)
         {
             // An exception occured while decoding input parameters
-            LOG.warn(e.getMessage());
+            LOG.warn("Input decoding failed on GET /users/features (getUserFeatures): {}", e.getMessage());
             return Results.status(Http.Status.BAD_REQUEST);
         }
         try {

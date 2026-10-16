@@ -93,6 +93,12 @@ public class JavaPlayRestServerCodegen extends JavaPlayFrameworkCodegen {
     additionalProperties.put(DATE_LIBRARY, "java8");
     additionalProperties.put(JACKSON, true);
 
+    // 'additionalProperties: true' on a schema generates an @JsonAnySetter map holding the undeclared
+    // fields (LDS-6149), instead of the legacy 'extends HashMap' parent. Same choice as JavaSpring and
+    // the Java client. Without it, a schema fed by a third party (webhooks) is rejected with a 400 as
+    // soon as the caller adds a field, since the controller mapper keeps FAIL_ON_UNKNOWN_PROPERTIES.
+    supportsAdditionalPropertiesWithComposedSchema = true;
+
     // Every $ref of an allOf becomes a Java parent class (LDS-3072). Effective since 7.18 at least:
     // the monolith relies on the generated inheritance (22 allOf parents in lcdp-api, e.g. HttpLink,
     // PaginatedObject, OrderItem), so this rule must stay.
