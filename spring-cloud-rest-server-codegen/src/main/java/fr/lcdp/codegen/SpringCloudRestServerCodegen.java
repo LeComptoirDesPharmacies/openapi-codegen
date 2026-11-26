@@ -100,12 +100,15 @@ public class SpringCloudRestServerCodegen extends SpringCodegen {
   }
 
   /**
-   * Since 7.26.0 the core types the discriminator getter of a oneOf interface with the schema its
+   * Workaround of https://github.com/OpenAPITools/openapi-generator/pull/25227 (issue #25226):
+   * remove once that PR ships in the openapi-generator release we consume (LDS-6400).
+   *
+   * <p>Since 7.26.0 the core types the discriminator getter of a oneOf interface with the schema its
    * property references, via toModelName, without checking that this schema is a generated model. A
    * plain alias of a primitive (FactoryType: type string + pattern) is inlined everywhere else, so the
    * interface declared a getter returning a class that does not exist and the generated code did not
    * compile. Resolve such an alias to its primitive type, as 7.25.0 did; an enum or a model keeps its
-   * class. Delete once fixed upstream.
+   * class.
    */
   @Override
   protected org.openapitools.codegen.CodegenDiscriminator createDiscriminator(String schemaName, io.swagger.v3.oas.models.media.Schema schema) {
