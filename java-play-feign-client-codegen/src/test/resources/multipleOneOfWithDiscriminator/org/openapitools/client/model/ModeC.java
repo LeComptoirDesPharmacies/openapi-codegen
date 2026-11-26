@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   ModeC.JSON_PROPERTY_DISTRIBUTION_TYPE,
   ModeC.JSON_PROPERTY_ANY_PROP_B
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class ModeC {
   public static final String JSON_PROPERTY_DISTRIBUTION_TYPE = "distributionType";
   @javax.annotation.Nonnull

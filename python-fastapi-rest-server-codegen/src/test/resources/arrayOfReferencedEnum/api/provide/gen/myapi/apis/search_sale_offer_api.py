@@ -25,12 +25,10 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
 from pydantic import Field, StrictStr
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.sale_offer_status import SaleOfferStatus
-
 
 router = APIRouter(prefix="/v1")
 
@@ -51,7 +49,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def get_sale_offers(
     request: Request,
-    st_eq: List[SaleOfferStatus] = Query(None, description="Filter on status to include in the search (can be given multiple time which result in a OR condition)", alias="st[eq]")
+    st_eq: Annotated[Optional[List[SaleOfferStatus]], Field(description="Filter on status to include in the search (can be given multiple time which result in a OR condition)")] = Query(None, description="Filter on status to include in the search (can be given multiple time which result in a OR condition)", alias="st[eq]")
 ,
 ) -> str:
     """"""

@@ -25,14 +25,14 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
-from pydantic import Field, StrictInt
+from pydantic import Field
 from typing import Any, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.product import Product
 from api.provide.gen.myapi.models.product_creation_or_update_parameters import ProductCreationOrUpdateParameters
 from api.provide.gen.myapi.models.rest_error import RestError
 from api.provide.gen.myapi.models.update_vidal_package_parameters import UpdateVidalPackageParameters
+from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
 from api.provide.gen.myapi.security_api import get_token_bearerAuth
 
 router = APIRouter(prefix="/v1")
@@ -57,7 +57,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def update_product(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request")
+    productId: Annotated[int, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
 ,
     product_creation_or_update_parameters: Annotated[ProductCreationOrUpdateParameters, Field(description="Modifications to apply")] = Body(..., description="Modifications to apply")
 ,
@@ -113,7 +113,7 @@ async def create_product(
 )
 async def set_product_vidal_package(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request")
+    productId: Annotated[int, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
 ,
     update_vidal_package_parameters: Optional[UpdateVidalPackageParameters] = Body(None, description="")
 ,

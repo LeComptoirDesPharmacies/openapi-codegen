@@ -3,7 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictInt
+from pydantic import Field
 from typing import Any
 from typing_extensions import Annotated
 
@@ -17,7 +17,7 @@ class BaseSearchUserApi:
     async def get_user(
         self,
         context,
-        userId: int,
+        userId: Annotated[int, Field(description="The id of the user concerned by the request")],
     ) -> None:
         """"""
         ...

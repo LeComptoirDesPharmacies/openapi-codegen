@@ -29,7 +29,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   LOrder.JSON_PROPERTY_REFERENCE
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class LOrder {
   public static final String JSON_PROPERTY_REFERENCE = "reference";
   @javax.annotation.Nullable

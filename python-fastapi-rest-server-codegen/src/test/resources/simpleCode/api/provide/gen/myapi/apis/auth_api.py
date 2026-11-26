@@ -25,12 +25,10 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
-from pydantic import Field, StrictInt, StrictStr
+from pydantic import Field, StrictStr
 from typing import Any, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.credential import Credential
-
 
 router = APIRouter(prefix="/v1")
 
@@ -73,9 +71,9 @@ async def login(
 )
 async def logout(
     request: Request,
-    sessionId: int = Path(..., description="Session id to delete")
+    sessionId: Annotated[int, Field(description="Session id to delete")] = Path(..., description="Session id to delete")
 ,
-    authorization: str = Header(None, description="")
+    authorization: Optional[str] = Header(None, description="")
 ,
 ) -> None:
     """"""

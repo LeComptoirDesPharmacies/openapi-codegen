@@ -21,7 +21,7 @@ import jakarta.annotation.Generated;
  * ProductProscription
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.26.0")
 public class ProductProscription {
 
   private @Nullable Long id;

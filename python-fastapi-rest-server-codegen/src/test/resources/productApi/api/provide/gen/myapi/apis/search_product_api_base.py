@@ -3,7 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictInt, StrictStr, field_validator
+from pydantic import Field, field_validator
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.paginated_products import PaginatedProducts
@@ -28,7 +28,7 @@ class BaseSearchProductApi:
     async def get_product(
         self,
         context,
-        productId: int,
+        productId: Annotated[int, Field(description="The id of the product concerned by the request")],
     ) -> Product:
         ...
 
@@ -36,15 +36,15 @@ class BaseSearchProductApi:
     async def get_products(
         self,
         context,
-        q: str,
-        vidal_package_eq: int,
-        st_eq: List[ProductStatus],
-        pt_eq: str,
-        spt_eq: str,
-        lab_eq: List[int],
-        s_waiting_sale_offer_count_gte: int,
-        order_by: str,
-        p: int,
-        pp: int,
+        q: Annotated[Optional[str], Field(description="Any field in the product contains 'q'")],
+        vidal_package_eq: Annotated[Optional[int], Field(description="Vidal package equal this one")],
+        st_eq: Annotated[Optional[List[ProductStatus]], Field(description="Filter on status to include in the search (can be given multiple time which result in a OR condition)")],
+        pt_eq: Annotated[Optional[str], Field(description="Product type to search on")],
+        spt_eq: Annotated[Optional[str], Field(description="Secondary product type to search on")],
+        lab_eq: Annotated[Optional[List[int]], Field(description="Laboratory to search on (can be given multiple time which result in a OR condition)")],
+        s_waiting_sale_offer_count_gte: Annotated[Optional[int], Field(description="Waiting sale offers count greater than or equal")],
+        order_by: Annotated[Optional[str], Field(description="Sort by")],
+        p: Annotated[Optional[Annotated[int, Field(ge=0)]], Field(description="Page number to search for (start at 0)")],
+        pp: Annotated[Optional[Annotated[int, Field(le=50, ge=1)]], Field(description="Number of user per page")],
     ) -> PaginatedProducts:
         ...

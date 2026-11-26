@@ -25,12 +25,10 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
-from pydantic import Field, StrictStr
+from pydantic import Field
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.notification_sending import NotificationSending
-
 
 router = APIRouter(prefix="/v1")
 
@@ -53,11 +51,11 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def get_notifications(
     request: Request,
-    authorization: str = Header(None, description="")
+    authorization: Optional[str] = Header(None, description="")
 ,
-    number: int = Query(None, description="Number of notifications", alias="number", ge=1, le=10)
+    number: Annotated[Optional[Annotated[int, Field(le=10, ge=1)]], Field(description="Number of notifications")] = Query(None, description="Number of notifications", alias="number", ge=1, le=10)
 ,
-    page: int = Query(None, description="Page number to search for", alias="page", ge=1, le=10)
+    page: Annotated[Optional[Annotated[int, Field(le=10, ge=1)]], Field(description="Page number to search for")] = Query(None, description="Page number to search for", alias="page", ge=1, le=10)
 ,
 ) -> List[NotificationSending]:
     """"""

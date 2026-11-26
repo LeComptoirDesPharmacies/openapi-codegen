@@ -16,7 +16,7 @@ import javax.validation.Valid;
 /**
  * ModeA
  */
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.26.0")
 @SuppressWarnings({"UnusedReturnValue", "WeakerAccess"})
 public class ModeA extends Mode implements AnyMode {
   @JsonProperty("anyPropA")

@@ -3,7 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictInt
+from pydantic import Field
 from typing import Any, List
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.image import Image
@@ -19,7 +19,7 @@ class BaseSearchProductImageApi:
     async def get_product_images(
         self,
         context,
-        productId: int,
+        productId: Annotated[int, Field(description="The id of the product concerned by the request")],
     ) -> List[Image]:
         ...
 
@@ -27,7 +27,7 @@ class BaseSearchProductImageApi:
     async def get_product_image(
         self,
         context,
-        productId: int,
-        imageId: int,
+        productId: Annotated[int, Field(description="The id of the product concerned by the request")],
+        imageId: Annotated[int, Field(description="The id of the product image concerned by the request")],
     ) -> Image:
         ...

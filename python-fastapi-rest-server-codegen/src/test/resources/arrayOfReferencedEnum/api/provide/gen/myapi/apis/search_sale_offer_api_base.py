@@ -18,7 +18,7 @@ class BaseSearchSaleOfferApi:
     async def get_sale_offers(
         self,
         context,
-        st_eq: List[SaleOfferStatus],
+        st_eq: Annotated[Optional[List[SaleOfferStatus]], Field(description="Filter on status to include in the search (can be given multiple time which result in a OR condition)")],
     ) -> str:
         """"""
         ...

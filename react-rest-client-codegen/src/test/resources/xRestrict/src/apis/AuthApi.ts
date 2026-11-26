@@ -111,7 +111,7 @@ export class AuthApi extends runtime.BaseAPI {
             return new runtime.TextApiResponse(response) as any;
         } else {
             // TODO : Better handling of others application types
-            return new runtime.FileApiResponse(response) as any;
+            return new runtime.BlobApiResponse(response) as any;
         }
     }
 
@@ -170,7 +170,7 @@ export class AuthApi extends runtime.BaseAPI {
             return new runtime.TextApiResponse(response) as any;
         } else {
             // TODO : Better handling of others application types
-            return new runtime.FileApiResponse(response) as any;
+            return new runtime.BlobApiResponse(response) as any;
         }
     }
 

@@ -32,7 +32,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   AdNotificationSending.JSON_PROPERTY_NOTIFICATION,
   AdNotificationSending.JSON_PROPERTY_AD
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class AdNotificationSending {
   public static final String JSON_PROPERTY_NOTIFICATION = "notification";
   @javax.annotation.Nullable

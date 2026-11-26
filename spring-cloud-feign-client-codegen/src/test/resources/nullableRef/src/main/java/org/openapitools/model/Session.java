@@ -23,7 +23,7 @@ import jakarta.annotation.Generated;
  * Session
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class Session {
 
   private JsonNullable<User> user = JsonNullable.<User>undefined();

@@ -28,7 +28,7 @@ import jakarta.annotation.Generated;
  * ProductCreationOrUpdateParameters
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class ProductCreationOrUpdateParameters {
 
   private JsonNullable<Long> vidalPackageId = JsonNullable.<Long>undefined();

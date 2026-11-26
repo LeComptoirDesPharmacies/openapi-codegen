@@ -25,11 +25,13 @@ from fastapi import (  # noqa: F401
 from {{packageName}}.context import create_context
 from typing import Optional
 
-from {{modelPackage}}.extra_models import TokenModel  # noqa: F401
 {{#imports}}
 {{import}}
 {{/imports}}
-{{#securityImports.0}}from {{packageName}}.security_api import {{#securityImports}}get_token_{{.}}{{^-last}}, {{/-last}}{{/securityImports}}{{/securityImports.0}}
+{{#securityImports.0}}
+from {{modelPackage}}.extra_models import TokenModel  # noqa: F401
+from {{packageName}}.security_api import {{#securityImports}}get_token_{{.}}{{^-last}}, {{/-last}}{{/securityImports}}
+{{/securityImports.0}}
 
 router = APIRouter(prefix="{{basePathWithoutHost}}")
 

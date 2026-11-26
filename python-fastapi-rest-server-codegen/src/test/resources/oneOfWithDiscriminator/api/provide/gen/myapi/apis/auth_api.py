@@ -25,12 +25,10 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
 from pydantic import Field
 from typing import Any
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.any_authentication_credential import AnyAuthenticationCredential
-
 
 router = APIRouter(prefix="/v1")
 

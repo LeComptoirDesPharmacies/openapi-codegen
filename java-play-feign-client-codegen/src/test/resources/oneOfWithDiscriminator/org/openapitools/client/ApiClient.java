@@ -38,7 +38,7 @@ import org.openapitools.client.auth.ApiKeyAuth;
 import org.openapitools.client.ApiResponseDecoder;
 
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class ApiClient {
   protected static final Logger log = Logger.getLogger(ApiClient.class.getName());
 

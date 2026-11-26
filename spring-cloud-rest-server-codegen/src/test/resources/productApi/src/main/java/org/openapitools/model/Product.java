@@ -37,7 +37,7 @@ import jakarta.annotation.Generated;
  * Product
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.26.0")
 public class Product {
 
   private JsonNullable<Object> anyType = JsonNullable.<Object>undefined();

@@ -31,7 +31,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   LoginCredential.JSON_PROPERTY_LOGIN,
   LoginCredential.JSON_PROPERTY_PASSWORD
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class LoginCredential {
   public static final String JSON_PROPERTY_GRANT_TYPE = "grantType";
   @javax.annotation.Nonnull

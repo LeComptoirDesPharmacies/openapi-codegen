@@ -14,6 +14,6 @@ import javax.validation.Valid;
 
 @SuppressWarnings("RedundantThrows")
 public interface AuthApiControllerImpInterface {
-    JavaResponse<Void> login(Http.Request request, List<OrderAddedItem> orderAddedItem);
+    JavaResponse<Void> login(Http.Request request, List<@Valid OrderAddedItem> orderAddedItem);
 
 }

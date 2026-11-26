@@ -35,7 +35,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   ImageVersions.JSON_PROPERTY_XLARGE,
   ImageVersions.JSON_PROPERTY_ORIGINAL
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class ImageVersions {
   public static final String JSON_PROPERTY_XSMALL = "xsmall";
   @javax.annotation.Nullable

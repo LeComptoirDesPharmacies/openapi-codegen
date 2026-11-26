@@ -31,7 +31,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   VidalPackageLink.JSON_PROPERTY_HREF,
   VidalPackageLink.JSON_PROPERTY_ID
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class VidalPackageLink {
   public static final String JSON_PROPERTY_HREF = "href";
   @javax.annotation.Nonnull

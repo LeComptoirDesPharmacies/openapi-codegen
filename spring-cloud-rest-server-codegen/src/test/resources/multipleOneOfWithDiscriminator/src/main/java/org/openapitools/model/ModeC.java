@@ -22,7 +22,7 @@ import jakarta.annotation.Generated;
  * ModeC
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.26.0")
 public class ModeC implements AnyIdentifiedMode {
 
   private String distributionType;

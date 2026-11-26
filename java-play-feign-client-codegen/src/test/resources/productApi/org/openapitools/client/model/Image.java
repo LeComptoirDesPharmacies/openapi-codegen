@@ -32,7 +32,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Image.JSON_PROPERTY_ACTIVE,
   Image.JSON_PROPERTY_VERSIONS
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class Image {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

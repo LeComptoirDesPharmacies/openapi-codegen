@@ -25,9 +25,7 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
 from typing import Any
-
 
 router = APIRouter(prefix="/v1")
 

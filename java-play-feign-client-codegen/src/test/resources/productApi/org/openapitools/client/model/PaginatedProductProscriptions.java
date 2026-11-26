@@ -35,7 +35,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   PaginatedProductProscriptions.JSON_PROPERTY_METADATA,
   PaginatedProductProscriptions.JSON_PROPERTY_RECORDS
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class PaginatedProductProscriptions {
   public static final String JSON_PROPERTY_METADATA = "metadata";
   @javax.annotation.Nonnull

@@ -3,7 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictStr
+from pydantic import Field
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.notification_sending import NotificationSending
@@ -18,9 +18,9 @@ class BaseNotificationApi:
     async def get_notifications(
         self,
         context,
-        authorization: str,
-        number: int,
-        page: int,
+        authorization: Optional[str],
+        number: Annotated[Optional[Annotated[int, Field(le=10, ge=1)]], Field(description="Number of notifications")],
+        page: Annotated[Optional[Annotated[int, Field(le=10, ge=1)]], Field(description="Page number to search for")],
     ) -> List[NotificationSending]:
         """"""
         ...

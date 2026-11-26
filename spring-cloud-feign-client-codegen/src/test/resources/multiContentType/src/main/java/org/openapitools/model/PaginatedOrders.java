@@ -23,7 +23,7 @@ import jakarta.annotation.Generated;
  * PaginatedOrders
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class PaginatedOrders {
 
   private @Nullable Long total;
@@ -68,7 +68,7 @@ public class PaginatedOrders {
    * Get items
    * @return items
    */
-  @Valid 
+  
   @Schema(name = "items", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("items")
   public List<@Valid Order> getItems() {

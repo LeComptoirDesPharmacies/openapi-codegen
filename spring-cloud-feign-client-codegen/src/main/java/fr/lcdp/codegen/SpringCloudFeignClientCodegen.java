@@ -1,16 +1,11 @@
 package fr.lcdp.codegen;
 
 import org.openapitools.codegen.CodegenConstants;
-import org.openapitools.codegen.CodegenOperation;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.SpringCodegen;
-import org.openapitools.codegen.model.ModelMap;
-import org.openapitools.codegen.model.OperationMap;
-import org.openapitools.codegen.model.OperationsMap;
 
 import java.io.File;
-import java.util.List;
 
 public class SpringCloudFeignClientCodegen extends SpringCodegen {
 
@@ -87,55 +82,6 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
     if (additionalProperties.containsKey(CodegenConstants.SPLIT_OPERATIONS_BY_CONTENT_TYPE)) {
       setSplitOperationsByContentType(Boolean.parseBoolean(
           String.valueOf(additionalProperties.get(CodegenConstants.SPLIT_OPERATIONS_BY_CONTENT_TYPE))));
-    }
-  }
-
-  /**
-   * Narrows the content-type of each operation variant produced by the core option
-   * {@code splitOperationsByContentType} down to the single media-type that variant is about.
-   *
-   * <p>{@code x-accepts} and {@code x-content-type} are computed by
-   * {@code AbstractJavaCodegen.preprocessOpenAPI}, which runs <em>before</em> the core splits the
-   * operation, so every variant inherits the full media-type list of the operation it came from. The
-   * JavaSpring templates render {@code produces} from {@code x-accepts} and {@code consumes} from
-   * {@code x-content-type} when {@code singleContentTypes} is on (it is, for the spring-cloud library),
-   * and {@code SpringMvcContract} only ever reads {@code produces[0]} — alphabetically first, since
-   * {@code getProducesInfo} returns a sorted set. Left untouched, a variant typed on one media-type
-   * would therefore be called with the {@code Accept} of another one (LDS-5795).
-   *
-   * <p>Delete once the core narrows those extensions itself (upstream follow-up).
-   */
-  @Override
-  public OperationsMap postProcessOperationsWithModels(OperationsMap objs, List<ModelMap> allModels) {
-    objs = super.postProcessOperationsWithModels(objs, allModels);
-
-    final OperationMap operations = objs.getOperations();
-    if (operations == null || operations.getOperation() == null) {
-      return objs;
-    }
-
-    for (CodegenOperation op : operations.getOperation()) {
-      narrowToVariantMediaType(op, CodegenConstants.X_CONTENT_TYPE_VARIANT_RESPONSE, "x-accepts");
-      narrowToVariantMediaType(op, CodegenConstants.X_CONTENT_TYPE_VARIANT_REQUEST, "x-content-type");
-    }
-
-    return objs;
-  }
-
-  /**
-   * Rewrites {@code extension} to the single media-type carried by {@code variantExtension}, when the
-   * operation is a variant on that axis. {@code x-accepts} is a media-type array, {@code x-content-type}
-   * a single one, so each is written back in the shape its template expects.
-   */
-  private void narrowToVariantMediaType(CodegenOperation op, String variantExtension, String extension) {
-    final Object mediaType = op.vendorExtensions.get(variantExtension);
-    if (mediaType == null) {
-      return;
-    }
-    if ("x-accepts".equals(extension)) {
-      op.vendorExtensions.put(extension, new String[]{String.valueOf(mediaType)});
-    } else {
-      op.vendorExtensions.put(extension, String.valueOf(mediaType));
     }
   }
 }

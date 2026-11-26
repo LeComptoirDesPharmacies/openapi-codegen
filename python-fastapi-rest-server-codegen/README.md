@@ -3,6 +3,19 @@
 ## Overview
 This is a boiler-plate project to generate your own project derived from an OpenAPI specification.
 
+## openapi-generator 7.25.0 -> 7.26.0 bump notes
+
+The two LCDP shims of the 7.25 bump are gone, their fixes being upstream in 7.26.0:
+
+1. **Path, query, header and cookie parameters are coercible again** (upstream #24793, issue
+   #21905): `productId: Annotated[int, Field(description=...)] = Path(...)`, so `?p=12` is
+   accepted again without the local `x-py-typing` override. Body parameters keep the strict
+   typing of point 1 below.
+2. **`useExternalImplementationPackage` is an upstream option** (upstream #24955): with it,
+   `fastapiImplementationPackage` is imported as-is and its `__init__.py` is not generated.
+   `ghost_package/codegen.py` passes it unchanged.
+3. `extra_models.TokenModel` is only imported by APIs that declare a security scheme.
+
 ## openapi-generator 7.8.0 -> 7.25.0 bump notes
 
 **Stock** behaviour changes shipped with the bump (to be checked by each service when it

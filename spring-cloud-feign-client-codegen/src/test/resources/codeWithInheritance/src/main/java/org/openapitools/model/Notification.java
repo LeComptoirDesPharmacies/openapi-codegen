@@ -24,7 +24,7 @@ import jakarta.annotation.Generated;
  * Notification
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class Notification {
 
   /**
@@ -245,7 +245,7 @@ public class Notification {
    * Get notificationSendings
    * @return notificationSendings
    */
-  @Valid 
+  
   @Schema(name = "notificationSendings", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("notificationSendings")
   public List<@Valid NotificationSending> getNotificationSendings() {
