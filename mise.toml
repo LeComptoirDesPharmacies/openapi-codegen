@@ -1,0 +1,29 @@
+min_version = "2026.10"
+
+[settings]
+# Same policy as pnpm minimumReleaseAge: never resolve a tool version
+# published less than 3 days ago (exact pins are not filtered).
+minimum_release_age = "3d"
+
+# Versions: java from CI image atlassian-jdk21; uv builds the python codegen wheels
+[tools]
+java = "temurin-21"
+maven = "3.9"
+node = "24"
+uv = "0.13"
+
+# Java codegens: the Maven reactor (root pom) builds every module.
+# The other codegens (react, python) are built from their own folder, as in CI.
+[tasks.install]
+description = "Build and install the Java codegens into ~/.m2"
+run = "mvn -T 1C -DskipTests install"
+
+[tasks.build]
+description = "Build every codegen (Java reactor, React client, Python wheels), without tests"
+run = [
+  "mvn -T 1C -DskipTests package",
+  "cd react-rest-client-codegen && mvn -DskipTests package",
+  "cd python-rest-client-codegen && uv build --wheel",
+  "cd python-fastapi-rest-server-codegen && uv build --wheel",
+  "cd python-flask-rest-server-codegen && uv build --wheel",
+]
