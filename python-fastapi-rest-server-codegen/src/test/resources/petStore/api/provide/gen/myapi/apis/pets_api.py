@@ -25,13 +25,11 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
-from pydantic import Field, StrictInt, StrictStr
+from pydantic import Field
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.error import Error
 from api.provide.gen.myapi.models.pet import Pet
-
 
 router = APIRouter(prefix="/v1")
 
@@ -52,7 +50,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def list_pets(
     request: Request,
-    limit: int = Query(None, description="How many items to return at one time (max 100)", alias="limit")
+    limit: Annotated[Optional[int], Field(description="How many items to return at one time (max 100)")] = Query(None, description="How many items to return at one time (max 100)", alias="limit")
 ,
 ) -> List[Pet]:
     if not BasePetsApi.subclasses:
@@ -92,7 +90,7 @@ async def create_pets(
 )
 async def show_pet_by_id(
     request: Request,
-    petId: str = Path(..., description="The id of the pet to retrieve")
+    petId: Annotated[str, Field(description="The id of the pet to retrieve")] = Path(..., description="The id of the pet to retrieve")
 ,
 ) -> Pet:
     if not BasePetsApi.subclasses:

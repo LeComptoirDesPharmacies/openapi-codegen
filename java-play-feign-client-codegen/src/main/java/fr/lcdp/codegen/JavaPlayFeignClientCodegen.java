@@ -87,4 +87,36 @@ public class JavaPlayFeignClientCodegen extends JavaClientCodegen {
       return supportingFile.getTemplateFile().equals(templateName);
     });
   }
+
+  /**
+   * Workaround of https://github.com/OpenAPITools/openapi-generator/pull/25227 (issue #25226):
+   * remove once that PR ships in the openapi-generator release we consume (LDS-6400).
+   *
+   * <p>Since 7.26.0 the core types the discriminator getter of a oneOf interface with the schema its
+   * property references, via toModelName, without checking that this schema is a generated model. A
+   * plain alias of a primitive (FactoryType: type string + pattern) is inlined everywhere else, so the
+   * interface declared a getter returning a class that does not exist and the generated code did not
+   * compile. Resolve such an alias to its primitive type, as 7.25.0 did; an enum or a model keeps its
+   * class.
+   */
+  @Override
+  protected org.openapitools.codegen.CodegenDiscriminator createDiscriminator(String schemaName, io.swagger.v3.oas.models.media.Schema schema) {
+    final org.openapitools.codegen.CodegenDiscriminator discriminator = super.createDiscriminator(schemaName, schema);
+    if (discriminator == null || discriminator.getPropertyType() == null) {
+      return discriminator;
+    }
+    final java.util.Map<String, io.swagger.v3.oas.models.media.Schema> schemas = org.openapitools.codegen.utils.ModelUtils.getSchemas(openAPI);
+    for (String name : schemas.keySet()) {
+      if (!discriminator.getPropertyType().equals(toModelName(name))) {
+        continue;
+      }
+      final io.swagger.v3.oas.models.media.Schema unaliased = org.openapitools.codegen.utils.ModelUtils.unaliasSchema(
+          openAPI, new io.swagger.v3.oas.models.media.Schema<>().$ref("#/components/schemas/" + name), schemaMapping);
+      if (unaliased.get$ref() == null) {
+        discriminator.setPropertyType(getTypeDeclaration(unaliased));
+      }
+      break;
+    }
+    return discriminator;
+  }
 }

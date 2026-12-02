@@ -25,14 +25,14 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
-from pydantic import Field, StrictInt, StrictStr, field_validator
+from pydantic import Field, field_validator
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.paginated_products import PaginatedProducts
 from api.provide.gen.myapi.models.product import Product
 from api.provide.gen.myapi.models.product_status import ProductStatus
 from api.provide.gen.myapi.models.rest_error import RestError
+from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
 from api.provide.gen.myapi.security_api import get_token_bearerAuth
 
 router = APIRouter(prefix="/v1")
@@ -75,7 +75,7 @@ async def test_free_access(
 )
 async def get_product(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request")
+    productId: Annotated[int, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
 ,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth
@@ -100,25 +100,25 @@ async def get_product(
 )
 async def get_products(
     request: Request,
-    q: str = Query(None, description="Any field in the product contains &#39;q&#39;", alias="q")
+    q: Annotated[Optional[str], Field(description="Any field in the product contains 'q'")] = Query(None, description="Any field in the product contains &#39;q&#39;", alias="q")
 ,
-    vidal_package_eq: int = Query(None, description="Vidal package equal this one", alias="vidalPackage[eq]")
+    vidal_package_eq: Annotated[Optional[int], Field(description="Vidal package equal this one")] = Query(None, description="Vidal package equal this one", alias="vidalPackage[eq]")
 ,
-    st_eq: List[ProductStatus] = Query(None, description="Filter on status to include in the search (can be given multiple time which result in a OR condition)", alias="st[eq]")
+    st_eq: Annotated[Optional[List[ProductStatus]], Field(description="Filter on status to include in the search (can be given multiple time which result in a OR condition)")] = Query(None, description="Filter on status to include in the search (can be given multiple time which result in a OR condition)", alias="st[eq]")
 ,
-    pt_eq: str = Query(None, description="Product type to search on", alias="pt[eq]")
+    pt_eq: Annotated[Optional[str], Field(description="Product type to search on")] = Query(None, description="Product type to search on", alias="pt[eq]")
 ,
-    spt_eq: str = Query(None, description="Secondary product type to search on", alias="spt[eq]")
+    spt_eq: Annotated[Optional[str], Field(description="Secondary product type to search on")] = Query(None, description="Secondary product type to search on", alias="spt[eq]")
 ,
-    lab_eq: List[int] = Query(None, description="Laboratory to search on (can be given multiple time which result in a OR condition)", alias="lab[eq]")
+    lab_eq: Annotated[Optional[List[int]], Field(description="Laboratory to search on (can be given multiple time which result in a OR condition)")] = Query(None, description="Laboratory to search on (can be given multiple time which result in a OR condition)", alias="lab[eq]")
 ,
-    s_waiting_sale_offer_count_gte: int = Query(None, description="Waiting sale offers count greater than or equal", alias="sWaitingSaleOfferCount[gte]")
+    s_waiting_sale_offer_count_gte: Annotated[Optional[int], Field(description="Waiting sale offers count greater than or equal")] = Query(None, description="Waiting sale offers count greater than or equal", alias="sWaitingSaleOfferCount[gte]")
 ,
-    order_by: str = Query('CREATED_AT:desc', description="Sort by", alias="orderBy")
+    order_by: Annotated[Optional[str], Field(description="Sort by")] = Query('CREATED_AT:desc', description="Sort by", alias="orderBy")
 ,
-    p: int = Query(None, description="Page number to search for (start at 0)", alias="p", ge=0)
+    p: Annotated[Optional[Annotated[int, Field(ge=0)]], Field(description="Page number to search for (start at 0)")] = Query(None, description="Page number to search for (start at 0)", alias="p", ge=0)
 ,
-    pp: int = Query(None, description="Number of user per page", alias="pp", ge=1, le=50)
+    pp: Annotated[Optional[Annotated[int, Field(le=50, ge=1)]], Field(description="Number of user per page")] = Query(None, description="Number of user per page", alias="pp", ge=1, le=50)
 ,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth

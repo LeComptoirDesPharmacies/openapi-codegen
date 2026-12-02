@@ -9,13 +9,13 @@ le dépôt [lcdp-api](https://bitbucket.org/lecomptoirdespharmacies/lcdp-api)
 
 | Module | openapi-generator | Cible Java du jar |
 | --- | --- | --- |
-| `spring-cloud-feign-client-codegen` | 7.25.0 | 21 |
-| `spring-cloud-rest-server-codegen` | 7.25.0 | 21 |
-| `react-rest-client-codegen` | 7.25.0 | 21 |
-| `python-rest-client-codegen` | 7.25.0 | 11 |
-| `java-play-feign-client-codegen` | 7.25.0 | 8 |
-| `java-play-rest-server-codegen` | 7.25.0 | 8 |
-| `python-fastapi-rest-server-codegen` | 7.25.0 | 8 |
+| `spring-cloud-feign-client-codegen` | 7.26.0 | 21 |
+| `spring-cloud-rest-server-codegen` | 7.26.0 | 21 |
+| `react-rest-client-codegen` | 7.26.0 | 21 |
+| `python-rest-client-codegen` | 7.26.0 | 11 |
+| `java-play-feign-client-codegen` | 7.26.0 | 8 |
+| `java-play-rest-server-codegen` | 7.26.0 | 8 |
+| `python-fastapi-rest-server-codegen` | 7.26.0 | 8 |
 | `python-flask-rest-server-codegen` | 5.3.1 | 8 |
 
 La cible Java d'un module ne peut pas dépasser le runtime Java du consommateur qui
@@ -39,7 +39,9 @@ part, les templates amont ayant été renommés entre-temps (`security_controlle
 L'option `splitOperationsByContentType` est une option du cœur depuis la 7.25.0 : elle se
 passe en `globalProperties` (`--global-property`) et non en `configOptions`. Les générateurs
 LCDP acceptent encore l'ancienne graphie, pour ne pas rendre muettes les configurations
-existantes.
+existantes. Depuis la 7.26.0, le cœur restreint lui-même `produces`/`consumes` de chaque
+variante à son media type (#24949) : le client Feign envoie le bon `Accept` sans correctif
+maison.
 
 ##
 

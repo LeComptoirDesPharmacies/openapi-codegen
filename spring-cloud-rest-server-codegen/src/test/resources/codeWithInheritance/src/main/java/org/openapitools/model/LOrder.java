@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * LOrder
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.26.0")
 public class LOrder {
 
   private @Nullable String reference;

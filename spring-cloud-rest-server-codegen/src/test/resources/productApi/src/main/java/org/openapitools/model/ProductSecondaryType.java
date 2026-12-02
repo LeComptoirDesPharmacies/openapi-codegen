@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * ProductSecondaryType
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.26.0")
 public class ProductSecondaryType {
 
   private @Nullable String id;

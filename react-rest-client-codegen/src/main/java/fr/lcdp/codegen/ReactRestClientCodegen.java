@@ -7,7 +7,6 @@ import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.TypeScriptFetchClientCodegen;
 import org.openapitools.codegen.utils.ModelUtils;
 
-import java.io.File;
 import java.util.*;
 
 public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
@@ -44,29 +43,17 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
 
   public ReactRestClientCodegen() {
     super();
-
-    this.customizeExtraReservedWords();
   }
 
   @Override
   public void processOpts() {
     super.processOpts();
 
-      String sourceDir = "";
-      if (this.additionalProperties.containsKey("npmName")) {
-          sourceDir = "src" + File.separator;
-      }
-
     this.enumPropertyNaming = CodegenConstants.ENUM_PROPERTY_NAMING_TYPE.UPPERCASE;
 
 
     this.apiTemplateFiles.remove("apis.mustache");
     this.apiTemplateFiles.put("custom-rrcc/apis.mustache", ".ts");
-
-    supportingFiles.removeIf(supportingFile -> {
-      return supportingFile.getTemplateFile().equals("runtime.mustache");
-    });
-    this.supportingFiles.add(new SupportingFile("custom-rrcc/runtime.mustache", sourceDir, "runtime.ts"));
   }
 
   @Override
@@ -80,11 +67,6 @@ public class ReactRestClientCodegen extends TypeScriptFetchClientCodegen {
       return "File";
     }
     return typeDeclaration;
-  }
-
-  private void customizeExtraReservedWords() {
-    this.reservedWords.remove("BlobApiResponse");
-    this.reservedWords.add("FileApiResponse");
   }
 
   @Override

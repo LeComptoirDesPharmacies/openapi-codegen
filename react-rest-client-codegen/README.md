@@ -5,6 +5,21 @@ This is a boiler-plate project to generate your own project derived from an Open
 Its goal is to get you started with the basic plumbing so you can put in your own logic.
 It won't work without your changes applied.
 
+## openapi-generator 7.25.0 → 7.26.0 bump notes
+
+The `runtime.mustache` override is gone: upstream 7.26.0 names downloaded files itself
+(#24957, #24974). Only `apis.mustache` remains overridden, rebased on 7.26.0, for the
+content-type dispatch of the responses.
+
+* **download**: `BlobApiResponse.value()` returns a `runtime.HttpFile` (`Blob & { readonly
+  name: string }`) named from `Content-Disposition` (RFC 6266, `filename*` first). In a
+  browser it is a real `File`. File responses are now typed `runtime.HttpFile` instead of
+  `File`: code that hands a download to something typed `File` must take a `Blob` with a
+  `name` instead (or `runtime.HttpFile`). `FileApiResponse` no longer exists.
+* **upload**: file parameters stay typed `File`, unchanged.
+* Exploded `form` query parameters on a map or a free-form object are sent one entry per
+  parameter, skipping `null` values; `deepObject` parameters are left to the runtime.
+
 ## openapi-generator 7.8.0 → 7.25.0 bump notes
 
 The four template overrides were rebased on upstream 7.25.0. Behaviour changes to check when

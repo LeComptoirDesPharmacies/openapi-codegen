@@ -47,6 +47,17 @@ bumps its `python-rest-client-codegen` dependency):
 5. **Consumers must upgrade to `pydantic >= 2.11`** (required by the 7.24 generated
    client; the wheel's `install_requires` now enforces it).
 
+## openapi-generator 7.25.0 → 7.26.0 bump notes
+
+The `lcdp/api.mustache` and `lcdp/api_client.mustache` overrides were rebased on 7.26.0:
+
+1. **Query parameter names are quoted upstream**, so the LCDP override that quoted them
+   (`o[eq]` → `o%5Beq%5D`) is gone; keeping it would have encoded them twice.
+2. **Exploded object query parameters** (`style: form, explode: true` on a map or a model) are
+   sent as one parameter per entry, through the new `ApiClient.explode_query_object`.
+3. **JSON header parameters** (`content: application/json` on a header) are serialized with
+   `json.dumps`.
+
 ## openapi-generator 7.24.0 → 7.25.0 bump notes
 
 **Stock** behavior changes shipped with the bump (to be checked by each service when it

@@ -35,7 +35,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Barcodes.JSON_PROPERTY_CIP13,
   Barcodes.JSON_PROPERTY_EAN
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class Barcodes {
   public static final String JSON_PROPERTY_CIP = "cip";
   private JsonNullable<String> cip = JsonNullable.<String>undefined();

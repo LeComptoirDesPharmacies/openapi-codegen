@@ -1,16 +1,11 @@
 package fr.lcdp.codegen;
 
 import org.openapitools.codegen.CodegenConstants;
-import org.openapitools.codegen.CodegenOperation;
 import org.openapitools.codegen.CodegenType;
 import org.openapitools.codegen.SupportingFile;
 import org.openapitools.codegen.languages.SpringCodegen;
-import org.openapitools.codegen.model.ModelMap;
-import org.openapitools.codegen.model.OperationMap;
-import org.openapitools.codegen.model.OperationsMap;
 
 import java.io.File;
-import java.util.List;
 
 public class SpringCloudFeignClientCodegen extends SpringCodegen {
 
@@ -91,51 +86,34 @@ public class SpringCloudFeignClientCodegen extends SpringCodegen {
   }
 
   /**
-   * Narrows the content-type of each operation variant produced by the core option
-   * {@code splitOperationsByContentType} down to the single media-type that variant is about.
+   * Workaround of https://github.com/OpenAPITools/openapi-generator/pull/25227 (issue #25226):
+   * remove once that PR ships in the openapi-generator release we consume (LDS-6400).
    *
-   * <p>{@code x-accepts} and {@code x-content-type} are computed by
-   * {@code AbstractJavaCodegen.preprocessOpenAPI}, which runs <em>before</em> the core splits the
-   * operation, so every variant inherits the full media-type list of the operation it came from. The
-   * JavaSpring templates render {@code produces} from {@code x-accepts} and {@code consumes} from
-   * {@code x-content-type} when {@code singleContentTypes} is on (it is, for the spring-cloud library),
-   * and {@code SpringMvcContract} only ever reads {@code produces[0]} — alphabetically first, since
-   * {@code getProducesInfo} returns a sorted set. Left untouched, a variant typed on one media-type
-   * would therefore be called with the {@code Accept} of another one (LDS-5795).
-   *
-   * <p>Delete once the core narrows those extensions itself (upstream follow-up).
+   * <p>Since 7.26.0 the core types the discriminator getter of a oneOf interface with the schema its
+   * property references, via toModelName, without checking that this schema is a generated model. A
+   * plain alias of a primitive (FactoryType: type string + pattern) is inlined everywhere else, so the
+   * interface declared a getter returning a class that does not exist and the generated code did not
+   * compile. Resolve such an alias to its primitive type, as 7.25.0 did; an enum or a model keeps its
+   * class.
    */
   @Override
-  public OperationsMap postProcessOperationsWithModels(OperationsMap objs, List<ModelMap> allModels) {
-    objs = super.postProcessOperationsWithModels(objs, allModels);
-
-    final OperationMap operations = objs.getOperations();
-    if (operations == null || operations.getOperation() == null) {
-      return objs;
+  protected org.openapitools.codegen.CodegenDiscriminator createDiscriminator(String schemaName, io.swagger.v3.oas.models.media.Schema schema) {
+    final org.openapitools.codegen.CodegenDiscriminator discriminator = super.createDiscriminator(schemaName, schema);
+    if (discriminator == null || discriminator.getPropertyType() == null) {
+      return discriminator;
     }
-
-    for (CodegenOperation op : operations.getOperation()) {
-      narrowToVariantMediaType(op, CodegenConstants.X_CONTENT_TYPE_VARIANT_RESPONSE, "x-accepts");
-      narrowToVariantMediaType(op, CodegenConstants.X_CONTENT_TYPE_VARIANT_REQUEST, "x-content-type");
+    final java.util.Map<String, io.swagger.v3.oas.models.media.Schema> schemas = org.openapitools.codegen.utils.ModelUtils.getSchemas(openAPI);
+    for (String name : schemas.keySet()) {
+      if (!discriminator.getPropertyType().equals(toModelName(name))) {
+        continue;
+      }
+      final io.swagger.v3.oas.models.media.Schema unaliased = org.openapitools.codegen.utils.ModelUtils.unaliasSchema(
+          openAPI, new io.swagger.v3.oas.models.media.Schema<>().$ref("#/components/schemas/" + name), schemaMapping);
+      if (unaliased.get$ref() == null) {
+        discriminator.setPropertyType(getTypeDeclaration(unaliased));
+      }
+      break;
     }
-
-    return objs;
-  }
-
-  /**
-   * Rewrites {@code extension} to the single media-type carried by {@code variantExtension}, when the
-   * operation is a variant on that axis. {@code x-accepts} is a media-type array, {@code x-content-type}
-   * a single one, so each is written back in the shape its template expects.
-   */
-  private void narrowToVariantMediaType(CodegenOperation op, String variantExtension, String extension) {
-    final Object mediaType = op.vendorExtensions.get(variantExtension);
-    if (mediaType == null) {
-      return;
-    }
-    if ("x-accepts".equals(extension)) {
-      op.vendorExtensions.put(extension, new String[]{String.valueOf(mediaType)});
-    } else {
-      op.vendorExtensions.put(extension, String.valueOf(mediaType));
-    }
+    return discriminator;
   }
 }

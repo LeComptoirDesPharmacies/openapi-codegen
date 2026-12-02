@@ -25,9 +25,9 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
 from pydantic import StrictStr
 from typing import Any
+from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
 from api.provide.gen.myapi.security_api import get_token_bearerAuth
 
 router = APIRouter(prefix="/v1")

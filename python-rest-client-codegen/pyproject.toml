@@ -9,6 +9,6 @@ requires = [
   "setuptools>=69",
   "wheel",
   "setuptools-git-versioning==1.9.2",
-  "openapi-generator-cli==7.25.0",
+  "openapi-generator-cli==7.26.0",
 ]
 build-backend = "setuptools.build_meta"

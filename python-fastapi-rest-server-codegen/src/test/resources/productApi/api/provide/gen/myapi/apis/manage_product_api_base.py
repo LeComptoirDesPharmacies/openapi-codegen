@@ -3,7 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictInt
+from pydantic import Field
 from typing import Any, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.product import Product
@@ -21,7 +21,7 @@ class BaseManageProductApi:
     async def update_product(
         self,
         context,
-        productId: int,
+        productId: Annotated[int, Field(description="The id of the product concerned by the request")],
         product_creation_or_update_parameters: Annotated[ProductCreationOrUpdateParameters, Field(description="Modifications to apply")],
     ) -> Product:
         """Administrator can update every fields (override allowed) Other users can only update the following fields if empty :   - unitWeight   - vat   - unitPrice   - type """
@@ -40,7 +40,7 @@ class BaseManageProductApi:
     async def set_product_vidal_package(
         self,
         context,
-        productId: int,
+        productId: Annotated[int, Field(description="The id of the product concerned by the request")],
         update_vidal_package_parameters: Optional[UpdateVidalPackageParameters],
     ) -> None:
         ...

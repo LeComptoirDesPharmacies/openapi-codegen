@@ -3,7 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictInt
+from pydantic import Field
 from typing import Any, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.product_proscription import ProductProscription
@@ -20,7 +20,7 @@ class BaseManageProductProscriptionApi:
     async def create_product_proscription(
         self,
         context,
-        productId: int,
+        productId: Annotated[int, Field(description="The id of the product concerned by the request")],
         product_proscription_creation_parameters: Optional[ProductProscriptionCreationParameters],
     ) -> ProductProscription:
         """**! WARNING !** this method can change the status of one or more sales-offers """
@@ -30,7 +30,7 @@ class BaseManageProductProscriptionApi:
     async def delete_product_proscription(
         self,
         context,
-        productId: int,
-        proscriptionId: int,
+        productId: Annotated[int, Field(description="The id of the product concerned by the request")],
+        proscriptionId: Annotated[int, Field(description="The id of the product proscription")],
     ) -> None:
         ...

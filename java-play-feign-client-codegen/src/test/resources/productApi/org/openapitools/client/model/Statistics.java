@@ -29,7 +29,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   Statistics.JSON_PROPERTY_WAITING_SALE_OFFER_COUNT
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class Statistics {
   public static final String JSON_PROPERTY_WAITING_SALE_OFFER_COUNT = "waitingSaleOfferCount";
   @javax.annotation.Nullable

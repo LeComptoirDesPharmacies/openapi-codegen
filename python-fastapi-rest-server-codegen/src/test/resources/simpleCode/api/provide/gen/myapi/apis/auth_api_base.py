@@ -3,7 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictInt, StrictStr
+from pydantic import Field, StrictStr
 from typing import Any, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.credential import Credential
@@ -27,8 +27,8 @@ class BaseAuthApi:
     async def logout(
         self,
         context,
-        sessionId: int,
-        authorization: str,
+        sessionId: Annotated[int, Field(description="Session id to delete")],
+        authorization: Optional[str],
     ) -> None:
         """"""
         ...

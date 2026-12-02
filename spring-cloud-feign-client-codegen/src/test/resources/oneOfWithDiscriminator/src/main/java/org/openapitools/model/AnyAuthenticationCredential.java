@@ -31,7 +31,7 @@ import jakarta.annotation.Generated;
   @JsonSubTypes.Type(value = RefreshSessionCredential.class, name = "refresh_token")
 })
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.26.0")
 public interface AnyAuthenticationCredential {
     public String getGrantType();
 }

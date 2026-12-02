@@ -20,7 +20,7 @@ import jakarta.annotation.Generated;
  * VidalPackageLink
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudRestServerCodegen", comments = "Generator version: 7.26.0")
 public class VidalPackageLink {
 
   private URI href;

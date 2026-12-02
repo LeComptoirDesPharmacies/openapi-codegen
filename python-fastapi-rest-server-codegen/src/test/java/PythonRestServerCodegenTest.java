@@ -30,6 +30,7 @@ public class PythonRestServerCodegenTest {
                 {"test/resources/multipleOneOfWithDiscriminator", "openapi"},
                 {"test/resources/nullableRef", "openapi"},
                 {"test/resources/oneOfWithDiscriminator", "openapi"},
+                {"test/resources/oneOfDiscriminatorRef", "openapi"},
                 {"test/resources/orderedTags", "openapi"},
                 {"test/resources/xRestrict", "openapi"},
                 {"test/resources/productApi", "product"},

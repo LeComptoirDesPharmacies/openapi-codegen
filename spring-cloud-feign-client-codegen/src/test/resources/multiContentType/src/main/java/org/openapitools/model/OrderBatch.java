@@ -23,7 +23,7 @@ import jakarta.annotation.Generated;
  * OrderBatch
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class OrderBatch {
 
   private List<@Valid Order> orders = new ArrayList<>();
@@ -45,7 +45,7 @@ public class OrderBatch {
    * Get orders
    * @return orders
    */
-  @Valid 
+  
   @Schema(name = "orders", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("orders")
   public List<@Valid Order> getOrders() {

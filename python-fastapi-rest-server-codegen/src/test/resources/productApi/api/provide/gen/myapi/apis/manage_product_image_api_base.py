@@ -3,7 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictBytes, StrictInt, StrictStr
+from pydantic import Field, StrictBytes, StrictStr
 from typing import Any, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from fastapi import File, UploadFile
@@ -18,7 +18,7 @@ class BaseManageProductImageApi:
     async def create_product_image(
         self,
         context,
-        productId: int,
+        productId: Annotated[int, Field(description="The id of the product concerned by the request")],
         images: Optional[List[UploadFile]],
     ) -> None:
         ...
@@ -27,7 +27,7 @@ class BaseManageProductImageApi:
     async def delete_product_image(
         self,
         context,
-        productId: int,
-        imageId: int,
+        productId: Annotated[int, Field(description="The id of the product concerned by the request")],
+        imageId: Annotated[int, Field(description="The id of the product image concerned by the request")],
     ) -> None:
         ...

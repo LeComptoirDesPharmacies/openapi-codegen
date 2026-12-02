@@ -42,7 +42,7 @@ import javax.validation.constraints.*;
 import javax.validation.Valid;
 import com.typesafe.config.Config;
 
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayRestServerCodegen", comments = "Generator version: 7.26.0")
 @actions.ForwardHeader
 public class AuthApiController extends Controller {
 
@@ -78,11 +78,11 @@ public class AuthApiController extends Controller {
     
     @BodyParser.Of(CustomBodyParser.class)
     public Result login(Http.Request request) throws IOException {
-        List<OrderAddedItem> orderAddedItem = null;
+        List<@Valid OrderAddedItem> orderAddedItem = null;
         try {
             JsonNode nodeorderAddedItem = request.body().asJson();
             if (nodeorderAddedItem != null) {
-                orderAddedItem = mapper.readValue(nodeorderAddedItem.toString(), new TypeReference<List<OrderAddedItem>>(){});
+                orderAddedItem = mapper.readValue(nodeorderAddedItem.toString(), new TypeReference<List<@Valid OrderAddedItem>>(){});
                 if (configuration.getBoolean("useInputBeanValidation")) {
                     for (OrderAddedItem curItem : orderAddedItem) {
                         OpenAPIUtils.validate(curItem);

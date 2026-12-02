@@ -1,0 +1,105 @@
+openapi: "3.0.0"
+info:
+  description: "oneOf discriminators typed by a $ref: a plain string alias, which is no generated model, and a real enum"
+  version: "1.0.0"
+  title: "LCDP REST API"
+paths:
+  /factories:
+    post:
+      tags:
+      - "factory"
+      operationId: "createFactory"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnyFactory"
+      responses:
+        200:
+          description: "Factory created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnyPayment"
+components:
+  schemas:
+    # A string alias is inlined by the generator: no FactoryType model exists, the discriminator stays a String
+    FactoryType:
+      type: string
+      pattern: ^(PRODUCT_UPSERT|SALE_OFFER_UPSERT)$
+
+    AnyFactory:
+      oneOf:
+        - $ref: '#/components/schemas/ProductUpsertFactory'
+        - $ref: '#/components/schemas/SaleOfferUpsertFactory'
+      discriminator:
+        propertyName: type
+        mapping:
+          PRODUCT_UPSERT: '#/components/schemas/ProductUpsertFactory'
+          SALE_OFFER_UPSERT: '#/components/schemas/SaleOfferUpsertFactory'
+
+    Factory:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          $ref: '#/components/schemas/FactoryType'
+
+    ProductUpsertFactory:
+      allOf:
+        - $ref: '#/components/schemas/Factory'
+        - type: object
+          properties:
+            productId:
+              type: integer
+
+    SaleOfferUpsertFactory:
+      allOf:
+        - $ref: '#/components/schemas/Factory'
+        - type: object
+          properties:
+            saleOfferId:
+              type: integer
+
+    # An enum is a generated model: the discriminator keeps its type
+    PaymentType:
+      type: string
+      enum:
+        - CARD
+        - TRANSFER
+
+    AnyPayment:
+      oneOf:
+        - $ref: '#/components/schemas/CardPayment'
+        - $ref: '#/components/schemas/TransferPayment'
+      discriminator:
+        propertyName: type
+        mapping:
+          CARD: '#/components/schemas/CardPayment'
+          TRANSFER: '#/components/schemas/TransferPayment'
+
+    Payment:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          $ref: '#/components/schemas/PaymentType'
+
+    CardPayment:
+      allOf:
+        - $ref: '#/components/schemas/Payment'
+        - type: object
+          properties:
+            cardNumber:
+              type: string
+
+    TransferPayment:
+      allOf:
+        - $ref: '#/components/schemas/Payment'
+        - type: object
+          properties:
+            iban:
+              type: string

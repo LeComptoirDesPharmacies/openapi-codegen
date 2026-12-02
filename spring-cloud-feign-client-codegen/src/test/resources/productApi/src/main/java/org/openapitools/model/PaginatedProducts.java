@@ -24,7 +24,7 @@ import jakarta.annotation.Generated;
  * PaginatedProducts
  */
 
-@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.25.0")
+@Generated(value = "fr.lcdp.codegen.SpringCloudFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class PaginatedProducts {
 
   private PagingMetadata metadata;
@@ -81,7 +81,7 @@ public class PaginatedProducts {
    * Get records
    * @return records
    */
-  @NotNull @Valid 
+  @NotNull 
   @Schema(name = "records", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("records")
   public List<@Valid Product> getRecords() {

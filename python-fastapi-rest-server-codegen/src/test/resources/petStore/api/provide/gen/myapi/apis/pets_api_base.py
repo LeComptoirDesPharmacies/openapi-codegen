@@ -3,7 +3,7 @@
 from typing import ClassVar, Dict, List, Tuple  # noqa: F401
 from typing import Optional
 
-from pydantic import Field, StrictInt, StrictStr
+from pydantic import Field
 from typing import Any, List, Optional
 from typing_extensions import Annotated
 from api.provide.gen.myapi.models.error import Error
@@ -19,7 +19,7 @@ class BasePetsApi:
     async def list_pets(
         self,
         context,
-        limit: int,
+        limit: Annotated[Optional[int], Field(description="How many items to return at one time (max 100)")],
     ) -> List[Pet]:
         ...
 
@@ -34,6 +34,6 @@ class BasePetsApi:
     async def show_pet_by_id(
         self,
         context,
-        petId: str,
+        petId: Annotated[str, Field(description="The id of the pet to retrieve")],
     ) -> Pet:
         ...

@@ -24,6 +24,7 @@ public class JavaPlayRestServerCodegenTest {
         return Arrays.asList(new Object[][]{
                 {"test/resources/apiKey", "openapi"},
                 {"test/resources/oneOfWithDiscriminator", "openapi"},
+                {"test/resources/oneOfDiscriminatorRef", "openapi"},
                 {"test/resources/codeWithInheritance", "openapi"},
                 {"test/resources/petStore", "petstore"},
                 {"test/resources/simpleCode", "openapi"},

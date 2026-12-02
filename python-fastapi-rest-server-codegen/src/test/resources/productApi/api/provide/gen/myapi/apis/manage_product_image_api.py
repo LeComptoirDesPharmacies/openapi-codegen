@@ -25,11 +25,11 @@ from fastapi import (  # noqa: F401
 from api.provide.gen.myapi.context import create_context
 from typing import Optional
 
-from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
-from pydantic import Field, StrictBytes, StrictInt, StrictStr
+from pydantic import Field, StrictBytes, StrictStr
 from typing import Any, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from fastapi import File, UploadFile
+from api.provide.gen.myapi.models.extra_models import TokenModel  # noqa: F401
 from api.provide.gen.myapi.security_api import get_token_bearerAuth
 
 router = APIRouter(prefix="/v1")
@@ -54,7 +54,7 @@ for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
 )
 async def create_product_image(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request")
+    productId: Annotated[int, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
 ,
     images: Optional[List[UploadFile]] = File(None, description="File to upload related to image type (Max 10 Mo)", alias="images")
 ,
@@ -82,9 +82,9 @@ async def create_product_image(
 )
 async def delete_product_image(
     request: Request,
-    productId: int = Path(..., description="The id of the product concerned by the request")
+    productId: Annotated[int, Field(description="The id of the product concerned by the request")] = Path(..., description="The id of the product concerned by the request")
 ,
-    imageId: int = Path(..., description="The id of the product image concerned by the request")
+    imageId: Annotated[int, Field(description="The id of the product image concerned by the request")] = Path(..., description="The id of the product image concerned by the request")
 ,
     token_bearerAuth: TokenModel = Security(
         get_token_bearerAuth

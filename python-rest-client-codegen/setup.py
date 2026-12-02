@@ -44,7 +44,7 @@ setup(
   ],
   setup_requires=[
     'setuptools-git-versioning==1.9.2',
-    'openapi-generator-cli==7.25.0'
+    'openapi-generator-cli==7.26.0'
   ],
   packages=[TOP_LEVEL_PACKAGE_NAME],
   package_data = {

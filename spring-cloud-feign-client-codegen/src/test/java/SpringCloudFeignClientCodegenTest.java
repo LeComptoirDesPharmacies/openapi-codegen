@@ -30,6 +30,7 @@ public class SpringCloudFeignClientCodegenTest {
                 Pair.of("test/resources/multipleOneOfWithDiscriminator", "openapi"),
                 Pair.of("test/resources/nullableRef", "openapi"),
                 Pair.of("test/resources/oneOfWithDiscriminator", "openapi"),
+                Pair.of("test/resources/oneOfDiscriminatorRef", "openapi"),
                 Pair.of("test/resources/orderedTags", "openapi"),
                 Pair.of("test/resources/xRestrict", "openapi"),
                 Pair.of("test/resources/productApi", "product"),

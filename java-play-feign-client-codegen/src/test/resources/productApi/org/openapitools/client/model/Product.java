@@ -72,7 +72,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   Product.JSON_PROPERTY_RESTRICTED,
   Product.JSON_PROPERTY_PROSCRIPTIONS
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class Product {
   public static final String JSON_PROPERTY_ANY_TYPE = "anyType";
   private JsonNullable<Object> anyType = JsonNullable.<Object>of(null);

@@ -29,7 +29,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   UpdateVidalPackageParameters.JSON_PROPERTY_VIDAL_PACKAGE_ID
 })
-@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.25.0")
+@javax.annotation.Generated(value = "fr.lcdp.codegen.JavaPlayFeignClientCodegen", comments = "Generator version: 7.26.0")
 public class UpdateVidalPackageParameters {
   public static final String JSON_PROPERTY_VIDAL_PACKAGE_ID = "vidalPackageId";
   @javax.annotation.Nullable
