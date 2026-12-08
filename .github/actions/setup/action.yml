@@ -1,0 +1,54 @@
+# Installs the toolchain of the former Bitbucket CI image (atlassian-jdk21-node-awscli,
+# lcdp-docker build/jdk21-node/Dockerfile) for the build jobs of branches.yml and
+# releases.yml, so each job only says which tools it needs.
+#
+# Publication jobs (id-token: write) do not use it: they run no code from the
+# repository, this action included, and only set up Node themselves.
+name: setup
+description: Java, Node + pnpm + Aikido safe-chain, Python + build/twine, at the CI image versions
+
+inputs:
+  java:
+    description: Install Java (Temurin 21.0.1) and the runner's Maven
+    default: 'false'
+  gpg-private-key:
+    description: Armored GPG private key imported by setup-java (Maven Central signing); empty = no import
+    default: ''
+  node:
+    description: Install Node 24.22.1 (npm 11.19.1), pnpm 11.5.2 and Aikido safe-chain 1.5.7
+    default: 'false'
+  python:
+    description: Install Python 3.10 with build and twine
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - if: inputs.java == 'true'
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: '21.0.1'
+        gpg-private-key: ${{ inputs.gpg-private-key }}
+
+    - if: inputs.node == 'true'
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '24.22.1'
+        package-manager-cache: false
+
+    - if: inputs.node == 'true'
+      shell: bash
+      run: |
+        npm install -g pnpm@11.5.2 @aikidosec/safe-chain@1.5.7
+        safe-chain setup
+
+    - if: inputs.python == 'true'
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.10'
+
+    # Unpinned, as in the CI image.
+    - if: inputs.python == 'true'
+      shell: bash
+      run: python3 -m pip install twine build
