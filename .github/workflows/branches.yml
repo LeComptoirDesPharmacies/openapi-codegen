@@ -1,0 +1,298 @@
+# Branch builds of lcdp-openapi-codegen: publishes development versions of
+# the codegens (Java modules as SNAPSHOTs on Maven Central, the 2 npm packages
+# with dist-tag dev, the 3 Python packages on Gemfury) on every push, as the
+# Bitbucket pipelines did.
+#
+# Why: GitHub Actions translation of the `branches` section of
+# bitbucket-pipelines.yml (LDS-6371, migration from Bitbucket to GitHub), with
+# the same steps per branch, except the Hookdeck notification, dropped with
+# the migration (decision of 2026-12-08). release/** is NOT built by Bitbucket today; it is
+# added because lcdp-versioning (`validate_on_branch: true`) waits for this
+# workflow to be green on the release branch before tagging.
+#
+# NEVER RENAME THIS FILE. The branch version number N derives from
+# GITHUB_RUN_NUMBER, which is counted per workflow file: a renamed file restarts
+# at 1 and would reuse versions npm already holds (every feature/* branch of a
+# given base shares the version x.y.z-feature.N: only N tells them apart). If a
+# rename is ever unavoidable, raise the 10000 offset to 20000 in the same
+# commit. The npm trusted publishing configurations also name this file.
+#
+# Tool versions mirror the Bitbucket CI image atlassian-jdk21-node-awscli
+# (lcdp-docker build/jdk21-node/Dockerfile): OpenJDK 21.0.1, Node 24.22.1
+# (bundled npm 11.19.1, >= 11.5.1 for trusted publishing), pnpm 11.5.2,
+# Aikido safe-chain 1.5.7, python3 3.10 (Ubuntu 22.04). Maven is the runner's.
+name: branches
+
+on:
+  push:
+    branches:
+      - develop
+      - 'feature/**'
+      - 'bugfix/**'
+      - 'hotfix/**'
+      - 'release/**'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  maven:
+    name: Build & Deploy the LCDP CODEGEN to Maven
+    runs-on: ubuntu-latest
+    env:
+      # Auto-release the staging repo for tags only; branches publish SNAPSHOTs
+      AUTO_RELEASE_AFTER_CLOSE: 'false'
+    steps:
+      - name: Check out the full history (jgitver computes the Maven versions from git)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # setup-java skips the import silently when the key is empty: fail here.
+      - name: Check the GPG signing key is available
+        env:
+          GPG_SECRET_KEY: ${{ secrets.GPG_SECRET_KEY }}
+        run: |
+          : "${GPG_SECRET_KEY:?secret GPG_SECRET_KEY is not set}"
+
+      # GPG_SECRET_KEY is the org-level armored private key, used as is (not
+      # base64): setup-java imports it, like the other GitHub repos of the org
+      # (medipim-java-sdk, deadbolt-java-extension). Bitbucket stored it base64.
+      # NOT OIDC, and no OIDC can replace it: Maven Central requires PGP
+      # signatures; OIDC authenticates the upload, it does not sign.
+      - name: Set up Java (versions of the former CI image)
+        uses: ./.github/actions/setup
+        with:
+          java: 'true'
+          gpg-private-key: ${{ secrets.GPG_SECRET_KEY }}
+
+      # NOT OIDC: the Sonatype Central Portal documents publishing with a user
+      # token (SONATYPE_USERNAME / SONATYPE_PASSWORD); no trusted publishing
+      # found in its docs on 2026-12-08. Replace these two secrets by an OIDC
+      # exchange if Central adds one. GPG_PASSPHRASE stays (signing).
+      - name: Build, sign and deploy all Java modules to Sonatype Central
+        env:
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
+          SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
+        run: mvn --batch-mode -s ci-settings.xml deploy
+
+  npm-react-build:
+    name: Build the LCDP CODEGEN npm package (react-rest-client-codegen)
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    defaults:
+      run:
+        working-directory: react-rest-client-codegen
+    steps:
+      - name: Check out the full history (jgitver computes the Maven version from git)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Java + Node, pnpm and safe-chain (versions of the former CI image)
+        uses: ./.github/actions/setup
+        with:
+          java: 'true'
+          node: 'true'
+
+      - name: Build the JAR shipped in the package
+        run: mvn package
+
+      # Same version scheme as Bitbucket, with N = GITHUB_RUN_NUMBER + 10000
+      # (Bitbucket's BITBUCKET_BUILD_NUMBER was about 1600 on 2026-12-07) and
+      # the branch prefix only (feature/LDS-1234-x -> feature).
+      - name: Set the branch version
+        run: |
+          # Upgrade version to next patch for develop, feature, bugfix, hotfix and release
+          pnpm version patch
+          N=$(( GITHUB_RUN_NUMBER + 10000 ))
+          pnpm version "$(awk -F\" '/"version":/ {print $4}' package.json)-${GITHUB_REF_NAME%%/*}.${N}"
+
+      # The archive is built here and published by npm-publish, the only job
+      # holding id-token: write, which runs no code from the repository.
+      - name: Pack the package
+        run: pnpm pack --pack-destination "${RUNNER_TEMP}/npm"
+
+      - name: Check the package with npm publish --dry-run
+        working-directory: ${{ runner.temp }}/npm
+        run: npm publish ./*.tgz --dry-run --tag dev
+
+      - name: Keep the package for the publication job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package-react-rest-client-codegen
+          path: ${{ runner.temp }}/npm/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  npm-cli-build:
+    name: Build the OPENAPI CUSTOM CODEGEN npm package (node-openapi-generator-cli)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: node-openapi-generator-cli
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node, pnpm and safe-chain (versions of the former CI image)
+        uses: ./.github/actions/setup
+        with:
+          node: 'true'
+
+      - name: Set the branch version
+        run: |
+          # Upgrade version to next patch for develop, feature, bugfix, hotfix and release
+          pnpm version patch
+          N=$(( GITHUB_RUN_NUMBER + 10000 ))
+          pnpm version "$(awk -F\" '/"version":/ {print $4}' package.json)-${GITHUB_REF_NAME%%/*}.${N}"
+
+      - name: Pack the package
+        run: pnpm pack --pack-destination "${RUNNER_TEMP}/npm"
+
+      - name: Check the package with npm publish --dry-run
+        working-directory: ${{ runner.temp }}/npm
+        run: npm publish ./*.tgz --dry-run --tag dev
+
+      - name: Keep the package for the publication job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package-node-openapi-generator-cli
+          path: ${{ runner.temp }}/npm/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # BEFORE / AFTER (OIDC) - npm publication
+  #   Bitbucket: `create-npmrc` (script of the CI image) appended the
+  #     variable NPM_TOKEN to ~/.npmrc, then
+  #     `pnpm publish --tag dev`. Long-lived
+  #     token, readable by every command of the step.
+  #   GitHub: no npm token and no .npmrc. `id-token: write` lets npm
+  #     (>= 11.5.1) swap the GitHub OIDC token for a one-shot publish
+  #     token; npm checks repository + workflow file + environment
+  #     (npm-dev) against each package's trusted publisher settings.
+  #   Variables: NPM_TOKEN removed (not recreated on GitHub).
+  # npm trusted publishing (OIDC): no npm token. The npm configuration of each
+  # package trusts this repository, branches.yml and the environment npm-dev.
+  npm-publish:
+    name: Publish ${{ matrix.package }} to npm (dist-tag dev)
+    needs: [npm-react-build, npm-cli-build]
+    runs-on: ubuntu-latest
+    environment: npm-dev
+    permissions:
+      contents: read
+      id-token: write # OIDC token for this publication job only (npm trusted publishing)
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [react-rest-client-codegen, node-openapi-generator-cli]
+    steps:
+      - name: Set up Node.js (npm >= 11.5.1 for trusted publishing)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Fetch the package built for this matrix entry
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package-${{ matrix.package }}
+          path: ${{ runner.temp }}/npm
+
+      # A version npm already holds counts as success: re-running the job (after a
+      # registry hiccup, say) never fails on what an earlier attempt published.
+      - name: Publish
+        working-directory: ${{ runner.temp }}/npm
+        run: |
+          shopt -s nullglob
+          set -- ./*.tgz
+          if [ "$#" -ne 1 ]; then echo "::error::expected exactly one package archive, found $#"; exit 1; fi
+          spec=$(tar -xOzf "$1" package/package.json | jq -r '.name + "@" + .version')
+          if npm view "$spec" version >/dev/null 2>&1; then
+            echo "$spec is already on npm: nothing to publish."
+            exit 0
+          fi
+          npm publish "$1" --tag dev
+
+  python-client:
+    name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo (Gemfury)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python-rest-client-codegen
+    steps:
+      - name: Check out the full history (setuptools-git-versioning reads the tags)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # setup.py builds the codegen JAR with `mvn clean package`.
+      - name: Set up Java + Python (versions of the former CI image)
+        uses: ./.github/actions/setup
+        with:
+          java: 'true'
+          python: 'true'
+
+      - name: Build the wheel
+        run: python3 -m build --wheel
+
+      # NOT OIDC: Gemfury offers no OIDC / trusted publishing (checked
+      # 2026-12-08), so the push-only token PUSH_GEMFURY_TOKEN stays a secret.
+      # Nothing to replace today. To drop it: switch to OIDC if Gemfury adds
+      # it, or move the branch builds to an index with trusted publishing
+      # (PyPI / TestPyPI, as the release workflow does); the Python consumers
+      # (magic-cart, smuggler, data-intelligence) read https://pypi.fury.io/lcdp/.
+      - name: Upload to Gemfury
+        env:
+          PUSH_GEMFURY_TOKEN: ${{ secrets.PUSH_GEMFURY_TOKEN }}
+        run: |
+          : "${PUSH_GEMFURY_TOKEN:?secret PUSH_GEMFURY_TOKEN is not set}"
+          python3 -m twine upload --repository-url https://push.fury.io/lcdp -u "${PUSH_GEMFURY_TOKEN}" -p "" dist/*
+
+  python-servers:
+    name: Build & Deploy Python FastApi & Flask Server Codegen to PyPI Artifactory repo (Gemfury)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the full history (setuptools-git-versioning reads the tags)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # setup.py builds the codegen JAR with `mvn clean package`.
+      - name: Set up Java + Python (versions of the former CI image)
+        uses: ./.github/actions/setup
+        with:
+          java: 'true'
+          python: 'true'
+
+      - name: Build the wheels
+        run: |
+          (cd python-fastapi-rest-server-codegen && python3 -m build --wheel)
+          (cd python-flask-rest-server-codegen && python3 -m build --wheel)
+
+      # NOT OIDC: Gemfury offers no OIDC / trusted publishing (checked
+      # 2026-12-08), so the push-only token PUSH_GEMFURY_TOKEN stays a secret.
+      # Nothing to replace today. To drop it: switch to OIDC if Gemfury adds
+      # it, or move the branch builds to an index with trusted publishing
+      # (PyPI / TestPyPI, as the release workflow does); the Python consumers
+      # (magic-cart, smuggler, data-intelligence) read https://pypi.fury.io/lcdp/.
+      - name: Upload to Gemfury
+        env:
+          PUSH_GEMFURY_TOKEN: ${{ secrets.PUSH_GEMFURY_TOKEN }}
+        run: |
+          : "${PUSH_GEMFURY_TOKEN:?secret PUSH_GEMFURY_TOKEN is not set}"
+          python3 -m twine upload --repository-url https://push.fury.io/lcdp -u "${PUSH_GEMFURY_TOKEN}" -p "" python-fastapi-rest-server-codegen/dist/*
+          python3 -m twine upload --repository-url https://push.fury.io/lcdp -u "${PUSH_GEMFURY_TOKEN}" -p "" python-flask-rest-server-codegen/dist/*

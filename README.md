@@ -3,7 +3,7 @@
 ## Présentation
 
 Permet de générer le code des clients et des serveurs avec les yaml fournis dans 
-le dépôt [lcdp-api](https://bitbucket.org/lecomptoirdespharmacies/lcdp-api)
+le dépôt [api](https://github.com/LeComptoirDesPharmacies/api)
 
 ## Versions
 
