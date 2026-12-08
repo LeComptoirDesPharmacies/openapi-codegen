@@ -1,11 +1,12 @@
 # Branch builds of lcdp-openapi-codegen: publishes development versions of
 # the codegens (Java modules as SNAPSHOTs on Maven Central, the 2 npm packages
-# with dist-tag dev, the 3 Python packages on Gemfury), then notifies Hookdeck
-# of the published versions.
+# with dist-tag dev, the 3 Python packages on Gemfury) on every push, as the
+# Bitbucket pipelines did.
 #
 # Why: GitHub Actions translation of the `branches` section of
 # bitbucket-pipelines.yml (LDS-6371, migration from Bitbucket to GitHub), with
-# the same steps per branch. release/** is NOT built by Bitbucket today; it is
+# the same steps per branch, except the Hookdeck notification, dropped with
+# the migration (decision of 2026-12-08). release/** is NOT built by Bitbucket today; it is
 # added because lcdp-versioning (`validate_on_branch: true`) waits for this
 # workflow to be green on the release branch before tagging.
 #
@@ -15,11 +16,6 @@
 # given base shares the version x.y.z-feature.N: only N tells them apart). If a
 # rename is ever unavoidable, raise the 10000 offset to 20000 in the same
 # commit. The npm trusted publishing configurations also name this file.
-#
-# Trial mode: unless the repository variable PUBLISH is exactly 'true', every
-# upload is replaced by an equivalent that sends nothing (npm publish
-# --dry-run, twine check, Maven deploy without the Sonatype credentials and
-# with the staging upload skipped, Hookdeck request printed only).
 #
 # Tool versions mirror the Bitbucket CI image atlassian-jdk21-node-awscli
 # (lcdp-docker build/jdk21-node/Dockerfile): OpenJDK 21.0.1, Node 24.22.1
@@ -38,9 +34,6 @@ on:
 
 permissions:
   contents: read
-
-env:
-  PUBLISH: ${{ vars.PUBLISH == 'true' }}
 
 defaults:
   run:
@@ -72,8 +65,6 @@ jobs:
           java -version 2>&1 | head -n 1
           mvn -v | head -n 1
 
-      # Signing is local: trial mode signs too, so a missing or wrong key
-      # shows up before the first real run.
       # GPG_SECRET_KEY holds the base64-encoded armored private key.
       # NOT OIDC, and no OIDC can replace it: Maven Central requires PGP
       # signatures; OIDC authenticates the upload, it does not sign.
@@ -89,21 +80,11 @@ jobs:
       # found in its docs on 2026-12-08. Replace these two secrets by an OIDC
       # exchange if Central adds one. GPG_PASSPHRASE stays (signing).
       - name: Build, sign and deploy all Java modules to Sonatype Central
-        if: env.PUBLISH == 'true'
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
           SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
         run: mvn --batch-mode -s ci-settings.xml deploy
-
-      # nexus-staging-maven-plugin replaces maven-deploy-plugin, so
-      # altDeploymentRepository alone would not stop the upload: the staging
-      # deploy is skipped, and the Sonatype credentials are not given at all.
-      - name: Build, sign and deploy to a local folder (trial mode)
-        if: env.PUBLISH != 'true'
-        env:
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-        run: mvn --batch-mode -s ci-settings.xml deploy -DskipNexusStagingDeployMojo=true -DaltDeploymentRepository=local::file:./target/staging-deploy
 
   npm-react-build:
     name: Build the LCDP CODEGEN npm package (react-rest-client-codegen)
@@ -156,8 +137,6 @@ jobs:
           pnpm version patch
           N=$(( GITHUB_RUN_NUMBER + 10000 ))
           pnpm version "$(awk -F\" '/"version":/ {print $4}' package.json)-${GITHUB_REF_NAME%%/*}.${N}"
-          mkdir -p ../versions
-          jq 'with_entries(select([.key] | inside(["version"]))) | with_entries(.key = "npmCodegenVersion")' ./package.json > ../versions/npm.json
 
       # The archive is built here and published by npm-publish, the only job
       # holding id-token: write, which runs no code from the repository.
@@ -173,14 +152,6 @@ jobs:
         with:
           name: npm-package-react-rest-client-codegen
           path: ${{ runner.temp }}/npm/*.tgz
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Keep the npm version for the Hookdeck notification
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: versions-npm
-          path: versions/npm.json
           if-no-files-found: error
           retention-days: 7
 
@@ -250,7 +221,6 @@ jobs:
   npm-publish:
     name: Publish ${{ matrix.package }} to npm (dist-tag dev)
     needs: [npm-react-build, npm-cli-build]
-    if: vars.PUBLISH == 'true'
     runs-on: ubuntu-latest
     environment: npm-dev
     permissions:
@@ -350,16 +320,11 @@ jobs:
       # (PyPI / TestPyPI, as the release workflow does); the Python consumers
       # (magic-cart, smuggler, data-intelligence) read https://pypi.fury.io/lcdp/.
       - name: Upload to Gemfury
-        if: env.PUBLISH == 'true'
         env:
           PUSH_GEMFURY_TOKEN: ${{ secrets.PUSH_GEMFURY_TOKEN }}
         run: |
           : "${PUSH_GEMFURY_TOKEN:?secret PUSH_GEMFURY_TOKEN is not set}"
           python3 -m twine upload --repository-url https://push.fury.io/lcdp -u "${PUSH_GEMFURY_TOKEN}" -p "" dist/*
-
-      - name: Check the wheel (trial mode)
-        if: env.PUBLISH != 'true'
-        run: python3 -m twine check dist/*
 
   python-servers:
     name: Build & Deploy Python FastApi & Flask Server Codegen to PyPI Artifactory repo (Gemfury)
@@ -405,69 +370,9 @@ jobs:
       # (PyPI / TestPyPI, as the release workflow does); the Python consumers
       # (magic-cart, smuggler, data-intelligence) read https://pypi.fury.io/lcdp/.
       - name: Upload to Gemfury
-        if: env.PUBLISH == 'true'
         env:
           PUSH_GEMFURY_TOKEN: ${{ secrets.PUSH_GEMFURY_TOKEN }}
         run: |
           : "${PUSH_GEMFURY_TOKEN:?secret PUSH_GEMFURY_TOKEN is not set}"
           python3 -m twine upload --repository-url https://push.fury.io/lcdp -u "${PUSH_GEMFURY_TOKEN}" -p "" python-fastapi-rest-server-codegen/dist/*
           python3 -m twine upload --repository-url https://push.fury.io/lcdp -u "${PUSH_GEMFURY_TOKEN}" -p "" python-flask-rest-server-codegen/dist/*
-
-      - name: Check the wheels (trial mode)
-        if: env.PUBLISH != 'true'
-        run: python3 -m twine check python-fastapi-rest-server-codegen/dist/* python-flask-rest-server-codegen/dist/*
-
-      - name: Record the Python version (FastApi codegen)
-        working-directory: python-fastapi-rest-server-codegen
-        run: |
-          mkdir -p ../versions
-          jq -n --arg version "$(python3 setup.py --version)" '{ "pypiCodegenVersion": $version }' > ../versions/pypi.json
-
-      - name: Keep the Python version for the Hookdeck notification
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: versions-pypi
-          path: versions/pypi.json
-          if-no-files-found: error
-          retention-days: 7
-
-  # Runs only when every job succeeded, like the last Bitbucket step. In
-  # trial mode npm-publish is skipped, which must not block the notification.
-  notify-versions:
-    name: Notify hookdeck about new version
-    needs: [maven, npm-react-build, npm-cli-build, npm-publish, python-client, python-servers]
-    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Fetch the recorded versions
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: versions-*
-          path: versions
-          merge-multiple: true
-
-      - name: Diagnostic - variable names (never values)
-        run: env | cut -d= -f1 | sort
-
-      # Branch suffix here (feature/LDS-1234-x -> LDS-1234-x), as on Bitbucket.
-      - name: Add the branch name
-        run: |
-          jq -n --arg branch "${GITHUB_REF_NAME#*/}" '{ "branch": $branch }' > versions/branch.json
-
-      - name: Send the versions to Hookdeck
-        if: env.PUBLISH == 'true'
-        env:
-          HOOKDECK_SECRET: ${{ secrets.HOOKDECK_SECRET }}
-        run: |
-          : "${HOOKDECK_SECRET:?secret HOOKDECK_SECRET is not set}"
-          VERSIONS=$(jq -s 'reduce .[] as $item ({}; . * $item)' versions/*)
-          curl -X POST -H "Authorization: Basic ${HOOKDECK_SECRET}" -H "Content-Type: application/json" -d "$VERSIONS" https://events.hookdeck.com/e/src_V5JZAVPECU64
-
-      - name: Print the Hookdeck request without sending it (trial mode)
-        if: env.PUBLISH != 'true'
-        run: |
-          VERSIONS=$(jq -s 'reduce .[] as $item ({}; . * $item)' versions/*)
-          echo "POST https://events.hookdeck.com/e/src_V5JZAVPECU64"
-          echo "Authorization: Basic <HOOKDECK_SECRET>"
-          echo "Content-Type: application/json"
-          echo "$VERSIONS"
