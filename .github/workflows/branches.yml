@@ -65,18 +65,11 @@ jobs:
       # (medipim-java-sdk, deadbolt-java-extension). Bitbucket stored it base64.
       # NOT OIDC, and no OIDC can replace it: Maven Central requires PGP
       # signatures; OIDC authenticates the upload, it does not sign.
-      - name: Set up Java and import the GPG signing key
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - name: Set up Java (versions of the former CI image)
+        uses: ./.github/actions/setup
         with:
-          distribution: temurin
-          java-version: '21.0.1'
+          java: 'true'
           gpg-private-key: ${{ secrets.GPG_SECRET_KEY }}
-
-      - name: Diagnostic - variable names and tool versions (never values)
-        run: |
-          env | cut -d= -f1 | sort
-          java -version 2>&1 | head -n 1
-          mvn -v | head -n 1
 
       # NOT OIDC: the Sonatype Central Portal documents publishing with a user
       # token (SONATYPE_USERNAME / SONATYPE_PASSWORD); no trusted publishing
@@ -104,29 +97,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Java (same version as the CI image)
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - name: Set up Java + Node, pnpm and safe-chain (versions of the former CI image)
+        uses: ./.github/actions/setup
         with:
-          distribution: temurin
-          java-version: '21.0.1'
-
-      - name: Set up Node.js (same version as the CI image)
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '24.22.1'
-          package-manager-cache: false
-
-      - name: Install pnpm and Aikido safe-chain (same versions as the CI image)
-        run: |
-          npm install -g pnpm@11.5.2 @aikidosec/safe-chain@1.5.7
-          safe-chain setup
-
-      - name: Diagnostic - variable names and tool versions (never values)
-        run: |
-          env | cut -d= -f1 | sort
-          java -version 2>&1 | head -n 1
-          mvn -v | head -n 1
-          echo "node $(node -v), npm $(npm -v), pnpm $(pnpm -v)"
+          java: 'true'
+          node: 'true'
 
       - name: Build the JAR shipped in the package
         run: mvn package
@@ -171,21 +146,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Node.js (same version as the CI image)
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up Node, pnpm and safe-chain (versions of the former CI image)
+        uses: ./.github/actions/setup
         with:
-          node-version: '24.22.1'
-          package-manager-cache: false
-
-      - name: Install pnpm and Aikido safe-chain (same versions as the CI image)
-        run: |
-          npm install -g pnpm@11.5.2 @aikidosec/safe-chain@1.5.7
-          safe-chain setup
-
-      - name: Diagnostic - variable names and tool versions (never values)
-        run: |
-          env | cut -d= -f1 | sort
-          echo "node $(node -v), npm $(npm -v), pnpm $(pnpm -v)"
+          node: 'true'
 
       - name: Set the branch version
         run: |
@@ -246,37 +210,20 @@ jobs:
           name: npm-package-${{ matrix.package }}
           path: ${{ runner.temp }}/npm
 
-      - name: Diagnostic - variable names and tool versions (never values)
-        run: |
-          env | cut -d= -f1 | sort
-          echo "node $(node -v), npm $(npm -v)"
-
-      # Up to 5 attempts 10 s apart, like `retry -t 5 -d 10` on Bitbucket.
-      # A version npm already holds counts as success: a re-run keeps the
-      # same GITHUB_RUN_NUMBER, hence the same version.
-      - name: Publish with retry
+      # A version npm already holds counts as success: re-running the job (after a
+      # registry hiccup, say) never fails on what an earlier attempt published.
+      - name: Publish
         working-directory: ${{ runner.temp }}/npm
         run: |
           shopt -s nullglob
-          tarballs=(./*.tgz)
-          if [ "${#tarballs[@]}" -ne 1 ]; then
-            echo "::error::expected exactly one package archive, found ${#tarballs[@]}"
-            exit 1
+          set -- ./*.tgz
+          if [ "$#" -ne 1 ]; then echo "::error::expected exactly one package archive, found $#"; exit 1; fi
+          spec=$(tar -xOzf "$1" package/package.json | jq -r '.name + "@" + .version')
+          if npm view "$spec" version >/dev/null 2>&1; then
+            echo "$spec is already on npm: nothing to publish."
+            exit 0
           fi
-          for attempt in 1 2 3 4 5; do
-            if output=$(npm publish "${tarballs[0]}" --tag dev 2>&1); then
-              echo "$output"
-              exit 0
-            fi
-            echo "$output"
-            if grep -q 'cannot publish over the previously published versions' <<< "$output"; then
-              echo "Version already published: nothing to do."
-              exit 0
-            fi
-            echo "Attempt ${attempt} failed."
-            if [ "$attempt" -lt 5 ]; then sleep 10; fi
-          done
-          exit 1
+          npm publish "$1" --tag dev
 
   python-client:
     name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo (Gemfury)
@@ -292,26 +239,11 @@ jobs:
           persist-credentials: false
 
       # setup.py builds the codegen JAR with `mvn clean package`.
-      - name: Set up Java (same version as the CI image)
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - name: Set up Java + Python (versions of the former CI image)
+        uses: ./.github/actions/setup
         with:
-          distribution: temurin
-          java-version: '21.0.1'
-
-      - name: Set up Python (python3 of the CI image, Ubuntu 22.04)
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.10'
-
-      - name: Install build and twine (unpinned, as in the CI image)
-        run: python3 -m pip install twine build
-
-      - name: Diagnostic - variable names and tool versions (never values)
-        run: |
-          env | cut -d= -f1 | sort
-          java -version 2>&1 | head -n 1
-          mvn -v | head -n 1
-          python3 --version
+          java: 'true'
+          python: 'true'
 
       - name: Build the wheel
         run: python3 -m build --wheel
@@ -340,26 +272,11 @@ jobs:
           persist-credentials: false
 
       # setup.py builds the codegen JAR with `mvn clean package`.
-      - name: Set up Java (same version as the CI image)
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - name: Set up Java + Python (versions of the former CI image)
+        uses: ./.github/actions/setup
         with:
-          distribution: temurin
-          java-version: '21.0.1'
-
-      - name: Set up Python (python3 of the CI image, Ubuntu 22.04)
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.10'
-
-      - name: Install build and twine (unpinned, as in the CI image)
-        run: python3 -m pip install twine build
-
-      - name: Diagnostic - variable names and tool versions (never values)
-        run: |
-          env | cut -d= -f1 | sort
-          java -version 2>&1 | head -n 1
-          mvn -v | head -n 1
-          python3 --version
+          java: 'true'
+          python: 'true'
 
       - name: Build the wheels
         run: |
