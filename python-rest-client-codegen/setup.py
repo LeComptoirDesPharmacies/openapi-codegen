@@ -57,7 +57,7 @@ setup(
   long_description='Python rest client codegen for Le Comptoir Des Pharmacies',
   author='Le Comptoir Des Pharmacies',
   author_email='g.thrasibule@lecomptoirdespharmacies.fr',
-  url='https://bitbucket.org/lecomptoirdespharmacies/lcdp-openapi-codegen',
+  url='https://github.com/LeComptoirDesPharmacies/openapi-codegen',
   keywords=['openapi', 'python-rest-client-codegen', 'openapi3'],
   cmdclass={'build_py': CustomBuild},
 )

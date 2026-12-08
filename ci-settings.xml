@@ -4,7 +4,7 @@
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
 
     <!-- Maven settings used by the CI to deploy to Sonatype Central.
-         Credentials come from Bitbucket repository variables (env vars):
+         Credentials come from GitHub Actions repository secrets (env vars):
            - SONATYPE_USERNAME / SONATYPE_PASSWORD : Sonatype Central user token
            - GPG_PASSPHRASE                        : passphrase of the signing key -->
     <servers>

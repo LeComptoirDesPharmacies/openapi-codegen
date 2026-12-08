@@ -60,7 +60,7 @@ setup(
   long_description='Python rest server codegen for Le Comptoir Des Pharmacies',
   author='Le Comptoir Des Pharmacies',
   author_email='g.thrasibule@lecomptoirdespharmacies.fr',
-  url='https://bitbucket.org/lecomptoirdespharmacies/lcdp-openapi-codegen',
+  url='https://github.com/LeComptoirDesPharmacies/openapi-codegen',
   keywords=['openapi', 'python-fastapi-rest-server-codegen', 'openapi3'],
   cmdclass={'build_py': CustomBuild},
 )

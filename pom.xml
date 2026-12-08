@@ -10,7 +10,7 @@
 
     <name>${project.artifactId}</name>
     <description>Parent POM for Le Comptoir Des Pharmacies OpenAPI codegen modules</description>
-    <url>https://bitbucket.org/lecomptoirdespharmacies/lcdp-openapi-codegen</url>
+    <url>https://github.com/LeComptoirDesPharmacies/openapi-codegen</url>
 
     <licenses>
         <license>
@@ -31,9 +31,9 @@
     </developers>
 
     <scm>
-        <connection>scm:git:git@ssh.bitbucket.org:lecomptoirdespharmacies/lcdp-openapi-codegen.git</connection>
-        <developerConnection>scm:git:ssh://git@ssh.bitbucket.org/lecomptoirdespharmacies/lcdp-openapi-codegen.git</developerConnection>
-        <url>https://bitbucket.org/lecomptoirdespharmacies/lcdp-openapi-codegen</url>
+        <connection>scm:git:https://github.com/LeComptoirDesPharmacies/openapi-codegen.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/LeComptoirDesPharmacies/openapi-codegen.git</developerConnection>
+        <url>https://github.com/LeComptoirDesPharmacies/openapi-codegen</url>
     </scm>
 
     <modules>

@@ -19,7 +19,7 @@
   "author": "Le Comptoir Des Pharmacies",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/LeComptoirDesPharmacies/openapi-codegen.git"
   },
   "license": "Apache-2.0",
   "files": [
