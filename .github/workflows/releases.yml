@@ -14,7 +14,7 @@
 # rename it without updating them.
 #
 # Tool versions mirror the Bitbucket CI image (see branches.yml).
-name: release
+name: releases
 
 on:
   push:
@@ -42,27 +42,30 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Java (same version as the CI image)
+      # setup-java skips the import silently when the key is empty: fail here.
+      - name: Check the GPG signing key is available
+        env:
+          GPG_SECRET_KEY: ${{ secrets.GPG_SECRET_KEY }}
+        run: |
+          : "${GPG_SECRET_KEY:?secret GPG_SECRET_KEY is not set}"
+
+      # GPG_SECRET_KEY is the org-level armored private key, used as is (not
+      # base64): setup-java imports it, like the other GitHub repos of the org
+      # (medipim-java-sdk, deadbolt-java-extension). Bitbucket stored it base64.
+      # NOT OIDC, and no OIDC can replace it: Maven Central requires PGP
+      # signatures; OIDC authenticates the upload, it does not sign.
+      - name: Set up Java and import the GPG signing key
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21.0.1'
+          gpg-private-key: ${{ secrets.GPG_SECRET_KEY }}
 
       - name: Diagnostic - variable names and tool versions (never values)
         run: |
           env | cut -d= -f1 | sort
           java -version 2>&1 | head -n 1
           mvn -v | head -n 1
-
-      # GPG_SECRET_KEY holds the base64-encoded armored private key.
-      # NOT OIDC, and no OIDC can replace it: Maven Central requires PGP
-      # signatures; OIDC authenticates the upload, it does not sign.
-      - name: Import the GPG signing key (Maven Central requires signed artifacts)
-        env:
-          GPG_SECRET_KEY: ${{ secrets.GPG_SECRET_KEY }}
-        run: |
-          : "${GPG_SECRET_KEY:?secret GPG_SECRET_KEY is not set}"
-          echo "$GPG_SECRET_KEY" | base64 -d | gpg --batch --import
 
       # NOT OIDC: the Sonatype Central Portal documents publishing with a user
       # token (SONATYPE_USERNAME / SONATYPE_PASSWORD); no trusted publishing
@@ -197,7 +200,7 @@ jobs:
   #     (npm-release) against each package's trusted publisher settings.
   #   Variables: NPM_TOKEN removed (not recreated on GitHub).
   # npm trusted publishing (OIDC): no npm token. The npm configuration of each
-  # package trusts this repository, release.yml and the environment
+  # package trusts this repository, releases.yml and the environment
   # npm-release (restricted to v* tags). Bitbucket published without --tag,
   # that is with npm's default dist-tag latest.
   npm-publish:
@@ -360,7 +363,7 @@ jobs:
   #     dist/*` (3 projects) with the variable PYPI_TOKEN (long-lived API token).
   #   GitHub: no token. pypa/gh-action-pypi-publish swaps the OIDC token
   #     for a PyPI token valid 15 min at most; PyPI checks owner,
-  #     repository, workflow file (release.yml) and environment (pypi).
+  #     repository, workflow file (releases.yml) and environment (pypi).
   #   Variables: PYPI_TOKEN removed (only kept by the fallback below).
   # PyPI trusted publishing (OIDC) for the 3 projects. PyPI requires the
   # publishing job to sit in the workflow file named in its configuration (no
