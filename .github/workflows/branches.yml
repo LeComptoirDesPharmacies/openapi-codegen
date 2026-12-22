@@ -3,6 +3,11 @@
 # with dist-tag dev, the 3 Python packages on Gemfury) on every push, as the
 # Bitbucket pipelines did.
 #
+# A push by Pill-LCDP (the team's agents: nobody has read the branch yet) only
+# runs the two npm builds: the jobs that publish are skipped. Once the branch is
+# reviewed, "Re-run all jobs" (not "failed jobs") publishes: triggering_actor is
+# then the person who re-runs. A new publishing job needs the same condition.
+#
 # Why: GitHub Actions translation of the `branches` section of
 # bitbucket-pipelines.yml (LDS-6371, migration from Bitbucket to GitHub), with
 # the same steps per branch, except the Hookdeck notification, dropped with
@@ -42,6 +47,7 @@ defaults:
 jobs:
   maven:
     name: Build & Deploy the LCDP CODEGEN to Maven
+    if: github.triggering_actor != 'Pill-LCDP'
     runs-on: ubuntu-latest
     env:
       # Auto-release the staging repo for tags only; branches publish SNAPSHOTs
@@ -188,6 +194,7 @@ jobs:
   npm-publish:
     name: Publish ${{ matrix.package }} to npm (dist-tag dev)
     needs: [npm-react-build, npm-cli-build]
+    if: github.triggering_actor != 'Pill-LCDP'
     runs-on: ubuntu-latest
     environment: npm-dev
     permissions:
@@ -227,6 +234,7 @@ jobs:
 
   python-client:
     name: Build & Deploy the Python Client Codegen to PyPI Artifactory repo (Gemfury)
+    if: github.triggering_actor != 'Pill-LCDP'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -263,6 +271,7 @@ jobs:
 
   python-servers:
     name: Build & Deploy Python FastApi & Flask Server Codegen to PyPI Artifactory repo (Gemfury)
+    if: github.triggering_actor != 'Pill-LCDP'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the full history (setuptools-git-versioning reads the tags)
